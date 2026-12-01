@@ -26,6 +26,8 @@
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
 		97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FD1CF9000F007C117D /* Assets.xcassets */; };
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
+		A4000000000000000000B0DE /* WebViewGesturePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4000000000000000000C0DE /* WebViewGesturePolicy.swift */; };
+		A4000000000000000000B0DF /* WebViewGesturePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4000000000000000000C0DF /* WebViewGesturePolicyTests.swift */; };
 		A1000000000000000000B0DE /* RoomScanPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000000000000000000C0DE /* RoomScanPlugin.swift */; };
 		A2000000000000000000B0DE /* RoomScanViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000C0DE /* RoomScanViewController.swift */; };
 		A2000000000000000000B0DF /* MultiRoomScanViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000C0DF /* MultiRoomScanViewController.swift */; };
@@ -112,6 +114,8 @@
 		97C147001CF9000F007C117D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		97C147021CF9000F007C117D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		98E715413DCAF6AF01977745 /* Pods-RunnerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.debug.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.debug.xcconfig"; sourceTree = "<group>"; };
+		A4000000000000000000C0DE /* WebViewGesturePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewGesturePolicy.swift; sourceTree = "<group>"; };
+		A4000000000000000000C0DF /* WebViewGesturePolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebViewGesturePolicyTests.swift; sourceTree = "<group>"; };
 		A1000000000000000000C0DE /* RoomScanPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/RoomScanPlugin.swift; sourceTree = "<group>"; };
 		A2000000000000000000C0DE /* RoomScanViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/RoomScanViewController.swift; sourceTree = "<group>"; };
 		A2000000000000000000C0DF /* MultiRoomScanViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/MultiRoomScanViewController.swift; sourceTree = "<group>"; };
@@ -158,6 +162,7 @@
 			children = (
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 				DFCBD382C50E0F36A6D66347 /* RoomMeasurerTests.swift */,
+				A4000000000000000000C0DF /* WebViewGesturePolicyTests.swift */,
 			);
 			path = RunnerTests;
 			sourceTree = "<group>";
@@ -233,6 +238,7 @@
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				7884E8672EC3CC0400C636F2 /* SceneDelegate.swift */,
 				A1000000000000000000C0DE /* RoomScanPlugin.swift */,
+				A4000000000000000000C0DE /* WebViewGesturePolicy.swift */,
 				A2000000000000000000C0DE /* RoomScanViewController.swift */,
 				A2000000000000000000C0DF /* MultiRoomScanViewController.swift */,
 				A3000000000000000000C0DE /* ObjectScanViewController.swift */,
@@ -511,6 +517,7 @@
 			files = (
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
 				20CCE2E17F2554800687ABB9 /* RoomMeasurerTests.swift in Sources */,
+				A4000000000000000000B0DF /* WebViewGesturePolicyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -525,6 +532,7 @@
 				0E2484326684513FDFDE24FD /* RoomMeasurer.swift in Sources */,
 				8DE8056573A83E083F147432 /* DepthScanViewController.swift in Sources */,
 				A1000000000000000000B0DE /* RoomScanPlugin.swift in Sources */,
+				A4000000000000000000B0DE /* WebViewGesturePolicy.swift in Sources */,
 				A2000000000000000000B0DE /* RoomScanViewController.swift in Sources */,
 				A2000000000000000000B0DF /* MultiRoomScanViewController.swift in Sources */,
 				A3000000000000000000B0DE /* ObjectScanViewController.swift in Sources */,
