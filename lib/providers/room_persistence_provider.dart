@@ -1,12 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/api/api.dart';
 import '../models/design_selection_model.dart';
 import '../services/analytics_service.dart';
+import '../utils/project_name.dart';
 import '../utils/room_geometry_mapper.dart';
 import 'apartment_provider.dart';
 import 'design_provider.dart';
 import 'estimate_api_provider.dart';
+import 'locale_provider.dart';
 import 'projects_provider.dart';
 import 'room_provider.dart';
 
@@ -82,13 +85,14 @@ class RoomPersistenceNotifier
       // joins the newest one (or a default one when the user has none).
       final String apartmentId;
       if (_newProjectPending) {
-        apartmentId = _newProjectId ??=
-            (await aptRepo.createApartment(name: 'Mening uyim')).id;
+        apartmentId = _newProjectId ??= (await _createProject(
+          await aptRepo.listApartments(),
+        )).id;
       } else {
         final apartments = await aptRepo.listApartments();
         apartmentId = apartments.isNotEmpty
             ? apartments.first.id
-            : (await aptRepo.createApartment(name: 'Mening uyim')).id;
+            : (await _createProject(apartments)).id;
       }
 
       // The legacy client room carries no type; the plan it was made from does.
@@ -127,6 +131,18 @@ class RoomPersistenceNotifier
     } catch (e, st) {
       state = AsyncValue.error(e, st);
     }
+  }
+
+  /// Creates a project named in the app language, numbered when the user
+  /// already has one by that name («Mening uyim 2»), so cards stay apart.
+  Future<Apartment> _createProject(List<Apartment> existing) {
+    final base = lookupAppLocalizations(_ref.read(localeProvider))
+        .projectDefaultName;
+    return _ref
+        .read(apartmentRepositoryProvider)
+        .createApartment(
+          name: uniqueProjectName(base, existing.map((a) => a.name)),
+        );
   }
 
   /// Assigns [materialId] to the given [surfaces] (e.g. `['A','B','C','D']` or
@@ -176,5 +192,7 @@ class RoomPersistenceNotifier
   }
 }
 
-final roomPersistenceProvider = StateNotifierProvider<RoomPersistenceNotifier,
-    AsyncValue<PersistedRoom?>>((ref) => RoomPersistenceNotifier(ref));
+final roomPersistenceProvider =
+    StateNotifierProvider<RoomPersistenceNotifier, AsyncValue<PersistedRoom?>>(
+      (ref) => RoomPersistenceNotifier(ref),
+    );

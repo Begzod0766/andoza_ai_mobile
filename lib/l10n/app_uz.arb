@@ -3165,6 +3165,10 @@
   "@projectDelete": {
     "description": "Project menu: delete the project"
   },
+  "projectDefaultName": "Mening uyim",
+  "@projectDefaultName": {
+    "description": "Name of a project the app creates for a new room; a number is added when the user already has one by this name"
+  },
   "projectRenameTitle": "Loyiha nomi",
   "@projectRenameTitle": {
     "description": "Rename dialog title for a project"

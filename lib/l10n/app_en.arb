@@ -2829,6 +2829,7 @@
   "projectRename": "Rename",
   "projectRooms": "Rooms",
   "projectDelete": "Delete project",
+  "projectDefaultName": "My home",
   "projectRenameTitle": "Project name",
   "roomRenameTitle": "Room name",
   "projectDeleteTitle": "Delete this project?",

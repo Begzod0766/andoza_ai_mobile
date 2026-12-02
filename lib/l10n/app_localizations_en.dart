@@ -2952,6 +2952,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectDelete => 'Delete project';
 
   @override
+  String get projectDefaultName => 'My home';
+
+  @override
   String get projectRenameTitle => 'Project name';
 
   @override

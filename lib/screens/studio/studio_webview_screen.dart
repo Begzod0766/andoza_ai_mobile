@@ -17,6 +17,7 @@ import '../../services/pdf_share_service.dart';
 import '../../widgets/common/error_view.dart';
 import 'eager_web_view.dart';
 import 'external_link.dart';
+import 'projects_refresh_on_leave.dart';
 import 'studio_auth_gate.dart';
 import 'studio_back_button.dart';
 import 'studio_freshness.dart';
@@ -613,7 +614,8 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
+    // Rooms added here must show on the project cards once the user is back.
+    return ProjectsRefreshOnLeave(child: PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) _onBackPressed();
@@ -669,7 +671,7 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
           ],
         ),
       ),
-    );
+    ));
   }
 
   void _retry() {

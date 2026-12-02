@@ -182,7 +182,7 @@ Metodlar:
 1. `/scanning/roomplan` qurilmani tekshiradi. LiDAR bo'lmasa, foto rejimi yoki xonani chizishni taklif qiladi.
 2. Skaner tugagach, natija `PendingScanStore` ga saqlanadi: USDZ fayl Documents'ga, JSON `SharedPreferences` ga. Ilova yopilib qolsa ham skaner yo'qolmaydi.
 3. Ko'rish sahifasida `handoffRoomPlan` (`services/room_plan_handoff.dart`) ishlaydi:
-   - kvartira yo'q bo'lsa, "Mening uyim" yaratiladi;
+   - kvartira yo'q bo'lsa, ilova tilidagi standart nom bilan loyiha yaratiladi ("Mening uyim"; band bo'lsa "Mening uyim 2");
    - `POST /apartments/{id}/rooms` bilan xona yaratiladi.
 4. Tugallanmagan skaner o'chiriladi.
 5. `POST /rooms/{id}/room-scan` (`usdz` va `room_json`) va `POST /rooms/{id}/thumbnail` yuboriladi. Bu qadam xato bersa ham oqim to'xtamaydi.
