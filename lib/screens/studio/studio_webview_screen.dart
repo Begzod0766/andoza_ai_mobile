@@ -1,4 +1,3 @@
-
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +19,7 @@ import 'external_link.dart';
 import 'studio_auth_gate.dart';
 import 'studio_freshness.dart';
 import 'studio_session.dart';
+import 'projects_refresh_on_leave.dart';
 import 'studio_tour_bridge.dart';
 import 'webview_download.dart';
 import 'webview_file_chooser.dart';
@@ -39,10 +39,7 @@ import 'webview_file_chooser.dart';
 /// refresh past the access-token TTL, and seeds the localStorage flag before
 /// navigating to [path].
 class StudioWebViewScreen extends ConsumerStatefulWidget {
-  const StudioWebViewScreen({
-    required this.path,
-    super.key,
-  });
+  const StudioWebViewScreen({required this.path, super.key});
 
   /// Convenience constructor for a specific room's 3D Studio.
   // ignore: prefer_const_constructors_in_immutables
@@ -172,12 +169,14 @@ Color? parseCssRgb(String css) {
 /// failure. A variable so tests can stand in for the network.
 Future<String?> Function(String url) fetchStudioIndexHtml = (url) async {
   try {
-    final res = await Dio(BaseOptions(
-      connectTimeout: const Duration(seconds: 5),
-      receiveTimeout: const Duration(seconds: 5),
-      responseType: ResponseType.plain,
-      headers: {'Cache-Control': 'no-cache'},
-    )).get<String>(url);
+    final res = await Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 5),
+        receiveTimeout: const Duration(seconds: 5),
+        responseType: ResponseType.plain,
+        headers: {'Cache-Control': 'no-cache'},
+      ),
+    ).get<String>(url);
     return res.data;
   } catch (_) {
     return null;
@@ -252,8 +251,7 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
       try {
         loaded = (await controller.runJavaScriptReturningResult(
           studioLoadedEntryJs,
-        ))
-            .toString();
+        )).toString();
       } catch (_) {
         return;
       }
@@ -612,75 +610,78 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) _onBackPressed();
-      },
-      // No app bar: the page gets the whole screen under the status bar
-      // (the web studio has its own toolbar). Its left end is free, so the way
-      // out sits there.
-      child: Scaffold(
-        backgroundColor: DesignTokens.white,
-        body: Column(
-          children: [
-            Expanded(
-              child: SafeArea(
-                bottom: false,
-                child: Stack(
-                  children: [
-                    if (_error == null && _controller != null)
-                      EagerWebView(controller: _controller!),
-                    if (_loading && _error == null)
-                      const Center(child: CircularProgressIndicator()),
-                    if (_error != null)
-                      ErrorView(
-                        message: _error!,
-                        onRetry: _retry,
-                        icon: Icons.view_in_ar_outlined,
-                      ),
-                    // Always offer a way out: the web page hides its own
-                    // back button inside the app, and a Studio opened with
-                    // `go` (e.g. from the room wizard) has nothing to pop.
-                    // 40 pt, so it clears the toolbar's 3D/Smeta switch.
-                    // Not over the smeta page, whose title is there; its
-                    // 3D/Smeta switch leads back, and system back works.
-                    // Hidden while the web tour is open (it blurs the page).
-                    if ((_onStudioPage && !_tourOpen) || _error != null)
-                      Positioned(
-                        top: DesignTokens.spacingSm,
-                        left: DesignTokens.spacingXs,
-                        child: Material(
-                          color: DesignTokens.white,
-                          shape: const CircleBorder(),
-                          elevation: 2,
-                          child: SizedBox.square(
-                            dimension: 40,
-                            child: BackButton(
-                              onPressed: _onBackPressed,
-                              style: IconButton.styleFrom(
-                                padding: EdgeInsets.zero,
-                                iconSize: 20,
+    // Rooms added here must show on the project cards once the user is back.
+    return ProjectsRefreshOnLeave(
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) _onBackPressed();
+        },
+        // No app bar: the page gets the whole screen under the status bar
+        // (the web studio has its own toolbar). Its left end is free, so the way
+        // out sits there.
+        child: Scaffold(
+          backgroundColor: DesignTokens.white,
+          body: Column(
+            children: [
+              Expanded(
+                child: SafeArea(
+                  bottom: false,
+                  child: Stack(
+                    children: [
+                      if (_error == null && _controller != null)
+                        EagerWebView(controller: _controller!),
+                      if (_loading && _error == null)
+                        const Center(child: CircularProgressIndicator()),
+                      if (_error != null)
+                        ErrorView(
+                          message: _error!,
+                          onRetry: _retry,
+                          icon: Icons.view_in_ar_outlined,
+                        ),
+                      // Always offer a way out: the web page hides its own
+                      // back button inside the app, and a Studio opened with
+                      // `go` (e.g. from the room wizard) has nothing to pop.
+                      // 40 pt, so it clears the toolbar's 3D/Smeta switch.
+                      // Not over the smeta page, whose title is there; its
+                      // 3D/Smeta switch leads back, and system back works.
+                      // Hidden while the web tour is open (it blurs the page).
+                      if ((_onStudioPage && !_tourOpen) || _error != null)
+                        Positioned(
+                          top: DesignTokens.spacingSm,
+                          left: DesignTokens.spacingXs,
+                          child: Material(
+                            color: DesignTokens.white,
+                            shape: const CircleBorder(),
+                            elevation: 2,
+                            child: SizedBox.square(
+                              dimension: 40,
+                              child: BackButton(
+                                onPressed: _onBackPressed,
+                                style: IconButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                  iconSize: 20,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-            // The page stops above the home indicator (iOS) and the system
-            // navigation bar (Android, drawn over the app edge to edge): the
-            // studio's buttons sit at its bottom edge, and there a swipe went
-            // home or the 3-button bar covered them. The strip is the 3D
-            // view's floor colour (or the other page's bottom colour), so it
-            // reads as part of the page.
-            Container(
-              height: MediaQuery.paddingOf(context).bottom,
-              color: _bottomColor,
-            ),
-          ],
+              // The page stops above the home indicator (iOS) and the system
+              // navigation bar (Android, drawn over the app edge to edge): the
+              // studio's buttons sit at its bottom edge, and there a swipe went
+              // home or the 3-button bar covered them. The strip is the 3D
+              // view's floor colour (or the other page's bottom colour), so it
+              // reads as part of the page.
+              Container(
+                height: MediaQuery.paddingOf(context).bottom,
+                color: _bottomColor,
+              ),
+            ],
+          ),
         ),
       ),
     );

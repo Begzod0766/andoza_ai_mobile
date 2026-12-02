@@ -5428,6 +5428,12 @@ abstract class AppLocalizations {
   /// **'Loyihani o\'chirish'**
   String get projectDelete;
 
+  /// Name of a project the app creates for a new room; a number is added when the user already has one by this name
+  ///
+  /// In uz, this message translates to:
+  /// **'Mening uyim'**
+  String get projectDefaultName;
+
   /// Rename dialog title for a project
   ///
   /// In uz, this message translates to:

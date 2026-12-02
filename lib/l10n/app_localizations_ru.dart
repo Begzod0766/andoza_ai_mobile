@@ -2952,6 +2952,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get projectDelete => 'Удалить проект';
 
   @override
+  String get projectDefaultName => 'Мой дом';
+
+  @override
   String get projectRenameTitle => 'Название проекта';
 
   @override

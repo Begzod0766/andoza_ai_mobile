@@ -2829,6 +2829,7 @@
   "projectRename": "Переименовать",
   "projectRooms": "Комнаты",
   "projectDelete": "Удалить проект",
+  "projectDefaultName": "Мой дом",
   "projectRenameTitle": "Название проекта",
   "roomRenameTitle": "Название комнаты",
   "projectDeleteTitle": "Удалить проект?",

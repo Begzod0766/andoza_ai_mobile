@@ -2951,6 +2951,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get projectDelete => 'Loyihani o\'chirish';
 
   @override
+  String get projectDefaultName => 'Mening uyim';
+
+  @override
   String get projectRenameTitle => 'Loyiha nomi';
 
   @override
