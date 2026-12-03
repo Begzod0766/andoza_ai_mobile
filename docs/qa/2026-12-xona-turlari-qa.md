@@ -77,8 +77,47 @@ kerak (CLAUDE.md), lekin yo'l va status kodi yozilsa yetadi.
 
 ### Mehmonxona
 
+Katta o'lcham: 8.0 × 6.0 m, shift 2.7 m, eshik 90×205 (A), deraza 120×140 (B).
+Studio bosqichlari: Suvoq → Shpaklovka → Bo'yoq/Oboi → Pol → Montaj (elektr) →
+Chiroq → Mebel → Tayyor xona (⋮ → Bosqich). Devor/eshik/deraza tahriri ⋮ →
+«O'lcham, eshik va derazalar» da.
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Wizard | «Yangi loyiha» → 3D Master → xona turi | ✅ | 7 tur chip bilan, tanlangan belgilanadi | |
+| 2 | Wizard | Shift balandligi | ⚠️ | Chiplar (2.5/2.7/3.0/3.2) va «Aniq qiymat» maydoni ekranning pastida yashirin, yuqori yarmini 3D rasm egallaydi; scroll qilmasa default 2.80 bilan o'tib ketadi. **Mobil** | mehmonxona-01 |
+| 3 | Wizard | Devor uzunligi (8.0 va 6.0 m) | ⚠️ | Faqat slayder (1–10 m, 0.1 qadam ≈ 3 pt). Aniq sonni tushirish uchun bir necha urinish kerak, raqam yozib bo'lmaydi. **Mobil** | |
+| 4 | Wizard | Eshik qo'shish (A) | ✅ | 90×205, joylashuv slayderi bilan | |
+| 5 | Wizard | Deraza qo'shish (B) | ⚠️ | «Deraza» tanlanganda o'lcham eshikniki (90×205) bo'lib qoladi; eshik ro'yxatida deraza o'lchamlari (165×180, 120×140) aralash. Preview'da deraza poldan shiftgacha chiziladi (Studio'da poldan 0.9 m — to'g'ri). **Mobil** | mehmonxona-02, -03 |
+| 6 | Wizard | Xulosa (pol/devor/perimetr) | ✅ | 48.0 m², devor netto 72.1 m² (28×2.7 − 1.85 − 1.68), P 28 m — hammasi to'g'ri | |
+| 7 | Wizard | Studio'ga o'tish | ✅ | «Bezashni boshlash» → ~8 s da 3D | |
+| 8 | Pol | Parket «Chevron» (Suvoq bosqichida turib) | ⚠️ | 3D'da hech narsa o'zgarmadi, faqat undo yoqildi; pol faqat «Pol» bosqichida ko'rinadi, foydalanuvchiga aytilmaydi. Naqsh nomlari inglizcha (Chevron, Double Herringbone, Wood Strip, Brick Bond). **Web** | mehmonxona-04 |
+| 9 | Suvoq | Suvoq qatlami / material | ⚠️ | Bosqich ko'rinishi bor (devor kulrang), lekin devorni bossa faqat Rang/Oboy/Kafel/Elektr; suvoq materiali tanlab bo'lmaydi va smetada suvoq qatori yo'q. **Web** | |
+| 10 | Shpaklovka | Bosqichga o'tish | ✅ | Devorlar oq bo'ladi | |
+| 11 | Bo'yoq | Devorga rang («Oltin») | ✅ | Darhol, «Saqlandi» | |
+| 12 | Bo'yoq | Boshqa devorga gulqog'oz | ⚠️ | Ishladi, lekin ba'zi gulqog'oz nomlari fayl nomi: «(21).jpg». **Web (katalog ma'lumoti)** | mehmonxona-06 |
+| 13 | Umumiy | Undo / redo | ✅ | Gulqog'oz olib tashlandi va qaytdi | |
+| 14 | Pol | Pol bosqichida parket ko'rinishi + plintus | ✅ | Chevron + oq plintus | |
+| 15 | Pol | Naqsh yo'nalishi (Pol paneli → Burilish 90°) | ✅ | Laminat/Kafel/Beton ham panelda; sozlamalar boy | |
+| 16 | Montaj | Rozetka qo'yish | ✅ | Devor → Elektr → «Ikkita rozetka» | |
+| 17 | Montaj | Rozetkani surish | ⚠️ | Standart kamerada rozetka 3–4 pt, bosib bo'lmaydi; zoom qilgandan keyin surildi | |
+| 18 | Montaj | Rozetkani o'chirish | ⚠️ | Oddiy bosish hech narsa qilmaydi; faqat uzoq bosishda «O'chirish» chiqadi, foydalanuvchi buni topmaydi. **Web** | |
+| 19 | Chiroq | Qandil qo'yish | ⚠️ | Shift faqat kamera xona ichida bo'lsa bosiladi. Halqa yuqori tugmalar ostiga tushadi. «Downlight» inglizcha. **Web** | |
+| 20 | Chiroq | Qandil qo'yilgandan keyin kamera | ❌ | Qandil kameraga juda yaqin tushdi va butun ekranni to'sdi. Barcha teginishlar qandilga ketdi: aylantirish, zoom, devorni bosish ishlamadi. Kamera menyusi (1-kamera) ham qaytarmadi. Faqat qandilni uzoq bosib o'chirgandan keyin tiklandi. **Web** | mehmonxona-07 |
+| 21 | Chiroq | Qandilni o'chirish | ✅ | Uzoq bosish → O'chirish | |
+| 22 | Render/AI | Kamera → 1-kamera → Render | ✅ | «1-kamera kadri», Saqlash (bepul skrinshot); yubormadim | |
+| 23 | Render/AI | AI tugmasi | ✅ | Uslublar varag'i ochildi (Neoklassika…Minimalist, «O'z so'zim bilan», «Rasmdan»); hech narsa tanlanmadi | |
+| 24 | Mebel | Katalog | ⚠️ | Mehmonxona uchun birinchi chiqqanlar: «Стеллаж Aurora», «Стол Double», «Стеллаж Argo», «Журнальный…». Nomlar ruscha, divan/kreslo birinchi qatorda yo'q. **Web/katalog** | mehmonxona-08 |
+| 25 | Mebel | Stol qo'yish | ⚠️ | Qo'yildi (kartochka: 1.11×0.59 m, 1 635 000 so'm), lekin bosilgan joyga emas, xona chetiga | |
+| 26 | Mebel | Surish | ✅ | Barmoq bilan sudrab | |
+| 27 | Mebel | Aylantirish | ⚠️ | Ko'rinadigan tugma yo'q. Ikki barmoq bilan aylantirgandan keyin burilgandek bo'ldi, lekin kamera ham zoom bo'ldi. Ishonchli emas. **Web** | |
+| 28 | Mebel | O'chirish + undo | ✅ | Uzoq bosish → O'chirish; undo qaytardi. Menyu kartochka ustiga tushadi (kichik) | |
+| 29 | Montaj | Kenglik 6.0→5.9→6.0 (Xona sozlamalari) | ✅ | Maydon/perimetr darhol qayta hisoblandi | |
+| 30 | Montaj | Studio'da deraza qo'shish / o'chirish (C) | ✅ | Tur, o'lcham, poldan balandlik, rom rangi | |
+| 31 | Montaj | Eshik/derazani devor bo'ylab surish | ⚠️ | «Xona sozlamalari»da joylashuv yo'q, faqat o'lcham; Studio'da surish yo'li topilmadi | |
+| 32 | Smeta | Smeta ochiladi | ✅ | 60.28 mln so'm, oraliq, UZS/USD, do'kon va bo'lim bo'yicha | mehmonxona-05 |
+| 33 | Smeta | Summalar mantiqli | ⚠️ | Parket «o'rtacha narx» HARO 1 068 000 so'm/m² → 56.9 mln (95%). Premium narx o'rtacha deb olingan; devor (bo'yoq/oboy) qatorlari bu paytda yo'q edi. Plintus 11 dona — to'g'ri | mehmonxona-05 |
+| 34 | Umumiy | Sessiya davomida ishlash | ❌ | ~40 daqiqadan keyin, «Xona sozlamalari»ni yopganda ilova **kirish ekraniga** tushdi (access token muddati tugagach). Yuqoridagi «Birinchi topilma» ga qarang. **Mobil + server** | mehmonxona-09-logout |
 
 ### Yotoqxona
 
