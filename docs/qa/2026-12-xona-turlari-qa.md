@@ -66,9 +66,42 @@ token muddati/refresh) va mobil (WebView'ga yangi token uzatish). Parol kiritilm
 
 ### Bloklovchi
 
+Sinovni butunlay to'xtatgan xato yo'q. Eng yaqini — ikkinchi topilma (Studio sessiyasi);
+sovuq start bilan aylanib o'tildi.
+
 ### Jiddiy
 
+| # | Xato | Xonalar / bosqich | Tuzatish joyi | Skrinshot |
+|---|---|---|---|---|
+| J1 | **Kartadagi smeta noto'g'ri va loyiha o'sgan sari kamayadi:** 34.9 → 20.1 → 19.4 → 20.5 → 17.9 → 20.9 → 17.1 mln. Studio'da mehmonxonaning o'zi 64.1 mln, hammomning o'zi 17.4 mln | Hamma user xonalari, «Umumiy» | mobil yoki backend (karta summasi manbai) | mehmonxona-12-karta, yotoqxona-03-karta, hammom-02-karta |
+| J2 | **Studio WebView login'ga tushadi, ilova esa kirgan holatda** (ikkinchi topilma) | Hammom boshida | web + mobil | — |
+| J3 | **Yangi xonaga ulovchi eshik qo'yilmaydi** — «Ochiqliklar 0 ta», xonaga kirish yo'q, ogohlantirish yo'q | Bolalar, kabinet (va keyingi yangi xonalar) | web | bolalar-02-eshiksiz |
+| J4 | **Qandil kamerani to'sib qo'yadi** — barcha teginishlar qandilga ketadi, faqat uzoq bosib o'chirish tiklaydi | Mehmonxona, Chiroq | web | mehmonxona-07 |
+| J5 | **«Yangi xona» dialogida o'lchamni yozib bo'lmaydi** — har belgida qiymat 1200/12000 ga sakraydi; faqat +/− (100 mm qadam) | Yotoqxona va keyingi xonalar, Yangi xona | web | yotoqxona-01 |
+
 ### Kichik
+
+| # | Xato | Xonalar / bosqich | Tuzatish joyi | Skrinshot |
+|---|---|---|---|---|
+| K1 | Mebel katalogi xona turiga qarab saralanmagan, ko'p nomlar ruscha (Стеллаж, Стол, Шкаф); karavot ~5 aylantirishda; bolalar mebeli yo'q. Mehmonda guruhlar bor, lekin Hammom guruhi yo'q va ikkinchi xonada guruhlar yo'qoladi | Mehmonxona, yotoqxona, bolalar, mehmon | web (katalog) | mehmonxona-08 |
+| K2 | Oshxona mebeli: faqat «duxovka» (narxsiz) — shkaf, muzlatgich, plita yo'q | Oshxona | web (katalog) | — |
+| K3 | Mobil karta 8 bosqich, Studio 7 bosqich; karta doim «Bosqich 1/8», bo'sh yangi xona Studio'da «7/7 Tayyor xona» | Hamma xonalar | mobil + web | umumiy-01-bosqichlar |
+| K4 | Mobil «Xonalar» ro'yxatida tur o'rniga «Xona» (Studio'da to'g'ri) | Yotoqxona, bolalar | mobil | yotoqxona-04-nomi-xona, bolalar-03-karta-royxat |
+| K5 | Yashirin halqa elementlari: «Yangi xona», Santexnika, «Jihozlar paneli» faqat halqani aylantirgandan keyin; uy kartasidan xona qo'shib bo'lmaydi | Yotoqxona, oshxona, hammom | web (+ mobil) | — |
+| K6 | User hammomida devor halqasi Mebel/Oyna'dan boshlanadi (mehmonda Santexnika birinchi, balkonda Kafel birinchi) | Hammom | web | — |
+| K7 | Karavot «joy yo'q» ogohlantirishiga qaramay devorlardan chiqib qo'yiladi; karavot eshik oldiga tushadi | Bolalar, yotoqxona | web | bolalar-01-karavot-sigmaydi, yotoqxona-02-karavot-eshik |
+| K8 | Panorama deraza oddiy deraza o'lchamida (0.9×1.2 m) | Balkon | web | balkon-01-panorama |
+| K9 | Mebelni aylantirish faqat ikki barmoq bilan, tugma/ko'rsatma yo'q; rozetkani o'chirish faqat uzoq bosishda | Mehmonxona, kabinet | web | — |
+| K10 | Wizard: shift balandligi tanlovi ekran pastida yashirin; devor uzunligi faqat slayderda; «Deraza» o'lchami eshikniki bo'lib qoladi; loyiha nomi so'ralmaydi | Mehmonxona, wizard | mobil | mehmonxona-01, -02, -03 |
+| K11 | Smeta: parketning «o'rtacha» narxi premium (HARO 1 068 000 so'm/m², smetaning ~50–95%); suvoq tanlab bo'lmaydi, smetada yo'q; qo'yilmagan elektr nuqtalari uchun kabel hisoblanadi | Mehmonxona, yotoqxona | web/backend | mehmonxona-05 |
+| K12 | Pol materiali «Suvoq» bosqichida tanlansa 3D'da ko'rinmaydi; naqsh/chiroq nomlari inglizcha; ba'zi gulqog'oz nomlari «(21).jpg» | Mehmonxona | web | mehmonxona-04, -06 |
+| K13 | Mehmon Studio'dan chiqqanda ro'yxatdan o'tish taklif qilinmaydi (eslatma faqat Profil'da) | Mehmon | mobil | mehmon-01-profil |
+| K14 | Refresh har qanday xatoda sessiyani tozalaydi (PR #84 da tuzatilgan); refresh so'rovi logga yozilmaydi | Birinchi topilma | mobil | — |
+
+**Yaxshi ishlaganlar:** O'lcham paneli (+/−, ochiqliklar), «Butun kvartira», santexnika
+jihozlarining avtomatik joylashuvi, dush oldidagi ergonomik ogohlantirish, «devorda joy yo'q»
+ogohlantirishi, balkon/hammom pol halqasi Kafel'dan boshlanadi, mehmon kirishi va mehmon
+Profil'idagi aniq ogohlantirish.
 
 ---
 
@@ -274,7 +307,7 @@ yopilib qayta ochildi, parol kiritilmadi. 2000×2000 mm, oshxonaning devori orqa
 
 ### Mehmon: hammom
 
-User sifatida emas, mehmon sifatida ham sinaldi (user hammomi sovuq startdan keyin bajarildi).
+Rejadagi mehmon qismi. Hammom user sifatida ham sinaldi (sovuq startdan keyin Studio login so'ramadi).
 
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
