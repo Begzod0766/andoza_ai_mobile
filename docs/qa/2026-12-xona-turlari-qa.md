@@ -15,7 +15,7 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 | Yotoqxona | 21 | 11 | 8 | 2 | 71% |
 | Bolalar | 16 | 11 | 3 | 2 | 78% |
 | Kabinet | 10 | 7 | 1 | 2 | 75% |
-| Balkon | | | | | |
+| Balkon | 9 | 6 | 2 | 1 | 78% |
 | Oshxona | | | | | |
 | Hammom | | | | | |
 | Mehmon: hammom | | | | | |
@@ -192,8 +192,21 @@ Standart o'lcham 3500×3000 mm, bolalar xonasining devori orqasida.
 
 ### Balkon
 
+Tor xona 3500×1500 mm, kabinetning janub devori orqasida.
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Yangi xona | Tor xona (Bo'yi 1500) yaratish | ✅ | 5.3 m², darhol ochildi | |
+| 2 | Xona turi | ⋮ → Balkon | ✅ | Studio ro'yxatida «Balkon» | |
+| 3 | Pol | Pol halqasi xona turiga mos | ✅ | Balkonda halqa «Parket» emas, «Kafel» bilan boshlanadi | |
+| 4 | Pol | Polga kafel | ✅ | Kafel → 400×400 → Marmar kulrang; plintus, «Saqlandi» | |
+| 5 | Devor | Devor halqasi xona turiga mos | ✅ | Devor halqasi ham «Kafel»dan boshlanadi | |
+| 6 | O'lcham | ⋮ → O'lcham → «+ Deraza» → Panorama | ⚠️ | Panorama tanlansa ham o'lcham 0.9×1.2 m, poldan 0.8 m bo'lib qoladi — oddiy deraza. Ko'rinib turgan devorlarga tushmadi (qaysi devorga tushganini panel ko'rsatadi, 3D da topish qiyin). **Web** | |
+| 7 | Devor | Devor → Oyna → Panorama | ⚠️ | Deraza qo'yildi, lekin oddiy deraza o'lchamida — poldan shiftgacha emas. **Web** | balkon-01-panorama |
+| 8 | Umumiy | Uyga qaytish: karta | ✅ | «5 xona», 81.8 m² (76.5 + 5.25) | |
+| 9 | Umumiy | Kartadagi smeta | ❌ | 17.9 mln — yana kamaydi (20.5 → 17.9), kafel va deraza qo'shilgan bo'lsa ham. **Mobil yoki backend** | |
+
+**Balkon: 9 amal — ✅ 6, ⚠️ 2, ❌ 1 → 7 / 9 = 78%.**
 
 ### Oshxona
 
