@@ -61,6 +61,29 @@ akkaunt, xato emas. **Tekshirish kerak (server kirish huquqi bilan):** eski
 Mobil kod to'g'ri ishlagan. **Tuzatish joyi:** server sozlamasi (andoza_ai deploy),
 mobil emas.
 
+**Yangilanish (17:44 UTC) — sabab SECRET_KEY emas, og'irligi BLOKLOVCHI.**
+Egasi ~17:05 UTC da qayta kirdi (`POST /auth/login`). ~40 daqiqadan keyin, hech
+qanday deploy bo'lmagan holda (oxirgi deploy 16:31 UTC), ilova yana kirish ekraniga
+tushdi: `GET /apartments`, `/rooms/…` → 401, refresh oqimi sessiyani tozaladi.
+Access token 30 daqiqa yashaydi (`ACCESS_TOKEN_EXPIRE_MINUTES=30`), demak **yangi
+berilgan refresh token bilan ham yangilanish ishlamadi**. Bu har bir foydalanuvchini
+~30 daqiqada chiqarib yuborishi mumkin. Prod'ga zararsiz tekshiruv: soxta cookie bilan
+`POST /auth/refresh` → 401 «Invalid or expired refresh token», cookie'siz → «Refresh
+token missing». Demak nginx cookie'ni o'tkazadi.
+
+Mobil kodda topilgan ikki zaif joy (faqat o'qildi):
+- `api_client.dart:236-262` — 401 interceptor'da refresh **har qanday** xato bilan
+  tugasa (timeout, 5xx, tarmoq) `_handleRefreshFailure` → `storage.clear()` → logout.
+  `refreshNow()` (`:157`) esa faqat 401/403 da tozalaydi, interceptor esa farqlamaydi.
+- `api_client.dart:271-277` — refresh **muvaffaqiyatli** bo'lsa ham, qayta yuborilgan
+  so'rov 2xx bo'lmasa (masalan 404 yoki 500) yana `_handleRefreshFailure` → logout.
+
+Aniq sabab (server refresh'ni rad etdimi yoki qayta yuborilgan so'rov yiqildimi)
+logdan ko'rinmaydi. Server logida 17:35–17:45 UTC dagi `POST /api/v1/auth/refresh`
+status kodini ko'rish kerak. **Tuzatish joyi:** mobil (refresh xatosini 401/403 va
+boshqalarga ajratish; qayta yuborilgan so'rov xatosida logout qilmaslik) +
+server tekshiruvi.
+
 **Kichik (mobil):** refresh so'rovi logga tushmaydi (`_refreshDio` da logger yo'q),
 shuning uchun bunday holatni logdan aniqlab bo'lmaydi. Tana logga yozilmasligi
 kerak (CLAUDE.md), lekin yo'l va status kodi yozilsa yetadi.
