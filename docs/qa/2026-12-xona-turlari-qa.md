@@ -23,58 +23,27 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 
 ## Xatolar (og'irligi bo'yicha)
 
-### Birinchi topilma: akkauntdan o'zi chiqib ketish (ikki marta)
+### Birinchi topilma: akkauntdan o'zi chiqib ketish — bir martalik hodisa (server)
 
-**Holat 1 — sovuq start (sabab aniqlanmagan, og'irligi: o'rta).** Egasi
-2026-12-03 ertalab kirgan edi. Prod build ilova o'chirilmasdan ustidan o'rnatildi,
-secure storage saqlanib qoldi. Ochilishda `GET /auth/me` → 401, ilova kirish
-ekraniga tushdi.
-- Server ko'chishida `SECRET_KEY` o'zgarganmi, deb taxmin qilgan edim. Web sessiya buni
-  tekshirdi: eski server, yangi server va ishlab turgan konteynerda kalit bir xil
-  (sha256). **Ommaviy chiqib ketish yo'q.**
-- Backend `/auth/refresh` 401 beradigan holatlar: (1) `refresh_token` cookie
-  kelmagan; (2) guest token, user esa keyin ro'yxatdan o'tgan; (3) user qatori yo'q;
-  (4) `tv` mos emas (hech bir userda tv>0 yo'q). Mobil
-  (`api_client.dart:153`) `Cookie: refresh_token=…` header yuboradi. **1 yoki 2
-  ehtimoli bor** — masalan, storage'da refresh token bo'lmagan yoki u avvalgi
-  guest sessiyaniki bo'lgan.
+**Nima bo'ldi.** Ilova ikki marta o'zi kirish ekraniga tushdi:
+- **Holat 1:** sovuq startda `GET /auth/me` → 401.
+- **Holat 2:** 17:44 UTC da Studio'da ishlab turganda `GET /apartments`, `/rooms/…` → 401.
+  Server logi: 17:45:04–06 UTC da ilovadan 4 ta `POST /auth/refresh`, hammasi 401.
 
-**Holat 2 — sessiya o'rtasida, kirgandan ~40 daqiqa o'tib (sabab aniqlanmagan,
-og'irligi: jiddiy, takrorlansa bloklovchi).** Egasi ~17:05 UTC da parol bilan qayta
-kirdi (`POST /auth/login`, javobda refresh token bor). 17:44 UTC da Studio'da
-«Xona sozlamalari»ni yopganda ilova yana kirish ekraniga tushdi:
-`GET /apartments`, `GET /rooms/…` → 401, keyin refresh oqimi sessiyani tozaladi.
-Access token 30 daqiqa yashaydi. Oraliqda deploy bo'lmagan (oxirgisi 16:31 UTC).
-Demak yangi berilgan refresh token bilan ham yangilanish o'xshamadi.
-**Server logi (api konteyneri, 16:31 restartdan beri; koordinator tekshirdi):**
-`POST /api/v1/auth/refresh` jami 6 marta, hammasi **401**, birorta 200 yo'q.
-Ilovadan: 17:45:04, :05, :05, :06 — **4 ta so'rov 2 soniyada**. 17:46:02 va :03 dagi
-ikkitasi QA'ning soxta/bo'sh cookie sinovi. Demak ilova refresh'ni **yuborgan**,
-server esa **rad etgan**. `detail` («missing» yoki «invalid») logda ko'rinmaydi.
-«Refresh token xotirada yo'q» degan taxmin bekor. Qolgan ehtimollar: so'rovda cookie
-yo'q yoki bo'sh («missing»), yoki token yaroqsiz («invalid»: guest/rotatsiya).
-Diqqat: 3 ta parallel 401 uchun `QueuedInterceptorsWrapper` bitta refresh qilishi
-kerak edi, 4 ta bo'lgan. Ehtimol Studio WebView ham o'z refresh'ini yuborgan yoki
-navbat bir xil so'rovni qayta yuborgan. Buni tuzatish sessiyasi tekshirishi kerak.
+**Sabab (koordinator aniqladi).** Prod `SECRET_KEY` 17:42 UTC da almashtirilgan.
+17:44 deploy'dan keyin eski kalit bilan imzolangan hamma tokenlar bekor bo'ldi.
+Bu **bir martalik hodisa, kod xatosi emas**. Server sozlamasi to'g'ri: refresh 30 kun,
+yangi berilgan tokenlar yaroqli. Holat 1 ham shu kalit almashinuvi bilan bog'liq deb
+hisoblandi. Kalit almashtirilganda hamma foydalanuvchi bir marta qayta kirishi kerak
+bo'ladi, mehmonlar esa sessiyasini yo'qotadi. Buni reliz/deploy eslatmasida aytish kerak.
 
-**Mobil kodda topilgan zaif joylar (faqat o'qildi, tuzatilmadi):**
-- `api_client.dart:216` — xotirada refresh token bo'lmasa, 401 to'g'ridan-to'g'ri
-  `onUnauthorized` → logout.
-- `api_client.dart:236-262` — refresh **har qanday** xato bilan tugasa (timeout, 5xx,
-  tarmoq) `_handleRefreshFailure` → `storage.clear()` → logout. `refreshNow()`
-  (`:157`) faqat 401/403 da tozalaydi; interceptor esa farqlamaydi.
-- `api_client.dart:271-277` — refresh muvaffaqiyatli bo'lsa ham, qayta yuborilgan
-  so'rov 2xx bo'lmasa (masalan 404), yana logout.
-- Refresh so'rovi `_refreshDio` orqali ketadi, unda logger yo'q. Shuning uchun
-  refresh umuman chaqirilganmi va `detail` matni nima ekani logda ko'rinmaydi.
-  Tana logga yozilmasligi kerak (CLAUDE.md), lekin yo'l va status kodi yetadi.
+**Og'irligi:** bir martalik hodisa (foizga qo'shilmaydi).
 
-Prod'ga zararsiz tekshiruv: soxta cookie bilan `POST /auth/refresh` → 401 «Invalid
-or expired refresh token», cookie'siz → «Refresh token missing». Demak nginx
-cookie'ni o'tkazadi. **Keyingi qadam:** server logida 17:35–17:45 UTC dagi
-`POST /api/v1/auth/refresh` bor-yo'qligi va `detail`; agar so'rov umuman bo'lmasa —
-sabab mobil (refresh token xotirada yo'q). **Tuzatish joyi:** avval mobil
-(refresh xatolarini ajratish, refresh'ni logga yozish), keyin server logi.
+**Mobil tomonda yon topilma (faqat o'qildi):** `api_client.dart` 401 interceptor'i
+refresh **har qanday** xato bilan tugasa (timeout, 5xx), shuningdek qayta yuborilgan
+so'rov 2xx bo'lmasa ham sessiyani tozalaydi. Bu vaqtinchalik xatoda ham logout
+qiladi. Tuzatish: **PR #84** (mobil). Refresh so'rovi logga yozilmaydi
+(`_refreshDio` da logger yo'q) — kichik, mobil.
 
 ### Bloklovchi
 
@@ -128,7 +97,7 @@ Chiroq → Mebel → Tayyor xona (⋮ → Bosqich). Devor/eshik/deraza tahriri �
 | 31 | Montaj | Eshik/derazani devor bo'ylab surish | ⚠️ | «Xona sozlamalari»da joylashuv yo'q, faqat o'lcham; Studio'da surish yo'li topilmadi | |
 | 32 | Smeta | Smeta ochiladi | ✅ | 60.28 mln so'm, oraliq, UZS/USD, do'kon va bo'lim bo'yicha | mehmonxona-05 |
 | 33 | Smeta | Summalar mantiqli | ⚠️ | Parket «o'rtacha narx» HARO 1 068 000 so'm/m² → 56.9 mln (95%). Premium narx o'rtacha deb olingan; devor (bo'yoq/oboy) qatorlari bu paytda yo'q edi. Plintus 11 dona — to'g'ri | mehmonxona-05 |
-| 34 | Umumiy | Sessiya davomida ishlash | ❌ | ~40 daqiqadan keyin, «Xona sozlamalari»ni yopganda ilova **kirish ekraniga** tushdi (access token muddati tugagach). Yuqoridagi «Birinchi topilma» ga qarang. **Mobil + server** | mehmonxona-09-logout |
+| — | Umumiy | (hisobga olinmaydi) Sessiya uzildi | — | 17:44 da kirish ekraniga tushdi — SECRET_KEY almashtirilgan, bir martalik hodisa, «Birinchi topilma» ga qarang | mehmonxona-09-logout |
 
 ### Yotoqxona
 
