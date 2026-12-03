@@ -2829,6 +2829,7 @@
   "projectRename": "Rename",
   "projectRooms": "Rooms",
   "projectDelete": "Delete project",
+  "projectDefaultName": "My home",
   "projectRenameTitle": "Project name",
   "roomRenameTitle": "Room name",
   "projectDeleteTitle": "Delete this project?",
@@ -2993,6 +2994,10 @@
   },
 
   "estimateGuestPricesNote": "Prices are approximate. Sign up to get them refined.",
+  "loginForgotPassword": "Forgot password?",
+  "forgotPasswordUnavailable": "Password reset isn't available in the app yet.",
+  "forgotPasswordUseSocial": "If you created your account with Google or Apple, sign in with that button.",
+  "forgotPasswordContactSupport": "Contact support",
   "arScanOpeningsHint": "Put the target under the left and right edge of a door or window and tap “Add edge”",
   "arScanAddEdge": "Add edge",
   "arScanDoor": "Door",

@@ -171,9 +171,9 @@
   "@loginSignIn": {
     "description": "Login (username step): heading and submit button label ('Sign in')."
   },
-  "loginUsernameHint": "Login",
+  "loginUsernameHint": "Foydalanuvchi nomi",
   "@loginUsernameHint": {
-    "description": "Login/register: placeholder text for the username field."
+    "description": "Login/register: floating label of the username field (the account name chosen at sign-up, not a phone or email)."
   },
   "loginPasswordLabel": "Parol",
   "@loginPasswordLabel": {
@@ -237,19 +237,19 @@
   "@loginErrorInvalidCode": {
     "description": "Login error: the entered OTP code is wrong or expired."
   },
-  "loginErrorCredentialsRequired": "Login va parol majburiy.",
+  "loginErrorCredentialsRequired": "Foydalanuvchi nomi va parol majburiy.",
   "@loginErrorCredentialsRequired": {
     "description": "Login error: username and password are both required."
   },
-  "loginErrorWrongCredentials": "Login yoki parol noto'g'ri.",
+  "loginErrorWrongCredentials": "Foydalanuvchi nomi yoki parol noto'g'ri.",
   "@loginErrorWrongCredentials": {
     "description": "Login error: the username or password is incorrect."
   },
-  "loginErrorUsernameShort": "Login kamida 3 ta belgidan iborat bo'lishi kerak.",
+  "loginErrorUsernameShort": "Foydalanuvchi nomi kamida 3 ta belgidan iborat bo'lishi kerak.",
   "@loginErrorUsernameShort": {
     "description": "Register error: username must be at least 3 characters."
   },
-  "loginErrorUsernameLong": "Login 50 ta belgidan oshmasin.",
+  "loginErrorUsernameLong": "Foydalanuvchi nomi 50 ta belgidan oshmasin.",
   "@loginErrorUsernameLong": {"description": "Register error: username is longer than the 50 characters the server accepts."},
   "loginErrorPasswordShort": "Parol kamida 6 ta belgidan iborat bo'lishi kerak.",
   "@loginErrorPasswordShort": {
@@ -259,7 +259,7 @@
   "@loginErrorPasswordMismatch": {
     "description": "Register error: the two passwords do not match."
   },
-  "loginErrorUsernameTaken": "Bu login allaqachon band.",
+  "loginErrorUsernameTaken": "Bu foydalanuvchi nomi allaqachon band.",
   "@loginErrorUsernameTaken": {
     "description": "Register error: the chosen username is already taken."
   },
@@ -3165,6 +3165,10 @@
   "@projectDelete": {
     "description": "Project menu: delete the project"
   },
+  "projectDefaultName": "Mening uyim",
+  "@projectDefaultName": {
+    "description": "Name of a project the app creates for a new room; a number is added when the user already has one by this name"
+  },
   "projectRenameTitle": "Loyiha nomi",
   "@projectRenameTitle": {
     "description": "Rename dialog title for a project"
@@ -3447,6 +3451,22 @@
   "estimateGuestPricesNote": "Narxlar taxminiy. Ro'yxatdan o'tsangiz, aniqlashtiriladi.",
   "@estimateGuestPricesNote": {
     "description": "Estimate screen, guests only: AI and market prices were skipped, so the prices are approximate."
+  },
+  "loginForgotPassword": "Parolni unutdingizmi?",
+  "@loginForgotPassword": {
+    "description": "Login screen: link under the password field that opens the forgot-password sheet."
+  },
+  "forgotPasswordUnavailable": "Hozircha parolni ilovaning o'zida tiklab bo'lmaydi.",
+  "@forgotPasswordUnavailable": {
+    "description": "Forgot-password sheet: says password reset is not available in the app yet."
+  },
+  "forgotPasswordUseSocial": "Hisobni Google yoki Apple orqali ochgan bo'lsangiz, o'sha tugma bilan kiring.",
+  "@forgotPasswordUseSocial": {
+    "description": "Forgot-password sheet: hint above the Google/Apple sign-in buttons, for accounts created with them."
+  },
+  "forgotPasswordContactSupport": "Yordamga yozish",
+  "@forgotPasswordContactSupport": {
+    "description": "Forgot-password sheet: button that opens the support contact (Telegram/email)."
   },
   "arScanOpeningsHint": "Eshik yoki derazaning chap va o'ng cheti tagiga nishonni qo'yib, «Chet qo'shish»ni bosing",
   "@arScanOpeningsHint": {

@@ -17,7 +17,9 @@ import '../../services/pdf_share_service.dart';
 import '../../widgets/common/error_view.dart';
 import 'eager_web_view.dart';
 import 'external_link.dart';
+import 'projects_refresh_on_leave.dart';
 import 'studio_auth_gate.dart';
+import 'studio_back_button.dart';
 import 'studio_freshness.dart';
 import 'studio_session.dart';
 import 'studio_tour_bridge.dart';
@@ -612,7 +614,8 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
+    // Rooms added here must show on the project cards once the user is back.
+    return ProjectsRefreshOnLeave(child: PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) _onBackPressed();
@@ -642,7 +645,6 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
                     // Always offer a way out: the web page hides its own
                     // back button inside the app, and a Studio opened with
                     // `go` (e.g. from the room wizard) has nothing to pop.
-                    // 40 pt, so it clears the toolbar's 3D/Smeta switch.
                     // Not over the smeta page, whose title is there; its
                     // 3D/Smeta switch leads back, and system back works.
                     // Hidden while the web tour is open (it blurs the page).
@@ -650,21 +652,7 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
                       Positioned(
                         top: DesignTokens.spacingSm,
                         left: DesignTokens.spacingXs,
-                        child: Material(
-                          color: DesignTokens.white,
-                          shape: const CircleBorder(),
-                          elevation: 2,
-                          child: SizedBox.square(
-                            dimension: 40,
-                            child: BackButton(
-                              onPressed: _onBackPressed,
-                              style: IconButton.styleFrom(
-                                padding: EdgeInsets.zero,
-                                iconSize: 20,
-                              ),
-                            ),
-                          ),
-                        ),
+                        child: StudioBackButton(onPressed: _onBackPressed),
                       ),
                   ],
                 ),
@@ -683,7 +671,7 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
           ],
         ),
       ),
-    );
+    ));
   }
 
   void _retry() {

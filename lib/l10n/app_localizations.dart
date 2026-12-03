@@ -340,10 +340,10 @@ abstract class AppLocalizations {
   /// **'Kirish'**
   String get loginSignIn;
 
-  /// Login/register: placeholder text for the username field.
+  /// Login/register: floating label of the username field (the account name chosen at sign-up, not a phone or email).
   ///
   /// In uz, this message translates to:
-  /// **'Login'**
+  /// **'Foydalanuvchi nomi'**
   String get loginUsernameHint;
 
   /// Login/register: placeholder text for the password field.
@@ -433,25 +433,25 @@ abstract class AppLocalizations {
   /// Login error: username and password are both required.
   ///
   /// In uz, this message translates to:
-  /// **'Login va parol majburiy.'**
+  /// **'Foydalanuvchi nomi va parol majburiy.'**
   String get loginErrorCredentialsRequired;
 
   /// Login error: the username or password is incorrect.
   ///
   /// In uz, this message translates to:
-  /// **'Login yoki parol noto\'g\'ri.'**
+  /// **'Foydalanuvchi nomi yoki parol noto\'g\'ri.'**
   String get loginErrorWrongCredentials;
 
   /// Register error: username must be at least 3 characters.
   ///
   /// In uz, this message translates to:
-  /// **'Login kamida 3 ta belgidan iborat bo\'lishi kerak.'**
+  /// **'Foydalanuvchi nomi kamida 3 ta belgidan iborat bo\'lishi kerak.'**
   String get loginErrorUsernameShort;
 
   /// Register error: username is longer than the 50 characters the server accepts.
   ///
   /// In uz, this message translates to:
-  /// **'Login 50 ta belgidan oshmasin.'**
+  /// **'Foydalanuvchi nomi 50 ta belgidan oshmasin.'**
   String get loginErrorUsernameLong;
 
   /// Register error: password must be at least 6 characters.
@@ -469,7 +469,7 @@ abstract class AppLocalizations {
   /// Register error: the chosen username is already taken.
   ///
   /// In uz, this message translates to:
-  /// **'Bu login allaqachon band.'**
+  /// **'Bu foydalanuvchi nomi allaqachon band.'**
   String get loginErrorUsernameTaken;
 
   /// Register error: a generic registration failure.
@@ -5428,6 +5428,12 @@ abstract class AppLocalizations {
   /// **'Loyihani o\'chirish'**
   String get projectDelete;
 
+  /// Name of a project the app creates for a new room; a number is added when the user already has one by this name
+  ///
+  /// In uz, this message translates to:
+  /// **'Mening uyim'**
+  String get projectDefaultName;
+
   /// Rename dialog title for a project
   ///
   /// In uz, this message translates to:
@@ -5793,6 +5799,30 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Narxlar taxminiy. Ro\'yxatdan o\'tsangiz, aniqlashtiriladi.'**
   String get estimateGuestPricesNote;
+
+  /// Login screen: link under the password field that opens the forgot-password sheet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni unutdingizmi?'**
+  String get loginForgotPassword;
+
+  /// Forgot-password sheet: says password reset is not available in the app yet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozircha parolni ilovaning o\'zida tiklab bo\'lmaydi.'**
+  String get forgotPasswordUnavailable;
+
+  /// Forgot-password sheet: hint above the Google/Apple sign-in buttons, for accounts created with them.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobni Google yoki Apple orqali ochgan bo\'lsangiz, o\'sha tugma bilan kiring.'**
+  String get forgotPasswordUseSocial;
+
+  /// Forgot-password sheet: button that opens the support contact (Telegram/email).
+  ///
+  /// In uz, this message translates to:
+  /// **'Yordamga yozish'**
+  String get forgotPasswordContactSupport;
 
   /// Android ARCore floor-plan scanner: hint on the doors-and-windows step
   ///

@@ -2829,6 +2829,7 @@
   "projectRename": "Переименовать",
   "projectRooms": "Комнаты",
   "projectDelete": "Удалить проект",
+  "projectDefaultName": "Мой дом",
   "projectRenameTitle": "Название проекта",
   "roomRenameTitle": "Название комнаты",
   "projectDeleteTitle": "Удалить проект?",
@@ -2993,6 +2994,10 @@
   },
 
   "estimateGuestPricesNote": "Цены ориентировочные. После регистрации они будут уточнены.",
+  "loginForgotPassword": "Забыли пароль?",
+  "forgotPasswordUnavailable": "Пока восстановить пароль в приложении нельзя.",
+  "forgotPasswordUseSocial": "Если вы создали аккаунт через Google или Apple, войдите той же кнопкой.",
+  "forgotPasswordContactSupport": "Написать в поддержку",
   "arScanOpeningsHint": "Наведите прицел под левый и правый край двери или окна и нажмите «Добавить край»",
   "arScanAddEdge": "Добавить край",
   "arScanDoor": "Дверь",

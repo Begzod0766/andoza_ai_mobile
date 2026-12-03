@@ -2952,6 +2952,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get projectDelete => 'Удалить проект';
 
   @override
+  String get projectDefaultName => 'Мой дом';
+
+  @override
   String get projectRenameTitle => 'Название проекта';
 
   @override
@@ -3163,6 +3166,20 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get estimateGuestPricesNote =>
       'Цены ориентировочные. После регистрации они будут уточнены.';
+
+  @override
+  String get loginForgotPassword => 'Забыли пароль?';
+
+  @override
+  String get forgotPasswordUnavailable =>
+      'Пока восстановить пароль в приложении нельзя.';
+
+  @override
+  String get forgotPasswordUseSocial =>
+      'Если вы создали аккаунт через Google или Apple, войдите той же кнопкой.';
+
+  @override
+  String get forgotPasswordContactSupport => 'Написать в поддержку';
 
   @override
   String get arScanOpeningsHint =>

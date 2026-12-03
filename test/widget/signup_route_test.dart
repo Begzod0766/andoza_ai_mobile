@@ -70,7 +70,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(LoginScreen), findsOneWidget);
 
-    await tester.enterText(find.widgetWithText(TextField, 'Login'), 'someone');
+    await tester.enterText(find.widgetWithText(TextField, 'Foydalanuvchi nomi'), 'someone');
     await tester.enterText(find.widgetWithText(TextField, 'Parol'), 'pw-x');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Kirish'));
     await tester.pumpAndSettle();

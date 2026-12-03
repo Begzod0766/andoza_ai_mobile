@@ -126,6 +126,8 @@ flutter:
   assets:
     - assets/images/andozaai-mark.png
     - assets/images/andozaai-lockup.png
+    # Google's "G" for the Google sign-in button (1x/2x/3x variants).
+    - assets/images/google_g.png
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

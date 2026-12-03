@@ -157,7 +157,7 @@ void main() {
         );
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.widgetWithText(TextField, 'Login'), 'someone');
+    await tester.enterText(find.widgetWithText(TextField, 'Foydalanuvchi nomi'), 'someone');
     await tester.enterText(find.widgetWithText(TextField, 'Parol'), 'pw-x');
     await tester.tap(find.widgetWithText(ElevatedButton, 'Kirish'));
     await tester.pumpAndSettle();

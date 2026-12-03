@@ -17,7 +17,7 @@ void main() {
 
     expect(find.bySemanticsLabel('andoza.ai'), findsOneWidget);
     expect(find.text("Ta'mir va interyer loyihalaringiz bir joyda"), findsOneWidget);
-    expect(find.widgetWithText(TextField, 'Login'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'Foydalanuvchi nomi'), findsOneWidget);
     expect(find.widgetWithText(TextField, 'Parol'), findsOneWidget);
     expect(find.widgetWithText(ElevatedButton, 'Kirish'), findsOneWidget);
 
@@ -32,7 +32,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(ElevatedButton, 'Kirish'));
     await tester.pump();
-    expect(find.textContaining('Login va parol majburiy'), findsOneWidget);
+    expect(find.textContaining('Foydalanuvchi nomi va parol majburiy'), findsOneWidget);
   });
 
   testWidgets('"Ro\'yxatdan o\'tish" opens registration, and back returns to login', (tester) async {
@@ -47,6 +47,8 @@ void main() {
 
     expect(find.widgetWithText(TextField, 'Parolni tasdiqlang'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Orqaga'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Orqaga'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(TextField, 'Parolni tasdiqlang'), findsNothing);
