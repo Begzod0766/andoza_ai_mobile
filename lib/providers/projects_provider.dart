@@ -37,6 +37,11 @@ ProjectItem _apartmentToProject(Apartment a) {
   // Pick the most-recently-edited room to resume in the 3D Studio.
   final rooms = [...a.rooms]
     ..sort((r1, r2) => r2.updatedAt.compareTo(r1.updatedAt));
+  // The card describes the whole flat: area and models over every room
+  // (prod QA 2026-12-03 — a two-room flat showed only one room's area).
+  // A room not measured yet adds nothing; with none measured it stays unknown.
+  final measured =
+      rooms.map((r) => r.floorArea).whereType<double>().toList();
   return ProjectItem(
     id: a.id,
     name: a.name,
@@ -49,10 +54,11 @@ ProjectItem _apartmentToProject(Apartment a) {
     )],
     studioRoomId: rooms.isNotEmpty ? rooms.first.id : null,
     thumbnailUrl: rooms.isNotEmpty ? rooms.first.thumbnailUrl : null,
-    floorArea: rooms.isNotEmpty ? rooms.first.floorArea : null,
+    floorArea: measured.isEmpty ? null : measured.fold<double>(0, (s, v) => s + v),
     // A saved room with no layout yet has 0 models — known, not unknown.
-    furnitureCount:
-        rooms.isNotEmpty ? (rooms.first.furnitureLayout?.length ?? 0) : null,
+    furnitureCount: rooms.isEmpty
+        ? null
+        : rooms.fold<int>(0, (s, r) => s + (r.furnitureLayout?.length ?? 0)),
   );
 }
 

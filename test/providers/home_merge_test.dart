@@ -122,5 +122,44 @@ void main() {
       expect(p.floorArea, 14.0);
       expect(p.furnitureCount, 0);
     });
+
+    // Prod QA 2026-12-03: a two-room flat (Hammom 7.75 m² + Oshxona 10.5 m²)
+    // showed only the last-edited room's 10.5 m² on its Uy card.
+    test('the card sums area and models over every room of the flat', () async {
+      final container = await _container([
+        _apartment(id: 'srv-1', rooms: [
+          RoomOut(
+            id: 'hammom', apartmentId: 'srv-1', name: 'Hammom',
+            floorArea: 7.75, furnitureLayout: const [{}, {}],
+            updatedAt: DateTime(2026, 1, 1),
+          ),
+          RoomOut(
+            id: 'oshxona', apartmentId: 'srv-1', name: 'Oshxona',
+            floorArea: 10.5, furnitureLayout: const [{}, {}, {}],
+            updatedAt: DateTime(2026, 1, 2),
+          ),
+        ]),
+      ]);
+      final p = container.read(projectsProvider).requireValue.single;
+      expect(p.floorArea, closeTo(18.25, 1e-9));
+      expect(p.furnitureCount, 5);
+      // Resuming still opens the most recently edited room.
+      expect(p.studioRoomId, 'oshxona');
+    });
+
+    test('a room not measured yet adds nothing; no measured room leaves the area unknown', () async {
+      final container = await _container([
+        _apartment(id: 'some', rooms: [
+          RoomOut(id: 'a', apartmentId: 'some', name: 'A', floorArea: 12.0, updatedAt: DateTime(2026, 1, 1)),
+          RoomOut(id: 'b', apartmentId: 'some', name: 'B', updatedAt: DateTime(2026, 1, 2)),
+        ]),
+        _apartment(id: 'none', rooms: [
+          RoomOut(id: 'c', apartmentId: 'none', name: 'C', updatedAt: DateTime(2026, 1, 1)),
+        ]),
+      ]);
+      final projects = container.read(projectsProvider).requireValue;
+      expect(projects.firstWhere((p) => p.id == 'some').floorArea, 12.0);
+      expect(projects.firstWhere((p) => p.id == 'none').floorArea, isNull);
+    });
   });
 }
