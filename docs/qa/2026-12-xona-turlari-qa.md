@@ -18,8 +18,8 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 | Balkon | 9 | 6 | 2 | 1 | 78% |
 | Oshxona | 10 | 6 | 3 | 1 | 75% |
 | Hammom | 12 | 9 | 2 | 1 | 83% |
-| Mehmon: hammom | | | | | |
-| Mehmon: mehmonxona | | | | | |
+| Mehmon: hammom | 12 | 10 | 2 | 0 | 92% |
+| Mehmon: mehmonxona | 5 | 4 | 1 | 0 | 90% |
 
 ## Xatolar (og'irligi bo'yicha)
 
@@ -274,10 +274,35 @@ yopilib qayta ochildi, parol kiritilmadi. 2000×2000 mm, oshxonaning devori orqa
 
 ### Mehmon: hammom
 
+User sifatida emas, mehmon sifatida ham sinaldi (user hammomi sovuq startdan keyin bajarildi).
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Kirish | «Ro'yxatdan o'tmasdan davom etish» | ✅ | Ro'yxatdan o'tish yakunlanmadi; til O'zbekchaga o'zgartirildi | |
+| 2 | Uy | Bo'sh uy ekrani | ✅ | «Birinchi xonangizni qo'shing» | |
+| 3 | Wizard | Xona turi Hammom, o'lchamlar | ✅ | Hammom tanlanganda standart o'lcham o'zgaradi (2.5×2.0 m), «O'lchamlar tayyor» 5.0 m² | |
+| 4 | Studio | Birinchi kirishdagi 6 qadamli tur | ✅ | Pol → Mebel → buyum, ⋮, undo, kamera, qulf. Bir bosish birinchi marta ishlamadi | |
+| 5 | Mebel | Mebel xona turi bo'yicha | ⚠️ | Mebel Mehmonxona / Oshxona / Yotoqxona guruhlariga bo'lingan, **Hammom guruhi yo'q**; Oshxona guruhi javonlardan boshlanadi. **Web** | |
+| 6 | Studio | Turdan keyin «Mashqda qo'shilgan mebel qoldirilsinmi?» | ✅ | Dialog paytida ← tugmasi qisqa vaqt yo'qoldi | |
+| 7 | Devor | Devor halqasi xona turiga mos | ✅ | Mehmonda hammom halqasi Santexnika'dan boshlanadi (user'da emas edi) | |
+| 8 | Santexnika | Jihozlar paneli → Rakovina 4, Vanna 5 | ✅ | Avtomatik devorga joylashdi | |
+| 9 | Pol | Polga kafel | ✅ | «Saqlandi» | |
+| 10 | Uy | ← bilan uyga qaytish: karta | ✅ | «Mening uyim», 1 xona, 5.0 m², smeta 18.0 mln | |
+| 11 | Uy | Studio'dan chiqqanda ro'yxatdan o'tish taklifi | ⚠️ | Taklif chiqmadi; mehmon ishini saqlash uchun eslatma faqat Profil'da. **Mobil** | |
+| 12 | Profil | Mehmon holati va ro'yxatdan o'tish | ✅ | «Mehmon — Siz ro'yxatdan o'tmagansiz. Ilovani o'chirsangiz, xonalaringiz yo'qoladi.» + tugma → kirish/ro'yxatdan o'tish ekrani (✕ bilan yopildi) | mehmon-01-profil |
+
+**Mehmon: hammom: 12 amal — ✅ 10, ⚠️ 2, ❌ 0 → 11 / 12 = 92%.**
 
 ### Mehmon: mehmonxona
 
+Qisqartirilgan o'tish (reja bo'yicha mehmonda ikkinchi xona qisqa).
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Loyiha | Yangi loyiha → 3D Master → Mehmonxona, wizard | ✅ | 20.0 m², «Bezashni boshlash» | |
+| 2 | Studio | Tur qayta ko'rsatilmadi | ✅ | | |
+| 3 | Mebel | Mebel halqasi xona turiga mos | ⚠️ | Bu safar guruhsiz tekis ro'yxat (hammomda guruhlar bor edi): Стеллаж Aurora, Стол Double, Стеллаж Argo — ruscha nomlar, divan/kreslo birinchi emas. **Web** | |
+| 4 | Mebel | Stol qo'yish | ✅ | «Стол Double Tower 1.11×0.59 m · 1 635 000 so'm», «Saqlandi» | |
+| 5 | Uy | Uyga qaytish: ikkinchi loyiha kartasi | ✅ | «Mening uyim 2», 1 xona, 20.0 m², smeta 25.5 mln; karta «Bosqich 1/8» | mehmon-02-ikkinchi-loyiha |
+
+**Mehmon: mehmonxona: 5 amal — ✅ 4, ⚠️ 1, ❌ 0 → 4.5 / 5 = 90%.**
