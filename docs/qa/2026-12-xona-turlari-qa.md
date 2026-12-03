@@ -12,7 +12,7 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 | Xona turi | Amallar | ✅ | ⚠️ | ❌ | Foiz |
 |---|---|---|---|---|---|
 | Mehmonxona | 38 | 20 | 16 | 2 | 74% |
-| Yotoqxona | | | | | |
+| Yotoqxona | 21 | 11 | 8 | 2 | 71% |
 | Bolalar | | | | | |
 | Kabinet | | | | | |
 | Balkon | | | | | |
@@ -112,8 +112,36 @@ faqat tanlov yo'q.
 
 ### Yotoqxona
 
+Qisqa o'tish (Ruling): umumiy Studio amallari mehmonxonada to'liq sinalgan;
+bu yerda xona qo'shish, xona turi, yotoqxona mebeli va smeta. 3000×3000 mm,
+mehmonxonaning janub devori orqasida.
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Xona qo'shish | Mavjud loyihaga yangi xona qo'shish yo'lini topish | ⚠️ | Faqat Studio'da devorni bosib, halqani aylantirgandagina «Yangi xona» chiqadi. Uy kartasidagi ⋮ → «Xonalar» faqat ro'yxat, qo'shish tugmasi yo'q. **Web + mobil** | |
+| 2 | Yangi xona | O'lchamni klaviaturada yozish | ❌ | Har bir belgi bosilganda qiymat chegaraga tortiladi (min 1200, max 12000): «4000» yozib bo'lmaydi, Bo'yi 12000 ga, o'chirsa 1200 ga sakraydi. **Web** | yotoqxona-01 |
+| 3 | Yangi xona | O'lchamni +/− bilan o'rnatish | ✅ | 100 mm qadam; 3000×3000 ga ~35 bosish kerak bo'ldi (sekin, lekin ishlaydi) | |
+| 4 | Yangi xona | «Yaratish» | ✅ | Xona eshik bilan ulanib yaratildi, kamera darhol yangi xonaga o'tdi | |
+| 5 | Yangi xona | Dialogda xona turini tanlash | ⚠️ | Dialogda tur yo'q. Keyin ⋮ da «Xona turini tanlang» ko'k nuqta bilan eslatadi — yaxshi, lekin ikki qadam | |
+| 6 | Xona turi | ⋮ → Xona turi → Yotoqxona | ✅ | 7 tur ro'yxati, tanlangach nuqta yo'qoldi | |
+| 7 | Xona turi | Xona nomi turga moslashadi | ⚠️ | Studio va uy kartasidagi ro'yxatda xona «Xona» bo'lib qoldi, «Yotoqxona» emas. **Web** | yotoqxona-04-nomi-xona |
+| 8 | Bosqich | Yangi xonaning bosqichi | ⚠️ | Bo'sh yangi xona ⋮ da «Bosqich: 7/7 Tayyor xona» ko'rsatadi. **Web** | |
+| 9 | Oboy | Devorga oboy qo'yish | ✅ | Devor → Oboy → AS Creation; «Saqlandi» | |
+| 10 | Pol | Parket qo'yish | ✅ | Pol → Parket → Wood Strip; plintus avtomatik | |
+| 11 | Mebel | Katalogda karavot va shkafni topish | ⚠️ | Pol halqasidagi mebel xona turiga qarab saralanmagan: yotoqxonada ham avval stol/stellajlar, karavot ~5 aylantirishdan keyin. Ko'p nomlar ruscha (Шкаф, Стол, Стеллаж). **Web** | |
+| 12 | Mebel | Karavot qo'yish | ⚠️ | «Karavot 2» (2.03×2.45 m, 6.5 mln) eshik oldiga, eshik ochiladigan joyga tushdi | yotoqxona-02-karavot-eshik |
+| 13 | Mebel | Karavotni surish | ✅ | Barmoq bilan surildi, eshikdan nariga o'tdi | |
+| 14 | Mebel | Shkaf qo'yish | ✅ | «Шкаф Universal» 1.02×0.43 m, 2 995 000 so'm | |
+| 15 | Umumiy | Undo | ✅ | Shkaf olib tashlandi | |
+| 16 | Umumiy | Redo | ✅ | Shkaf qaytdi | |
+| 17 | Smeta | Smeta ochiladi, qatorlar | ✅ | 23.29 mln: karavot, shkaf, oboy (630 000), elektr kabel (taxminiy) | |
+| 18 | Smeta | Summalar mantiqli | ⚠️ | Mehmonxonadagidek: parket «o'rtacha» HARO 1 068 000 so'm/m² → 11.37 mln (smetaning 49%). Elektr nuqtalari qo'yilmagan, lekin 8 nuqta deb kabel hisoblandi | |
+| 19 | Umumiy | Uyga qaytish: karta | ✅ | «2 xona», 57.0 m² (48 + 9) darhol | yotoqxona-03-karta |
+| 20 | Umumiy | Kartadagi smeta | ❌ | Kartada **20.1 mln** — oldin 34.9 edi, xona qo'shilgach *kamaydi*. Studio: mehmonxona 64.1 + yotoqxona 23.3 mln. **Mobil yoki backend** | yotoqxona-03-karta |
+| 21 | Umumiy | Bosqichlar ro'yxati mobil va Studio'da bir xil | ⚠️ | Mobil karta: 8 bosqich (suvoq … santexnika), Studio: 7 bosqich (… Chiroq, Mebel, Tayyor xona). Karta hamon «Bosqich 1/8». **Mobil + web** | umumiy-01-bosqichlar |
+| — | Chiroq, fon | (hisobga olinmaydi) | — | Mehmonxonada sinalgan (19–21, 35-qatorlar), qisqa o'tishda takrorlanmadi | |
+
+**Yotoqxona: 21 amal — ✅ 11, ⚠️ 8, ❌ 2 → 15 / 21 = 71%.**
 
 ### Bolalar
 
