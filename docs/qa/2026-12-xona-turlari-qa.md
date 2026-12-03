@@ -13,7 +13,7 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 |---|---|---|---|---|---|
 | Mehmonxona | 38 | 20 | 16 | 2 | 74% |
 | Yotoqxona | 21 | 11 | 8 | 2 | 71% |
-| Bolalar | | | | | |
+| Bolalar | 16 | 11 | 3 | 2 | 78% |
 | Kabinet | | | | | |
 | Balkon | | | | | |
 | Oshxona | | | | | |
@@ -124,7 +124,7 @@ mehmonxonaning janub devori orqasida.
 | 4 | Yangi xona | «Yaratish» | ✅ | Xona eshik bilan ulanib yaratildi, kamera darhol yangi xonaga o'tdi | |
 | 5 | Yangi xona | Dialogda xona turini tanlash | ⚠️ | Dialogda tur yo'q. Keyin ⋮ da «Xona turini tanlang» ko'k nuqta bilan eslatadi — yaxshi, lekin ikki qadam | |
 | 6 | Xona turi | ⋮ → Xona turi → Yotoqxona | ✅ | 7 tur ro'yxati, tanlangach nuqta yo'qoldi | |
-| 7 | Xona turi | Xona nomi turga moslashadi | ⚠️ | Studio va uy kartasidagi ro'yxatda xona «Xona» bo'lib qoldi, «Yotoqxona» emas. **Web** | yotoqxona-04-nomi-xona |
+| 7 | Xona turi | Xona nomi turga moslashadi | ⚠️ | Studio ro'yxatida keyinroq «Yotoqxona» bo'ldi, lekin uy kartasidagi ⋮ → «Xonalar» ro'yxatida «Xona» bo'lib qoldi (bolalar xonasida ham shunday). **Mobil** | yotoqxona-04-nomi-xona |
 | 8 | Bosqich | Yangi xonaning bosqichi | ⚠️ | Bo'sh yangi xona ⋮ da «Bosqich: 7/7 Tayyor xona» ko'rsatadi. **Web** | |
 | 9 | Oboy | Devorga oboy qo'yish | ✅ | Devor → Oboy → AS Creation; «Saqlandi» | |
 | 10 | Pol | Parket qo'yish | ✅ | Pol → Parket → Wood Strip; plintus avtomatik | |
@@ -145,8 +145,31 @@ mehmonxonaning janub devori orqasida.
 
 ### Bolalar
 
+Reja eng kichik o'lchamni (1.2×1.0 m) so'ragan edi: xona 1.2×1.2 m da yaratildi,
+kichik xona holatlari sinaldi, keyin «O'lcham» panelida 3.0×3.0 m ga kattalashtirildi.
+Yotoqxonaning sharq devori orqasida.
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Yangi xona | Devor → «Boshqalar» → «Yangi xona» | ✅ | Bu safar halqa aylantirmasdan «Boshqalar» ichida topildi | |
+| 2 | Yangi xona | Eng kichik o'lcham | ✅ | Minimum 1200×1200 mm, chegarada «−» o'chadi. 1.0 m qilib bo'lmaydi — chegara aniq | |
+| 3 | Yangi xona | 1.2×1.2 m xonani yaratish | ✅ | Yaratildi, 1.4 m² | |
+| 4 | Yangi xona | Kichik xonaning eshigi | ❌ | Eshik qo'yilmadi: «Ochiqliklar 0 ta», xonaga kirish yo'q. 3×3 yotoqxonada eshik avtomatik qo'yilgan edi. Foydalanuvchiga hech narsa aytilmaydi. **Web** | bolalar-02-eshiksiz |
+| 5 | Xona turi | ⋮ → Bolalar xonasi | ✅ | Studio ro'yxatida nom darhol «Bolalar xonasi» bo'ldi | |
+| 6 | Mebel | Bolalar mebeli katalogi | ⚠️ | Yana o'sha saralanmagan ro'yxat (stol, stellaj, shkaf); bolalar karavoti/mebeli ko'rinmadi. **Web** | |
+| 7 | Mebel | 1.11 m stolni 1.2 m xonaga qo'yish | ✅ | «Стол Double Tower» sig'di | |
+| 8 | Mebel | 2.45 m karavotni 1.2 m xonaga qo'yish | ⚠️ | «Karavot 2 uchun devorda joy yo'q» ogohlantirishi chiqdi — yaxshi. Lekin karavot baribir devorlardan chiqib qo'yildi. **Web** | bolalar-01-karavot-sigmaydi |
+| 9 | Umumiy | Undo (karavotni olib tashlash) | ✅ | | |
+| 10 | O'lcham | ⋮ → O'lcham: 1.2 → 3.0 m | ✅ | 0.1 m qadam, maydon/perimetr jonli yangilanadi, mebel joyida qoldi | |
+| 11 | O'lcham | Eshik va deraza qo'shish | ✅ | Deraza turi tanlovi, o'lchamlar, rom rangi; «Ochiqliklar 2 ta» | |
+| 12 | Umumiy | ⋮ → «Butun kvartira» | ✅ | Uchala xona birga ko'rinadi, yorliqlari bilan; o'chirsa xonaga qaytadi | |
+| 13 | Bo'yoq | Devor rangi | ✅ | Rang → Zaytun; «Saqlandi» | |
+| 14 | Umumiy | Uyga qaytish: karta | ✅ | «3 xona», 66.0 m² (57 + 9) | bolalar-03-karta-royxat |
+| 15 | Umumiy | Kartadagi smeta | ❌ | **19.4 mln** — xona va mebel qo'shilgan sari kamayib boryapti (34.9 → 20.1 → 19.4). **Mobil yoki backend** | bolalar-03-karta-royxat |
+| 16 | Umumiy | Mobil xonalar ro'yxatida nomlar | ⚠️ | ⋮ → «Xonalar»: «Xona, Xona, Mehmonxona». Studio'da «Yotoqxona», «Bolalar xonasi». **Mobil** | bolalar-03-karta-royxat |
+| — | Umumiy | (hisobga olinmaydi) Kattalashgan xona qo'shnilarga kirib ketmadimi | — | «Butun kvartira» da aniq ko'rib bo'lmadi (zoom juda keskin) | |
+
+**Bolalar: 16 amal — ✅ 11, ⚠️ 3, ❌ 2 → 12.5 / 16 = 78%.**
 
 ### Kabinet
 
