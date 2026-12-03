@@ -14,7 +14,7 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 | Mehmonxona | 38 | 20 | 16 | 2 | 74% |
 | Yotoqxona | 21 | 11 | 8 | 2 | 71% |
 | Bolalar | 16 | 11 | 3 | 2 | 78% |
-| Kabinet | | | | | |
+| Kabinet | 10 | 7 | 1 | 2 | 75% |
 | Balkon | | | | | |
 | Oshxona | | | | | |
 | Hammom | | | | | |
@@ -154,7 +154,7 @@ Yotoqxonaning sharq devori orqasida.
 | 1 | Yangi xona | Devor → «Boshqalar» → «Yangi xona» | ✅ | Bu safar halqa aylantirmasdan «Boshqalar» ichida topildi | |
 | 2 | Yangi xona | Eng kichik o'lcham | ✅ | Minimum 1200×1200 mm, chegarada «−» o'chadi. 1.0 m qilib bo'lmaydi — chegara aniq | |
 | 3 | Yangi xona | 1.2×1.2 m xonani yaratish | ✅ | Yaratildi, 1.4 m² | |
-| 4 | Yangi xona | Kichik xonaning eshigi | ❌ | Eshik qo'yilmadi: «Ochiqliklar 0 ta», xonaga kirish yo'q. 3×3 yotoqxonada eshik avtomatik qo'yilgan edi. Foydalanuvchiga hech narsa aytilmaydi. **Web** | bolalar-02-eshiksiz |
+| 4 | Yangi xona | Yangi xonaning ulovchi eshigi | ❌ | Eshik qo'yilmadi: «Ochiqliklar 0 ta», xonaga kirish yo'q, foydalanuvchiga hech narsa aytilmaydi. O'lchamga bog'liq emas — 3.5×3.0 kabinetda ham shunday (yotoqxonadagi eshik mehmonxonaning mavjud eshigi bo'lgan ko'rinadi). **Web** | bolalar-02-eshiksiz |
 | 5 | Xona turi | ⋮ → Bolalar xonasi | ✅ | Studio ro'yxatida nom darhol «Bolalar xonasi» bo'ldi | |
 | 6 | Mebel | Bolalar mebeli katalogi | ⚠️ | Yana o'sha saralanmagan ro'yxat (stol, stellaj, shkaf); bolalar karavoti/mebeli ko'rinmadi. **Web** | |
 | 7 | Mebel | 1.11 m stolni 1.2 m xonaga qo'yish | ✅ | «Стол Double Tower» sig'di | |
@@ -173,8 +173,22 @@ Yotoqxonaning sharq devori orqasida.
 
 ### Kabinet
 
+Standart o'lcham 3500×3000 mm, bolalar xonasining devori orqasida.
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Yangi xona | Devor → Boshqalar → Yangi xona → Yaratish (standart o'lcham) | ✅ | Halqa elementlari tartibi har safar boshqacha joylashadi, lekin topiladi | |
+| 2 | Yangi xona | Ulovchi eshik | ❌ | Yana «Ochiqliklar 0 ta» — bolalar xonasidagi bilan bir xil xato. **Web** | |
+| 3 | Xona turi | ⋮ → Kabinet | ✅ | Studio ro'yxatida «Kabinet» | |
+| 4 | Mebel | Katalogda ish stoli | ✅ | Kabinet uchun mos: halqa stol/stellajlardan boshlanadi | |
+| 5 | Mebel | Stol qo'yish | ✅ | «Стол Double Tower», 1 635 000 so'm, «Saqlandi» | |
+| 6 | Mebel | Mebelni aylantirish | ⚠️ | Ikki barmoq bilan burish ishladi, lekin uzoq bosish menyusida faqat «O'chirish» — aylantirish tugmasi ham, ko'rsatma ham yo'q. **Web** | |
+| 7 | Elektr | Devorga rozetka | ✅ | Devor → Elektr → «Ikkita rozetka»; «Saqlandi» | |
+| 8 | O'lcham | Eshikni qo'lda qo'shish | ✅ | ⋮ → O'lcham → A devor → «+ Eshik»; «Ochiqliklar 1 ta» | |
+| 9 | Umumiy | Uyga qaytish: karta | ✅ | «4 xona», 76.5 m² (66 + 10.5) | |
+| 10 | Umumiy | Kartadagi smeta | ❌ | 20.5 mln — Studio'dagi xona smetalari yig'indisidan (64 + 23 + …) ancha kam. Mehmonxona 37-qatordagi xato. **Mobil yoki backend** | |
+
+**Kabinet: 10 amal — ✅ 7, ⚠️ 1, ❌ 2 → 7.5 / 10 = 75%.**
 
 ### Balkon
 
