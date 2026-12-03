@@ -24,11 +24,11 @@ class ProjectItem {
   /// the stylized placeholder illustration.
   final String? thumbnailUrl;
 
-  /// [studioRoomId]'s floor area in m², server-computed. Null when there's no
-  /// room yet, or the room hasn't been captured/measured.
+  /// The flat's floor area in m²: the sum of every room's server-computed
+  /// area. Rooms not measured yet add nothing; null when no room is measured.
   final double? floorArea;
 
-  /// Count of items in [studioRoomId]'s furniture layout — an approximation
+  /// Count of items in all rooms' furniture layouts — an approximation
   /// of "how many 3D models are placed", not a verified 1:1 model count (the
   /// backend's `furniture_layout` is an opaque JSON blob). Null when there's
   /// no room yet.
