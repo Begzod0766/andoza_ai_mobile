@@ -11,7 +11,7 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 
 | Xona turi | Amallar | ✅ | ⚠️ | ❌ | Foiz |
 |---|---|---|---|---|---|
-| Mehmonxona | | | | | |
+| Mehmonxona | 38 | 20 | 16 | 2 | 74% |
 | Yotoqxona | | | | | |
 | Bolalar | | | | | |
 | Kabinet | | | | | |
@@ -98,6 +98,17 @@ Chiroq → Mebel → Tayyor xona (⋮ → Bosqich). Devor/eshik/deraza tahriri �
 | 32 | Smeta | Smeta ochiladi | ✅ | 60.28 mln so'm, oraliq, UZS/USD, do'kon va bo'lim bo'yicha | mehmonxona-05 |
 | 33 | Smeta | Summalar mantiqli | ⚠️ | Parket «o'rtacha narx» HARO 1 068 000 so'm/m² → 56.9 mln (95%). Premium narx o'rtacha deb olingan; devor (bo'yoq/oboy) qatorlari bu paytda yo'q edi. Plintus 11 dona — to'g'ri | mehmonxona-05 |
 | — | Umumiy | (hisobga olinmaydi) Sessiya uzildi | — | 17:44 da kirish ekraniga tushdi — SECRET_KEY almashtirilgan, bir martalik hodisa, «Birinchi topilma» ga qarang | mehmonxona-09-logout |
+| 35 | Umumiy | Ilova fonga o'tib qaytishi (HOME → qayta ochish) | ✅ | Smeta sahifasi o'sha joyida turdi | |
+| 36 | Umumiy | ← bilan uyga qaytish: karta yangilanishi | ✅ | Rasm yangi dizayn bilan, «1 xona», 48.0 m² darhol | mehmonxona-12-karta |
+| 37 | Umumiy | Kartadagi smeta | ❌ | Kartada **34.9 mln**, Studio smetasida **64.1 mln** («Mebel bilan»; mebelsiz ~62.5). Foydalanuvchi qaysi biri to'g'ri ekanini bilmaydi. **Mobil yoki backend** (karta summasi qayerdan olinishini tekshirish kerak) | mehmonxona-12-karta, mehmonxona-11-smeta |
+| 38 | Umumiy | Kartadagi bosqich | ⚠️ | Kartada «Bosqich 1/8», Studio'da 7 bosqich (+ «Tayyor xona»), xona Chiroq (6/7) da. Progress yangilanmaydi. **Mobil/web** | mehmonxona-12-karta |
+| 39 | Wizard | Loyiha nomi | ⚠️ | Wizard nom so'ramaydi, loyiha «Mening uyim 2» bo'lib yaratildi. ⋮ → «Nomini o'zgartirish» → «QA sinov» ishladi (iOS avtotuzatish «sonic» taklif qildi). **Mobil** | |
+| — | Umumiy | (hisobga olinmaydi) Qayta kirgandan keyin saqlanganlik | — | Rang, gulqog'oz, parket, stol saqlangan. C devordagi derazani o'chirish saqlanmagan, chunki u sessiya uzilgan paytga to'g'ri keldi | |
+
+**Mehmonxona: 38 amal — ✅ 20, ⚠️ 16, ❌ 2 → 28 / 38 = 74%.**
+Smeta 9-qatorga qo'shimcha: devorlar pardozlangach smetada «Devorni tayyorlash»
+(1 026 000 so'm) avtomatik paydo bo'ldi — suvoq/shpaklovka avtomatik hisoblanadi,
+faqat tanlov yo'q.
 
 ### Yotoqxona
 
