@@ -2997,5 +2997,15 @@
   "loginForgotPassword": "Forgot password?",
   "forgotPasswordUnavailable": "Password reset isn't available in the app yet.",
   "forgotPasswordUseSocial": "If you created your account with Google or Apple, sign in with that button.",
-  "forgotPasswordContactSupport": "Contact support"
+  "forgotPasswordContactSupport": "Contact support",
+  "arScanOpeningsHint": "Put the target under the left and right edge of a door or window and tap “Add edge”",
+  "arScanAddEdge": "Add edge",
+  "arScanDoor": "Door",
+  "arScanWindow": "Window",
+  "arScanOpeningOtherWall": "Both edges must be on the same wall",
+  "arScanOpeningTooNarrow": "Too narrow — mark the edges again",
+  "arScanOpeningOverlap": "There is already a door or window here",
+  "arScanAimWallBase": "Move the target to the bottom of a wall",
+  "arScanAddOpenings": "Add doors and windows",
+  "arScanOpeningsDone": "Done"
 }
