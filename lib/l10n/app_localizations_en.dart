@@ -3163,4 +3163,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get estimateGuestPricesNote =>
       'Prices are approximate. Sign up to get them refined.';
+
+  @override
+  String get loginForgotPassword => 'Forgot password?';
+
+  @override
+  String get forgotPasswordUnavailable =>
+      'Password reset isn\'t available in the app yet.';
+
+  @override
+  String get forgotPasswordUseSocial =>
+      'If you created your account with Google or Apple, sign in with that button.';
+
+  @override
+  String get forgotPasswordContactSupport => 'Contact support';
 }

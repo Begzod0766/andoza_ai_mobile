@@ -46,6 +46,14 @@ class AppConfig {
         '632412937266-nb16ekesaj9ubuahnmio29187nu5uhre.apps.googleusercontent.com',
   );
 
+  /// Where "Yordamga yozish" in the forgot-password sheet leads (a t.me or
+  /// mailto link). The default is the support Telegram the owner gave
+  /// (2026-12-03); `--dart-define=SUPPORT_URL=` (empty) hides the button.
+  static const String supportUrl = String.fromEnvironment(
+    'SUPPORT_URL',
+    defaultValue: 'https://t.me/begzod_jumaniyozov',
+  );
+
   // LiDAR Configuration
   static const bool lidarEnabled =
       String.fromEnvironment('LIDAR_ENABLED', defaultValue: 'true') == 'true';

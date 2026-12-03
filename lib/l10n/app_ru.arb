@@ -2993,5 +2993,9 @@
     }
   },
 
-  "estimateGuestPricesNote": "Цены ориентировочные. После регистрации они будут уточнены."
+  "estimateGuestPricesNote": "Цены ориентировочные. После регистрации они будут уточнены.",
+  "loginForgotPassword": "Забыли пароль?",
+  "forgotPasswordUnavailable": "Пока восстановить пароль в приложении нельзя.",
+  "forgotPasswordUseSocial": "Если вы создали аккаунт через Google или Apple, войдите той же кнопкой.",
+  "forgotPasswordContactSupport": "Написать в поддержку"
 }

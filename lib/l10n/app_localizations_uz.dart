@@ -133,7 +133,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get loginSignIn => 'Kirish';
 
   @override
-  String get loginUsernameHint => 'Login';
+  String get loginUsernameHint => 'Foydalanuvchi nomi';
 
   @override
   String get loginPasswordLabel => 'Parol';
@@ -182,17 +182,20 @@ class AppLocalizationsUz extends AppLocalizations {
   String get loginErrorInvalidCode => 'Kod noto\'g\'ri yoki eskirgan.';
 
   @override
-  String get loginErrorCredentialsRequired => 'Login va parol majburiy.';
+  String get loginErrorCredentialsRequired =>
+      'Foydalanuvchi nomi va parol majburiy.';
 
   @override
-  String get loginErrorWrongCredentials => 'Login yoki parol noto\'g\'ri.';
+  String get loginErrorWrongCredentials =>
+      'Foydalanuvchi nomi yoki parol noto\'g\'ri.';
 
   @override
   String get loginErrorUsernameShort =>
-      'Login kamida 3 ta belgidan iborat bo\'lishi kerak.';
+      'Foydalanuvchi nomi kamida 3 ta belgidan iborat bo\'lishi kerak.';
 
   @override
-  String get loginErrorUsernameLong => 'Login 50 ta belgidan oshmasin.';
+  String get loginErrorUsernameLong =>
+      'Foydalanuvchi nomi 50 ta belgidan oshmasin.';
 
   @override
   String get loginErrorPasswordShort =>
@@ -202,7 +205,8 @@ class AppLocalizationsUz extends AppLocalizations {
   String get loginErrorPasswordMismatch => 'Parollar mos kelmadi.';
 
   @override
-  String get loginErrorUsernameTaken => 'Bu login allaqachon band.';
+  String get loginErrorUsernameTaken =>
+      'Bu foydalanuvchi nomi allaqachon band.';
 
   @override
   String get loginErrorRegisterFailed =>
@@ -3163,4 +3167,18 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get estimateGuestPricesNote =>
       'Narxlar taxminiy. Ro\'yxatdan o\'tsangiz, aniqlashtiriladi.';
+
+  @override
+  String get loginForgotPassword => 'Parolni unutdingizmi?';
+
+  @override
+  String get forgotPasswordUnavailable =>
+      'Hozircha parolni ilovaning o\'zida tiklab bo\'lmaydi.';
+
+  @override
+  String get forgotPasswordUseSocial =>
+      'Hisobni Google yoki Apple orqali ochgan bo\'lsangiz, o\'sha tugma bilan kiring.';
+
+  @override
+  String get forgotPasswordContactSupport => 'Yordamga yozish';
 }
