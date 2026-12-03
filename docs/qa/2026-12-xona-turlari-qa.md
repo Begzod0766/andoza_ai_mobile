@@ -16,7 +16,7 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 | Bolalar | 16 | 11 | 3 | 2 | 78% |
 | Kabinet | 10 | 7 | 1 | 2 | 75% |
 | Balkon | 9 | 6 | 2 | 1 | 78% |
-| Oshxona | | | | | |
+| Oshxona | 10 | 6 | 3 | 1 | 75% |
 | Hammom | | | | | |
 | Mehmon: hammom | | | | | |
 | Mehmon: mehmonxona | | | | | |
@@ -210,8 +210,22 @@ Tor xona 3500×1500 mm, kabinetning janub devori orqasida.
 
 ### Oshxona
 
+Standart o'lcham 3500×3000 mm, balkonning sharq devori orqasida.
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Yangi xona | Yaratish va ⋮ → Oshxona | ✅ | | |
+| 2 | Mebel | Devor → Mebel: oshxona mebeli | ⚠️ | Halqada faqat bitta element — «duxovka» (kichik harf bilan). Oshxona shkaflari, muzlatgich, plita yo'q. **Web (katalog)** | |
+| 3 | Mebel | Duxovka qo'yish | ⚠️ | Qo'yildi (0.76×0.51 m), lekin yorliqda narx yo'q — boshqa mebellarda narx ko'rinadi | |
+| 4 | Pol | Pol halqasi xona turiga mos | ✅ | «Kafel» o'rtada, Parket yonida | |
+| 5 | Mebel | Ovqatlanish stoli | ✅ | Pol → Mebel (2 aylantirish) → «NARVI ovqatlanish stoli — oq», 1 060 000 so'm | |
+| 6 | Santexnika | Santexnikani topish | ⚠️ | Devor halqasida bor, lekin yashirin — ikki marta aylantirgandan keyin chiqadi. Ichida: moyka, idish yuvish, kir yuvish mashinasi, boyler, sovuq suv. **Web** | |
+| 7 | Santexnika | Moyka qo'yish | ✅ | 0.60×0.60 m, «Saqlandi» (yorliqda narx yo'q, smetada bor) | |
+| 8 | Smeta | Santexnika va jihozlar smetada | ✅ | 6.77 mln: santexnika 2.47 mln, mebel va jihozlar 3.06 mln, elektr 0.70 mln | |
+| 9 | Umumiy | Uyga qaytish: karta | ✅ | «6 xona», 92.3 m² (81.8 + 10.5) | |
+| 10 | Umumiy | Kartadagi smeta | ❌ | 20.9 mln — xona smetalari yig'indisiga mos emas. **Mobil yoki backend** | |
+
+**Oshxona: 10 amal — ✅ 6, ⚠️ 3, ❌ 1 → 7.5 / 10 = 75%.**
 
 ### Hammom
 
