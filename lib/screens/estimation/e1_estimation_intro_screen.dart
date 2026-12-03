@@ -98,6 +98,15 @@ class _E1EstimationIntroScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    // A wizard finished while the smeta is already open lands on this same
+    // screen (context.go to the current location keeps its state), so
+    // initState does not run for the new room: save it here instead, or it
+    // is only ever shown locally and never reaches the server.
+    ref.listen(activeRoomProvider, (previous, next) {
+      if (next != null && next.id != previous?.id) {
+        ref.read(roomPersistenceProvider.notifier).ensurePersisted();
+      }
+    });
     final estimate = ref.watch(estimateProvider);
     final room = ref.watch(activeRoomProvider);
     final materials = estimateMaterialsTotal(estimate);
