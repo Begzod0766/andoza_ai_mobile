@@ -17,7 +17,7 @@ Baholash: ✅ = 1, ⚠️ = 0.5, ❌ = 0. Foiz = ballar ÷ amallar soni.
 | Kabinet | 10 | 7 | 1 | 2 | 75% |
 | Balkon | 9 | 6 | 2 | 1 | 78% |
 | Oshxona | 10 | 6 | 3 | 1 | 75% |
-| Hammom | | | | | |
+| Hammom | 12 | 9 | 2 | 1 | 83% |
 | Mehmon: hammom | | | | | |
 | Mehmon: mehmonxona | | | | | |
 
@@ -248,8 +248,25 @@ Standart o'lcham 3500×3000 mm, balkonning sharq devori orqasida.
 
 ### Hammom
 
+User sifatida sinaldi: Studio login'ga tushgandan keyin (ikkinchi topilma) ilova to'liq
+yopilib qayta ochildi, parol kiritilmadi. 2000×2000 mm, oshxonaning devori orqasida.
+
 | # | Bosqich | Amal | Baho | Izoh | Skrinshot |
 |---|---|---|---|---|---|
+| 1 | Umumiy | Sovuq startdan keyin Studio | ✅ | Ilova kirgan holatda ochildi, «Davom etish» → Studio login so'ramadi, oshxona saqlangan | |
+| 2 | Yangi xona | 2×2 m xona va ⋮ → Hammom | ✅ | | |
+| 3 | Devor | Devor halqasi xona turiga mos | ⚠️ | Hammomda halqa Mebel/Oyna/Eshik'dan boshlanadi; Kafel va Santexnika aylantirgandan keyin chiqadi (balkonda Kafel birinchi edi). **Web** | |
+| 4 | Santexnika | Unitaz, vanna, rakovinani topish | ⚠️ | Halqada faqat suv/kanalizatsiya nuqtalari, boyler, kir yuvish. Jihozlar «Santexnika» → (2 aylantirish) → «Jihozlar paneli» → «Jihoz qo'shish» ichida. Topish qiyin. **Web** | |
+| 5 | Santexnika | Rakovina, dush, unitaz qo'shish | ✅ | Katalog narxlari bilan (Rakovina 3 — 1.8 mln, Dush 2 — 2.5 mln, Unitaz — 2.5 mln); hammasi avtomatik devorlarga to'g'ri joylashdi | hammom-01-santexnika |
+| 6 | Santexnika | Ergonomik tekshiruv | ✅ | «Dush 2 oldida 50 sm bo'sh joy bor, kamida 70 sm kerak» — foydali ogohlantirish | |
+| 7 | Pol | Pol halqasi xona turiga mos | ✅ | Kafel, Santexnika, Mebel | |
+| 8 | Pol | Polga kafel | ✅ | 400×400 Oddiy, «Saqlandi» | |
+| 9 | Devor | Devorga kafel | ✅ | 300×600 Marmar oq | |
+| 10 | Smeta | Hammom smetasi | ✅ | 17.4 mln: devor pardozi, pol, plitka ishlari, santexnika; pol narxi taxminiy ekani ogohlantiriladi | |
+| 11 | Umumiy | Uyga qaytish: karta | ✅ | «7 xona», 96.3 m² (92.3 + 4) | hammom-02-karta |
+| 12 | Umumiy | Kartadagi smeta | ❌ | **17.1 mln** — faqat hammomning o'zi 17.4 mln, butun loyiha esa 17.1. **Mobil yoki backend** | hammom-02-karta |
+
+**Hammom: 12 amal — ✅ 9, ⚠️ 2, ❌ 1 → 10 / 12 = 83%.**
 
 ---
 
