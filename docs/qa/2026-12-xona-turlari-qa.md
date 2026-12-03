@@ -45,6 +45,25 @@ so'rov 2xx bo'lmasa ham sessiyani tozalaydi. Bu vaqtinchalik xatoda ham logout
 qiladi. Tuzatish: **PR #84** (mobil). Refresh so'rovi logga yozilmaydi
 (`_refreshDio` da logger yo'q) — kichik, mobil.
 
+### Ikkinchi topilma: Studio WebView login sahifasiga tushdi, ilova esa kirgan holatda (andoza_ai web / mobil WebView sessiyasi)
+
+**Vaqt:** 18:45 UTC. Egasi qayta kirgandan keyin taxminan bir soat ichida, oshxonadan
+keyin hammomni boshlash paytida.
+
+**Qadamlar.** Studio'dan ← bilan uy ekraniga qaytildi, karta yangilandi (6 xona,
+92.3 m²). «Davom etish» birinchi bosilganda Studio ochilmadi. Ikkinchi bosishda Studio
+WebView `/studio/:id?app=1` → `/studio/:id/ichkarida` ga, so'ng o'zi `/login` ga o'tdi.
+Ekranda web «Kirish» formasi (username/parol/Google) va ← tugmasi chiqdi.
+
+**Ilovaning holati.** Mobil ilova kirgan holatda qoldi: uy ekrani, karta, loyihalar
+ishladi, Flutter logida yangi 401 yo'q. Demak Studio sessiyasi (WebView'ga
+uzatiladigan token/cookie) ilova sessiyasidan alohida uzilgan va ilova uni
+yangilamagan. Foydalanuvchi ko'zi bilan: ilovaga kirgan, lekin dizayn ochganda yana
+parol so'raladi.
+
+**Og'irligi:** jiddiy (sinovni to'xtatdi). **Tuzatish joyi:** andoza_ai web (Studio
+token muddati/refresh) va mobil (WebView'ga yangi token uzatish). Parol kiritilmadi.
+
 ### Bloklovchi
 
 ### Jiddiy
