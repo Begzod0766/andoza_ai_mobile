@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tamir_uy_mobile_flutter/config/app_config.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/models/user_model.dart';
 import 'package:tamir_uy_mobile_flutter/providers/auth_provider.dart';
@@ -88,8 +89,13 @@ void main() {
               of: sheet,
               matching: find.textContaining("ilovaning o'zida tiklab bo'lmaydi")),
           findsOneWidget);
-      // No support address is configured in tests: no support button.
-      expect(find.text('Yordamga yozish'), findsNothing);
+      // The default support address (the owner's support Telegram) is wired in.
+      final supportButton = find.descendant(
+          of: sheet, matching: find.widgetWithText(OutlinedButton, 'Yordamga yozish'));
+      expect(supportButton, findsOneWidget);
+      expect(tester.getSize(supportButton).height, greaterThanOrEqualTo(44));
+      expect(tester.widget<ForgotPasswordSheet>(sheet).supportUri,
+          Uri.parse('https://t.me/begzod_jumaniyozov'));
 
       final googleInSheet = find.descendant(
           of: sheet, matching: find.widgetWithText(OutlinedButton, 'Google bilan kirish'));
@@ -138,6 +144,19 @@ void main() {
       expect(find.textContaining("ilovaning o'zida tiklab bo'lmaydi"), findsOneWidget);
       expect(find.textContaining('Google yoki Apple'), findsNothing);
     });
+  });
+
+  test('support address defaults to the support Telegram', () {
+    expect(AppConfig.supportUrl, 'https://t.me/begzod_jumaniyozov');
+  });
+
+  testWidgets('without a support address the button is hidden', (tester) async {
+    await pumpLocalized(
+      tester,
+      const Scaffold(body: ForgotPasswordSheet(signInButtons: [])),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Yordamga yozish'), findsNothing);
   });
 
   test('l10n: forgot-password texts exist in all three languages', () async {

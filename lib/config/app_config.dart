@@ -47,9 +47,12 @@ class AppConfig {
   );
 
   /// Where "Yordamga yozish" in the forgot-password sheet leads (a t.me or
-  /// mailto link). Empty — the default — hides that button: there is no
-  /// official support address in the app yet, and none is made up here.
-  static const String supportUrl = String.fromEnvironment('SUPPORT_URL');
+  /// mailto link). The default is the support Telegram the owner gave
+  /// (2026-12-03); `--dart-define=SUPPORT_URL=` (empty) hides the button.
+  static const String supportUrl = String.fromEnvironment(
+    'SUPPORT_URL',
+    defaultValue: 'https://t.me/begzod_jumaniyozov',
+  );
 
   // LiDAR Configuration
   static const bool lidarEnabled =
