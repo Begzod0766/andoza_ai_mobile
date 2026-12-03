@@ -5799,6 +5799,30 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Narxlar taxminiy. Ro\'yxatdan o\'tsangiz, aniqlashtiriladi.'**
   String get estimateGuestPricesNote;
+
+  /// Login screen: link under the password field that opens the forgot-password sheet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parolni unutdingizmi?'**
+  String get loginForgotPassword;
+
+  /// Forgot-password sheet: says password reset is not available in the app yet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hozircha parolni ilovaning o\'zida tiklab bo\'lmaydi.'**
+  String get forgotPasswordUnavailable;
+
+  /// Forgot-password sheet: hint above the Google/Apple sign-in buttons, for accounts created with them.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hisobni Google yoki Apple orqali ochgan bo\'lsangiz, o\'sha tugma bilan kiring.'**
+  String get forgotPasswordUseSocial;
+
+  /// Forgot-password sheet: button that opens the support contact (Telegram/email).
+  ///
+  /// In uz, this message translates to:
+  /// **'Yordamga yozish'**
+  String get forgotPasswordContactSupport;
 }
 
 class _AppLocalizationsDelegate

@@ -26,6 +26,7 @@ Hammasi `lib/config/app_config.dart` da. Flavor'lar yo'q: muhit faqat shu qiymat
 | `API_BASE_URL` | `http://10.0.2.2:8000` | Backend origin (media fayllar) |
 | `STUDIO_BASE_URL` | `http://10.0.2.2:5173` | WebView'da ochiladigan veb-studiya |
 | `SMS_LOGIN_ENABLED` | `false` | SMS kod bilan kirish. O'chiq bo'lsa, login va parol |
+| `SUPPORT_URL` | bo'sh | «Parolni unutdingizmi?» varag'idagi «Yordamga yozish» manzili (`https://t.me/...` yoki `mailto:`). Bo'sh bo'lsa, tugma ko'rinmaydi |
 | `LIDAR_ENABLED` | `true` | LiDAR skaner |
 | `DEBUG_LOGGING` | `true` | Debug log (so'rov tanalari baribir yozilmaydi) |
 

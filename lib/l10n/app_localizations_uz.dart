@@ -3167,4 +3167,18 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get estimateGuestPricesNote =>
       'Narxlar taxminiy. Ro\'yxatdan o\'tsangiz, aniqlashtiriladi.';
+
+  @override
+  String get loginForgotPassword => 'Parolni unutdingizmi?';
+
+  @override
+  String get forgotPasswordUnavailable =>
+      'Hozircha parolni ilovaning o\'zida tiklab bo\'lmaydi.';
+
+  @override
+  String get forgotPasswordUseSocial =>
+      'Hisobni Google yoki Apple orqali ochgan bo\'lsangiz, o\'sha tugma bilan kiring.';
+
+  @override
+  String get forgotPasswordContactSupport => 'Yordamga yozish';
 }

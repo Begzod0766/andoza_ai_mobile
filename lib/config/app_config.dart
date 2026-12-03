@@ -46,6 +46,11 @@ class AppConfig {
         '632412937266-nb16ekesaj9ubuahnmio29187nu5uhre.apps.googleusercontent.com',
   );
 
+  /// Where "Yordamga yozish" in the forgot-password sheet leads (a t.me or
+  /// mailto link). Empty — the default — hides that button: there is no
+  /// official support address in the app yet, and none is made up here.
+  static const String supportUrl = String.fromEnvironment('SUPPORT_URL');
+
   // LiDAR Configuration
   static const bool lidarEnabled =
       String.fromEnvironment('LIDAR_ENABLED', defaultValue: 'true') == 'true';

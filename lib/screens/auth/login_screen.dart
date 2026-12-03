@@ -19,6 +19,7 @@ import '../../services/apple_sign_in_service.dart';
 import '../../services/google_sign_in_service.dart';
 import '../../utils/error_mapper.dart';
 import '../settings/language_picker_sheet.dart';
+import 'forgot_password_sheet.dart';
 
 /// Login screen — a Flutter port of the web `/login` page: phone-OTP by default,
 /// with a 6-digit code step, plus username/password login and registration.
@@ -643,6 +644,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             ],
           ),
         ),
+        Align(
+          alignment: Alignment.centerRight,
+          child: TextButton(
+            onPressed: _loading ? null : _showForgotPassword,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(44, 44),
+              padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacing8),
+            ),
+            child: Text(l10n.loginForgotPassword,
+                style: DesignTokens.bodySmall.copyWith(color: DesignTokens.primary, fontWeight: FontWeight.w600)),
+          ),
+        ),
         _errorText(),
         const SizedBox(height: DesignTokens.spacing24),
         _primaryButton(l10n.loginSignIn, _loading ? null : _login),
@@ -705,6 +718,34 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         const SizedBox(height: DesignTokens.spacing16),
         _switchLink(l10n.loginHaveAccount, l10n.loginSignIn, () => _switch(_Mode.login)),
       ],
+    );
+  }
+
+  /// "Parolni unutdingizmi?": there is no password reset yet, so the sheet
+  /// explains that and offers Google / Apple sign-in and, if configured, support.
+  void _showForgotPassword() {
+    final l10n = AppLocalizations.of(context)!;
+    final support = Uri.tryParse(AppConfig.supportUrl);
+    void closeThen(VoidCallback action) {
+      Navigator.of(context).pop();
+      action();
+    }
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      backgroundColor: DesignTokens.white,
+      builder: (_) => ForgotPasswordSheet(
+        supportUri: support != null && support.hasScheme ? support : null,
+        signInButtons: [
+          if (AppleSignInService.isAvailable)
+            _appleButton(l10n.loginWithApple, () => closeThen(_appleLogin)),
+          if (GoogleSignInService.isAvailable)
+            _outlinedButton(l10n.loginWithGoogle, () => closeThen(_googleLogin),
+                leading: const _GoogleMark()),
+        ],
+      ),
     );
   }
 
