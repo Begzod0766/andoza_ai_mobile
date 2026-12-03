@@ -46,8 +46,16 @@ kirdi (`POST /auth/login`, javobda refresh token bor). 17:44 UTC da Studio'da
 `GET /apartments`, `GET /rooms/…` → 401, keyin refresh oqimi sessiyani tozaladi.
 Access token 30 daqiqa yashaydi. Oraliqda deploy bo'lmagan (oxirgisi 16:31 UTC).
 Demak yangi berilgan refresh token bilan ham yangilanish o'xshamadi.
-Sabab 1 (cookie yetmagan) bu yerga ham to'g'ri keladi: refresh token xotirada bo'lmasa,
-interceptor refresh qilmaydi va darhol logout qiladi.
+**Server logi (api konteyneri, 16:31 restartdan beri; koordinator tekshirdi):**
+`POST /api/v1/auth/refresh` jami 6 marta, hammasi **401**, birorta 200 yo'q.
+Ilovadan: 17:45:04, :05, :05, :06 — **4 ta so'rov 2 soniyada**. 17:46:02 va :03 dagi
+ikkitasi QA'ning soxta/bo'sh cookie sinovi. Demak ilova refresh'ni **yuborgan**,
+server esa **rad etgan**. `detail` («missing» yoki «invalid») logda ko'rinmaydi.
+«Refresh token xotirada yo'q» degan taxmin bekor. Qolgan ehtimollar: so'rovda cookie
+yo'q yoki bo'sh («missing»), yoki token yaroqsiz («invalid»: guest/rotatsiya).
+Diqqat: 3 ta parallel 401 uchun `QueuedInterceptorsWrapper` bitta refresh qilishi
+kerak edi, 4 ta bo'lgan. Ehtimol Studio WebView ham o'z refresh'ini yuborgan yoki
+navbat bir xil so'rovni qayta yuborgan. Buni tuzatish sessiyasi tekshirishi kerak.
 
 **Mobil kodda topilgan zaif joylar (faqat o'qildi, tuzatilmadi):**
 - `api_client.dart:216` — xotirada refresh token bo'lmasa, 401 to'g'ridan-to'g'ri
