@@ -232,7 +232,8 @@ class ApiClient {
           return;
         }
 
-        Response<dynamic> refreshResponse;
+        Response<dynamic>? refreshResponse;
+        DioException? refreshError;
         try {
           // The backend only accepts the refresh token via the `refresh_token`
           // cookie header — not as a body field or bearer token.
@@ -242,8 +243,10 @@ class ApiClient {
               headers: {'Cookie': 'refresh_token=$refreshToken'},
             ),
           );
-        } catch (_) {
-          refreshResponse = Response(requestOptions: requestOptions);
+        } on DioException catch (e) {
+          refreshError = e;
+        } catch (e) {
+          refreshError = DioException(requestOptions: requestOptions, error: e);
         }
 
         // A sign-in finished while this refresh was in flight (a guest signing
@@ -255,13 +258,35 @@ class ApiClient {
           return;
         }
 
-        final data = refreshResponse.data;
+        if (refreshError != null) {
+          final status = refreshError.response?.statusCode;
+          if (status == 401 || status == 403) {
+            // The server refused the refresh token: the session is dead.
+            await _handleRefreshFailure(refreshToken);
+            handler.next(err);
+            return;
+          }
+          // Offline, a timeout, a 5xx (a deploy, a proxy hiccup): the refresh
+          // token may well be fine. Keep the session and report the transient
+          // error — not the 401, which would sign the user out.
+          handler.next(_transientRefreshError(requestOptions, refreshError));
+          return;
+        }
+
+        final data = refreshResponse?.data;
         final newAccess = data is Map<String, dynamic>
             ? data['access_token'] as String?
             : null;
         if (newAccess == null || newAccess.isEmpty) {
-          await _handleRefreshFailure(refreshToken);
-          handler.next(err);
+          // A 2xx without tokens is not a refusal either; keep the session.
+          handler.next(_transientRefreshError(
+            requestOptions,
+            DioException(
+              requestOptions: requestOptions,
+              type: DioExceptionType.badResponse,
+              message: 'Refresh answered without tokens',
+            ),
+          ));
           return;
         }
         final newRefresh = (data['refresh_token'] as String?) ?? refreshToken;
@@ -279,10 +304,41 @@ class ApiClient {
           final retried = await _refreshDio.fetch<dynamic>(requestOptions);
           handler.resolve(retried);
         } catch (e) {
-          await _handleRefreshFailure(newRefresh);
+          // The refresh worked, so the new tokens are good: report the
+          // replay's own failure (a 500, offline) and keep them. A 401 here
+          // still reaches onUnauthorized through _AuthInterceptor.
           handler.next(e is DioException ? e : err);
         }
       },
+    );
+  }
+
+  /// The error to report for [original] when its refresh failed for a reason
+  /// that is not a refusal. Never a 401, so [_AuthInterceptor] does not end
+  /// the session; a 5xx keeps its status, anything else becomes a
+  /// connection error.
+  static DioException _transientRefreshError(
+    RequestOptions original,
+    DioException refreshError,
+  ) {
+    final response = refreshError.response;
+    return DioException(
+      requestOptions: original,
+      response: response == null
+          ? null
+          : Response<dynamic>(
+              requestOptions: original,
+              statusCode: response.statusCode,
+              statusMessage: response.statusMessage,
+              data: response.data,
+            ),
+      type: response == null
+          ? (refreshError.type == DioExceptionType.unknown
+              ? DioExceptionType.connectionError
+              : refreshError.type)
+          : DioExceptionType.badResponse,
+      error: refreshError.error,
+      message: refreshError.message,
     );
   }
 
