@@ -460,7 +460,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           Text(
             l10n.loginContinueAsGuestHint,
             textAlign: TextAlign.center,
-            style: DesignTokens.caption.copyWith(color: DesignTokens.textMuted),
+            // On the page gradient, not the white card: textMuted is 4.1:1 there.
+            style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
           ),
         ],
       ),
@@ -619,26 +620,35 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         if (_startMode != _Mode.login) _backButton(),
         Text(l10n.loginSignIn, style: DesignTokens.headingMedium),
         const SizedBox(height: DesignTokens.spacing16),
-        _field(_username, l10n.loginUsernameHint, autofillHints: const [AutofillHints.username]),
-        const SizedBox(height: DesignTokens.spacing16),
-        _passwordField(_password, l10n.loginPasswordLabel, _obscurePassword, () => setState(() => _obscurePassword = !_obscurePassword)),
+        // One autofill context: the password manager fills both fields and,
+        // once the screen goes away after signing in, offers to save them.
+        AutofillGroup(
+          child: Column(
+            children: [
+              _field(
+                _username,
+                l10n.loginUsernameHint,
+                autofillHints: const [AutofillHints.username],
+                isUsername: true,
+              ),
+              const SizedBox(height: DesignTokens.spacing16),
+              _passwordField(
+                _password,
+                l10n.loginPasswordLabel,
+                _obscurePassword,
+                () => setState(() => _obscurePassword = !_obscurePassword),
+                autofillHints: const [AutofillHints.password],
+                onSubmitted: _loading ? null : _login,
+              ),
+            ],
+          ),
+        ),
         _errorText(),
         const SizedBox(height: DesignTokens.spacing24),
         _primaryButton(l10n.loginSignIn, _loading ? null : _login),
         ..._socialSection(l10n),
         const SizedBox(height: DesignTokens.spacing16),
-        Center(
-          child: Wrap(
-            children: [
-              Text(l10n.loginNoAccount, style: DesignTokens.bodySmall.copyWith(color: DesignTokens.textMuted)),
-              GestureDetector(
-                onTap: () => _switch(_Mode.register),
-                child: Text(l10n.loginRegister,
-                    style: DesignTokens.bodySmall.copyWith(color: DesignTokens.primary, fontWeight: FontWeight.w600)),
-              ),
-            ],
-          ),
-        ),
+        _switchLink(l10n.loginNoAccount, l10n.loginRegister, () => _switch(_Mode.register)),
       ],
     );
   }
@@ -657,30 +667,43 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         _roleOption(BusinessKind.shop, Icons.storefront_outlined, l10n.roleShop, l10n.roleShopDesc),
         _roleOption(BusinessKind.usta, Icons.handyman_outlined, l10n.roleUsta, l10n.roleUstaDesc),
         const SizedBox(height: DesignTokens.spacing8),
-        _field(_name, l10n.loginNameHint),
-        const SizedBox(height: DesignTokens.spacing12),
-        _field(_username, l10n.loginUsernameHint),
-        const SizedBox(height: DesignTokens.spacing12),
-        _passwordField(_password, l10n.loginPasswordLabel, _obscurePassword, () => setState(() => _obscurePassword = !_obscurePassword)),
-        const SizedBox(height: DesignTokens.spacing12),
-        _passwordField(_confirm, l10n.loginConfirmPasswordHint, _obscureConfirm, () => setState(() => _obscureConfirm = !_obscureConfirm)),
+        AutofillGroup(
+          child: Column(
+            children: [
+              _field(_name, l10n.loginNameHint, autofillHints: const [AutofillHints.name]),
+              const SizedBox(height: DesignTokens.spacing12),
+              _field(
+                _username,
+                l10n.loginUsernameHint,
+                autofillHints: const [AutofillHints.newUsername],
+                isUsername: true,
+              ),
+              const SizedBox(height: DesignTokens.spacing12),
+              _passwordField(
+                _password,
+                l10n.loginPasswordLabel,
+                _obscurePassword,
+                () => setState(() => _obscurePassword = !_obscurePassword),
+                autofillHints: const [AutofillHints.newPassword],
+              ),
+              const SizedBox(height: DesignTokens.spacing12),
+              _passwordField(
+                _confirm,
+                l10n.loginConfirmPasswordHint,
+                _obscureConfirm,
+                () => setState(() => _obscureConfirm = !_obscureConfirm),
+                autofillHints: const [AutofillHints.newPassword],
+                onSubmitted: _loading ? null : _register,
+              ),
+            ],
+          ),
+        ),
         _errorText(),
         const SizedBox(height: DesignTokens.spacing24),
         _primaryButton(l10n.loginRegister, _loading ? null : _register),
         ..._socialSection(l10n),
         const SizedBox(height: DesignTokens.spacing16),
-        Center(
-          child: Wrap(
-            children: [
-              Text(l10n.loginHaveAccount, style: DesignTokens.bodySmall.copyWith(color: DesignTokens.textMuted)),
-              GestureDetector(
-                onTap: () => _switch(_Mode.login),
-                child: Text(l10n.loginSignIn,
-                    style: DesignTokens.bodySmall.copyWith(color: DesignTokens.primary, fontWeight: FontWeight.w600)),
-              ),
-            ],
-          ),
-        ),
+        _switchLink(l10n.loginHaveAccount, l10n.loginSignIn, () => _switch(_Mode.login)),
       ],
     );
   }
@@ -822,19 +845,42 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 
-  Widget _field(TextEditingController c, String hint, {Iterable<String>? autofillHints}) {
+  /// A plain text field. "Next" moves on to the following field; a username
+  /// gets no autocorrect or suggestions (it is an identifier, not a word).
+  Widget _field(
+    TextEditingController c,
+    String label, {
+    Iterable<String>? autofillHints,
+    bool isUsername = false,
+  }) {
     return TextField(
       controller: c,
       autofillHints: autofillHints,
-      decoration: _inputDecoration(hint),
+      autocorrect: !isUsername,
+      enableSuggestions: !isUsername,
+      textInputAction: TextInputAction.next,
+      decoration: _inputDecoration(label),
     );
   }
 
-  Widget _passwordField(TextEditingController c, String hint, bool obscure, VoidCallback toggle) {
+  /// A password field. With [onSubmitted] it is the form's last field: the
+  /// keyboard shows "done" and pressing it submits; otherwise "next".
+  Widget _passwordField(
+    TextEditingController c,
+    String label,
+    bool obscure,
+    VoidCallback toggle, {
+    Iterable<String>? autofillHints,
+    VoidCallback? onSubmitted,
+  }) {
+    final last = onSubmitted != null;
     return TextField(
       controller: c,
       obscureText: obscure,
-      decoration: _inputDecoration(hint).copyWith(
+      autofillHints: autofillHints,
+      textInputAction: last ? TextInputAction.done : TextInputAction.next,
+      onSubmitted: last ? (_) => onSubmitted() : null,
+      decoration: _inputDecoration(label).copyWith(
         suffixIcon: IconButton(
           tooltip: obscure
               ? AppLocalizations.of(context)!.loginShowPassword
@@ -852,8 +898,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   // One look for every field on this screen (and the phone field above):
   // white, hairline border, a slightly heavier brand-coloured border on focus.
-  InputDecoration _inputDecoration(String hint) => InputDecoration(
-        hintText: hint,
+  // The field's name is a floating label, so it stays visible once typed in.
+  InputDecoration _inputDecoration(String label) => InputDecoration(
+        labelText: label,
+        labelStyle: DesignTokens.bodyMedium.copyWith(color: DesignTokens.hintGray),
         filled: true,
         fillColor: DesignTokens.white,
         contentPadding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacing16, vertical: 14),
@@ -900,10 +948,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           children: [
             if (leading != null) ...[leading, const SizedBox(width: DesignTokens.spacing12)],
             Flexible(
-              child: Text(label, style: DesignTokens.bodyMedium.copyWith(color: DesignTokens.textSecondary, fontWeight: FontWeight.w600)),
+              child: Text(label, style: DesignTokens.bodyMedium.copyWith(color: DesignTokens.textDark, fontWeight: FontWeight.w600)),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  /// "No account? Sign up" / "Have an account? Sign in": the action is a real
+  /// button (screen readers announce it as one) with a 44 pt touch target.
+  Widget _switchLink(String prompt, String action, VoidCallback onPressed) {
+    return Center(
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(prompt, style: DesignTokens.bodySmall.copyWith(color: DesignTokens.textMuted)),
+          TextButton(
+            onPressed: onPressed,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(44, 44),
+              padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacing8),
+              tapTargetSize: MaterialTapTargetSize.padded,
+            ),
+            child: Text(action,
+                style: DesignTokens.bodySmall.copyWith(color: DesignTokens.primary, fontWeight: FontWeight.w600)),
+          ),
+        ],
       ),
     );
   }
@@ -957,7 +1028,8 @@ class _BrandHeader extends StatelessWidget {
         const SizedBox(height: DesignTokens.spacing12),
         Text(l10n.loginTagline,
             textAlign: TextAlign.center,
-            style: DesignTokens.bodyMedium.copyWith(color: DesignTokens.textSecondary)),
+            // textGray: ≥4.88:1 on the page gradient (textSecondary was 4.2–4.5).
+            style: DesignTokens.bodyMedium.copyWith(color: DesignTokens.textGray)),
       ],
     );
   }
@@ -996,7 +1068,7 @@ class _VersionLabelState extends State<_VersionLabel> {
     final version = _version;
     return Text(
         version == null ? '' : AppLocalizations.of(context)!.loginVersion(version),
-        style: DesignTokens.caption.copyWith(color: DesignTokens.textMuted));
+        style: DesignTokens.caption.copyWith(color: DesignTokens.textGray));
   }
 }
 
@@ -1017,27 +1089,19 @@ class _OrDivider extends StatelessWidget {
   }
 }
 
-/// The Google "G", drawn as text in Google blue — avoids shipping an SVG
-/// dependency for one glyph.
+/// Google's own four-colour "G" (from the Google Identity sign-in branding
+/// kit), at the 20 pt size the guidelines give for a standard button.
 class _GoogleMark extends StatelessWidget {
   const _GoogleMark();
 
   @override
   Widget build(BuildContext context) {
-    return const SizedBox(
+    return Image.asset(
+      'assets/images/google_g.png',
       width: 20,
       height: 20,
-      child: Center(
-        child: Text(
-          'G',
-          style: TextStyle(
-            color: Color(0xFF4285F4),
-            fontSize: 18,
-            fontWeight: FontWeight.w800,
-            height: 1,
-          ),
-        ),
-      ),
+      // The button's text already says "Google"; the logo is decoration.
+      excludeFromSemantics: true,
     );
   }
 }

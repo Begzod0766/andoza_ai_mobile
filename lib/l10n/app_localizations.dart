@@ -340,10 +340,10 @@ abstract class AppLocalizations {
   /// **'Kirish'**
   String get loginSignIn;
 
-  /// Login/register: placeholder text for the username field.
+  /// Login/register: floating label of the username field (the account name chosen at sign-up, not a phone or email).
   ///
   /// In uz, this message translates to:
-  /// **'Login'**
+  /// **'Foydalanuvchi nomi'**
   String get loginUsernameHint;
 
   /// Login/register: placeholder text for the password field.
@@ -433,25 +433,25 @@ abstract class AppLocalizations {
   /// Login error: username and password are both required.
   ///
   /// In uz, this message translates to:
-  /// **'Login va parol majburiy.'**
+  /// **'Foydalanuvchi nomi va parol majburiy.'**
   String get loginErrorCredentialsRequired;
 
   /// Login error: the username or password is incorrect.
   ///
   /// In uz, this message translates to:
-  /// **'Login yoki parol noto\'g\'ri.'**
+  /// **'Foydalanuvchi nomi yoki parol noto\'g\'ri.'**
   String get loginErrorWrongCredentials;
 
   /// Register error: username must be at least 3 characters.
   ///
   /// In uz, this message translates to:
-  /// **'Login kamida 3 ta belgidan iborat bo\'lishi kerak.'**
+  /// **'Foydalanuvchi nomi kamida 3 ta belgidan iborat bo\'lishi kerak.'**
   String get loginErrorUsernameShort;
 
   /// Register error: username is longer than the 50 characters the server accepts.
   ///
   /// In uz, this message translates to:
-  /// **'Login 50 ta belgidan oshmasin.'**
+  /// **'Foydalanuvchi nomi 50 ta belgidan oshmasin.'**
   String get loginErrorUsernameLong;
 
   /// Register error: password must be at least 6 characters.
@@ -469,7 +469,7 @@ abstract class AppLocalizations {
   /// Register error: the chosen username is already taken.
   ///
   /// In uz, this message translates to:
-  /// **'Bu login allaqachon band.'**
+  /// **'Bu foydalanuvchi nomi allaqachon band.'**
   String get loginErrorUsernameTaken;
 
   /// Register error: a generic registration failure.
