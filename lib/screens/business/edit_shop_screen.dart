@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../widgets/common/phone_field.dart';
 import '../../config/design_tokens.dart';
@@ -8,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/phone.dart';
+import 'shop_location_field.dart';
 
 /// Edit the shop's own public profile. Moderation status is not the owner's to change.
 class EditShopScreen extends ConsumerStatefulWidget {
@@ -22,7 +24,11 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
   final _district = TextEditingController();
   final _phone = TextEditingController();
   final _telegram = TextEditingController();
-  late final _fields = [_name, _district, _phone, _telegram];
+  final _address = TextEditingController();
+  final _landmark = TextEditingController();
+  late final _fields = [_name, _district, _phone, _telegram, _address, _landmark];
+  LatLng? _savedPoint;
+  LatLng? _point;
   bool _loaded = false;
   bool _saving = false;
   String? _error;
@@ -54,6 +60,9 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
     _district.text = s.district ?? '';
     _phone.text = displayPhone(s.phone ?? '');
     _telegram.text = s.telegram ?? '';
+    _address.text = s.address ?? '';
+    _landmark.text = s.landmark ?? '';
+    _savedPoint = _point = s.point;
   }
 
   Future<void> _save() async {
@@ -80,6 +89,11 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
             district: _district.text.trim(),
             phone: phone,
             telegram: _telegram.text.trim(),
+            address: _address.text.trim(),
+            landmark: _landmark.text.trim(),
+            // Only a moved or removed pin is sent; an untouched one is left alone.
+            point: _point != _savedPoint ? _point : null,
+            clearPoint: _point == null && _savedPoint != null,
           );
       ref.invalidate(myShopProvider);
       router.pop();
@@ -115,6 +129,19 @@ class _EditShopScreenState extends ConsumerState<EditShopScreen> {
                 TextField(controller: _name, decoration: InputDecoration(labelText: l10n.businessFieldShopName)),
                 const SizedBox(height: DesignTokens.spacingSm),
                 TextField(controller: _district, decoration: InputDecoration(labelText: l10n.businessFieldDistrict)),
+                const SizedBox(height: DesignTokens.spacingSm),
+                TextField(controller: _address, decoration: InputDecoration(labelText: l10n.businessFieldAddress)),
+                const SizedBox(height: DesignTokens.spacingSm),
+                TextField(controller: _landmark, decoration: InputDecoration(labelText: l10n.businessFieldLandmark)),
+                const SizedBox(height: DesignTokens.spacingSm),
+                ShopLocationField(
+                  point: _point,
+                  enabled: !_saving,
+                  onChanged: (p) => setState(() {
+                    _point = p;
+                    _error = null;
+                  }),
+                ),
                 const SizedBox(height: DesignTokens.spacingSm),
                 PhoneField(controller: _phone, label: l10n.businessFieldPhone, hint: null),
                 const SizedBox(height: DesignTokens.spacingSm),

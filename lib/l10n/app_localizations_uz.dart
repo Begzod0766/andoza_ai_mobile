@@ -397,6 +397,41 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopQuantityLabel => 'Miqdor:';
 
   @override
+  String shopQuantityTotal(String price) {
+    return 'Jami: $price';
+  }
+
+  @override
+  String get shopQuantityEnterTitle => 'Miqdorni kiriting';
+
+  @override
+  String get shopQuantityEditHint => 'Bosib, miqdorni yozing';
+
+  @override
+  String get shopUnitM2 => 'm²';
+
+  @override
+  String get shopUnitM => 'm';
+
+  @override
+  String get shopUnitRoll => 'rulon';
+
+  @override
+  String get shopUnitBag => 'qop';
+
+  @override
+  String get shopUnitPiece => 'dona';
+
+  @override
+  String get shopUnitLitre => 'litr';
+
+  @override
+  String get shopUnitSet => 'komplekt';
+
+  @override
+  String get shopUnitKg => 'kg';
+
+  @override
   String get shopSpecCoverage => 'Qoplama';
 
   @override
@@ -2002,6 +2037,37 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get businessFieldTelegram => 'Telegram (ixtiyoriy)';
+
+  @override
+  String get businessFieldAddress => 'Manzil (ko\'cha, uy)';
+
+  @override
+  String get businessFieldLandmark => 'Mo\'ljal (ixtiyoriy)';
+
+  @override
+  String get businessErrorAddress => 'Do\'kon manzilini kiriting';
+
+  @override
+  String get shopLocationTitle => 'Do\'kon xaritada';
+
+  @override
+  String get shopLocationPick => 'Xaritada belgilash (ixtiyoriy)';
+
+  @override
+  String get shopLocationChange => 'O\'zgartirish';
+
+  @override
+  String get shopLocationClear => 'Olib tashlash';
+
+  @override
+  String get shopLocationHint =>
+      'Xaritani surib, pinni do\'kon ustiga keltiring';
+
+  @override
+  String get shopLocationConfirm => 'Shu joy';
+
+  @override
+  String get shopLocationSet => 'Joy belgilandi';
 
   @override
   String get businessFieldPriceMin => 'Dan';

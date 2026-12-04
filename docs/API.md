@@ -83,6 +83,10 @@ tekshiradi, shunda forma nima noto'g'ri ekanini aytadi:
   (`maxLineQuantity`).
 - **Ro'yxatdan o'tish:** username 3–50 belgi (bo'sh joylarsiz), parol kamida 6 belgi.
 - **Bo'sh nom:** faqat bo'sh joydan iborat do'kon yoki usta nomi.
+- **Do'kon joyi** (`/seller/store`): `address` ≤300, `landmark` ≤120 (backend
+  migratsiya 1786000056), `lat`/`lng` faqat juft va O'zbekiston qutisi ichida
+  (lat 37–45.8, lng 55.8–73.3). PATCH'da ikkalasi `null` — pinni olib tashlash.
+  Arizada ilova manzilni majburiy qiladi; server uni ixtiyoriy qoldiradi.
 
 422 javobidagi `detail` ikki xil bo'ladi. Pydantic ro'yxati (`[{loc, msg, type}]`)
 inglizcha, shuning uchun foydalanuvchiga umumiy xabar ko'rsatiladi. Oddiy satr

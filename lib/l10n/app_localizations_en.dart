@@ -402,6 +402,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopQuantityLabel => 'Quantity:';
 
   @override
+  String shopQuantityTotal(String price) {
+    return 'Total: $price';
+  }
+
+  @override
+  String get shopQuantityEnterTitle => 'Enter quantity';
+
+  @override
+  String get shopQuantityEditHint => 'Tap to type the quantity';
+
+  @override
+  String get shopUnitM2 => 'm²';
+
+  @override
+  String get shopUnitM => 'm';
+
+  @override
+  String get shopUnitRoll => 'roll';
+
+  @override
+  String get shopUnitBag => 'bag';
+
+  @override
+  String get shopUnitPiece => 'pc';
+
+  @override
+  String get shopUnitLitre => 'L';
+
+  @override
+  String get shopUnitSet => 'set';
+
+  @override
+  String get shopUnitKg => 'kg';
+
+  @override
   String get shopSpecCoverage => 'Coverage';
 
   @override
@@ -2001,6 +2036,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessFieldTelegram => 'Telegram (optional)';
+
+  @override
+  String get businessFieldAddress => 'Address (street, building)';
+
+  @override
+  String get businessFieldLandmark => 'Landmark (optional)';
+
+  @override
+  String get businessErrorAddress => 'Enter the shop\'s address';
+
+  @override
+  String get shopLocationTitle => 'Shop on the map';
+
+  @override
+  String get shopLocationPick => 'Mark on the map (optional)';
+
+  @override
+  String get shopLocationChange => 'Change';
+
+  @override
+  String get shopLocationClear => 'Remove';
+
+  @override
+  String get shopLocationHint => 'Move the map so the pin sits on your shop';
+
+  @override
+  String get shopLocationConfirm => 'This is the place';
+
+  @override
+  String get shopLocationSet => 'Location set';
 
   @override
   String get businessFieldPriceMin => 'From';

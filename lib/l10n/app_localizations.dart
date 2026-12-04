@@ -802,6 +802,72 @@ abstract class AppLocalizations {
   /// **'Miqdor:'**
   String get shopQuantityLabel;
 
+  /// S3 product detail: line under the quantity stepper with quantity × price, updated as the number changes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jami: {price}'**
+  String shopQuantityTotal(String price);
+
+  /// Shop quantity stepper: title of the dialog that opens when the number is tapped, to type it.
+  ///
+  /// In uz, this message translates to:
+  /// **'Miqdorni kiriting'**
+  String get shopQuantityEnterTitle;
+
+  /// Shop quantity stepper: screen-reader hint on the number between − and +.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosib, miqdorni yozing'**
+  String get shopQuantityEditHint;
+
+  /// Selling unit: square metre (catalog value m2).
+  ///
+  /// In uz, this message translates to:
+  /// **'m²'**
+  String get shopUnitM2;
+
+  /// Selling unit: metre (catalog value m).
+  ///
+  /// In uz, this message translates to:
+  /// **'m'**
+  String get shopUnitM;
+
+  /// Selling unit: roll, e.g. wallpaper (catalog value rulon).
+  ///
+  /// In uz, this message translates to:
+  /// **'rulon'**
+  String get shopUnitRoll;
+
+  /// Selling unit: bag, e.g. cement (catalog value qop).
+  ///
+  /// In uz, this message translates to:
+  /// **'qop'**
+  String get shopUnitBag;
+
+  /// Selling unit: piece (catalog value dona).
+  ///
+  /// In uz, this message translates to:
+  /// **'dona'**
+  String get shopUnitPiece;
+
+  /// Selling unit: litre (catalog value litr).
+  ///
+  /// In uz, this message translates to:
+  /// **'litr'**
+  String get shopUnitLitre;
+
+  /// Selling unit: set (catalog value komplekt).
+  ///
+  /// In uz, this message translates to:
+  /// **'komplekt'**
+  String get shopUnitSet;
+
+  /// Selling unit: kilogram (catalog value kg).
+  ///
+  /// In uz, this message translates to:
+  /// **'kg'**
+  String get shopUnitKg;
+
   /// S3 product detail: spec row label for coverage.
   ///
   /// In uz, this message translates to:
@@ -3675,6 +3741,66 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Telegram (ixtiyoriy)'**
   String get businessFieldTelegram;
+
+  /// Shop application/edit form: street address of the shop; required in the application.
+  ///
+  /// In uz, this message translates to:
+  /// **'Manzil (ko\'cha, uy)'**
+  String get businessFieldAddress;
+
+  /// Shop application/edit form: a nearby landmark, e.g. 'next to the metro'.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mo\'ljal (ixtiyoriy)'**
+  String get businessFieldLandmark;
+
+  /// Shop application: error when the address is left empty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Do\'kon manzilini kiriting'**
+  String get businessErrorAddress;
+
+  /// Shop application/edit form: heading of the map point field, and title of the full-screen picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Do\'kon xaritada'**
+  String get shopLocationTitle;
+
+  /// Shop application/edit form: button that opens the map picker when no point is set.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaritada belgilash (ixtiyoriy)'**
+  String get shopLocationPick;
+
+  /// Shop map point field: button to move an already set point.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'zgartirish'**
+  String get shopLocationChange;
+
+  /// Shop map point field: button that removes the set point.
+  ///
+  /// In uz, this message translates to:
+  /// **'Olib tashlash'**
+  String get shopLocationClear;
+
+  /// Full-screen map picker: hint over the map; the pin stays in the middle and the map moves.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaritani surib, pinni do\'kon ustiga keltiring'**
+  String get shopLocationHint;
+
+  /// Full-screen map picker: button that saves the point under the pin.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu joy'**
+  String get shopLocationConfirm;
+
+  /// Shop map point field: status line when a point is set.
+  ///
+  /// In uz, this message translates to:
+  /// **'Joy belgilandi'**
+  String get shopLocationSet;
 
   /// No description provided for @businessFieldPriceMin.
   ///

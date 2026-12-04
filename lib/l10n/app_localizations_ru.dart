@@ -395,6 +395,41 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopQuantityLabel => 'Количество:';
 
   @override
+  String shopQuantityTotal(String price) {
+    return 'Итого: $price';
+  }
+
+  @override
+  String get shopQuantityEnterTitle => 'Введите количество';
+
+  @override
+  String get shopQuantityEditHint => 'Нажмите, чтобы ввести количество';
+
+  @override
+  String get shopUnitM2 => 'м²';
+
+  @override
+  String get shopUnitM => 'м';
+
+  @override
+  String get shopUnitRoll => 'рулон';
+
+  @override
+  String get shopUnitBag => 'мешок';
+
+  @override
+  String get shopUnitPiece => 'шт.';
+
+  @override
+  String get shopUnitLitre => 'л';
+
+  @override
+  String get shopUnitSet => 'компл.';
+
+  @override
+  String get shopUnitKg => 'кг';
+
+  @override
   String get shopSpecCoverage => 'Покрытие';
 
   @override
@@ -2005,6 +2040,37 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessFieldTelegram => 'Telegram (необязательно)';
+
+  @override
+  String get businessFieldAddress => 'Адрес (улица, дом)';
+
+  @override
+  String get businessFieldLandmark => 'Ориентир (необязательно)';
+
+  @override
+  String get businessErrorAddress => 'Укажите адрес магазина';
+
+  @override
+  String get shopLocationTitle => 'Магазин на карте';
+
+  @override
+  String get shopLocationPick => 'Отметить на карте (необязательно)';
+
+  @override
+  String get shopLocationChange => 'Изменить';
+
+  @override
+  String get shopLocationClear => 'Убрать';
+
+  @override
+  String get shopLocationHint =>
+      'Двигайте карту, чтобы булавка встала на магазин';
+
+  @override
+  String get shopLocationConfirm => 'Это место';
+
+  @override
+  String get shopLocationSet => 'Место отмечено';
 
   @override
   String get businessFieldPriceMin => 'От';

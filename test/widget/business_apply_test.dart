@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
 import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
@@ -30,8 +31,16 @@ class _FakeRepo implements BusinessRepository {
   }
 
   @override
-  Future<ShopProfile> applyShop({required String name, String? district, String? phone, String? telegram}) async {
-    shop = {'name': name, 'phone': phone};
+  Future<ShopProfile> applyShop({
+    required String name,
+    String? district,
+    String? phone,
+    String? telegram,
+    String? address,
+    String? landmark,
+    LatLng? point,
+  }) async {
+    shop = {'name': name, 'phone': phone, 'address': address, 'landmark': landmark, 'point': point};
     return ShopProfile(id: 's', name: name, status: ModerationStatus.pending);
   }
 
@@ -144,6 +153,7 @@ void main() {
 
     expect(find.text('Kasbingiz'), findsNothing); // the trade picker is usta-only
     await tester.enterText(find.widgetWithText(TextField, "Do'kon nomi"), 'Mebel Plus');
+    await tester.enterText(find.widgetWithText(TextField, "Manzil (ko'cha, uy)"), 'Chilonzor 9');
     await tester.tap(find.text('Arizani yuborish'));
     await tester.pumpAndSettle();
 
@@ -159,6 +169,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.widgetWithText(TextField, "Do'kon nomi"), 'Mebel Plus');
+    await tester.enterText(find.widgetWithText(TextField, "Manzil (ko'cha, uy)"), 'Chilonzor 9');
     final phone = find.widgetWithText(TextField, 'Telefon (+998...)');
     // Letters can't be typed any more; a half-typed number is the wrong case.
     await tester.enterText(phone, '9012');
@@ -171,6 +182,72 @@ void main() {
     await tester.tap(find.text('Arizani yuborish'));
     await tester.pumpAndSettle();
     expect(repo.shop?['phone'], '+998901234567');
+  });
+
+  testWidgets('a shop application needs an address; an usta one has no address field', (tester) async {
+    _tall(tester);
+    final repo = _FakeRepo();
+    await tester.pumpWidget(_app(BusinessKind.shop, repo));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.widgetWithText(TextField, "Do'kon nomi"), 'Mebel Plus');
+    await tester.tap(find.text('Arizani yuborish'));
+    await tester.pumpAndSettle();
+    expect(find.text("Do'kon manzilini kiriting"), findsOneWidget);
+    expect(repo.shop, isNull);
+
+    await tester.pumpWidget(_app(BusinessKind.usta, _FakeRepo()));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, "Manzil (ko'cha, uy)"), findsNothing);
+    expect(find.text('Xaritada belgilash (ixtiyoriy)'), findsNothing);
+  });
+
+  testWidgets('a shop application sends the landmark and the point marked on the map', (tester) async {
+    _tall(tester);
+    final repo = _FakeRepo();
+    await tester.pumpWidget(_app(BusinessKind.shop, repo));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.widgetWithText(TextField, "Do'kon nomi"), 'Laminat uyi');
+    await tester.enterText(find.widgetWithText(TextField, "Manzil (ko'cha, uy)"), "Bozor ko'chasi 12");
+    await tester.enterText(find.widgetWithText(TextField, "Mo'ljal (ixtiyoriy)"), 'Metro yonida');
+
+    await tester.tap(find.text('Xaritada belgilash (ixtiyoriy)'));
+    await tester.pumpAndSettle();
+    expect(find.text("Xaritani surib, pinni do'kon ustiga keltiring"), findsOneWidget);
+    await tester.tap(find.text('Shu joy'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Joy belgilandi'), findsOneWidget);
+
+    await tester.tap(find.text('Arizani yuborish'));
+    await tester.pumpAndSettle();
+    expect(repo.shop?['address'], "Bozor ko'chasi 12");
+    expect(repo.shop?['landmark'], 'Metro yonida');
+    final point = repo.shop?['point'] as LatLng?;
+    // Nothing was moved, so the point is the map's starting centre: Tashkent.
+    expect(point!.latitude, closeTo(41.31, 0.05));
+    expect(point.longitude, closeTo(69.27, 0.05));
+  });
+
+  testWidgets('a marked point can be removed again', (tester) async {
+    _tall(tester);
+    final repo = _FakeRepo();
+    await tester.pumpWidget(_app(BusinessKind.shop, repo));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.widgetWithText(TextField, "Do'kon nomi"), 'Laminat uyi');
+    await tester.enterText(find.widgetWithText(TextField, "Manzil (ko'cha, uy)"), 'Chilonzor 9');
+    await tester.tap(find.text('Xaritada belgilash (ixtiyoriy)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Shu joy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Olib tashlash'));
+    await tester.pumpAndSettle();
+    expect(find.text('Xaritada belgilash (ixtiyoriy)'), findsOneWidget);
+
+    await tester.tap(find.text('Arizani yuborish'));
+    await tester.pumpAndSettle();
+    expect(repo.shop?['point'], isNull);
   });
 
   testWidgets('an error goes away as soon as a field is edited', (tester) async {
