@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/new_project/scan_device.dart';
 import '../../providers/room_persistence_provider.dart';
 import '../../widgets/new_project/new_project_animations.dart';
 
@@ -20,9 +21,10 @@ import '../../widgets/new_project/new_project_animations.dart';
 /// it — or Back from the flow a card opens — returns there.
 void showNewProjectSheet(BuildContext context) {
   if (AppShellScope.isInside(context)) {
-    ProviderScope.containerOf(context, listen: false)
-        .read(newProjectSheetOpenProvider.notifier)
-        .state = true;
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(newProjectSheetOpenProvider.notifier).state = true;
     return;
   }
   showModalBottomSheet<void>(
@@ -31,9 +33,8 @@ void showNewProjectSheet(BuildContext context) {
     useSafeArea: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x801E2439),
-    builder: (sheetContext) => NewProjectSheet(
-      onChosen: () => Navigator.of(sheetContext).pop(),
-    ),
+    builder: (sheetContext) =>
+        NewProjectSheet(onChosen: () => Navigator.of(sheetContext).pop()),
   );
 }
 
@@ -116,7 +117,7 @@ class NewProjectSheet extends StatelessWidget {
                 Text(l10n.newProjectTitle, style: DesignTokens.heading3),
                 const SizedBox(height: DesignTokens.spacingXs),
                 Text(
-                  l10n.newProjectSubtitle,
+                  l10n.newProjectTaskSubtitle,
                   style: DesignTokens.body2.copyWith(
                     color: DesignTokens.textGray,
                   ),
@@ -127,56 +128,70 @@ class NewProjectSheet extends StatelessWidget {
           ),
           Expanded(
             child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  _AnimatedCard(
-                    animation: const WizardBoxAnimation(),
-                    tint: DesignTokens.primaryBlue,
-                    title: l10n.newProjectWizardTitle,
-                    caption: l10n.newProjectWizardCaption,
-                    onTap: () {
-                      ProviderScope.containerOf(context)
-                          .read(roomPersistenceProvider.notifier)
-                          .startNewProject();
-                      _dismiss(context);
-                      context.push('/wizard');
-                    },
-                  ),
-                  const SizedBox(height: DesignTokens.spacingMd),
-                  _AnimatedCard(
-                    animation: const LidarScanAnimation(),
-                    tint: DesignTokens.primaryBlue,
-                    // Android measures with the camera (ARCore); iPhones scan
-                    // with LiDAR.
-                    title: _isAndroid
-                        ? l10n.newProjectArScanTitle
-                        : l10n.newProjectLidarTitle,
-                    caption: _isAndroid
-                        ? l10n.newProjectArScanCaption
-                        : l10n.newProjectLidarCaption,
-                    onTap: () {
-                      ProviderScope.containerOf(context)
-                          .read(roomPersistenceProvider.notifier)
-                          .continueCurrentProject();
-                      _dismiss(context);
-                      context.push('/scanning/roomplan');
-                    },
-                  ),
-                  const SizedBox(height: DesignTokens.spacingMd),
-                  _AnimatedCard(
-                    animation: const DrawRoomAnimation(),
-                    tint: DesignTokens.successGreen,
-                    title: l10n.newProjectDrawTitle,
-                    caption: l10n.newProjectDrawCaption,
-                    onTap: () {
-                      ProviderScope.containerOf(context)
-                          .read(roomPersistenceProvider.notifier)
-                          .startNewProject();
-                      _dismiss(context);
-                      context.push('/setup/draw');
-                    },
-                  ),
-                ],
+              child: Consumer(
+                builder: (context, ref, _) {
+                  final device = ref.watch(scanDeviceProvider);
+                  final noLidar = device.valueOrNull == ScanDevice.noLidar;
+                  // Every card starts a project of its own: the camera card
+                  // used to continue the newest one, so a room scanned from
+                  // "Yangi loyiha" landed in an older project.
+                  void open(String route) {
+                    ref
+                        .read(roomPersistenceProvider.notifier)
+                        .startNewProject();
+                    _dismiss(context);
+                    context.push(route);
+                  }
+
+                  return Column(
+                    children: [
+                      _AnimatedCard(
+                        animation: const WizardBoxAnimation(),
+                        tint: DesignTokens.primaryBlue,
+                        title: l10n.newProjectSelfTitle,
+                        caption: l10n.newProjectSelfCaption,
+                        time: l10n.newProjectSelfTime,
+                        device: l10n.newProjectAnyPhone,
+                        result: l10n.newProjectSelfResult,
+                        onTap: () => open('/setup/quick'),
+                      ),
+                      const SizedBox(height: DesignTokens.spacingMd),
+                      _AnimatedCard(
+                        animation: const LidarScanAnimation(),
+                        tint: DesignTokens.primaryBlue,
+                        title: l10n.newProjectCameraTitle,
+                        caption: l10n.newProjectCameraCaption,
+                        time: l10n.newProjectCameraTime,
+                        device: switch (device.valueOrNull) {
+                          ScanDevice.lidar => l10n.newProjectCameraDeviceOk,
+                          ScanDevice.noLidar =>
+                            l10n.newProjectCameraDeviceNoLidar,
+                          ScanDevice.android =>
+                            l10n.newProjectCameraDeviceAndroid,
+                          null =>
+                            _isAndroid
+                                ? l10n.newProjectCameraDeviceAndroid
+                                : l10n.newProjectCameraDeviceIphone,
+                        },
+                        deviceWarning: noLidar,
+                        dimmed: noLidar,
+                        result: l10n.newProjectCameraResult,
+                        onTap: () => open('/scanning/roomplan'),
+                      ),
+                      const SizedBox(height: DesignTokens.spacingMd),
+                      _AnimatedCard(
+                        animation: const TemplatePlanAnimation(),
+                        tint: DesignTokens.successGreen,
+                        title: l10n.newProjectTemplateTitle,
+                        caption: l10n.newProjectTemplateCaption,
+                        time: l10n.newProjectTemplateTime,
+                        device: l10n.newProjectAnyPhone,
+                        result: l10n.newProjectTemplateResult,
+                        onTap: () => open('/setup/templates'),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -186,98 +201,173 @@ class NewProjectSheet extends StatelessWidget {
   }
 }
 
-/// One entry path: the looping illustration on top, then the title and a
-/// short caption. Read as one button ("title, caption"); the illustration is
-/// decoration and carries no semantics.
+/// One entry path: the looping illustration on top, then the title, a short
+/// caption and three lines — how long it takes, which phone it needs, what
+/// comes out (testers, item 5). Read as one button; the illustration and the
+/// line icons are decoration and carry no semantics.
 class _AnimatedCard extends StatelessWidget {
   const _AnimatedCard({
     required this.animation,
     required this.tint,
     required this.title,
     required this.caption,
+    required this.time,
+    required this.device,
+    required this.result,
     required this.onTap,
+    this.deviceWarning = false,
+    this.dimmed = false,
   });
 
   final Widget animation;
   final Color tint;
   final String title;
   final String caption;
+  final String time;
+  final String device;
+  final String result;
   final VoidCallback onTap;
+
+  /// The device line is a requirement this phone does not meet.
+  final bool deviceWarning;
+
+  /// Greyed out (still tappable: the next screen offers another way).
+  final bool dimmed;
 
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(DesignTokens.radiusXl);
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        child: Material(
-          color: DesignTokens.white,
-          borderRadius: radius,
-          child: InkWell(
-            onTap: onTap,
+    final l10n = AppLocalizations.of(context)!;
+    return Opacity(
+      opacity: dimmed ? 0.6 : 1,
+      child: MergeSemantics(
+        child: Semantics(
+          button: true,
+          child: Material(
+            color: DesignTokens.white,
             borderRadius: radius,
-            child: Ink(
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                border: Border.all(color: DesignTokens.borderGray),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ExcludeSemantics(
-                    child: Container(
-                      height: 118,
-                      margin: const EdgeInsets.all(DesignTokens.spacingSm),
-                      decoration: BoxDecoration(
-                        color: tint.withValues(alpha: 0.06),
-                        borderRadius: BorderRadius.circular(
-                          DesignTokens.radiusLg,
-                        ),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(
-                          DesignTokens.radiusLg,
-                        ),
-                        child: animation,
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      DesignTokens.spacingMd,
-                      DesignTokens.spacingXs,
-                      DesignTokens.spacingMd,
-                      DesignTokens.spacingMd,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(title, style: DesignTokens.subtitle2),
-                              const SizedBox(height: 2),
-                              Text(
-                                caption,
-                                style: DesignTokens.caption.copyWith(
-                                  color: DesignTokens.textGray,
-                                ),
-                              ),
-                            ],
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: radius,
+              child: Ink(
+                decoration: BoxDecoration(
+                  borderRadius: radius,
+                  border: Border.all(color: DesignTokens.borderGray),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    ExcludeSemantics(
+                      child: Container(
+                        height: 118,
+                        margin: const EdgeInsets.all(DesignTokens.spacingSm),
+                        decoration: BoxDecoration(
+                          color: tint.withValues(alpha: 0.06),
+                          borderRadius: BorderRadius.circular(
+                            DesignTokens.radiusLg,
                           ),
                         ),
-                        const Icon(
-                          Icons.chevron_right,
-                          color: DesignTokens.textMuted,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            DesignTokens.radiusLg,
+                          ),
+                          child: animation,
                         ),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        DesignTokens.spacingMd,
+                        DesignTokens.spacingXs,
+                        DesignTokens.spacingMd,
+                        DesignTokens.spacingMd,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(title, style: DesignTokens.subtitle2),
+                                const SizedBox(height: 2),
+                                Text(
+                                  caption,
+                                  style: DesignTokens.caption.copyWith(
+                                    color: DesignTokens.textGray,
+                                  ),
+                                ),
+                                const SizedBox(height: DesignTokens.spacingSm),
+                                _MetaLine(
+                                  icon: Icons.schedule,
+                                  label: l10n.newProjectTimeLabel,
+                                  text: time,
+                                ),
+                                _MetaLine(
+                                  icon: deviceWarning
+                                      ? Icons.error_outline
+                                      : Icons.smartphone,
+                                  label: l10n.newProjectDeviceLabel,
+                                  text: device,
+                                  warning: deviceWarning,
+                                ),
+                                _MetaLine(
+                                  icon: Icons.check_circle_outline,
+                                  label: l10n.newProjectResultLabel,
+                                  text: result,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const Icon(
+                            Icons.chevron_right,
+                            color: DesignTokens.textMuted,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _MetaLine extends StatelessWidget {
+  const _MetaLine({
+    required this.icon,
+    required this.label,
+    required this.text,
+    this.warning = false,
+  });
+
+  final IconData icon;
+  final String label;
+  final String text;
+  final bool warning;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = warning ? DesignTokens.errorText : DesignTokens.textDark;
+    return Padding(
+      padding: const EdgeInsets.only(top: 2),
+      child: Row(
+        children: [
+          ExcludeSemantics(child: Icon(icon, size: 14, color: color)),
+          const SizedBox(width: DesignTokens.spacingXs),
+          Expanded(
+            child: Semantics(
+              label: '$label: ',
+              child: Text(
+                text,
+                style: DesignTokens.caption.copyWith(color: color),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

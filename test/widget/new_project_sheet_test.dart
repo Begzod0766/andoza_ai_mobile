@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tamir_uy_mobile_flutter/features/new_project/new_project_sheet_state.dart';
+import 'package:tamir_uy_mobile_flutter/features/new_project/scan_device.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations_uz.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
@@ -29,12 +32,16 @@ class _RecordingPersistence extends RoomPersistenceNotifier {
 Future<(ProviderContainer, List<String>)> _pump(
   WidgetTester tester, {
   bool disableAnimations = true,
+  Future<ScanDevice> Function()? device,
 }) async {
   final calls = <String>[];
   final container = ProviderContainer(
     overrides: [
       roomPersistenceProvider.overrideWith(
         (ref) => _RecordingPersistence(ref, calls),
+      ),
+      scanDeviceProvider.overrideWith(
+        (ref) => (device ?? () async => ScanDevice.lidar)(),
       ),
     ],
   );
@@ -46,7 +53,7 @@ Future<(ProviderContainer, List<String>)> _pump(
         path: '/',
         builder: (_, _) => const Scaffold(body: NewProjectSheet()),
       ),
-      for (final p in ['/wizard', '/scanning/roomplan', '/setup/draw'])
+      for (final p in ['/setup/quick', '/scanning/roomplan', '/setup/templates'])
         GoRoute(path: p, builder: (_, _) => Text('ROUTE $p')),
     ],
   );
@@ -75,21 +82,33 @@ Future<(ProviderContainer, List<String>)> _pump(
 }
 
 void main() {
-  testWidgets('each card shows its title and a short caption', (tester) async {
+  testWidgets('three task cards: title, caption, time, device, result', (
+    tester,
+  ) async {
     await _pump(tester);
-    for (final (title, caption) in [
-      (l10n.newProjectWizardTitle, l10n.newProjectWizardCaption),
-      (l10n.newProjectLidarTitle, l10n.newProjectLidarCaption),
-      (l10n.newProjectDrawTitle, l10n.newProjectDrawCaption),
+    expect(find.text(l10n.newProjectTaskSubtitle), findsOneWidget);
+    for (final line in [
+      l10n.newProjectSelfTitle,
+      l10n.newProjectSelfCaption,
+      l10n.newProjectSelfTime,
+      l10n.newProjectSelfResult,
+      l10n.newProjectCameraTitle,
+      l10n.newProjectCameraCaption,
+      l10n.newProjectCameraTime,
+      l10n.newProjectCameraDeviceOk,
+      l10n.newProjectCameraResult,
+      l10n.newProjectTemplateTitle,
+      l10n.newProjectTemplateCaption,
+      l10n.newProjectTemplateTime,
+      l10n.newProjectTemplateResult,
     ]) {
-      expect(find.text(title), findsOneWidget, reason: title);
-      expect(find.text(caption), findsOneWidget, reason: caption);
-      expect(
-        caption.split(' ').length,
-        inInclusiveRange(2, 5),
-        reason: caption,
-      );
+      expect(find.text(line), findsOneWidget, reason: line);
     }
+    // The self-entry and template cards work on any phone.
+    expect(find.text(l10n.newProjectAnyPhone), findsNWidgets(2));
+    // Technology names are gone from the sheet (testers, item 5).
+    expect(find.text(l10n.newProjectWizardTitle), findsNothing);
+    expect(find.text(l10n.newProjectLidarTitle), findsNothing);
   }, variant: _iOS);
 
   testWidgets('a card reads as one button: title and caption', (tester) async {
@@ -98,8 +117,8 @@ void main() {
     expect(
       find.bySemanticsLabel(
         RegExp(
-          '${RegExp.escape(l10n.newProjectDrawTitle)}.*'
-          '${RegExp.escape(l10n.newProjectDrawCaption)}',
+          '${RegExp.escape(l10n.newProjectSelfTitle)}.*'
+          '${RegExp.escape(l10n.newProjectSelfCaption)}',
           dotAll: true,
         ),
       ),
@@ -108,21 +127,53 @@ void main() {
     semantics.dispose();
   });
 
-  for (final (name, title, route, call) in [
-    ('wizard', l10n.newProjectWizardTitle, '/wizard', 'start'),
-    ('scan', l10n.newProjectLidarTitle, '/scanning/roomplan', 'continue'),
-    ('draw', l10n.newProjectDrawTitle, '/setup/draw', 'start'),
+  for (final (name, title, route) in [
+    ('self', l10n.newProjectSelfTitle, '/setup/quick'),
+    // Used to call continueCurrentProject(): a room scanned from "Yangi
+    // loyiha" was filed into the user's newest, older project.
+    ('camera', l10n.newProjectCameraTitle, '/scanning/roomplan'),
+    ('template', l10n.newProjectTemplateTitle, '/setup/templates'),
   ]) {
-    testWidgets('the $name card does $call and opens $route', (tester) async {
+    testWidgets('the $name card starts a new project and opens $route', (
+      tester,
+    ) async {
       final (container, calls) = await _pump(tester);
       await tester.ensureVisible(find.text(title));
       await tester.tap(find.text(title));
       await tester.pumpAndSettle();
-      expect(calls, [call]);
+      expect(calls, ['start']);
       expect(find.text('ROUTE $route'), findsOneWidget);
       expect(container.read(newProjectSheetOpenProvider), isFalse);
     }, variant: _iOS);
   }
+
+  testWidgets('an iPhone without LiDAR sees it before tapping', (
+    tester,
+  ) async {
+    await _pump(tester, device: () async => ScanDevice.noLidar);
+    expect(find.text(l10n.newProjectCameraDeviceNoLidar), findsOneWidget);
+    expect(find.text(l10n.newProjectCameraDeviceOk), findsNothing);
+    final dim = tester.widget<Opacity>(
+      find.ancestor(
+        of: find.text(l10n.newProjectCameraTitle),
+        matching: find.byType(Opacity),
+      ),
+    );
+    expect(dim.opacity, lessThan(1));
+    // Still tappable: the scanner screen offers drawing or photos instead.
+    await tester.ensureVisible(find.text(l10n.newProjectCameraTitle));
+    await tester.tap(find.text(l10n.newProjectCameraTitle));
+    await tester.pumpAndSettle();
+    expect(find.text('ROUTE /scanning/roomplan'), findsOneWidget);
+  }, variant: _iOS);
+
+  testWidgets('while the probe runs the card names the iPhone it needs', (
+    tester,
+  ) async {
+    final never = Completer<ScanDevice>();
+    await _pump(tester, device: () => never.future);
+    expect(find.text(l10n.newProjectCameraDeviceIphone), findsOneWidget);
+  }, variant: _iOS);
 
   testWidgets('with disableAnimations nothing keeps ticking', (tester) async {
     await _pump(tester);
@@ -139,13 +190,12 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('on Android the scan card is the camera measure', (tester) async {
+  testWidgets('on Android the camera card asks for ARCore', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     try {
-      await _pump(tester);
-      expect(find.text(l10n.newProjectArScanTitle), findsOneWidget);
-      expect(find.text(l10n.newProjectArScanCaption), findsOneWidget);
-      expect(find.text(l10n.newProjectLidarTitle), findsNothing);
+      await _pump(tester, device: () async => ScanDevice.android);
+      expect(find.text(l10n.newProjectCameraTitle), findsOneWidget);
+      expect(find.text(l10n.newProjectCameraDeviceAndroid), findsOneWidget);
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }

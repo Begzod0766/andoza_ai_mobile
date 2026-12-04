@@ -3059,6 +3059,79 @@
   "arScanAimWallBase": "Move the target to the bottom of a wall",
   "arScanAddOpenings": "Add doors and windows",
   "arScanOpeningsDone": "Done",
+  "newProjectTaskSubtitle": "How shall we add your room?",
+  "newProjectSelfTitle": "I'll enter my room myself",
+  "newProjectSelfCaption": "You type its width, length and height",
+  "newProjectSelfTime": "About 1–2 minutes",
+  "newProjectAnyPhone": "Any phone",
+  "newProjectSelfResult": "3D room and an approximate estimate",
+  "newProjectCameraTitle": "I'll measure my room with the camera",
+  "newProjectCameraCaption": "You move the phone around the room",
+  "newProjectCameraTime": "About 2–5 minutes",
+  "newProjectCameraDeviceIphone": "iPhone Pro (LiDAR)",
+  "newProjectCameraDeviceOk": "Your phone is supported",
+  "newProjectCameraDeviceNoLidar": "Needs iPhone 12 Pro or newer",
+  "newProjectCameraDeviceAndroid": "A phone with ARCore",
+  "newProjectCameraResult": "Exact shape, doors and windows",
+  "newProjectTemplateTitle": "I'll start from a ready-made template",
+  "newProjectTemplateCaption": "Pick a usual size, change it later",
+  "newProjectTemplateTime": "About 30 seconds",
+  "newProjectTemplateResult": "An approximate estimate right away",
+  "newProjectTimeLabel": "Time",
+  "newProjectDeviceLabel": "Device",
+  "newProjectResultLabel": "Result",
+  "quickRoomTitle": "Room size",
+  "quickRoomType": "Room type",
+  "quickRoomWidth": "Width (m)",
+  "quickRoomLength": "Length (m)",
+  "quickRoomHeight": "Height (m)",
+  "quickRoomOutOfRange": "Enter {min}–{max} m",
+  "@quickRoomOutOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "quickRoomFloorArea": "floor area",
+  "quickRoomOpenings": "Add doors and windows",
+  "quickRoomOpeningsHint": "Optional: refines the estimate wall by wall",
+  "quickRoomDrawShape": "Not a rectangle? Draw its shape",
+  "quickRoomViewSmeta": "See the estimate",
+  "quickRoomStartDesign": "Start designing (3D)",
+  "templatesTitle": "Ready-made template",
+  "templatesFlatHeader": "Whole flat (bare shell)",
+  "templatesFlatName": "{count}-room flat",
+  "@templatesFlatName": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesFlatArea": "~{area} m² · rooms: {rooms}",
+  "@templatesFlatArea": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "rooms": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesRoomHeader": "One room",
+  "templatesApproxNote": "All approximate — change it later. The hallway is not included.",
+  "templatesCreating": "Creating the flat…",
+  "templatesCreateFailed": "Couldn't create the flat. Try again.",
+  "templateEstimateTitle": "Flat estimate",
+  "templateEstimateTotal": "Approximate total",
+  "templateEstimateNote": "Approximate, from the template sizes. Change a room in the Studio and the estimate updates.",
+  "templateEstimateFailed": "Couldn't calculate the estimate",
+  "templateEstimateHome": "To the home screen",
   "addTypeTitle": "What are you adding?",
   "addTypeFurniture": "Furniture",
   "addTypeFurnitureHint": "We make a 3D model from a photo",

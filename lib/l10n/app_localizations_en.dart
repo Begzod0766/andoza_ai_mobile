@@ -3334,6 +3334,154 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arScanOpeningsDone => 'Done';
 
   @override
+  String get newProjectTaskSubtitle => 'How shall we add your room?';
+
+  @override
+  String get newProjectSelfTitle => 'I\'ll enter my room myself';
+
+  @override
+  String get newProjectSelfCaption => 'You type its width, length and height';
+
+  @override
+  String get newProjectSelfTime => 'About 1–2 minutes';
+
+  @override
+  String get newProjectAnyPhone => 'Any phone';
+
+  @override
+  String get newProjectSelfResult => '3D room and an approximate estimate';
+
+  @override
+  String get newProjectCameraTitle => 'I\'ll measure my room with the camera';
+
+  @override
+  String get newProjectCameraCaption => 'You move the phone around the room';
+
+  @override
+  String get newProjectCameraTime => 'About 2–5 minutes';
+
+  @override
+  String get newProjectCameraDeviceIphone => 'iPhone Pro (LiDAR)';
+
+  @override
+  String get newProjectCameraDeviceOk => 'Your phone is supported';
+
+  @override
+  String get newProjectCameraDeviceNoLidar => 'Needs iPhone 12 Pro or newer';
+
+  @override
+  String get newProjectCameraDeviceAndroid => 'A phone with ARCore';
+
+  @override
+  String get newProjectCameraResult => 'Exact shape, doors and windows';
+
+  @override
+  String get newProjectTemplateTitle =>
+      'I\'ll start from a ready-made template';
+
+  @override
+  String get newProjectTemplateCaption => 'Pick a usual size, change it later';
+
+  @override
+  String get newProjectTemplateTime => 'About 30 seconds';
+
+  @override
+  String get newProjectTemplateResult => 'An approximate estimate right away';
+
+  @override
+  String get newProjectTimeLabel => 'Time';
+
+  @override
+  String get newProjectDeviceLabel => 'Device';
+
+  @override
+  String get newProjectResultLabel => 'Result';
+
+  @override
+  String get quickRoomTitle => 'Room size';
+
+  @override
+  String get quickRoomType => 'Room type';
+
+  @override
+  String get quickRoomWidth => 'Width (m)';
+
+  @override
+  String get quickRoomLength => 'Length (m)';
+
+  @override
+  String get quickRoomHeight => 'Height (m)';
+
+  @override
+  String quickRoomOutOfRange(String min, String max) {
+    return 'Enter $min–$max m';
+  }
+
+  @override
+  String get quickRoomFloorArea => 'floor area';
+
+  @override
+  String get quickRoomOpenings => 'Add doors and windows';
+
+  @override
+  String get quickRoomOpeningsHint =>
+      'Optional: refines the estimate wall by wall';
+
+  @override
+  String get quickRoomDrawShape => 'Not a rectangle? Draw its shape';
+
+  @override
+  String get quickRoomViewSmeta => 'See the estimate';
+
+  @override
+  String get quickRoomStartDesign => 'Start designing (3D)';
+
+  @override
+  String get templatesTitle => 'Ready-made template';
+
+  @override
+  String get templatesFlatHeader => 'Whole flat (bare shell)';
+
+  @override
+  String templatesFlatName(int count) {
+    return '$count-room flat';
+  }
+
+  @override
+  String templatesFlatArea(String area, int rooms) {
+    return '~$area m² · rooms: $rooms';
+  }
+
+  @override
+  String get templatesRoomHeader => 'One room';
+
+  @override
+  String get templatesApproxNote =>
+      'All approximate — change it later. The hallway is not included.';
+
+  @override
+  String get templatesCreating => 'Creating the flat…';
+
+  @override
+  String get templatesCreateFailed => 'Couldn\'t create the flat. Try again.';
+
+  @override
+  String get templateEstimateTitle => 'Flat estimate';
+
+  @override
+  String get templateEstimateTotal => 'Approximate total';
+
+  @override
+  String get templateEstimateNote =>
+      'Approximate, from the template sizes. Change a room in the Studio and the estimate updates.';
+
+  @override
+  String get templateEstimateFailed => 'Couldn\'t calculate the estimate';
+
+  @override
+  String get templateEstimateHome => 'To the home screen';
+
+  @override
   String get addTypeTitle => 'What are you adding?';
 
   @override

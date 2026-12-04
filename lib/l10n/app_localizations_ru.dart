@@ -3339,6 +3339,155 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arScanOpeningsDone => 'Готово';
 
   @override
+  String get newProjectTaskSubtitle => 'Как добавим вашу комнату?';
+
+  @override
+  String get newProjectSelfTitle => 'Введу размеры сам';
+
+  @override
+  String get newProjectSelfCaption => 'Вы вводите ширину, длину и высоту';
+
+  @override
+  String get newProjectSelfTime => 'Примерно 1–2 минуты';
+
+  @override
+  String get newProjectAnyPhone => 'Любой телефон';
+
+  @override
+  String get newProjectSelfResult => '3D-комната и примерная смета';
+
+  @override
+  String get newProjectCameraTitle => 'Измерю комнату камерой';
+
+  @override
+  String get newProjectCameraCaption => 'Вы обводите комнату телефоном';
+
+  @override
+  String get newProjectCameraTime => 'Примерно 2–5 минут';
+
+  @override
+  String get newProjectCameraDeviceIphone => 'iPhone Pro (LiDAR)';
+
+  @override
+  String get newProjectCameraDeviceOk => 'Ваш телефон подходит';
+
+  @override
+  String get newProjectCameraDeviceNoLidar => 'Нужен iPhone 12 Pro или новее';
+
+  @override
+  String get newProjectCameraDeviceAndroid => 'Телефон с поддержкой ARCore';
+
+  @override
+  String get newProjectCameraResult => 'Точная форма, двери и окна';
+
+  @override
+  String get newProjectTemplateTitle => 'Начну с готового шаблона';
+
+  @override
+  String get newProjectTemplateCaption =>
+      'Выберите типовой размер, потом измените';
+
+  @override
+  String get newProjectTemplateTime => 'Примерно 30 секунд';
+
+  @override
+  String get newProjectTemplateResult => 'Сразу примерная смета';
+
+  @override
+  String get newProjectTimeLabel => 'Время';
+
+  @override
+  String get newProjectDeviceLabel => 'Устройство';
+
+  @override
+  String get newProjectResultLabel => 'Результат';
+
+  @override
+  String get quickRoomTitle => 'Размеры комнаты';
+
+  @override
+  String get quickRoomType => 'Тип комнаты';
+
+  @override
+  String get quickRoomWidth => 'Ширина (м)';
+
+  @override
+  String get quickRoomLength => 'Длина (м)';
+
+  @override
+  String get quickRoomHeight => 'Высота (м)';
+
+  @override
+  String quickRoomOutOfRange(String min, String max) {
+    return 'Введите от $min до $max м';
+  }
+
+  @override
+  String get quickRoomFloorArea => 'площадь пола';
+
+  @override
+  String get quickRoomOpenings => 'Добавить двери и окна';
+
+  @override
+  String get quickRoomOpeningsHint =>
+      'Необязательно: уточнит смету по каждой стене';
+
+  @override
+  String get quickRoomDrawShape => 'Комната не прямоугольная? Нарисуйте форму';
+
+  @override
+  String get quickRoomViewSmeta => 'Посмотреть смету';
+
+  @override
+  String get quickRoomStartDesign => 'Начать дизайн (3D)';
+
+  @override
+  String get templatesTitle => 'Готовый шаблон';
+
+  @override
+  String get templatesFlatHeader => 'Вся квартира (коробка)';
+
+  @override
+  String templatesFlatName(int count) {
+    return '$count-комнатная квартира';
+  }
+
+  @override
+  String templatesFlatArea(String area, int rooms) {
+    return '~$area м² · помещений: $rooms';
+  }
+
+  @override
+  String get templatesRoomHeader => 'Одна комната';
+
+  @override
+  String get templatesApproxNote =>
+      'Всё примерно — потом измените. Коридор не учтён.';
+
+  @override
+  String get templatesCreating => 'Создаём квартиру…';
+
+  @override
+  String get templatesCreateFailed =>
+      'Не удалось создать квартиру. Попробуйте ещё раз.';
+
+  @override
+  String get templateEstimateTitle => 'Смета квартиры';
+
+  @override
+  String get templateEstimateTotal => 'Примерно всего';
+
+  @override
+  String get templateEstimateNote =>
+      'Примерный расчёт по размерам шаблона. Измените комнату в Студии — смета обновится.';
+
+  @override
+  String get templateEstimateFailed => 'Не удалось рассчитать смету';
+
+  @override
+  String get templateEstimateHome => 'На главную';
+
+  @override
   String get addTypeTitle => 'Что добавить?';
 
   @override

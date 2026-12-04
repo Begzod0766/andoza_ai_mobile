@@ -19,4 +19,9 @@ void main() {
     expect(await saveDrawnRoom(() async => throw Exception('offline'), onSaved: opened.add), isFalse);
     expect(opened, isEmpty);
   });
+
+  test('after saving, the drawing goes to the Studio or the estimate', () {
+    expect(drawnRoomDestination('r1', toSmeta: false), '/studio/r1');
+    expect(drawnRoomDestination('r1', toSmeta: true), '/estimation/e1');
+  });
 }

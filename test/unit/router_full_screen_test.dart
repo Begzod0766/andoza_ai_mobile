@@ -30,6 +30,10 @@ void main() {
     '/setup/dimensions',
     '/setup/wall-measurements',
     '/setup/summary',
+    // «Yangi loyiha» paths: the size form, templates and the flat estimate.
+    '/setup/quick',
+    '/setup/templates',
+    '/setup/template-estimate',
     // Sign-up over whatever a guest was doing (the Studio included).
     '/signup',
   ];

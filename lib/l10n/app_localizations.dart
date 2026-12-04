@@ -6106,6 +6106,282 @@ abstract class AppLocalizations {
   /// **'Tayyor'**
   String get arScanOpeningsDone;
 
+  /// Subtitle of the new project sheet: how to enter the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonangizni qanday kiritamiz?'**
+  String get newProjectTaskSubtitle;
+
+  /// Card: enter the room size yourself
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonamni o\'zim chizaman'**
+  String get newProjectSelfTitle;
+
+  /// Caption of the self-entry card
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni, bo\'yi va balandligini yozasiz'**
+  String get newProjectSelfCaption;
+
+  /// Approximate time of the self-entry path
+  ///
+  /// In uz, this message translates to:
+  /// **'Taxminan 1–2 daqiqa'**
+  String get newProjectSelfTime;
+
+  /// Device line: works on any phone
+  ///
+  /// In uz, this message translates to:
+  /// **'Har qanday telefon'**
+  String get newProjectAnyPhone;
+
+  /// Result line of the self-entry card
+  ///
+  /// In uz, this message translates to:
+  /// **'3D xona va taxminiy smeta'**
+  String get newProjectSelfResult;
+
+  /// Card: measure the room with the camera
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonamni kamera orqali o\'lchayman'**
+  String get newProjectCameraTitle;
+
+  /// Caption of the camera card
+  ///
+  /// In uz, this message translates to:
+  /// **'Telefonni xona bo\'ylab aylantirasiz'**
+  String get newProjectCameraCaption;
+
+  /// Approximate time of the camera path (range, not measured on every phone)
+  ///
+  /// In uz, this message translates to:
+  /// **'Taxminan 2–5 daqiqa'**
+  String get newProjectCameraTime;
+
+  /// Device line while support is unknown: iPhone with LiDAR
+  ///
+  /// In uz, this message translates to:
+  /// **'iPhone Pro (LiDAR)'**
+  String get newProjectCameraDeviceIphone;
+
+  /// Device line: this phone supports the scanner
+  ///
+  /// In uz, this message translates to:
+  /// **'Sizning telefoningiz mos'**
+  String get newProjectCameraDeviceOk;
+
+  /// Device line: this iPhone has no LiDAR
+  ///
+  /// In uz, this message translates to:
+  /// **'iPhone 12 Pro yoki yangirog\'i kerak'**
+  String get newProjectCameraDeviceNoLidar;
+
+  /// Device line on Android
+  ///
+  /// In uz, this message translates to:
+  /// **'ARCore qo\'llaydigan telefon'**
+  String get newProjectCameraDeviceAndroid;
+
+  /// Result line of the camera card
+  ///
+  /// In uz, this message translates to:
+  /// **'Aniq shakl, eshik va derazalar'**
+  String get newProjectCameraResult;
+
+  /// Card: start from a ready-made room template
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor xona namunasi orqali boshlayman'**
+  String get newProjectTemplateTitle;
+
+  /// Caption of the template card
+  ///
+  /// In uz, this message translates to:
+  /// **'Odatiy o\'lchamni tanlab, keyin o\'zgartirasiz'**
+  String get newProjectTemplateCaption;
+
+  /// Approximate time of the template path
+  ///
+  /// In uz, this message translates to:
+  /// **'Taxminan 30 soniya'**
+  String get newProjectTemplateTime;
+
+  /// Result line of the template card
+  ///
+  /// In uz, this message translates to:
+  /// **'Darhol taxminiy smeta'**
+  String get newProjectTemplateResult;
+
+  /// Screen reader label before the time line
+  ///
+  /// In uz, this message translates to:
+  /// **'Vaqt'**
+  String get newProjectTimeLabel;
+
+  /// Screen reader label before the device line
+  ///
+  /// In uz, this message translates to:
+  /// **'Qurilma'**
+  String get newProjectDeviceLabel;
+
+  /// Screen reader label before the result line
+  ///
+  /// In uz, this message translates to:
+  /// **'Natija'**
+  String get newProjectResultLabel;
+
+  /// Title of the one-screen room size form
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona o\'lchamlari'**
+  String get quickRoomTitle;
+
+  /// Room type label on the size form
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona turi'**
+  String get quickRoomType;
+
+  /// Width field label, metres
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni (m)'**
+  String get quickRoomWidth;
+
+  /// Length field label, metres
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yi (m)'**
+  String get quickRoomLength;
+
+  /// Ceiling height label, metres
+  ///
+  /// In uz, this message translates to:
+  /// **'Balandligi (m)'**
+  String get quickRoomHeight;
+
+  /// Error under a size field out of range
+  ///
+  /// In uz, this message translates to:
+  /// **'{min}–{max} m oralig\'ida kiriting'**
+  String quickRoomOutOfRange(String min, String max);
+
+  /// Caption under the floor area figure
+  ///
+  /// In uz, this message translates to:
+  /// **'pol maydoni'**
+  String get quickRoomFloorArea;
+
+  /// Link: add doors and windows wall by wall
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik va derazalarni qo\'shish'**
+  String get quickRoomOpenings;
+
+  /// Hint under the doors/windows link
+  ///
+  /// In uz, this message translates to:
+  /// **'Ixtiyoriy: har devorni alohida o\'lchab, smetani aniqlashtiradi'**
+  String get quickRoomOpeningsHint;
+
+  /// Link to the drawing screen for non-rectangular rooms
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona to\'rtburchak emasmi? Shaklini chizing'**
+  String get quickRoomDrawShape;
+
+  /// Primary button: see the estimate
+  ///
+  /// In uz, this message translates to:
+  /// **'Smetani ko\'rish'**
+  String get quickRoomViewSmeta;
+
+  /// Secondary button: open the 3D Studio
+  ///
+  /// In uz, this message translates to:
+  /// **'Bezashni boshlash (3D)'**
+  String get quickRoomStartDesign;
+
+  /// Title of the template picker
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor namuna'**
+  String get templatesTitle;
+
+  /// Section: whole bare flat templates
+  ///
+  /// In uz, this message translates to:
+  /// **'Butun kvartira (korobka)'**
+  String get templatesFlatHeader;
+
+  /// Name of an N-room flat template and its project
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} xonali kvartira'**
+  String templatesFlatName(int count);
+
+  /// Under a flat template: room floor area and room count
+  ///
+  /// In uz, this message translates to:
+  /// **'~{area} m² · xonalar: {rooms}'**
+  String templatesFlatArea(String area, int rooms);
+
+  /// Section: single room templates
+  ///
+  /// In uz, this message translates to:
+  /// **'Bitta xona'**
+  String get templatesRoomHeader;
+
+  /// Note: templates are approximate
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi taxminiy — keyin o\'zgartirasiz. Koridor hisobga olinmagan.'**
+  String get templatesApproxNote;
+
+  /// Shown while a flat is being created
+  ///
+  /// In uz, this message translates to:
+  /// **'Kvartira yaratilmoqda…'**
+  String get templatesCreating;
+
+  /// Snackbar when the flat could not be created
+  ///
+  /// In uz, this message translates to:
+  /// **'Kvartirani yaratib bo\'lmadi. Qayta urinib ko\'ring.'**
+  String get templatesCreateFailed;
+
+  /// Title of the flat estimate result
+  ///
+  /// In uz, this message translates to:
+  /// **'Kvartira smetasi'**
+  String get templateEstimateTitle;
+
+  /// Label of the flat estimate total
+  ///
+  /// In uz, this message translates to:
+  /// **'Taxminiy jami'**
+  String get templateEstimateTotal;
+
+  /// Note under the flat estimate
+  ///
+  /// In uz, this message translates to:
+  /// **'Namuna o\'lchamlari bo\'yicha taxminiy hisob. Xonani Studio\'da o\'zgartirsangiz, smeta yangilanadi.'**
+  String get templateEstimateNote;
+
+  /// Shown when the flat estimate could not be loaded
+  ///
+  /// In uz, this message translates to:
+  /// **'Smetani hisoblab bo\'lmadi'**
+  String get templateEstimateFailed;
+
+  /// Button back to the home screen
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosh sahifaga'**
+  String get templateEstimateHome;
+
   /// Bottom sheet title before adding a product: furniture or wallpaper
   ///
   /// In uz, this message translates to:

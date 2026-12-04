@@ -64,7 +64,7 @@ dialoglari ko'rsatilmaydi (`homeTourRunningProvider`). Fayllar: `home_tour_store
 
 ## Ekranlar va navigatsiya
 
-`lib/config/router.dart` da 64 ta yo'l. Ilova `/splash` dan ochiladi.
+`lib/config/router.dart` da 67 ta yo'l. Ilova `/splash` dan ochiladi.
 
 **Sovuq start** (`resolveColdStart`, `providers/auth_provider.dart`): saqlangan sessiya
 bo'lsa — bosh sahifa. Bo'lmasa: shu qurilmada avval ro'yxatdan o'tgan akkaunt bilan
@@ -96,11 +96,21 @@ to'liq balandlikda ochiladi; holati `newProjectSheetOpenProvider`
 modal oyna bo'lib ochiladi va «Orqaga» o'sha ekranga qaytaradi). Tugallanmagan skaner
 bo'lsa, menyu uni davom ettirishni taklif qiladi.
 
+Oynada uchta vazifa kartasi bor, har birida vaqt, qurilma va natija qatori:
+«Xonamni o'zim chizaman» → `/setup/quick` (tur, eni, bo'yi, balandlik bitta
+ekranda; eshik/deraza uchun `/wizard` shu o'lchamlar bilan, to'rtburchak bo'lmasa
+`/setup/draw`), «Kamera orqali o'lchayman» → `/scanning/roomplan` (qurilma mosligi
+`features/new_project/scan_device.dart` orqali oldindan ko'rinadi), «Tayyor namuna»
+→ `/setup/templates` (butun kvartira: `features/new_project/room_templates.dart`
+loyiha va xonalarni yaratadi, `/setup/template-estimate` jami smetani ko'rsatadi;
+bitta xona → `/setup/quick?type=…`). Uchala karta `startNewProject()` chaqiradi —
+xona yangi loyihaga tushadi. Har yo'l «Smetani ko'rish» bilan tugaydi.
+
 | Bo'lim | Yo'llar | Izoh |
 |---|---|---|
 | Kirish | `/splash`, `/login`, `/signup` (mehmon uchun, root navigator) | Standart holatda login va parol bilan kirish va ro'yxatdan o'tish. SMS kod bilan kirish `SMS_LOGIN_ENABLED=true` bilan yoqiladi. |
 | Uy va loyihalar | `/`, `/profile/e5`, `/profile/e11` | Loyihalar ro'yxati, saqlangan dizaynlar |
-| Xonani kiritish | `/wizard`, `/setup/draw`, `/setup/dimensions`, `/setup/wall-measurements`, `/setup/summary` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
+| Xonani kiritish | `/setup/quick`, `/setup/templates`, `/setup/template-estimate`, `/wizard`, `/setup/draw`, `/setup/dimensions`, `/setup/wall-measurements`, `/setup/summary` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
 | Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/photo` | LiDAR skaner (iPhone Pro), natijani ko'rish, foto rejimi |
 | 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. `/design/*`, `/interior/*`, `/electrical/*` — studiyaga yo'naltiradigan eski yo'llar. |
 | Smeta | `/estimation/e1`, `/e2`, `/e3` | Jami, bosqichlar bo'yicha, sifat darajalari |

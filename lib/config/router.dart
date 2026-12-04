@@ -15,6 +15,8 @@ import '../screens/studio/studio_webview_screen.dart';
 import '../screens/splash/splash_screen.dart';
 import '../screens/home/home_with_projects_screen.dart';
 import '../screens/room_setup/dimensions_entry_screen.dart';
+import '../screens/room_setup/quick_room_screen.dart';
+import '../screens/room_setup/room_templates_screen.dart';
 import '../screens/room_setup/wall_measurements_screen.dart';
 import '../screens/room_setup/room_summary_screen.dart';
 import '../screens/share/share_pin_screen.dart';
@@ -551,11 +553,34 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/wizard',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const RoomWizardScreen(),
+        builder: (context, state) =>
+            RoomWizardScreen(seed: state.extra as WizardSeed?),
       ),
       // "Draw your own" — sketch the room by dragging a rectangle with live
       // dimensions. Full-screen (outside the shell) so the drag has the whole
       // canvas.
+      // «Xonamni o'zim chizaman»: type, width, length and height on one screen.
+      // `?type=` and `?h=` come from a single-room template.
+      GoRoute(
+        path: '/setup/quick',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => QuickRoomScreen(
+          initialType: state.uri.queryParameters['type'],
+          initialHeight: double.tryParse(state.uri.queryParameters['h'] ?? ''),
+        ),
+      ),
+      // «Tayyor xona namunasi»: a whole flat or one room.
+      GoRoute(
+        path: '/setup/templates',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => const RoomTemplatesScreen(),
+      ),
+      GoRoute(
+        path: '/setup/template-estimate',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            TemplateEstimateScreen(args: state.extra! as TemplateEstimateArgs),
+      ),
       GoRoute(
         path: '/setup/draw',
         parentNavigatorKey: _rootNavigatorKey,

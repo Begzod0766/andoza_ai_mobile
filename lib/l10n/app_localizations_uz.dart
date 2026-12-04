@@ -3339,6 +3339,158 @@ class AppLocalizationsUz extends AppLocalizations {
   String get arScanOpeningsDone => 'Tayyor';
 
   @override
+  String get newProjectTaskSubtitle => 'Xonangizni qanday kiritamiz?';
+
+  @override
+  String get newProjectSelfTitle => 'Xonamni o\'zim chizaman';
+
+  @override
+  String get newProjectSelfCaption => 'Eni, bo\'yi va balandligini yozasiz';
+
+  @override
+  String get newProjectSelfTime => 'Taxminan 1–2 daqiqa';
+
+  @override
+  String get newProjectAnyPhone => 'Har qanday telefon';
+
+  @override
+  String get newProjectSelfResult => '3D xona va taxminiy smeta';
+
+  @override
+  String get newProjectCameraTitle => 'Xonamni kamera orqali o\'lchayman';
+
+  @override
+  String get newProjectCameraCaption => 'Telefonni xona bo\'ylab aylantirasiz';
+
+  @override
+  String get newProjectCameraTime => 'Taxminan 2–5 daqiqa';
+
+  @override
+  String get newProjectCameraDeviceIphone => 'iPhone Pro (LiDAR)';
+
+  @override
+  String get newProjectCameraDeviceOk => 'Sizning telefoningiz mos';
+
+  @override
+  String get newProjectCameraDeviceNoLidar =>
+      'iPhone 12 Pro yoki yangirog\'i kerak';
+
+  @override
+  String get newProjectCameraDeviceAndroid => 'ARCore qo\'llaydigan telefon';
+
+  @override
+  String get newProjectCameraResult => 'Aniq shakl, eshik va derazalar';
+
+  @override
+  String get newProjectTemplateTitle =>
+      'Tayyor xona namunasi orqali boshlayman';
+
+  @override
+  String get newProjectTemplateCaption =>
+      'Odatiy o\'lchamni tanlab, keyin o\'zgartirasiz';
+
+  @override
+  String get newProjectTemplateTime => 'Taxminan 30 soniya';
+
+  @override
+  String get newProjectTemplateResult => 'Darhol taxminiy smeta';
+
+  @override
+  String get newProjectTimeLabel => 'Vaqt';
+
+  @override
+  String get newProjectDeviceLabel => 'Qurilma';
+
+  @override
+  String get newProjectResultLabel => 'Natija';
+
+  @override
+  String get quickRoomTitle => 'Xona o\'lchamlari';
+
+  @override
+  String get quickRoomType => 'Xona turi';
+
+  @override
+  String get quickRoomWidth => 'Eni (m)';
+
+  @override
+  String get quickRoomLength => 'Bo\'yi (m)';
+
+  @override
+  String get quickRoomHeight => 'Balandligi (m)';
+
+  @override
+  String quickRoomOutOfRange(String min, String max) {
+    return '$min–$max m oralig\'ida kiriting';
+  }
+
+  @override
+  String get quickRoomFloorArea => 'pol maydoni';
+
+  @override
+  String get quickRoomOpenings => 'Eshik va derazalarni qo\'shish';
+
+  @override
+  String get quickRoomOpeningsHint =>
+      'Ixtiyoriy: har devorni alohida o\'lchab, smetani aniqlashtiradi';
+
+  @override
+  String get quickRoomDrawShape =>
+      'Xona to\'rtburchak emasmi? Shaklini chizing';
+
+  @override
+  String get quickRoomViewSmeta => 'Smetani ko\'rish';
+
+  @override
+  String get quickRoomStartDesign => 'Bezashni boshlash (3D)';
+
+  @override
+  String get templatesTitle => 'Tayyor namuna';
+
+  @override
+  String get templatesFlatHeader => 'Butun kvartira (korobka)';
+
+  @override
+  String templatesFlatName(int count) {
+    return '$count xonali kvartira';
+  }
+
+  @override
+  String templatesFlatArea(String area, int rooms) {
+    return '~$area m² · xonalar: $rooms';
+  }
+
+  @override
+  String get templatesRoomHeader => 'Bitta xona';
+
+  @override
+  String get templatesApproxNote =>
+      'Hammasi taxminiy — keyin o\'zgartirasiz. Koridor hisobga olinmagan.';
+
+  @override
+  String get templatesCreating => 'Kvartira yaratilmoqda…';
+
+  @override
+  String get templatesCreateFailed =>
+      'Kvartirani yaratib bo\'lmadi. Qayta urinib ko\'ring.';
+
+  @override
+  String get templateEstimateTitle => 'Kvartira smetasi';
+
+  @override
+  String get templateEstimateTotal => 'Taxminiy jami';
+
+  @override
+  String get templateEstimateNote =>
+      'Namuna o\'lchamlari bo\'yicha taxminiy hisob. Xonani Studio\'da o\'zgartirsangiz, smeta yangilanadi.';
+
+  @override
+  String get templateEstimateFailed => 'Smetani hisoblab bo\'lmadi';
+
+  @override
+  String get templateEstimateHome => 'Bosh sahifaga';
+
+  @override
   String get addTypeTitle => 'Nima qo\'shasiz?';
 
   @override
