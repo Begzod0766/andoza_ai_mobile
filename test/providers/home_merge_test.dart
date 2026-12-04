@@ -145,6 +145,8 @@ void main() {
       expect(p.furnitureCount, 5);
       // Resuming still opens the most recently edited room.
       expect(p.studioRoomId, 'oshxona');
+      // The smeta chip prices every room, not just the resumed one.
+      expect(p.roomIds, unorderedEquals(['hammom', 'oshxona']));
     });
 
     test('a room not measured yet adds nothing; no measured room leaves the area unknown', () async {

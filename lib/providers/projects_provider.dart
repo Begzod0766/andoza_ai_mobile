@@ -59,6 +59,7 @@ ProjectItem _apartmentToProject(Apartment a) {
     furnitureCount: rooms.isEmpty
         ? null
         : rooms.fold<int>(0, (s, r) => s + (r.furnitureLayout?.length ?? 0)),
+    roomIds: [for (final r in rooms) r.id],
   );
 }
 

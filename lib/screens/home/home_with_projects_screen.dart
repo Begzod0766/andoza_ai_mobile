@@ -10,7 +10,7 @@ import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/design_selection_model.dart';
 import '../../providers/apartment_provider.dart';
-import '../../providers/estimate_provider.dart';
+import '../../providers/estimate_api_provider.dart';
 import '../../widgets/common/error_view.dart';
 import '../../widgets/common/skeleton_loader.dart';
 import '../../widgets/design/room_thumbnail.dart';
@@ -585,12 +585,12 @@ class _StatChip extends StatelessWidget {
   }
 }
 
-/// The "Smeta" stat chip: fetches the room's live cost estimate, but only
-/// while its card is the carousel's current page ([active]) — showing every
-/// project's price up front would mean one estimate API call per project on
-/// every Home load, with no bulk endpoint to batch them (see
-/// estimate_api_provider.dart). Non-active cards, and projects with no room
-/// yet, just show a dash.
+/// The "Smeta" stat chip: the flat's server smeta — every room's Studio
+/// figure, summed (see [projectEstimateTotalProvider]) — fetched only while
+/// its card is the carousel's current page ([active]): there is no bulk
+/// endpoint, so pricing every project up front would cost one request per
+/// room of every project on each Home load. Non-active cards, and projects
+/// with no room yet, just show a dash.
 class _EstimateChip extends ConsumerWidget {
   const _EstimateChip({super.key, required this.project, required this.active});
 
@@ -600,11 +600,12 @@ class _EstimateChip extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final roomId = project.studioRoomId;
-    if (!active || roomId == null) {
+    if (!active || project.roomIds.isEmpty) {
       return _StatChip(value: l10n.homeStatDash, label: l10n.homeStatEstimateLabel);
     }
-    final estimate = ref.watch(roomEstimateTotalProvider(roomId));
+    final estimate = ref.watch(
+      projectEstimateTotalProvider(projectEstimateKey(project.roomIds)),
+    );
     final value = estimate.when(
       data: (total) => l10n.homeEstimateMln((total / 1000000).toStringAsFixed(1)),
       loading: () => '…',
