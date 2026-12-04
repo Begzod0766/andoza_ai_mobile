@@ -891,6 +891,52 @@
   "@shopFilterRating": {
     "description": "E10 search results: filter chip sorting by rating."
   },
+  "shopRecentSearches": "Oxirgi qidiruvlar",
+  "@shopRecentSearches": {
+    "description": "Shop search page: heading over the searches saved on this device"
+  },
+  "shopRecentClear": "Tozalash",
+  "@shopRecentClear": {
+    "description": "Shop search page: button that forgets the recent searches"
+  },
+  "shopSearchForProject": "Loyihangiz uchun",
+  "@shopSearchForProject": {
+    "description": "Shop search page: heading over the categories the active project's estimate needs"
+  },
+  "shopSearchCategories": "Kategoriyalar",
+  "@shopSearchCategories": {
+    "description": "Shop search page: heading over all material categories"
+  },
+  "mastersPopularTrades": "Ko'p qidiriladi",
+  "@mastersPopularTrades": {
+    "description": "Masters search page: heading over the trades with the most craftsmen"
+  },
+  "mastersTopRated": "Eng yuqori reytingli ustalar",
+  "@mastersTopRated": {
+    "description": "Masters search page: heading over the recommended craftsmen (verified, then rating)"
+  },
+  "mastersOnMap": "Xaritada",
+  "@mastersOnMap": {
+    "description": "Masters search page: button that shows the current results on the map"
+  },
+  "mastersJobsCount": "{count, plural, other{{count} ta ish}}",
+  "@mastersJobsCount": {
+    "description": "Masters search card: jobs done through the app",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mastersPriceFrom": "{price} dan",
+  "@mastersPriceFrom": {
+    "description": "Masters search card: price when only the minimum is known",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "shopResultCount": "{count} ta natija",
   "@shopResultCount": {
     "description": "E10 search results: count of matching results.",

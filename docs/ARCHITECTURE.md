@@ -104,9 +104,9 @@ bo'lsa, menyu uni davom ettirishni taklif qiladi.
 | Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/photo` | LiDAR skaner (iPhone Pro), natijani ko'rish, foto rejimi |
 | 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. `/design/*`, `/interior/*`, `/electrical/*` — studiyaga yo'naltiradigan eski yo'llar. |
 | Smeta | `/estimation/e1`, `/e2`, `/e3` | Jami, bosqichlar bo'yicha, sifat darajalari |
-| Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search`, `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish, buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
+| Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish, buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
 | Buyurtmalar | `/profile/e6`, `/history` | Buyurtmalar tarixi |
-| Ustalar | `/masters/u1`, `/u3`, `/u4`, `/u5` | Xarita, ro'yxat, profil, ustaga smeta yuborish |
+| Ustalar | `/masters/u1`, `/u3`, `/u4`, `/u5` | Xarita, qidiruv ro'yxati (ism, kasb 3 tilda, tuman; «Xaritada» natijalarni xaritaga qaytaradi), profil, ustaga smeta yuborish |
 | Profil | `/profile`, `/profile/settings`, `/onboarding/e7`, `/onboarding/e8` | Til, versiya, maxfiylik, hisobni o'chirish |
 | Mebel ustaxonasi | `/mebel` | WebView, pastda batafsil |
 | Biznes (do'kon yoki usta egasi) | `/business` va `/business/*` | Murojaatlar, buyurtmalar, statistika, portfolio, mahsulotlar (Mebel / Oboylar tablari; `/business/products/new`, `/business/add-wallpaper` — oboy qo'shish va tahrirlash, `ShopWallpaper` `extra` bilan), ariza |

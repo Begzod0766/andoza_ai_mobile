@@ -707,6 +707,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopFilterRating => 'Rating';
 
   @override
+  String get shopRecentSearches => 'Recent searches';
+
+  @override
+  String get shopRecentClear => 'Clear';
+
+  @override
+  String get shopSearchForProject => 'For your project';
+
+  @override
+  String get shopSearchCategories => 'Categories';
+
+  @override
+  String get mastersPopularTrades => 'Popular';
+
+  @override
+  String get mastersTopRated => 'Top-rated craftsmen';
+
+  @override
+  String get mastersOnMap => 'On the map';
+
+  @override
+  String mastersJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jobs',
+      one: '$count job',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mastersPriceFrom(String price) {
+    return 'from $price';
+  }
+
+  @override
   String shopResultCount(int count) {
     return '$count results';
   }

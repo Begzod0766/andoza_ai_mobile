@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,48 +24,22 @@ class S1ShopHomeScreen extends ConsumerStatefulWidget {
 
 class _S1ShopHomeScreenState extends ConsumerState<S1ShopHomeScreen> {
   ShopCategory? _filter;
-  // What the server is asked for: the typed text, once typing pauses.
-  String _search = '';
-  Timer? _debounce;
-
-  @override
-  void dispose() {
-    _debounce?.cancel();
-    super.dispose();
-  }
-
-  void _onQuery(String text) {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 350), () {
-      if (mounted) setState(() => _search = shopSearchQuery(text));
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final catalog = ref.watch(shopCatalogProvider);
-    // A search goes to the server, so it covers the whole catalog.
-    final found = _search.isEmpty ? null : ref.watch(shopSearchProvider(_search));
-    final source = found == null ? catalog : (found.valueOrNull ?? const <Product>[]);
-    final status = found == null
-        ? loadStatus(
-            isEmpty: catalog.isEmpty,
-            loading: ref.watch(shopCatalogLoadingProvider),
-            error: ref.watch(shopCatalogErrorProvider),
-            onRetry: () => shopCatalogSources.forEach(ref.invalidate),
-          )
-        : loadStatus(
-            isEmpty: source.isEmpty,
-            loading: found.isLoading,
-            error: found.error,
-            onRetry: () => ref.invalidate(materialSearchProvider(_search)),
-          );
+    final status = loadStatus(
+      isEmpty: catalog.isEmpty,
+      loading: ref.watch(shopCatalogLoadingProvider),
+      error: ref.watch(shopCatalogErrorProvider),
+      onRetry: () => shopCatalogSources.forEach(ref.invalidate),
+    );
     final cartCount = ref.watch(cartLineCountProvider);
     final projectItems = catalog.where((p) => p.isInProject).toList();
 
     final products =
-        source.where((p) => _filter == null || p.category == _filter).toList();
+        catalog.where((p) => _filter == null || p.category == _filter).toList();
 
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -165,24 +137,38 @@ class _S1ShopHomeScreenState extends ConsumerState<S1ShopHomeScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
         children: [
-          Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: DesignTokens.spacingMd,
-            ),
-            decoration: BoxDecoration(
-              color: DesignTokens.white,
+          // A button, not a field: the search page (E10) has room for recent
+          // searches and categories, which the keyboard hid here.
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
               borderRadius: BorderRadius.circular(DesignTokens.radiusFull),
-              boxShadow: const [DesignTokens.shadowCard],
-            ),
-            child: TextField(
-              decoration: InputDecoration(
-                border: InputBorder.none,
-                hintText: l10n.shopSearchHint,
-                prefixIcon: const Icon(Icons.search),
+              onTap: () => context.push('/shop/search'),
+              child: Ink(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: DesignTokens.spacingMd,
+                  vertical: 14,
+                ),
+                decoration: BoxDecoration(
+                  color: DesignTokens.white,
+                  borderRadius: BorderRadius.circular(DesignTokens.radiusFull),
+                  boxShadow: const [DesignTokens.shadowCard],
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.search, color: DesignTokens.textGray),
+                    const SizedBox(width: DesignTokens.spacingSm),
+                    Expanded(
+                      child: Text(
+                        l10n.shopSearchHint,
+                        style: DesignTokens.bodyMedium.copyWith(
+                          color: DesignTokens.textGray,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              onChanged: _onQuery,
-              onSubmitted: (value) =>
-                  context.push('/shop/search', extra: value),
             ),
           ),
           const SizedBox(height: DesignTokens.spacingLg),
@@ -226,7 +212,7 @@ class _S1ShopHomeScreenState extends ConsumerState<S1ShopHomeScreen> {
           const SizedBox(height: DesignTokens.spacingLg),
           // Shops' own furniture (3D models). Not one of the material
           // categories, so it shows under "Barchasi" only.
-          if (_filter == null) _FurnitureRail(query: _search),
+          if (_filter == null) const _FurnitureRail(),
           if (status != null)
             status
           else if (products.isEmpty)
@@ -279,18 +265,12 @@ class _S1ShopHomeScreenState extends ConsumerState<S1ShopHomeScreen> {
 /// box. Hidden while it loads, on an error and when there is none — the
 /// materials below are the screen's main content and keep their own states.
 class _FurnitureRail extends ConsumerWidget {
-  const _FurnitureRail({required this.query});
-
-  final String query;
+  const _FurnitureRail();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final items = (query.isEmpty
-                ? ref.watch(furnitureProvider(null))
-                : ref.watch(furnitureSearchProvider(query)))
-            .valueOrNull ??
-        const [];
+    final items = ref.watch(furnitureProvider(null)).valueOrNull ?? const [];
     if (items.isEmpty) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

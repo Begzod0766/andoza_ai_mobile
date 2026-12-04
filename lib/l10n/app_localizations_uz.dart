@@ -705,6 +705,42 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopFilterRating => 'Reyting';
 
   @override
+  String get shopRecentSearches => 'Oxirgi qidiruvlar';
+
+  @override
+  String get shopRecentClear => 'Tozalash';
+
+  @override
+  String get shopSearchForProject => 'Loyihangiz uchun';
+
+  @override
+  String get shopSearchCategories => 'Kategoriyalar';
+
+  @override
+  String get mastersPopularTrades => 'Ko\'p qidiriladi';
+
+  @override
+  String get mastersTopRated => 'Eng yuqori reytingli ustalar';
+
+  @override
+  String get mastersOnMap => 'Xaritada';
+
+  @override
+  String mastersJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ta ish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mastersPriceFrom(String price) {
+    return '$price dan';
+  }
+
+  @override
   String shopResultCount(int count) {
     return '$count ta natija';
   }

@@ -724,6 +724,29 @@
   "@shopFilterRating": {
     "description": "E10 search results: filter chip sorting by rating."
   },
+  "shopRecentSearches": "Недавние запросы",
+  "shopRecentClear": "Очистить",
+  "shopSearchForProject": "Для вашего проекта",
+  "shopSearchCategories": "Категории",
+  "mastersPopularTrades": "Часто ищут",
+  "mastersTopRated": "Мастера с лучшим рейтингом",
+  "mastersOnMap": "На карте",
+  "mastersJobsCount": "{count, plural, one{{count} работа} few{{count} работы} other{{count} работ}}",
+  "@mastersJobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mastersPriceFrom": "от {price}",
+  "@mastersPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "shopResultCount": "{count} результатов",
   "@shopResultCount": {
     "description": "E10 search results: count of matching results.",
