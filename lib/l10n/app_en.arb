@@ -1027,7 +1027,7 @@
   "@onboardingPriceTitle": {
     "description": "E7 onboarding slide 4 title ('See the price, get the materials')."
   },
-  "onboardingPriceBody": "Get an accurate estimate and buy the materials you need right from the app.",
+  "onboardingPriceBody": "Get an approximate estimate and buy the materials you need right from the app.",
   "@onboardingPriceBody": {
     "description": "E7 onboarding slide 4 body."
   },
@@ -2977,7 +2977,7 @@
   "guestFeatureOrder": "Ordering",
   "guestFeatureWorkshopLink": "Workshop link",
   "guestFeatureBusiness": "Seller and pro section",
-  "guestFeatureMarketPrices": "Exact market prices",
+  "guestFeatureMarketPrices": "Shop catalog prices",
 
   "profileGuestTitle": "Guest",
   "profileGuestBody": "You haven't signed up. If you delete the app, your rooms are lost.",

@@ -895,7 +895,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get onboardingPriceBody =>
-      'Aniq smeta oling va kerakli materiallarni to\'g\'ridan-to\'g\'ri ilovadan xarid qiling.';
+      'Taxminiy smeta oling va kerakli materiallarni to\'g\'ridan-to\'g\'ri ilovadan xarid qiling.';
 
   @override
   String get onboardingPriceSaved => 'Tejaldingiz 4.2 mln';
@@ -3135,7 +3135,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get guestFeatureBusiness => 'Sotuvchi va usta bo\'limi';
 
   @override
-  String get guestFeatureMarketPrices => 'Aniq bozor narxlari';
+  String get guestFeatureMarketPrices => 'Do\'kon katalogi narxlari';
 
   @override
   String get profileGuestTitle => 'Mehmon';
