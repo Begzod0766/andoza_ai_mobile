@@ -195,6 +195,16 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           body: ListView(
             padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
             children: [
+              // Approved: the backend refuses a new photo (409), so say why
+              // the picker is gone. Rejected: saving sends it back to review.
+              if (_editing?.status == 'approved' || _editing?.status == 'rejected') ...[
+                _EditNote(
+                  _editing!.status == 'approved'
+                      ? l10n.wallpaperApprovedPhotoLocked
+                      : l10n.wallpaperRejectedResubmit,
+                ),
+                const SizedBox(height: DesignTokens.spacingSm),
+              ],
               if (_canPickPhoto) ...[
                 Text(l10n.wallpaperPhotoHint,
                     style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
@@ -299,3 +309,28 @@ final _decimalFormatters = <TextInputFormatter>[
   FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
   LengthLimitingTextInputFormatter(7),
 ];
+
+class _EditNote extends StatelessWidget {
+  const _EditNote(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(DesignTokens.spacingSm),
+      decoration: BoxDecoration(
+        color: DesignTokens.primaryTint,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.info_outline, size: 18, color: DesignTokens.primaryBlue),
+          const SizedBox(width: DesignTokens.spacingSm),
+          Expanded(child: Text(text, style: DesignTokens.body2)),
+        ],
+      ),
+    );
+  }
+}

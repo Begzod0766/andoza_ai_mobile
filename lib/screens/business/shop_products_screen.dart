@@ -180,6 +180,10 @@ class _WallpaperTile extends ConsumerWidget {
     }
   }
 
+  Future<void> _open(BuildContext context, WidgetRef ref) => context
+      .push('/business/add-wallpaper', extra: wallpaper)
+      .then((_) => ref.invalidate(shopWallpapersProvider));
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
@@ -205,11 +209,7 @@ class _WallpaperTile extends ConsumerWidget {
       borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
       child: InkWell(
         borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-        onTap: removed
-            ? null
-            : () => context
-                .push('/business/add-wallpaper', extra: wallpaper)
-                .then((_) => ref.invalidate(shopWallpapersProvider)),
+        onTap: removed ? null : () => _open(context, ref),
         child: Padding(
           padding: const EdgeInsets.all(DesignTokens.spacingSm),
           child: Row(
@@ -266,12 +266,20 @@ class _WallpaperTile extends ConsumerWidget {
                       () => repo.updateWallpaper(wallpaper.id, name: wallpaper.name)),
                   child: Text(l10n.wallpaperRestore),
                 )
-              else
+              else ...[
+                // Tapping the row edits too; the pencil says so (testers saw
+                // only the bin and thought delete was all there was).
+                IconButton(
+                  tooltip: l10n.shopProductEdit,
+                  icon: const Icon(Icons.edit_outlined, color: DesignTokens.textGray),
+                  onPressed: () => _open(context, ref),
+                ),
                 IconButton(
                   tooltip: l10n.shopProductDelete,
                   icon: const Icon(Icons.delete_outline, color: DesignTokens.errorRed),
                   onPressed: () => _delete(context, ref),
                 ),
+              ],
             ],
           ),
         ),
@@ -286,17 +294,6 @@ class _ProductTile extends ConsumerWidget {
   const _ProductTile({required this.product});
 
   final ShopProduct product;
-
-  Future<void> _run(BuildContext context, WidgetRef ref, Future<void> Function() action) async {
-    final l10n = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await action();
-      ref.invalidate(myProductsProvider);
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.shopProductFailed)));
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -313,7 +310,7 @@ class _ProductTile extends ConsumerWidget {
       borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
       child: InkWell(
         borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-        onTap: () => _edit(context, ref),
+        onTap: () => showEditProductSheet(context, ref, product),
         child: Padding(
           padding: const EdgeInsets.all(DesignTokens.spacingSm),
           child: Row(
@@ -364,13 +361,18 @@ class _ProductTile extends ConsumerWidget {
                   ],
                 ),
               ),
+              IconButton(
+                tooltip: l10n.shopProductEdit,
+                icon: const Icon(Icons.edit_outlined, color: DesignTokens.textGray),
+                onPressed: () => showEditProductSheet(context, ref, product),
+              ),
               if (approved)
                 Semantics(
                   label: l10n.shopProductVisible,
                   child: Switch(
                     value: product.isActive,
                     onChanged: (v) =>
-                        _run(context, ref, () => repo.updateProduct(product.id, isActive: v)),
+                        _runProductAction(context, ref, () => repo.updateProduct(product.id, isActive: v)),
                   ),
                 ),
             ],
@@ -379,92 +381,105 @@ class _ProductTile extends ConsumerWidget {
       ),
     );
   }
+}
 
-  Future<void> _edit(BuildContext context, WidgetRef ref) async {
-    final l10n = AppLocalizations.of(context)!;
-    final repo = ref.read(businessRepositoryProvider);
-    final name = TextEditingController(text: product.name);
-    final price = TextEditingController(text: product.priceUzs?.toString() ?? '');
-    var styles = product.styles;
-    final action = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.fromLTRB(
-            DesignTokens.screenPaddingHorizontal, 0, DesignTokens.screenPaddingHorizontal,
-            MediaQuery.of(ctx).viewInsets.bottom + DesignTokens.spacingLg),
-        // Scrolls: with the style chips the sheet can outgrow a small screen
-        // once the keyboard is up.
-        child: SingleChildScrollView(
-          child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(l10n.shopProductEdit, style: DesignTokens.heading3),
-            const SizedBox(height: DesignTokens.spacingMd),
-            TextField(controller: name, decoration: InputDecoration(labelText: l10n.shopProductName)),
-            const SizedBox(height: DesignTokens.spacingSm),
-            TextField(
-              controller: price,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(labelText: l10n.shopProductPrice),
-            ),
-            const SizedBox(height: DesignTokens.spacingMd),
-            StatefulBuilder(
-              builder: (ctx, setSheet) => StyleChips(
-                value: styles,
-                onChanged: (v) => setSheet(() => styles = v),
-              ),
-            ),
-            const SizedBox(height: DesignTokens.spacingMd),
-            FilledButton(
-                onPressed: () => Navigator.of(ctx).pop('save'), child: Text(l10n.shopProductSave)),
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop('delete'),
-              style: TextButton.styleFrom(foregroundColor: DesignTokens.errorRed),
-              child: Text(l10n.shopProductDelete),
-            ),
-          ],
+/// The edit sheet for one of the shop's 3D models: name, price, styles, and
+/// delete. Opened from a row in Mahsulotlarim and from the shop block on Home.
+Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProduct product) async {
+  final l10n = AppLocalizations.of(context)!;
+  final repo = ref.read(businessRepositoryProvider);
+  final name = TextEditingController(text: product.name);
+  final price = TextEditingController(text: product.priceUzs?.toString() ?? '');
+  var styles = product.styles;
+  final action = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (ctx) => Padding(
+      padding: EdgeInsets.fromLTRB(
+          DesignTokens.screenPaddingHorizontal, 0, DesignTokens.screenPaddingHorizontal,
+          MediaQuery.of(ctx).viewInsets.bottom + DesignTokens.spacingLg),
+      // Scrolls: with the style chips the sheet can outgrow a small screen
+      // once the keyboard is up.
+      child: SingleChildScrollView(
+        child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.shopProductEdit, style: DesignTokens.heading3),
+          const SizedBox(height: DesignTokens.spacingMd),
+          TextField(controller: name, decoration: InputDecoration(labelText: l10n.shopProductName)),
+          const SizedBox(height: DesignTokens.spacingSm),
+          TextField(
+            controller: price,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(labelText: l10n.shopProductPrice),
           ),
+          const SizedBox(height: DesignTokens.spacingMd),
+          StatefulBuilder(
+            builder: (ctx, setSheet) => StyleChips(
+              value: styles,
+              onChanged: (v) => setSheet(() => styles = v),
+            ),
+          ),
+          const SizedBox(height: DesignTokens.spacingMd),
+          FilledButton(
+              onPressed: () => Navigator.of(ctx).pop('save'), child: Text(l10n.shopProductSave)),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('delete'),
+            style: TextButton.styleFrom(foregroundColor: DesignTokens.errorRed),
+            child: Text(l10n.shopProductDelete),
+          ),
+        ],
         ),
       ),
+    ),
+  );
+  if (!context.mounted || action == null) return;
+  if (action == 'save') {
+    final newName = name.text.trim();
+    final newPrice = int.tryParse(price.text.trim());
+    await _runProductAction(
+      context,
+      ref,
+      () => repo.updateProduct(
+        product.id,
+        name: newName.isEmpty || newName == product.name ? null : newName,
+        priceUzs: newPrice == product.priceUzs ? null : newPrice,
+        // Sent only when changed: [] clears them, an absent field leaves them.
+        styles: _sameStyles(styles, product.styles) ? null : styles,
+      ),
     );
-    if (!context.mounted || action == null) return;
-    if (action == 'save') {
-      final newName = name.text.trim();
-      final newPrice = int.tryParse(price.text.trim());
-      await _run(
-        context,
-        ref,
-        () => repo.updateProduct(
-          product.id,
-          name: newName.isEmpty || newName == product.name ? null : newName,
-          priceUzs: newPrice == product.priceUzs ? null : newPrice,
-          // Sent only when changed: [] clears them, an absent field leaves them.
-          styles: _sameStyles(styles, product.styles) ? null : styles,
-        ),
-      );
-    } else {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          content: Text(l10n.shopProductDeleteConfirm),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.of(ctx).pop(false), child: Text(l10n.shopProductCancel)),
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              style: TextButton.styleFrom(foregroundColor: DesignTokens.errorRed),
-              child: Text(l10n.shopProductDelete),
-            ),
-          ],
-        ),
-      );
-      if (ok == true && context.mounted) {
-        await _run(context, ref, () => repo.deleteProduct(product.id));
-      }
+  } else {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(l10n.shopProductDeleteConfirm),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false), child: Text(l10n.shopProductCancel)),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: TextButton.styleFrom(foregroundColor: DesignTokens.errorRed),
+            child: Text(l10n.shopProductDelete),
+          ),
+        ],
+      ),
+    );
+    if (ok == true && context.mounted) {
+      await _runProductAction(context, ref, () => repo.deleteProduct(product.id));
     }
+  }
+}
+
+Future<void> _runProductAction(BuildContext context, WidgetRef ref, Future<void> Function() action) async {
+  final l10n = AppLocalizations.of(context)!;
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    await action();
+    ref.invalidate(myProductsProvider);
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(l10n.shopProductFailed)));
   }
 }
 

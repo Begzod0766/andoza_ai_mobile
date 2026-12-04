@@ -2199,9 +2199,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wallpaperDeleteConfirm => 'Remove this wallpaper from the Studio?';
 
   @override
-  String get wallpaperAddWarning => 'Want to add wallpaper?';
-
-  @override
   String get wallpaperFailed =>
       'Could not save the wallpaper. Please try again.';
 
@@ -3208,4 +3205,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get arScanOpeningsDone => 'Done';
+
+  @override
+  String get addTypeTitle => 'What are you adding?';
+
+  @override
+  String get addTypeFurniture => 'Furniture';
+
+  @override
+  String get addTypeFurnitureHint => 'We make a 3D model from a photo';
+
+  @override
+  String get addTypeWallpaper => 'Wallpaper';
+
+  @override
+  String get addTypeWallpaperHint => 'Photo, price, roll size';
+
+  @override
+  String get sellerHomeTitle => 'My shop';
+
+  @override
+  String sellerHomeCounts(int total, int pending, int rejected) {
+    return '$total products · $pending in review · $rejected rejected';
+  }
+
+  @override
+  String get sellerHomeSeeAll => 'See all';
+
+  @override
+  String get sellerHomeAdd => 'Add';
+
+  @override
+  String get wallpaperApprovedPhotoLocked =>
+      'An approved wallpaper\'s photo can\'t be changed — add a new wallpaper.';
+
+  @override
+  String get wallpaperRejectedResubmit => 'Saving sends it back for review.';
 }

@@ -3964,7 +3964,7 @@ abstract class AppLocalizations {
   /// **'Hali oboy yo\'q. Rasm olib, birinchi oboyni qo\'shing.'**
   String get wallpapersEmpty;
 
-  /// Title of the add-wallpaper screen; also the link text in the add-product warning
+  /// Title of the add-wallpaper screen and of the wallpaper tab's add button
   ///
   /// In uz, this message translates to:
   /// **'Oboy qo\'shish'**
@@ -4047,12 +4047,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Oboy Studio\'dan olib tashlansinmi?'**
   String get wallpaperDeleteConfirm;
-
-  /// Hint in the add-product screen pointing to the wallpaper form
-  ///
-  /// In uz, this message translates to:
-  /// **'Oboy qo\'shmoqchimisiz?'**
-  String get wallpaperAddWarning;
 
   /// Generic failure when saving a wallpaper
   ///
@@ -5883,6 +5877,72 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Tayyor'**
   String get arScanOpeningsDone;
+
+  /// Bottom sheet title before adding a product: furniture or wallpaper
+  ///
+  /// In uz, this message translates to:
+  /// **'Nima qo\'shasiz?'**
+  String get addTypeTitle;
+
+  /// Add-type sheet: furniture option
+  ///
+  /// In uz, this message translates to:
+  /// **'Mebel'**
+  String get addTypeFurniture;
+
+  /// Add-type sheet: furniture option subtitle
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmidan 3D model yaratamiz'**
+  String get addTypeFurnitureHint;
+
+  /// Add-type sheet: wallpaper option
+  ///
+  /// In uz, this message translates to:
+  /// **'Oboy'**
+  String get addTypeWallpaper;
+
+  /// Add-type sheet: wallpaper option subtitle
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm, narx, rulon o\'lchami'**
+  String get addTypeWallpaperHint;
+
+  /// Title of the shop block on a shop owner's Home screen
+  ///
+  /// In uz, this message translates to:
+  /// **'Mening do\'konim'**
+  String get sellerHomeTitle;
+
+  /// Shop block on Home: furniture + wallpaper counts
+  ///
+  /// In uz, this message translates to:
+  /// **'{total} mahsulot · {pending} tekshiruvda · {rejected} rad etilgan'**
+  String sellerHomeCounts(int total, int pending, int rejected);
+
+  /// Shop block on Home: link to Mahsulotlarim
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasini ko\'rish'**
+  String get sellerHomeSeeAll;
+
+  /// Shop block on Home: the add card at the end of the model row
+  ///
+  /// In uz, this message translates to:
+  /// **'Qo\'shish'**
+  String get sellerHomeAdd;
+
+  /// Edit-wallpaper screen: note on an approved wallpaper whose photo cannot change
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlangan oboy rasmini almashtirib bo\'lmaydi — yangi oboy qo\'shing.'**
+  String get wallpaperApprovedPhotoLocked;
+
+  /// Edit-wallpaper screen: note on a rejected wallpaper, saving sends it back to review
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlangach qayta tekshiruvga yuboriladi.'**
+  String get wallpaperRejectedResubmit;
 }
 
 class _AppLocalizationsDelegate

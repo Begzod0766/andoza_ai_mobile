@@ -159,6 +159,21 @@ void main() {
     expect(find.text('Galereyadan'), findsNothing);
     expect(find.text('Oboyni tahrirlash'), findsOneWidget);
     expect(_saveEnabled(t), isTrue);
+    // Says why the photo cannot change, and what to do instead.
+    expect(find.text("Tasdiqlangan oboy rasmini almashtirib bo'lmaydi — yangi oboy qo'shing."),
+        findsOneWidget);
+    expect(find.text('Saqlangach qayta tekshiruvga yuboriladi.'), findsNothing);
+  });
+
+  testWidgets('editing a rejected wallpaper warns it goes back to review', (t) async {
+    await t.binding.setSurfaceSize(const Size(800, 1600));
+    addTearDown(() => t.binding.setSurfaceSize(null));
+    final w = ShopWallpaper(
+        id: 'a', name: 'Gul', url: '', status: 'rejected', priceUzs: 1000, widthCm: 106, totalLengthM: 10,
+        moderationNote: 'Xira', createdAt: DateTime(2026));
+    await t.pumpWidget(_app(_FakeRepo(), AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
+    expect(find.text('Saqlangach qayta tekshiruvga yuboriladi.'), findsOneWidget);
+    expect(find.textContaining('Tasdiqlangan oboy rasmini'), findsNothing);
   });
 
   testWidgets('a pending wallpaper keeps the photo picker', (t) async {
@@ -179,26 +194,12 @@ void main() {
     expect(find.text('Добавить обои'), findsOneWidget);
   });
 
-  testWidgets('add product screen links to the wallpaper form', (t) async {
+  testWidgets('the furniture form no longer carries a wallpaper link', (t) async {
     await t.binding.setSurfaceSize(const Size(800, 1600));
     addTearDown(() => t.binding.setSurfaceSize(null));
-    final router = GoRouter(routes: [
-      GoRoute(path: '/', builder: (_, _) => const AddProductScreen()),
-      GoRoute(path: '/business/add-wallpaper', builder: (_, _) => const Text('WALLPAPER FORM')),
-    ]);
-    await t.pumpWidget(ProviderScope(
-      overrides: [businessRepositoryProvider.overrideWithValue(_FakeRepo())],
-      child: MaterialApp.router(
-        routerConfig: router,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('uz'),
-      ),
-    ));
+    await t.pumpWidget(_app(_FakeRepo(), const AddProductScreen()));
     await t.pumpAndSettle();
-    expect(find.text("Oboy qo'shmoqchimisiz?"), findsOneWidget);
-    await t.tap(find.text("Oboy qo'shish"));
-    await t.pumpAndSettle();
-    expect(find.text('WALLPAPER FORM'), findsOneWidget);
+    expect(find.text("Oboy qo'shmoqchimisiz?"), findsNothing);
+    expect(find.text("Oboy qo'shish"), findsNothing);
   });
 }

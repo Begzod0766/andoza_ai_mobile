@@ -2204,9 +2204,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wallpaperDeleteConfirm => 'Убрать обои из Студии?';
 
   @override
-  String get wallpaperAddWarning => 'Хотите добавить обои?';
-
-  @override
   String get wallpaperFailed =>
       'Не удалось сохранить обои. Попробуйте ещё раз.';
 
@@ -3211,4 +3208,41 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get arScanOpeningsDone => 'Готово';
+
+  @override
+  String get addTypeTitle => 'Что добавить?';
+
+  @override
+  String get addTypeFurniture => 'Мебель';
+
+  @override
+  String get addTypeFurnitureHint => 'Создадим 3D-модель по фото';
+
+  @override
+  String get addTypeWallpaper => 'Обои';
+
+  @override
+  String get addTypeWallpaperHint => 'Фото, цена, размер рулона';
+
+  @override
+  String get sellerHomeTitle => 'Мой магазин';
+
+  @override
+  String sellerHomeCounts(int total, int pending, int rejected) {
+    return 'Товаров: $total · на проверке: $pending · отклонено: $rejected';
+  }
+
+  @override
+  String get sellerHomeSeeAll => 'Смотреть все';
+
+  @override
+  String get sellerHomeAdd => 'Добавить';
+
+  @override
+  String get wallpaperApprovedPhotoLocked =>
+      'Фото одобренных обоев заменить нельзя — добавьте новые обои.';
+
+  @override
+  String get wallpaperRejectedResubmit =>
+      'После сохранения обои снова уйдут на проверку.';
 }
