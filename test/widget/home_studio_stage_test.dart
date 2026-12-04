@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,13 +14,17 @@ import '../support/localized_pump.dart';
 /// list (7, or 9 for a bathroom/kitchen), not the app's 8-stage enum.
 
 class _FakeRepo implements ApartmentRepository {
-  _FakeRepo({this.fail = false});
+  _FakeRepo({this.fail = false, this.gate});
   final bool fail;
   final stages = <int?>[];
+
+  /// When set, a save waits for it — a slow network.
+  final Completer<void>? gate;
 
   @override
   Future<Apartment> updateApartment(String id,
       {int? renovationStage, String? name, String? address}) async {
+    if (gate != null) await gate!.future;
     // Prod rejects 9 with a 422 until andoza_ai raises le=8 → le=9.
     if (fail) throw Exception('422');
     stages.add(renovationStage);
@@ -47,8 +53,11 @@ Apartment _flat(String id, int stage, String? roomType) => Apartment(
     );
 
 Future<_FakeRepo> _pump(WidgetTester tester,
-    {required int stage, String? roomType, bool fail = false}) async {
-  final repo = _FakeRepo(fail: fail);
+    {required int stage,
+    String? roomType,
+    bool fail = false,
+    Completer<void>? gate}) async {
+  final repo = _FakeRepo(fail: fail, gate: gate);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -120,5 +129,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text("Bosqichni saqlab bo'lmadi"), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  // Simulator 2026-12-04: picking a stage and swiping the sheet down before the
+  // save returned popped Home too (navigator '!_debugLocked', black screen).
+  testWidgets('dismissing the sheet while a save is in flight keeps Home',
+      (tester) async {
+    final gate = Completer<void>();
+    final repo = await _pump(tester, stage: 1, roomType: 'yotoqxona', gate: gate);
+    await _openPicker(tester);
+    await tester.tap(find.text('Bosqich 2/7 · Shpaklovka'));
+    await tester.pump(const Duration(milliseconds: 50));
+    // The user swipes the sheet away (a barrier tap here) before the PATCH
+    // returns, while the sheet is still on its way out.
+    await tester.tapAt(const Offset(200, 40));
+    await tester.pump(const Duration(milliseconds: 50));
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+    expect(find.text('Bosqich 2/7 · Shpaklovka'), findsNothing);
+    expect(repo.stages, [2]);
+  });
+
+  testWidgets('a double tap on a stage saves once and keeps Home', (tester) async {
+    final repo = await _pump(tester, stage: 1, roomType: 'yotoqxona');
+    await _openPicker(tester);
+    await tester.tap(find.text('Bosqich 3/7 · Bo\'yoq/Oboi'));
+    await tester.pump();
+    await tester.tap(find.text('Bosqich 3/7 · Bo\'yoq/Oboi'), warnIfMissed: false);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+    expect(repo.stages, [3]);
   });
 }
