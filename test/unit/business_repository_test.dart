@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/business_repository.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
 
@@ -58,6 +59,35 @@ void main() {
     } catch (_) {} // the fake returns a job body, not a shop
     expect(adapter.last!.path, endsWith('/seller/store'));
     expect(adapter.last!.data, {'district': 'Chilonzor'});
+  });
+
+  test('applyShop sends the address, landmark and point', () async {
+    try {
+      await repo.applyShop(
+        name: 'Laminat uyi',
+        address: " Bozor ko'chasi 12 ",
+        landmark: ' ',
+        point: const LatLng(41.311081, 69.240562),
+      );
+    } catch (_) {}
+    expect(adapter.last!.data, {
+      'name': 'Laminat uyi',
+      'address': "Bozor ko'chasi 12",
+      'lat': 41.311081,
+      'lng': 69.240562,
+    });
+  });
+
+  test('updateShop sends a new point, or clears it with both nulls', () async {
+    try {
+      await repo.updateShop(address: 'Chilonzor 9', landmark: 'Korzinka', point: const LatLng(41.3, 69.2));
+    } catch (_) {}
+    expect(adapter.last!.data, {'address': 'Chilonzor 9', 'landmark': 'Korzinka', 'lat': 41.3, 'lng': 69.2});
+
+    try {
+      await repo.updateShop(landmark: '', clearPoint: true);
+    } catch (_) {}
+    expect(adapter.last!.data, {'landmark': '', 'lat': null, 'lng': null});
   });
 
   test('sendLead sends message only when not blank', () async {
