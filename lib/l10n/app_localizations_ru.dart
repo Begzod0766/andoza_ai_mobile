@@ -3523,4 +3523,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get wallpaperRejectedResubmit =>
       'После сохранения обои снова уйдут на проверку.';
+
+  @override
+  String get wizardWallLengthField => 'Точная длина';
+
+  @override
+  String get quickRoomProjectName => 'Название проекта';
+
+  @override
+  String get guestStudioNudge =>
+      'Вы работаете как гость. Зарегистрируйтесь — комнаты сохранятся в аккаунте и откроются на другом устройстве.';
 }

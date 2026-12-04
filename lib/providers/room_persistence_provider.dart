@@ -45,12 +45,24 @@ class RoomPersistenceNotifier
   // The project made for it, kept until the room is saved so a retry after a
   // failed save reuses it instead of leaving an empty project behind.
   String? _newProjectId;
+  // The name the user typed for that project; blank = the default name.
+  String? _newProjectName;
 
   /// Called from the "Yangi loyiha" sheet before the wizard / drawing opens.
   void startNewProject() {
     _newProjectPending = true;
     _newProjectId = null;
+    _newProjectName = null;
   }
+
+  /// Whether the next saved room starts a project of its own (the size form
+  /// then asks for its name).
+  bool get newProjectPending => _newProjectPending;
+
+  /// The name for the project [startNewProject] asked for (room-types QA
+  /// 2026-12-03, K10: it was always «Mening uyim N»). Blank keeps the default;
+  /// a name the user already has is numbered, like the default.
+  void setNewProjectName(String? name) => _newProjectName = name?.trim();
 
   /// For flows that add to the current project (a LiDAR scan — rescans of the
   /// same room belong together): drop a "new project" left over from a wizard
@@ -136,8 +148,10 @@ class RoomPersistenceNotifier
   /// Creates a project named in the app language, numbered when the user
   /// already has one by that name («Mening uyim 2»), so cards stay apart.
   Future<Apartment> _createProject(List<Apartment> existing) {
-    final base = lookupAppLocalizations(_ref.read(localeProvider))
-        .projectDefaultName;
+    final typed = _newProjectPending ? _newProjectName : null;
+    final base = typed != null && typed.isNotEmpty
+        ? typed
+        : lookupAppLocalizations(_ref.read(localeProvider)).projectDefaultName;
     return _ref
         .read(apartmentRepositoryProvider)
         .createApartment(

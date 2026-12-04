@@ -3142,5 +3142,8 @@
   "sellerHomeSeeAll": "See all",
   "sellerHomeAdd": "Add",
   "wallpaperApprovedPhotoLocked": "An approved wallpaper's photo can't be changed — add a new wallpaper.",
-  "wallpaperRejectedResubmit": "Saving sends it back for review."
+  "wallpaperRejectedResubmit": "Saving sends it back for review.",
+  "wizardWallLengthField": "Exact length",
+  "quickRoomProjectName": "Project name",
+  "guestStudioNudge": "You're working as a guest. Sign up to keep your rooms in your account and open them on other devices."
 }

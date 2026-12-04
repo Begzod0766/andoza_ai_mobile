@@ -3526,4 +3526,14 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get wallpaperRejectedResubmit =>
       'Saqlangach qayta tekshiruvga yuboriladi.';
+
+  @override
+  String get wizardWallLengthField => 'Aniq uzunlik';
+
+  @override
+  String get quickRoomProjectName => 'Loyiha nomi';
+
+  @override
+  String get guestStudioNudge =>
+      'Siz mehmon sifatida ishlayapsiz. Ro\'yxatdan o\'tsangiz, xonalaringiz hisobingizda saqlanadi va boshqa qurilmada ham ochiladi.';
 }

@@ -8,6 +8,7 @@ import '../../models/project_item.dart';
 import '../../providers/apartment_provider.dart';
 import '../../providers/projects_provider.dart';
 import '../../utils/error_mapper.dart';
+import '../../utils/room_type_size.dart';
 
 /// "⋮" on a project card: rename the project, manage its rooms, or delete it.
 /// A project that only exists on this phone (never reached the server) can
@@ -207,6 +208,7 @@ class _RoomsSheet extends ConsumerWidget {
             .firstOrNull
             ?.rooms ??
         const <RoomOut>[];
+    final shown = roomShownNames(l10n, [for (final r in rooms) (r.name, r.roomType)]);
     return SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -220,12 +222,12 @@ class _RoomsSheet extends ConsumerWidget {
             child: ListView(
               shrinkWrap: true,
               children: [
-                for (final room in rooms)
+                for (final (i, room) in rooms.indexed)
                   ListTile(
                     leading: const Icon(Icons.meeting_room_outlined),
-                    title: Text(room.name),
+                    title: Text(shown[i]),
                     trailing: PopupMenuButton<_Action>(
-                      tooltip: l10n.roomMenuTooltip(room.name),
+                      tooltip: l10n.roomMenuTooltip(shown[i]),
                       onSelected: (a) => _onRoom(context, ref, room, a),
                       itemBuilder: (_) => [
                         PopupMenuItem(value: _Action.rename, child: Text(l10n.projectRename)),

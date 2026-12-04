@@ -70,6 +70,19 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
   }
 }
 
+/// The extended «Yangi mahsulot» / «Oboy qo'shish» button's height.
+const _fabHeight = 48.0;
+
+/// The lists' padding: room at the bottom for the floating add button, so
+/// the last row's ✏️ and switch scroll clear of it (QA 2026-12-04, K15: the
+/// button sat over them even scrolled to the very end).
+EdgeInsets _listPadding(BuildContext context) => EdgeInsets.fromLTRB(
+      DesignTokens.screenPaddingHorizontal,
+      DesignTokens.screenPaddingHorizontal,
+      DesignTokens.screenPaddingHorizontal,
+      _fabHeight + 16 * 2 + MediaQuery.paddingOf(context).bottom,
+    );
+
 class _FurnitureList extends ConsumerWidget {
   const _FurnitureList();
 
@@ -96,7 +109,7 @@ class _FurnitureList extends ConsumerWidget {
                       ),
                     ])
                   : ListView.separated(
-                      padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
+                      padding: _listPadding(context),
                       itemCount: items.length,
                       separatorBuilder: (_, _) => const SizedBox(height: DesignTokens.spacingSm),
                       itemBuilder: (_, i) => _ProductTile(product: items[i]),
@@ -132,7 +145,7 @@ class _WallpaperList extends ConsumerWidget {
                     ),
                   ])
                 : ListView.separated(
-                    padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
+                    padding: _listPadding(context),
                     itemCount: items.length,
                     separatorBuilder: (_, _) => const SizedBox(height: DesignTokens.spacingSm),
                     itemBuilder: (_, i) => _WallpaperTile(wallpaper: items[i]),

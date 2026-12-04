@@ -3142,5 +3142,8 @@
   "sellerHomeSeeAll": "Смотреть все",
   "sellerHomeAdd": "Добавить",
   "wallpaperApprovedPhotoLocked": "Фото одобренных обоев заменить нельзя — добавьте новые обои.",
-  "wallpaperRejectedResubmit": "После сохранения обои снова уйдут на проверку."
+  "wallpaperRejectedResubmit": "После сохранения обои снова уйдут на проверку.",
+  "wizardWallLengthField": "Точная длина",
+  "quickRoomProjectName": "Название проекта",
+  "guestStudioNudge": "Вы работаете как гость. Зарегистрируйтесь — комнаты сохранятся в аккаунте и откроются на другом устройстве."
 }

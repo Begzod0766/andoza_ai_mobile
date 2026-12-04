@@ -16,6 +16,13 @@ final l10n = AppLocalizationsUz();
 class _FakePersistence extends RoomPersistenceNotifier {
   _FakePersistence(super.ref);
   int saves = 0;
+  String? name;
+  @override
+  void setNewProjectName(String? name) {
+    this.name = name;
+    super.setNewProjectName(name);
+  }
+
   @override
   Future<void> ensurePersisted({RoomCreate? override}) async {
     saves++;
@@ -37,6 +44,7 @@ Future<ProviderContainer> _pump(
   WidgetTester tester, {
   String? type = 'yotoqxona',
   double? height = 2.7,
+  bool newProject = false,
 }) async {
   await tester.binding.setSurfaceSize(const Size(500, 1400));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -45,6 +53,7 @@ Future<ProviderContainer> _pump(
     roomPersistenceProvider.overrideWith(_FakePersistence.new),
   ]);
   addTearDown(container.dispose);
+  if (newProject) container.read(roomPersistenceProvider.notifier).startNewProject();
   final router = GoRouter(routes: [
     GoRoute(
       path: '/',
@@ -202,5 +211,20 @@ void main() {
     expect(seed.length, 4.0);
     expect(seed.height, 2.7);
     expect(seed.roomType, 'yotoqxona');
+  });
+
+  // Room-types QA 2026-12-03 (K10): the project's name was never asked.
+  testWidgets('a new project asks for its name', (tester) async {
+    final c = await _pump(tester, newProject: true);
+    expect(find.byKey(QuickRoomScreen.projectNameKey), findsOneWidget);
+    await tester.enterText(find.byKey(QuickRoomScreen.projectNameKey), 'Dacha');
+    await tester.pumpAndSettle();
+    final p = c.read(roomPersistenceProvider.notifier) as _FakePersistence;
+    expect(p.name, 'Dacha');
+  });
+
+  testWidgets('a room added to a project asks no project name', (tester) async {
+    await _pump(tester);
+    expect(find.byKey(QuickRoomScreen.projectNameKey), findsNothing);
   });
 }

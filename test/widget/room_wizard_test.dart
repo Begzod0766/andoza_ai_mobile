@@ -229,4 +229,41 @@ void main() {
     expect(plan.boundingSize.length, closeTo(4.5, 1e-9));
     expect(plan.boundingSize.width, closeTo(3.2, 1e-9));
   });
+
+  // Room-types QA 2026-12-03 (K10): a wall's length could only be set with the
+  // slider (≈3 pt per 10 cm); it can be typed now.
+  testWidgets('a wall length can be typed', (tester) async {
+    await _enlarge(tester);
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp.router(
+          routerConfig: _router(),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('uz'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Keyingi')); // ceiling → wall A
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('wizardWallLength')), '8,0');
+    await tester.pumpAndSettle();
+    expect(find.text('8.0 m'), findsWidgets);
+    await tester.enterText(find.byKey(const Key('wizardWallLength')), '25');
+    await tester.pumpAndSettle();
+    expect(find.text('Keyingi'), findsOneWidget);
+    final next = tester.widget<ElevatedButton>(find.widgetWithText(ElevatedButton, 'Keyingi'));
+    expect(next.onPressed, isNull);
+    await tester.enterText(find.byKey(const Key('wizardWallLength')), '6.25');
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.text('Keyingi'));
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('Smeta ko\'rish'));
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.text('E1')));
+    expect(container.read(activeRoomPlanProvider)!.boundingSize.length, closeTo(6.25, 1e-9));
+  });
 }

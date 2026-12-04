@@ -16,6 +16,8 @@ abstract class RoomOut with _$RoomOut {
     required String id,
     @JsonKey(name: 'apartment_id') required String apartmentId,
     required String name,
+    /// The room's kind ('yotoqxona', 'hammom', …), null when none is set.
+    @JsonKey(name: 'room_type') String? roomType,
     @JsonKey(name: 'ceiling_h') double? ceilingH,
     Map<String, dynamic>? geometry,
     Map<String, dynamic>? surfaces,
