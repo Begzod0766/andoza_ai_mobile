@@ -1,4 +1,5 @@
 import 'design_selection_model.dart';
+import 'studio_stage.dart';
 
 class ProjectItem {
   final String id;
@@ -38,6 +39,14 @@ class ProjectItem {
   /// room's server smeta (the Studio's figure); empty for a local project.
   final List<String> roomIds;
 
+  /// The stored `apartment.renovation_stage` as the server sends it (1-based,
+  /// unclamped). The card reads it against [studioStages] (QA K3).
+  final int renovationStageNumber;
+
+  /// The kind of [studioRoomId]'s room as the Studio decides it ([effectiveRoomType]):
+  /// it picks the card's stage list. Null for an ordinary/unknown room.
+  final String? studioRoomType;
+
   ProjectItem({
     required this.id,
     required this.name,
@@ -51,7 +60,20 @@ class ProjectItem {
     this.floorArea,
     this.furnitureCount,
     this.roomIds = const [],
+    this.renovationStageNumber = 1,
+    this.studioRoomType,
   });
+
+  /// The web Studio's stages for the room «Davom etish» opens: 9 for a
+  /// bathroom/kitchen, else 7 (QA K3, owner's decision 2026-12-04).
+  List<StudioStage> get studioStages => studioStagesFor(studioRoomType);
+
+  /// The card's «Bosqich N/…»: the stored stage clamped into [studioStages].
+  int get studioStageNumber =>
+      studioStagePosition(renovationStageNumber, studioStages.length);
+
+  /// At the Studio's last stage (Mebel) — the «Tugallangan» filter.
+  bool get isStudioFinished => studioStageNumber == studioStages.length;
 
   /// Delta-mechanic display states for this project's progress bar. When
   /// [roomCondition] hasn't been set yet, falls back to a raw/korobka

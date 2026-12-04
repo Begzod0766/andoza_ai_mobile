@@ -84,6 +84,34 @@ void main() {
       expect(p.studioRoomId, 'room-new');
     });
 
+    test('K3: the card follows the Studio stages of the room it opens',
+        () async {
+      final container = await _container([
+        _apartment(id: 'wet', renovationStage: 9, rooms: [
+          RoomOut(id: 'r-old', apartmentId: 'wet', name: 'Yotoqxona', roomType: 'yotoqxona', updatedAt: DateTime(2026, 1, 1)),
+          // Most recently edited → «Davom etish» opens it → 9 stages.
+          RoomOut(id: 'r-new', apartmentId: 'wet', name: 'Hammom', roomType: 'hammom', updatedAt: DateTime(2026, 5, 1)),
+        ]),
+        _apartment(id: 'dry', renovationStage: 8, rooms: [
+          RoomOut(id: 'r1', apartmentId: 'dry', name: 'Mehmonxona', updatedAt: DateTime(2026)),
+        ]),
+        // No room yet: an ordinary 7-stage list.
+        _apartment(id: 'empty', renovationStage: 2),
+      ]);
+      final byId = {
+        for (final p in container.read(projectsProvider).requireValue) p.id: p,
+      };
+      expect(byId['wet']!.studioStages, hasLength(9));
+      expect(byId['wet']!.studioStageNumber, 9);
+      expect(byId['wet']!.isStudioFinished, isTrue);
+      // An old «8 = santexnika» on a 7-stage room clamps to the last stage.
+      expect(byId['dry']!.studioStages, hasLength(7));
+      expect(byId['dry']!.studioStageNumber, 7);
+      expect(byId['empty']!.studioStages, hasLength(7));
+      expect(byId['empty']!.studioStageNumber, 2);
+      expect(byId['empty']!.isStudioFinished, isFalse);
+    });
+
     test('appends a local-only optimistic project after the server ones',
         () async {
       final container = await _container(

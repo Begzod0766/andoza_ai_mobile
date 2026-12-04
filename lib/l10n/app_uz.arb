@@ -348,38 +348,60 @@
   "@homeNoRoomYet": {
     "description": "Home (with projects): snackbar shown when resuming a project that has no room yet."
   },
-  "homeStageProgress": "Bosqich {current}/8",
+  "homeStageProgress": "Bosqich {current}/{total}",
   "@homeStageProgress": {
-    "description": "Home (with projects): renovation stage progress label ('Stage N/8').",
-    "placeholders": {
-      "current": { "type": "int" }
-    }
-  },
-  "homeStageProgressExcluded": "Bosqich {current}/8 · ✓ {names} mavjud edi",
-  "@homeStageProgressExcluded": {
-    "description": "Home (with projects): stage label noting which named stages already existed.",
+    "description": "Home/E5 project card: renovation stage progress, N of the web Studio's stages for the card's room (7, or 9 for a bathroom/kitchen).",
     "placeholders": {
       "current": { "type": "int" },
-      "names": { "type": "String" }
+      "total": { "type": "int" }
     }
   },
-  "homeStageProgressExcludedCount": "Bosqich {current}/8 · ✓ {count} bosqich mavjud edi",
-  "@homeStageProgressExcludedCount": {
-    "description": "Home (with projects): compact stage label noting how many stages already existed.",
-    "placeholders": {
-      "current": { "type": "int" },
-      "count": { "type": "int" }
-    }
+  "studioStageQuvurlar": "Quvurlar",
+  "@studioStageQuvurlar": {
+    "description": "Name of the web Studio's renovation stage 'quvurlar' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStageSuvoq": "Suvoq",
+  "@studioStageSuvoq": {
+    "description": "Name of the web Studio's renovation stage 'suvoq' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStageShpaklovka": "Shpaklovka",
+  "@studioStageShpaklovka": {
+    "description": "Name of the web Studio's renovation stage 'shpaklovka' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStageBoyoq": "Bo'yoq/Oboi",
+  "@studioStageBoyoq": {
+    "description": "Name of the web Studio's renovation stage 'boyoq' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStagePol": "Pol",
+  "@studioStagePol": {
+    "description": "Name of the web Studio's renovation stage 'pol' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStageMontaj": "Montaj",
+  "@studioStageMontaj": {
+    "description": "Name of the web Studio's renovation stage 'montaj' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStageJihozlar": "Jihozlar",
+  "@studioStageJihozlar": {
+    "description": "Name of the web Studio's renovation stage 'jihozlar' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStageChiroq": "Chiroq",
+  "@studioStageChiroq": {
+    "description": "Name of the web Studio's renovation stage 'chiroq' (same text as the Studio's stage list), shown on the Home card's stage picker."
+  },
+  "studioStageMebel": "Mebel",
+  "@studioStageMebel": {
+    "description": "Name of the web Studio's renovation stage 'mebel' (same text as the Studio's stage list), shown on the Home card's stage picker."
   },
   "homeStagePickerTitle": "Bosqichni tanlang",
   "@homeStagePickerTitle": {
     "description": "Home (with projects): title of the stage-picker bottom sheet ('Choose a stage')."
   },
-  "homeStageOption": "Bosqich {index}/8 · {label}",
+  "homeStageOption": "Bosqich {index}/{total} · {label}",
   "@homeStageOption": {
-    "description": "Home (with projects): a single stage option row in the stage picker.",
+    "description": "Home (with projects): a single stage option row in the stage picker: position of the total Studio stages, and its name.",
     "placeholders": {
       "index": { "type": "int" },
+      "total": { "type": "int" },
       "label": { "type": "String" }
     }
   },

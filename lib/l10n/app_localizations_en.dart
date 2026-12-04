@@ -271,26 +271,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeNoRoomYet => 'This project has no room yet';
 
   @override
-  String homeStageProgress(int current) {
-    return 'Stage $current/8';
+  String homeStageProgress(int current, int total) {
+    return 'Stage $current/$total';
   }
 
   @override
-  String homeStageProgressExcluded(int current, String names) {
-    return 'Stage $current/8 · ✓ $names already existed';
-  }
+  String get studioStageQuvurlar => 'Pipes';
 
   @override
-  String homeStageProgressExcludedCount(int current, int count) {
-    return 'Stage $current/8 · ✓ $count stages already existed';
-  }
+  String get studioStageSuvoq => 'Plaster';
+
+  @override
+  String get studioStageShpaklovka => 'Putty';
+
+  @override
+  String get studioStageBoyoq => 'Paint/Wallpaper';
+
+  @override
+  String get studioStagePol => 'Floor';
+
+  @override
+  String get studioStageMontaj => 'Installation';
+
+  @override
+  String get studioStageJihozlar => 'Fixtures';
+
+  @override
+  String get studioStageChiroq => 'Light fixtures';
+
+  @override
+  String get studioStageMebel => 'Furniture';
 
   @override
   String get homeStagePickerTitle => 'Choose a stage';
 
   @override
-  String homeStageOption(int index, String label) {
-    return 'Stage $index/8 · $label';
+  String homeStageOption(int index, int total, String label) {
+    return 'Stage $index/$total · $label';
   }
 
   @override

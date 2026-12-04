@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../projects/project_menu.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
-import '../../models/design_selection_model.dart';
 import '../../widgets/design/stage_progress_line.dart';
 import '../../providers/apartment_provider.dart';
 import '../../widgets/common/load_status.dart';
@@ -14,8 +13,7 @@ import '../room_setup/new_project_sheet.dart';
 
 enum _ProjectFilter { all, ongoing, finished }
 
-bool _isFinished(ProjectItem p) =>
-    p.renovationStage == RenovationStage.santexnika;
+bool _isFinished(ProjectItem p) => p.isStudioFinished;
 
 /// E5: Loyihalarim — also A2's "Barchasi" destination (there is no
 /// separate spec screen for that; this is the single, real
@@ -176,12 +174,10 @@ class _ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final stageStates = project.stageStates;
-    final currentIndex = project.renovationStage.index;
+    // Same Studio stage list as the Home card (QA K3).
+    final stageCount = project.studioStages.length;
+    final stageNumber = project.studioStageNumber;
     final finished = _isFinished(project);
-    final excludedCount = stageStates
-        .where((s) => s == StageDisplayState.excluded)
-        .length;
 
     return Semantics(
       button: true,
@@ -270,15 +266,9 @@ class _ProjectCard extends StatelessWidget {
             ),
             const SizedBox(height: DesignTokens.spacingSm),
             StageProgressLine(
-              currentStep: currentIndex,
-              totalSteps: kRenovationStages.length,
-              stageStates: stageStates,
-              stageLabel: excludedCount == 0
-                  ? l10n.homeStageProgress(currentIndex + 1)
-                  : l10n.homeStageProgressExcludedCount(
-                      currentIndex + 1,
-                      excludedCount,
-                    ),
+              currentStep: stageNumber - 1,
+              totalSteps: stageCount,
+              stageLabel: l10n.homeStageProgress(stageNumber, stageCount),
             ),
           ],
         ),
