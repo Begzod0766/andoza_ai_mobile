@@ -79,6 +79,26 @@ sovuq start bilan aylanib o'tildi.
 | J4 | **Qandil kamerani to'sib qo'yadi** — barcha teginishlar qandilga ketadi, faqat uzoq bosib o'chirish tiklaydi | Mehmonxona, Chiroq | web | mehmonxona-07 |
 | J5 | **«Yangi xona» dialogida o'lchamni yozib bo'lmaydi** — har belgida qiymat 1200/12000 ga sakraydi; faqat +/− (100 mm qadam) | Yotoqxona va keyingi xonalar, Yangi xona | web | yotoqxona-01 |
 
+### Qayta tekshiruv (2026-12-04): jiddiy xatolar tuzatilganmi
+
+Prod (andozaai.uz) + mobil `origin/main` be61113 (#86, #87 bilan) debug build,
+«iPhone 17 Pro (Andoza)», «QA sinov» loyihasi. Web tuzatishlar (andoza_ai #472–#474)
+prod'ga deploy qilingan.
+
+| # | Xato | Tuzatish | Natija | Izoh | Skrinshot |
+|---|---|---|---|---|---|
+| J1 | Kartadagi smeta | mobil #86 | ✅ | Karta 120.2 mln = Studio'dagi 7 xona smetasi yig'indisi (64.13 + 23.29 + 17.40 + 3.36 + 2.37 + 6.77 + 2.93 = 120.24). 8-xona qo'shilgach 121.4 mln — endi o'sadi, kamaymaydi | qayta-01-karta-smeta, qayta-05-karta-8-xona |
+| J2 | Studio login'ga tushishi | mobil #87 | ⚠️ | Yangi o'rnatilgan ilovada «Davom etish» birinchi bosishda Studio parolsiz ochildi, butun sinov davomida login so'ralmadi. Lekin asl holat (soatlab ishlagandan keyin eski cookie) qisqa sinovda qayta yaratilmadi; prod'da `ENVIRONMENT=development` (cookie `Secure`siz) hamon ochiq | — |
+| J3 | Yangi xonaga eshik | web #472 | ✅ | Balkon devoridan «Yangi xona» → yangi xona ulovchi eshik bilan yaratildi | qayta-03-yangi-xona-eshik |
+| J4 | Qandil kamerani to'sadi | web #474 | ✅ | Mehmonxonada kamera xona ichida turib qandil qo'yildi: ekranni to'smadi, bir barmoq bilan aylantirish ishladi. Keyin undo bilan olib tashlandi | qayta-04-qandil |
+| J5 | O'lchamni yozib bo'lmaydi | web #473 | ✅ | Eni maydoniga «2500» yozildi, sakramadi; preview 7.5 m² ga yangilandi | qayta-02-yangi-xona-yozish |
+
+Yon kuzatuv: hammomda devor halqasi endi Kafel / Rang / Boshqalar / Santexnika bilan
+boshlanadi (K6 yaxshilangan ko'rinadi). Birinchi bosish ba'zan o'tmaydi (⋮, maydonlar) —
+hamon bor. Sinovda «QA sinov»ga 8-xona («Xona», 2.5×3.0 m) qo'shildi va qoldirildi.
+
+Mobil tuzatishlar (#86, #87) do'konlarda hali yo'q — reliz to'xtatilgan (1.0.6+39 kutmoqda).
+
 ### Kichik
 
 | # | Xato | Xonalar / bosqich | Tuzatish joyi | Skrinshot |
