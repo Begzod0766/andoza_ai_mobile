@@ -120,8 +120,13 @@ Frontend shu parametrga qarab o'zining "orqaga" tugmasini yashiradi.
 tilda ochiladi va uni akkauntga saqlaydi.
 
 **Autentifikatsiya ko'prigi:**
-1. `WebViewCookieManager` `token` cookie'siga ilovaning access token'ini yozadi.
-   `refresh_token` cookie'si `.../auth/refresh` yo'liga yoziladi.
+1. `WebViewCookieManager` avval WebView'dagi barcha cookie'larni o'chiradi, so'ng
+   `token` cookie'siga secure storage'dagi access token'ni yozadi (`auth.token`
+   kirishdagi token, refresh'dan keyin eskiradi). `refresh_token` cookie'si
+   `.../auth/refresh` yo'liga yoziladi. O'chirish shart: sahifa o'zi refresh
+   qilganda server HttpOnly cookie qo'yadi (prod `ENVIRONMENT=development` —
+   `Secure`siz), WebKit esa ilovaning cookie'si bilan uni almashtirmaydi; eski
+   refresh token o'lsa Studio `/login` ga tushardi (QA 2026-12-03, J2).
 2. Studiya origin'ining ildizi ochiladi va JS bilan `localStorage['uy-tamir-auth']`
    to'ldiriladi (frontend login holatini shu yerdan o'qiydi).
 3. Keyin kerakli studiya sahifasiga o'tiladi.

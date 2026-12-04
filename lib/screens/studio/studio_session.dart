@@ -70,8 +70,9 @@ bool isAllowedStudioUrl(String url) {
 /// MITM surface. Otherwise nothing is seeded and the page loads unauthenticated.
 Future<void> seedStudioCookies(
   AuthAuthenticated auth,
-  SecureStorageService storage,
-) async {
+  SecureStorageService storage, {
+  WebViewCookieManager? cookies,
+}) async {
   final studioUri = Uri.parse(AppConfig.studioBaseUrl);
   final host = studioUri.host;
   if (studioUri.scheme != 'https' && !isDevStudioHost(host)) {
@@ -83,15 +84,33 @@ Future<void> seedStudioCookies(
     return;
   }
 
-  final cookies = WebViewCookieManager();
+  cookies ??= WebViewCookieManager();
+
+  // Drop whatever the WebView still holds first. When the page refreshes on
+  // its own, the server answers with HttpOnly `token`/`refresh_token` cookies
+  // (not Secure while the backend runs with ENVIRONMENT=development, as prod
+  // does), and WebKit does not let the app's cookie below replace such a
+  // cookie — it was silently ignored. The page then kept refreshing with its
+  // own old refresh token, and once that one died (SECRET_KEY rotation,
+  // password reset, guest upgrade) the Studio fell to the web /login while
+  // the app stayed signed in (QA 2026-12-03, J2). Clearing also keeps the
+  // previous account's cookies from outliving a sign-out. The WebView only
+  // ever hosts the studio origin, so nothing else is lost.
+  await cookies.clearCookies();
 
   // Set the access-token cookie for the shared host so the frontend's
   // credentialed API calls are authenticated (cookies ignore port, so one
   // cookie covers both the frontend and the API when they share a host — the
   // default). If STUDIO_BASE_URL is pointed at a different host than the API,
   // this cookie won't reach the API and its calls will 401.
+  //
+  // The stored token, not `auth.token`: the auth state keeps the token from
+  // sign-in, while the app's silent refresh only rewrites secure storage.
+  final storedToken = await storage.getToken();
+  final accessToken =
+      storedToken != null && storedToken.isNotEmpty ? storedToken : auth.token;
   await cookies.setCookie(
-    WebViewCookie(name: 'token', value: auth.token, domain: host, path: '/'),
+    WebViewCookie(name: 'token', value: accessToken, domain: host, path: '/'),
   );
 
   // Also seed the refresh-token cookie so the studio's api.ts can silently
