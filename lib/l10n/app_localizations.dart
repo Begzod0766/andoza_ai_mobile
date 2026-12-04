@@ -4402,6 +4402,54 @@ abstract class AppLocalizations {
   /// **'Saqlab bo\'lmadi. Qayta urinib ko\'ring.'**
   String get ustaEditFailed;
 
+  /// Usta profile form: heading of the map-location section.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaritadagi joylashuv'**
+  String get ustaLocationTitle;
+
+  /// Usta profile form: shown when the usta has not picked a map point yet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaritada joy tanlanmagan'**
+  String get ustaLocationNone;
+
+  /// Usta profile form: privacy note under the map-location section.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mijozlarga aniq manzil emas, taxminiy hudud ko\'rsatiladi.'**
+  String get ustaLocationPrivacy;
+
+  /// Usta profile form: button that opens the map picker when no point is set.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaritadan tanlash'**
+  String get ustaLocationPick;
+
+  /// Usta profile form: button that opens the map picker to move an existing point.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'zgartirish'**
+  String get ustaLocationChange;
+
+  /// Map picker screen: app bar title.
+  ///
+  /// In uz, this message translates to:
+  /// **'Joyni tanlang'**
+  String get locationPickerTitle;
+
+  /// Map picker screen: hint shown over the map.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ish joyingizni xaritada bosing'**
+  String get locationPickerHint;
+
+  /// Map picker screen: confirm button, enabled after a tap on the map.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shu joyni tanlash'**
+  String get locationPickerConfirm;
+
   /// No description provided for @shopEditTitle.
   ///
   /// In uz, this message translates to:

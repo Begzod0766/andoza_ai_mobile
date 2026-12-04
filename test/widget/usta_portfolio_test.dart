@@ -6,6 +6,7 @@ import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
 import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/business_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/usta_portfolio_screen.dart';
+import 'package:tamir_uy_mobile_flutter/widgets/common/photo_viewer.dart';
 
 class _FakeRepo implements BusinessRepository {
   _FakeRepo(this.items);
@@ -70,5 +71,28 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byTooltip('Orqaga'), findsOneWidget);
     expect(find.byTooltip("O'chirish"), findsOneWidget);
+  });
+
+  testWidgets('tapping a photo opens it full screen; swipe to the next, close returns', (tester) async {
+    final repo = _FakeRepo([
+      const PortfolioItem(id: 'p1', imageUrl: 'http://x.local/1.jpg', caption: 'Hammom'),
+      const PortfolioItem(id: 'p2', imageUrl: 'http://x.local/2.jpg', caption: 'Oshxona'),
+    ]);
+    await tester.pumpWidget(_app(repo));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Oshxona'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsOneWidget);
+    expect(find.text('2 / 2'), findsOneWidget);
+
+    await tester.fling(find.byType(PageView), const Offset(600, 0), 1500);
+    await tester.pumpAndSettle();
+    expect(find.text('1 / 2'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Yopish'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PhotoViewer), findsNothing);
+    expect(repo.deleted, isEmpty);
   });
 }

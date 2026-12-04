@@ -2391,6 +2391,31 @@ class AppLocalizationsUz extends AppLocalizations {
   String get ustaEditFailed => 'Saqlab bo\'lmadi. Qayta urinib ko\'ring.';
 
   @override
+  String get ustaLocationTitle => 'Xaritadagi joylashuv';
+
+  @override
+  String get ustaLocationNone => 'Xaritada joy tanlanmagan';
+
+  @override
+  String get ustaLocationPrivacy =>
+      'Mijozlarga aniq manzil emas, taxminiy hudud ko\'rsatiladi.';
+
+  @override
+  String get ustaLocationPick => 'Xaritadan tanlash';
+
+  @override
+  String get ustaLocationChange => 'O\'zgartirish';
+
+  @override
+  String get locationPickerTitle => 'Joyni tanlang';
+
+  @override
+  String get locationPickerHint => 'Ish joyingizni xaritada bosing';
+
+  @override
+  String get locationPickerConfirm => 'Shu joyni tanlash';
+
+  @override
   String get shopEditTitle => 'Do\'kon profili';
 
   @override

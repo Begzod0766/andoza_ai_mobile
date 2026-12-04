@@ -1,3 +1,5 @@
+import 'package:latlong2/latlong.dart';
+
 import '../models/business_profile.dart';
 import '../services/api_client.dart';
 
@@ -250,7 +252,8 @@ class BusinessRepository {
         fromJson: (j) => UstaProfile.fromJson(j as Map<String, dynamic>),
       );
 
-  /// Changes only what is passed.
+  /// Changes only what is passed. [point] is the usta's place on the map; the
+  /// API takes its latitude and longitude only together.
   Future<UstaProfile> updateUsta({
     String? name,
     UstaTrade? trade,
@@ -259,6 +262,7 @@ class BusinessRepository {
     String? telegram,
     int? priceMin,
     int? priceMax,
+    LatLng? point,
   }) =>
       _client.patch<UstaProfile>(
         '/usta/profile',
@@ -270,6 +274,8 @@ class BusinessRepository {
           'telegram': ?telegram,
           'price_min': ?priceMin,
           'price_max': ?priceMax,
+          'lat': ?point?.latitude,
+          'lng': ?point?.longitude,
         },
         fromJson: (j) => UstaProfile.fromJson(j as Map<String, dynamic>),
       );

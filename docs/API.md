@@ -71,6 +71,9 @@ o'zi yuboradi. Ilova unga faqat tokenlarni beradi, qarang:
 Server quyidagilarni **422** bilan qaytaradi. Ilova ularni yuborishdan oldin o'zi
 tekshiradi, shunda forma nima noto'g'ri ekanini aytadi:
 
+- **Usta joylashuvi** (`POST/PATCH /usta/profile`): `lat` va `lng` faqat birga
+  yuboriladi (bittasi yolg'iz → 422); `null` juftligi nuqtani o'chiradi. Ilova uni
+  `EditUstaScreen` xarita tanlovidan (`LocationField`, OSM) faqat o'zgarganda yuboradi.
 - **Telefon** (`/orders`, `/leads` `contact_phone`, `/seller/store`, `/usta/profile`):
   bo'sh joy, `-`, `(`, `)` olib tashlangach `^\+?998\d{9}$` bo'lishi kerak. Server uni
   `+998XXXXXXXXX` ko'rinishida saqlaydi. Tekshiruv `lib/utils/phone.dart`da

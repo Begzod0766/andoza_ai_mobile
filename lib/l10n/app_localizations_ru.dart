@@ -2393,6 +2393,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ustaEditFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
 
   @override
+  String get ustaLocationTitle => 'Местоположение на карте';
+
+  @override
+  String get ustaLocationNone => 'Место на карте не выбрано';
+
+  @override
+  String get ustaLocationPrivacy =>
+      'Клиентам показывается примерный район, а не точный адрес.';
+
+  @override
+  String get ustaLocationPick => 'Выбрать на карте';
+
+  @override
+  String get ustaLocationChange => 'Изменить';
+
+  @override
+  String get locationPickerTitle => 'Выберите место';
+
+  @override
+  String get locationPickerHint => 'Нажмите на карте, где вы работаете';
+
+  @override
+  String get locationPickerConfirm => 'Выбрать это место';
+
+  @override
   String get shopEditTitle => 'Профиль магазина';
 
   @override
