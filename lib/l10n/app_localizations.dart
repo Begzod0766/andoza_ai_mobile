@@ -592,23 +592,65 @@ abstract class AppLocalizations {
   /// **'Bu loyihada hali xona yo\'q'**
   String get homeNoRoomYet;
 
-  /// Home (with projects): renovation stage progress label ('Stage N/8').
+  /// Home/E5 project card: renovation stage progress, N of the web Studio's stages for the card's room (7, or 9 for a bathroom/kitchen).
   ///
   /// In uz, this message translates to:
-  /// **'Bosqich {current}/8'**
-  String homeStageProgress(int current);
+  /// **'Bosqich {current}/{total}'**
+  String homeStageProgress(int current, int total);
 
-  /// Home (with projects): stage label noting which named stages already existed.
+  /// Name of the web Studio's renovation stage 'quvurlar' (same text as the Studio's stage list), shown on the Home card's stage picker.
   ///
   /// In uz, this message translates to:
-  /// **'Bosqich {current}/8 · ✓ {names} mavjud edi'**
-  String homeStageProgressExcluded(int current, String names);
+  /// **'Quvurlar'**
+  String get studioStageQuvurlar;
 
-  /// Home (with projects): compact stage label noting how many stages already existed.
+  /// Name of the web Studio's renovation stage 'suvoq' (same text as the Studio's stage list), shown on the Home card's stage picker.
   ///
   /// In uz, this message translates to:
-  /// **'Bosqich {current}/8 · ✓ {count} bosqich mavjud edi'**
-  String homeStageProgressExcludedCount(int current, int count);
+  /// **'Suvoq'**
+  String get studioStageSuvoq;
+
+  /// Name of the web Studio's renovation stage 'shpaklovka' (same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shpaklovka'**
+  String get studioStageShpaklovka;
+
+  /// Name of the web Studio's renovation stage 'boyoq' (same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yoq/Oboi'**
+  String get studioStageBoyoq;
+
+  /// Name of the web Studio's renovation stage 'pol' (same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pol'**
+  String get studioStagePol;
+
+  /// Name of the web Studio's renovation stage 'montaj' (same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Montaj'**
+  String get studioStageMontaj;
+
+  /// Name of the web Studio's renovation stage 'jihozlar' (same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Jihozlar'**
+  String get studioStageJihozlar;
+
+  /// Name of the web Studio's renovation stage 'chiroq' (same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiroq'**
+  String get studioStageChiroq;
+
+  /// Name of the web Studio's renovation stage 'mebel' (same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mebel'**
+  String get studioStageMebel;
 
   /// Home (with projects): title of the stage-picker bottom sheet ('Choose a stage').
   ///
@@ -616,11 +658,11 @@ abstract class AppLocalizations {
   /// **'Bosqichni tanlang'**
   String get homeStagePickerTitle;
 
-  /// Home (with projects): a single stage option row in the stage picker.
+  /// Home (with projects): a single stage option row in the stage picker: position of the total Studio stages, and its name.
   ///
   /// In uz, this message translates to:
-  /// **'Bosqich {index}/8 · {label}'**
-  String homeStageOption(int index, String label);
+  /// **'Bosqich {index}/{total} · {label}'**
+  String homeStageOption(int index, int total, String label);
 
   /// Home (with projects): snackbar shown when saving the selected stage fails.
   ///

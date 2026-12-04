@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/api/apartment.dart';
 import '../models/design_selection_model.dart';
 import '../models/project_item.dart';
+import '../models/studio_stage.dart';
 import 'apartment_provider.dart';
 
 /// Riverpod provider for home screen state
@@ -29,9 +30,10 @@ final projectsProvider = Provider<AsyncValue<List<ProjectItem>>>((ref) {
 });
 
 /// Maps a backend [Apartment] to the UI's [ProjectItem]. The backend's
-/// `renovation_stage` is a 1-based int (1..8); it maps to the
-/// [RenovationStage] enum value at the matching 0-based position, so the
-/// card's "Bosqich N/8" mirrors the server exactly. [roomCondition] stays
+/// `renovation_stage` is a 1-based int. The card reads it as a position in the
+/// web Studio's stage list of the room «Davom etish» opens
+/// ([ProjectItem.studioStages], QA K3); [renovationStage] keeps the old enum
+/// mapping for the design/estimate/shop code. [roomCondition] stays
 /// null ("not yet assessed") — the server has no room-condition concept yet.
 ProjectItem _apartmentToProject(Apartment a) {
   // Pick the most-recently-edited room to resume in the 3D Studio.
@@ -60,6 +62,12 @@ ProjectItem _apartmentToProject(Apartment a) {
         ? null
         : rooms.fold<int>(0, (s, r) => s + (r.furnitureLayout?.length ?? 0)),
     roomIds: [for (final r in rooms) r.id],
+    renovationStageNumber: a.renovationStage,
+    // The card's stage list follows the room it resumes (rooms.first): a
+    // bathroom or a kitchen has the Studio's 9 stages, any other room 7.
+    studioRoomType: rooms.isEmpty
+        ? null
+        : effectiveRoomType(rooms.first.roomType, rooms.first.name),
   );
 }
 

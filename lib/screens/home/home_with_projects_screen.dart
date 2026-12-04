@@ -8,7 +8,7 @@ import '../../features/tour/home_tour_launcher.dart';
 import '../../features/tour/home_tour_steps.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
-import '../../models/design_selection_model.dart';
+import '../../models/studio_stage.dart';
 import '../../providers/apartment_provider.dart';
 import '../../providers/estimate_api_provider.dart';
 import '../../widgets/common/error_view.dart';
@@ -30,8 +30,7 @@ const int _kProjectPageSize = 3;
 
 enum _ProjectFilter { all, ongoing, finished }
 
-bool _isFinished(ProjectItem p) =>
-    p.renovationStage == RenovationStage.santexnika;
+bool _isFinished(ProjectItem p) => p.isStudioFinished;
 
 /// Home Screen with Projects (A2)
 /// Shows list of existing projects with options to view/edit
@@ -351,17 +350,10 @@ class _ProjectCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final stageStates = project.stageStates;
-    final currentIndex = project.renovationStage.index;
-    final excludedNames = [
-      for (final stage in kRenovationStages)
-        if (stageStates[stage.index] == StageDisplayState.excluded)
-          _stageLabel(stage, l10n),
-    ];
-    final stageLabel = excludedNames.isEmpty
-        ? l10n.homeStageProgress(currentIndex + 1)
-        : l10n.homeStageProgressExcluded(
-            currentIndex + 1, excludedNames.join(' va '));
+    // The web Studio's stages for the room «Davom etish» opens (QA K3).
+    final stages = project.studioStages;
+    final stageNumber = project.studioStageNumber;
+    final stageLabel = l10n.homeStageProgress(stageNumber, stages.length);
 
     return Container(
       width: double.infinity,
@@ -410,7 +402,7 @@ class _ProjectCard extends ConsumerWidget {
                       ),
                     ),
                     child: Text(
-                      l10n.homeStageProgress(currentIndex + 1),
+                      stageLabel,
                       style: DesignTokens.caption.copyWith(
                         color: DesignTokens.white,
                         fontWeight: FontWeight.w700,
@@ -481,9 +473,8 @@ class _ProjectCard extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: StageProgressLine(
-                      currentStep: currentIndex,
-                      totalSteps: kRenovationStages.length,
-                      stageStates: stageStates,
+                      currentStep: stageNumber - 1,
+                      totalSteps: stages.length,
                       stageLabel: stageLabel,
                     ),
                   ),
@@ -622,19 +613,18 @@ class _EstimateChip extends ConsumerWidget {
   }
 }
 
-/// Human-readable name for a [RenovationStage], shared by the active-project
-/// card and the stage-picker sheet.
-String _stageLabel(RenovationStage stage, AppLocalizations l10n) =>
+/// The web Studio's name for [stage], as its stage list shows it.
+String studioStageLabel(StudioStage stage, AppLocalizations l10n) =>
     switch (stage) {
-  RenovationStage.suvoq => l10n.stageSuvoq,
-  RenovationStage.shpaklovka => l10n.stageShpaklovka,
-  RenovationStage.boyoqOboi => l10n.stageBoyoqOboi,
-  RenovationStage.pol => l10n.stagePol,
-  RenovationStage.mebel => l10n.stageMebel,
-  RenovationStage.elektr => l10n.stageElektr,
-  RenovationStage.yoruglik => l10n.stageYoruglik,
-  RenovationStage.santexnika => l10n.stageSantexnika,
-  RenovationStage.unknown => '',
+  StudioStage.quvurlar => l10n.studioStageQuvurlar,
+  StudioStage.suvoq => l10n.studioStageSuvoq,
+  StudioStage.shpaklovka => l10n.studioStageShpaklovka,
+  StudioStage.boyoq => l10n.studioStageBoyoq,
+  StudioStage.pol => l10n.studioStagePol,
+  StudioStage.montaj => l10n.studioStageMontaj,
+  StudioStage.jihozlar => l10n.studioStageJihozlar,
+  StudioStage.chiroq => l10n.studioStageChiroq,
+  StudioStage.mebel => l10n.studioStageMebel,
 };
 
 /// Opens the "Bosqichni tanlang" bottom sheet for [project], letting the user
@@ -654,8 +644,9 @@ Future<void> _showStagePicker(
   );
 }
 
-/// Bottom sheet listing all 8 renovation stages with the current one
-/// highlighted. Selecting one persists it via the apartment repository.
+/// Bottom sheet listing the web Studio's stages for the card's room (7, or 9
+/// for a bathroom/kitchen) with the current one highlighted. Selecting one
+/// persists its 1-based position as `apartment.renovation_stage`.
 class _StagePickerSheet extends ConsumerWidget {
   const _StagePickerSheet({required this.project});
 
@@ -664,9 +655,13 @@ class _StagePickerSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final currentStage = project.renovationStage;
+    final stages = project.studioStages;
+    final current = project.studioStageNumber;
 
     return Container(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.9,
+      ),
       padding: const EdgeInsets.fromLTRB(
         DesignTokens.screenPaddingHorizontal,
         DesignTokens.spacingMd,
@@ -697,15 +692,25 @@ class _StagePickerSheet extends ConsumerWidget {
           ),
           Text(l10n.homeStagePickerTitle, style: DesignTokens.heading3),
           const SizedBox(height: DesignTokens.spacingLg),
-          for (final stage in kRenovationStages) ...[
-            _StageOption(
-              index: stage.index + 1,
-              label: _stageLabel(stage, l10n),
-              selected: stage == currentStage,
-              onTap: () => _selectStage(context, ref, stage),
+          // Nine rows (a bathroom/kitchen) can outgrow a small phone: scroll.
+          Flexible(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  for (final (i, stage) in stages.indexed) ...[
+                    _StageOption(
+                      index: i + 1,
+                      total: stages.length,
+                      label: studioStageLabel(stage, l10n),
+                      selected: i + 1 == current,
+                      onTap: () => _selectStage(context, ref, i + 1),
+                    ),
+                    const SizedBox(height: DesignTokens.spacingSm),
+                  ],
+                ],
+              ),
             ),
-            const SizedBox(height: DesignTokens.spacingSm),
-          ],
+          ),
         ],
       ),
     );
@@ -714,7 +719,7 @@ class _StagePickerSheet extends ConsumerWidget {
   Future<void> _selectStage(
     BuildContext context,
     WidgetRef ref,
-    RenovationStage stage,
+    int number,
   ) async {
     final navigator = Navigator.of(context);
     final messenger = ScaffoldMessenger.of(context);
@@ -722,7 +727,7 @@ class _StagePickerSheet extends ConsumerWidget {
     try {
       await ref
           .read(apartmentActionsProvider)
-          .setRenovationStage(project.id, stage);
+          .setStudioStage(project.id, number);
       navigator.pop();
     } catch (_) {
       navigator.pop();
@@ -736,12 +741,14 @@ class _StagePickerSheet extends ConsumerWidget {
 class _StageOption extends StatelessWidget {
   const _StageOption({
     required this.index,
+    required this.total,
     required this.label,
     required this.selected,
     required this.onTap,
   });
 
   final int index;
+  final int total;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -784,7 +791,7 @@ class _StageOption extends StatelessWidget {
             const SizedBox(width: DesignTokens.spacingMd),
             Expanded(
               child: Text(
-                AppLocalizations.of(context)!.homeStageOption(index, label),
+                AppLocalizations.of(context)!.homeStageOption(index, total, label),
                 style: DesignTokens.subtitle2,
               ),
             ),

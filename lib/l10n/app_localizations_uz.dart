@@ -272,26 +272,43 @@ class AppLocalizationsUz extends AppLocalizations {
   String get homeNoRoomYet => 'Bu loyihada hali xona yo\'q';
 
   @override
-  String homeStageProgress(int current) {
-    return 'Bosqich $current/8';
+  String homeStageProgress(int current, int total) {
+    return 'Bosqich $current/$total';
   }
 
   @override
-  String homeStageProgressExcluded(int current, String names) {
-    return 'Bosqich $current/8 · ✓ $names mavjud edi';
-  }
+  String get studioStageQuvurlar => 'Quvurlar';
 
   @override
-  String homeStageProgressExcludedCount(int current, int count) {
-    return 'Bosqich $current/8 · ✓ $count bosqich mavjud edi';
-  }
+  String get studioStageSuvoq => 'Suvoq';
+
+  @override
+  String get studioStageShpaklovka => 'Shpaklovka';
+
+  @override
+  String get studioStageBoyoq => 'Bo\'yoq/Oboi';
+
+  @override
+  String get studioStagePol => 'Pol';
+
+  @override
+  String get studioStageMontaj => 'Montaj';
+
+  @override
+  String get studioStageJihozlar => 'Jihozlar';
+
+  @override
+  String get studioStageChiroq => 'Chiroq';
+
+  @override
+  String get studioStageMebel => 'Mebel';
 
   @override
   String get homeStagePickerTitle => 'Bosqichni tanlang';
 
   @override
-  String homeStageOption(int index, String label) {
-    return 'Bosqich $index/8 · $label';
+  String homeStageOption(int index, int total, String label) {
+    return 'Bosqich $index/$total · $label';
   }
 
   @override

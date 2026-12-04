@@ -270,26 +270,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeNoRoomYet => 'В этом проекте пока нет комнаты';
 
   @override
-  String homeStageProgress(int current) {
-    return 'Этап $current/8';
+  String homeStageProgress(int current, int total) {
+    return 'Этап $current/$total';
   }
 
   @override
-  String homeStageProgressExcluded(int current, String names) {
-    return 'Этап $current/8 · ✓ $names уже было';
-  }
+  String get studioStageQuvurlar => 'Трубы';
 
   @override
-  String homeStageProgressExcludedCount(int current, int count) {
-    return 'Этап $current/8 · ✓ $count этапов уже было';
-  }
+  String get studioStageSuvoq => 'Штукатурка';
+
+  @override
+  String get studioStageShpaklovka => 'Шпаклёвка';
+
+  @override
+  String get studioStageBoyoq => 'Краска/Обои';
+
+  @override
+  String get studioStagePol => 'Пол';
+
+  @override
+  String get studioStageMontaj => 'Монтаж';
+
+  @override
+  String get studioStageJihozlar => 'Сантехприборы';
+
+  @override
+  String get studioStageChiroq => 'Светильники';
+
+  @override
+  String get studioStageMebel => 'Мебель';
 
   @override
   String get homeStagePickerTitle => 'Выберите этап';
 
   @override
-  String homeStageOption(int index, String label) {
-    return 'Этап $index/8 · $label';
+  String homeStageOption(int index, int total, String label) {
+    return 'Этап $index/$total · $label';
   }
 
   @override

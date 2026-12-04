@@ -1,7 +1,6 @@
 import 'package:riverpod/riverpod.dart';
 
 import '../models/api/api.dart';
-import '../models/design_selection_model.dart';
 import '../repositories/apartment_repository.dart';
 import '../repositories/room_state_repository.dart';
 import 'auth_provider.dart';
@@ -66,8 +65,8 @@ final apartmentsProvider = FutureProvider.autoDispose<List<Apartment>>((ref) {
 });
 
 /// Apartment mutations that persist to the backend and then refresh
-/// [apartmentsProvider]. Keeps repository writes + the 0-based enum → 1-based
-/// backend index mapping out of the widgets, which should only dispatch intent.
+/// [apartmentsProvider]. Keeps repository writes out of the widgets, which
+/// should only dispatch intent.
 final apartmentActionsProvider = Provider<ApartmentActions>((ref) {
   return ApartmentActions(ref);
 });
@@ -77,16 +76,15 @@ class ApartmentActions {
 
   final Ref _ref;
 
-  /// Persists [stage] as [apartmentId]'s renovation stage, then invalidates
-  /// [apartmentsProvider] so Home/E4/E5 refetch. The backend stores a 1-based
-  /// stage index (1..8), so the enum's 0-based index is offset by one.
-  Future<void> setRenovationStage(
-    String apartmentId,
-    RenovationStage stage,
-  ) async {
+  /// Persists [number] — a 1-based position in the card room's web Studio
+  /// stage list (1..7, or 1..9 for a bathroom/kitchen; QA K3) — as
+  /// [apartmentId]'s `renovation_stage`, then invalidates [apartmentsProvider]
+  /// so Home/E4/E5 refetch. Throws when the server rejects it (a backend
+  /// still at `le=8` answers 9 with a 422); the caller shows the error.
+  Future<void> setStudioStage(String apartmentId, int number) async {
     await _ref
         .read(apartmentRepositoryProvider)
-        .updateApartment(apartmentId, renovationStage: stage.index + 1);
+        .updateApartment(apartmentId, renovationStage: number);
     _ref.invalidate(apartmentsProvider);
   }
 }
