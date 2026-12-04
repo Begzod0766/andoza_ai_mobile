@@ -215,4 +215,60 @@ void main() {
     final bin = tester.getCenter(find.byTooltip("O'chirish").first).dx;
     expect(pencil, lessThan(bin));
   });
+
+  // QA 2026-12-04 (K15): with 11 products, even scrolled to the very bottom,
+  // the «Yangi mahsulot» button covered the last row's switch.
+  Future<void> pumpMany(WidgetTester tester, _FakeRepo repo) async {
+    await tester.binding.setSurfaceSize(const Size(390, 844));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [businessRepositoryProvider.overrideWithValue(repo)],
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('uz'),
+        home: ShopProductsScreen(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+  }
+
+  void expectClearOfFab(WidgetTester tester, Finder last) {
+    final fab = tester.getRect(find.byType(FloatingActionButton));
+    expect(tester.getRect(last).bottom, lessThanOrEqualTo(fab.top),
+        reason: 'the last row ends above the button');
+  }
+
+  testWidgets('the add button never covers the last product row', (tester) async {
+    final repo = _FakeRepo()
+      ..items = [
+        for (var i = 0; i < 11; i++)
+          ShopProduct(
+              id: 'p$i', name: 'Mahsulot $i', category: 'divan', priceUzs: 100000,
+              status: ModerationStatus.approved, isActive: true),
+      ];
+    await pumpMany(tester, repo);
+    await tester.drag(find.byType(ListView).first, const Offset(0, -5000));
+    await tester.pumpAndSettle();
+    expectClearOfFab(tester, find.byType(Switch).last);
+  });
+
+  testWidgets('the add button never covers the last wallpaper row', (tester) async {
+    final repo = _FakeRepo()
+      ..wallpapers = [
+        for (var i = 0; i < 11; i++)
+          ShopWallpaper(
+              id: 'w$i', name: 'Oboy $i', url: '', status: 'approved', priceUzs: 85000,
+              widthCm: 106, totalLengthM: 10, createdAt: DateTime(2026)),
+      ];
+    await pumpMany(tester, repo);
+    await tester.tap(find.text('Oboylar'));
+    await tester.pumpAndSettle();
+    final list = find.byType(ListView).last;
+    await tester.drag(list, const Offset(0, -5000));
+    await tester.pumpAndSettle();
+    // The whole row (its Material), not only its title.
+    expectClearOfFab(
+        tester, find.ancestor(of: find.text('Oboy 10'), matching: find.byType(Material)).first);
+  });
 }
