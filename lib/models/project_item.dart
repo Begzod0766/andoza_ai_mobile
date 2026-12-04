@@ -34,6 +34,10 @@ class ProjectItem {
   /// no room yet.
   final int? furnitureCount;
 
+  /// Every server room of the flat. The card's smeta is the sum of each
+  /// room's server smeta (the Studio's figure); empty for a local project.
+  final List<String> roomIds;
+
   ProjectItem({
     required this.id,
     required this.name,
@@ -46,6 +50,7 @@ class ProjectItem {
     this.thumbnailUrl,
     this.floorArea,
     this.furnitureCount,
+    this.roomIds = const [],
   });
 
   /// Delta-mechanic display states for this project's progress bar. When
