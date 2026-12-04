@@ -13,6 +13,7 @@ import '../../providers/masters_provider.dart';
 import 'master_not_found.dart';
 import '../../widgets/common/app_image.dart';
 import '../../widgets/common/osm_attribution.dart';
+import '../../widgets/common/photo_viewer.dart';
 
 /// U4: full craftsman profile — stat cards, portfolio, services, a
 /// location mini-map showing only the approximate zone (never an exact
@@ -145,17 +146,25 @@ class U4ReviewRatingScreen extends ConsumerWidget {
                                 scrollDirection: Axis.horizontal,
                                 itemCount: items.length,
                                 separatorBuilder: (_, _) => const SizedBox(width: DesignTokens.spacingSm),
-                                itemBuilder: (_, i) => ClipRRect(
-                                  borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                                  child: AspectRatio(
-                                    aspectRatio: 1,
-                                    child: AppImage(
-                                      url: items[i].imageUrl,
-                                      placeholder: const ColoredBox(color: DesignTokens.white),
-                                      errorWidget: const ColoredBox(
-                                        color: DesignTokens.white,
-                                        child: Icon(Icons.image_not_supported_outlined,
-                                            color: DesignTokens.textMuted),
+                                itemBuilder: (_, i) => GestureDetector(
+                                  key: ValueKey('u4-portfolio-$i'),
+                                  onTap: () => PhotoViewer.open(
+                                    context,
+                                    [for (final p in items) (url: p.imageUrl, caption: p.caption)],
+                                    initialIndex: i,
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                                    child: AspectRatio(
+                                      aspectRatio: 1,
+                                      child: AppImage(
+                                        url: items[i].imageUrl,
+                                        placeholder: const ColoredBox(color: DesignTokens.white),
+                                        errorWidget: const ColoredBox(
+                                          color: DesignTokens.white,
+                                          child: Icon(Icons.image_not_supported_outlined,
+                                              color: DesignTokens.textMuted),
+                                        ),
                                       ),
                                     ),
                                   ),

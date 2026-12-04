@@ -28,6 +28,10 @@ Future<void> _pump(WidgetTester tester, Widget screen) async {
       shopCatalogLoadingProvider.overrideWithValue(false),
       shopCatalogErrorProvider.overrideWithValue(null),
       materialOffersProvider.overrideWith((ref, id) async => const []),
+      shopSearchProvider.overrideWith(
+        (ref, q) => const AsyncValue.data([_paint]),
+      ),
+      furnitureSearchProvider.overrideWith((ref, q) async => const []),
     ],
     child: MaterialApp(
       locale: const Locale('uz'),
@@ -55,7 +59,8 @@ void main() {
   final l10n = lookupAppLocalizations(const Locale('uz'));
 
   testWidgets('search filter chips are not clipped at large text', (tester) async {
-    await _pump(tester, const E10SearchResultsScreen());
+    // The chips belong to the results, so search for something.
+    await _pump(tester, const E10SearchResultsScreen(initialQuery: 'bo'));
     _notClipped(tester, l10n.shopFilterAll);
   });
 

@@ -71,6 +71,9 @@ o'zi yuboradi. Ilova unga faqat tokenlarni beradi, qarang:
 Server quyidagilarni **422** bilan qaytaradi. Ilova ularni yuborishdan oldin o'zi
 tekshiradi, shunda forma nima noto'g'ri ekanini aytadi:
 
+- **Usta joylashuvi** (`POST/PATCH /usta/profile`): `lat` va `lng` faqat birga
+  yuboriladi (bittasi yolg'iz → 422); `null` juftligi nuqtani o'chiradi. Ilova uni
+  `EditUstaScreen` xarita tanlovidan (`LocationField`, OSM) faqat o'zgarganda yuboradi.
 - **Telefon** (`/orders`, `/leads` `contact_phone`, `/seller/store`, `/usta/profile`):
   bo'sh joy, `-`, `(`, `)` olib tashlangach `^\+?998\d{9}$` bo'lishi kerak. Server uni
   `+998XXXXXXXXX` ko'rinishida saqlaydi. Tekshiruv `lib/utils/phone.dart`da
@@ -80,6 +83,10 @@ tekshiradi, shunda forma nima noto'g'ri ekanini aytadi:
   (`maxLineQuantity`).
 - **Ro'yxatdan o'tish:** username 3–50 belgi (bo'sh joylarsiz), parol kamida 6 belgi.
 - **Bo'sh nom:** faqat bo'sh joydan iborat do'kon yoki usta nomi.
+- **Do'kon joyi** (`/seller/store`): `address` ≤300, `landmark` ≤120 (backend
+  migratsiya 1786000056), `lat`/`lng` faqat juft va O'zbekiston qutisi ichida
+  (lat 37–45.8, lng 55.8–73.3). PATCH'da ikkalasi `null` — pinni olib tashlash.
+  Arizada ilova manzilni majburiy qiladi; server uni ixtiyoriy qoldiradi.
 
 422 javobidagi `detail` ikki xil bo'ladi. Pydantic ro'yxati (`[{loc, msg, type}]`)
 inglizcha, shuning uchun foydalanuvchiga umumiy xabar ko'rsatiladi. Oddiy satr

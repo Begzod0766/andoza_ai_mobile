@@ -489,6 +489,17 @@
   "@shopQuantityLabel": {
     "description": "S3 product detail: label preceding the quantity stepper ('Quantity:')."
   },
+  "shopQuantityTotal": "Итого: {price}",
+  "shopQuantityEnterTitle": "Введите количество",
+  "shopQuantityEditHint": "Нажмите, чтобы ввести количество",
+  "shopUnitM2": "м²",
+  "shopUnitM": "м",
+  "shopUnitRoll": "рулон",
+  "shopUnitBag": "мешок",
+  "shopUnitPiece": "шт.",
+  "shopUnitLitre": "л",
+  "shopUnitSet": "компл.",
+  "shopUnitKg": "кг",
   "shopSpecCoverage": "Покрытие",
   "@shopSpecCoverage": {
     "description": "S3 product detail: spec row label for coverage."
@@ -712,6 +723,29 @@
   "shopFilterRating": "Рейтинг",
   "@shopFilterRating": {
     "description": "E10 search results: filter chip sorting by rating."
+  },
+  "shopRecentSearches": "Недавние запросы",
+  "shopRecentClear": "Очистить",
+  "shopSearchForProject": "Для вашего проекта",
+  "shopSearchCategories": "Категории",
+  "mastersPopularTrades": "Часто ищут",
+  "mastersTopRated": "Мастера с лучшим рейтингом",
+  "mastersOnMap": "На карте",
+  "mastersJobsCount": "{count, plural, one{{count} работа} few{{count} работы} other{{count} работ}}",
+  "@mastersJobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mastersPriceFrom": "от {price}",
+  "@mastersPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "shopResultCount": "{count} результатов",
   "@shopResultCount": {
@@ -2508,6 +2542,16 @@
   "businessFieldDistrict": "Район",
   "businessFieldPhone": "Телефон (+998...)",
   "businessFieldTelegram": "Telegram (необязательно)",
+  "businessFieldAddress": "Адрес (улица, дом)",
+  "businessFieldLandmark": "Ориентир (необязательно)",
+  "businessErrorAddress": "Укажите адрес магазина",
+  "shopLocationTitle": "Магазин на карте",
+  "shopLocationPick": "Отметить на карте (необязательно)",
+  "shopLocationChange": "Изменить",
+  "shopLocationClear": "Убрать",
+  "shopLocationHint": "Двигайте карту, чтобы булавка встала на магазин",
+  "shopLocationConfirm": "Это место",
+  "shopLocationSet": "Место отмечено",
   "businessFieldPriceMin": "От",
   "businessFieldPriceMax": "До",
   "businessFieldPriceTitle": "Цена (сум)",
@@ -2575,7 +2619,6 @@
   "wallpaperRemoved": "Удалено",
   "wallpaperRestore": "Вернуть",
   "wallpaperDeleteConfirm": "Убрать обои из Студии?",
-  "wallpaperAddWarning": "Хотите добавить обои?",
   "wallpaperFailed": "Не удалось сохранить обои. Попробуйте ещё раз.",
   "wallpaperSize": "{width} см × {length} м",
   "@wallpaperSize": { "placeholders": { "width": {"type":"String"}, "length": {"type":"String"} } },
@@ -2636,6 +2679,14 @@
   "ustaEditTitle": "Мой профиль мастера",
   "ustaEditSave": "Сохранить",
   "ustaEditFailed": "Не удалось сохранить. Попробуйте ещё раз.",
+  "ustaLocationTitle": "Местоположение на карте",
+  "ustaLocationNone": "Место на карте не выбрано",
+  "ustaLocationPrivacy": "Клиентам показывается примерный район, а не точный адрес.",
+  "ustaLocationPick": "Выбрать на карте",
+  "ustaLocationChange": "Изменить",
+  "locationPickerTitle": "Выберите место",
+  "locationPickerHint": "Нажмите на карте, где вы работаете",
+  "locationPickerConfirm": "Выбрать это место",
   "shopEditTitle": "Профиль магазина",
   "addProductMoreAngles": "Другие ракурсы (необязательно)",
   "addProductMoreAnglesHint": "Фото слева, сзади и справа делают 3D-модель точнее.",
@@ -3080,5 +3131,16 @@
   "templateEstimateTotal": "Примерно всего",
   "templateEstimateNote": "Примерный расчёт по размерам шаблона. Измените комнату в Студии — смета обновится.",
   "templateEstimateFailed": "Не удалось рассчитать смету",
-  "templateEstimateHome": "На главную"
+  "templateEstimateHome": "На главную",
+  "addTypeTitle": "Что добавить?",
+  "addTypeFurniture": "Мебель",
+  "addTypeFurnitureHint": "Создадим 3D-модель по фото",
+  "addTypeWallpaper": "Обои",
+  "addTypeWallpaperHint": "Фото, цена, размер рулона",
+  "sellerHomeTitle": "Мой магазин",
+  "sellerHomeCounts": "Товаров: {total} · на проверке: {pending} · отклонено: {rejected}",
+  "sellerHomeSeeAll": "Смотреть все",
+  "sellerHomeAdd": "Добавить",
+  "wallpaperApprovedPhotoLocked": "Фото одобренных обоев заменить нельзя — добавьте новые обои.",
+  "wallpaperRejectedResubmit": "После сохранения обои снова уйдут на проверку."
 }

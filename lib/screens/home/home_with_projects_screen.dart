@@ -18,6 +18,7 @@ import '../../widgets/design/stage_progress_line.dart';
 // home_empty_screen re-exports projects_provider.dart (projectsProvider) and
 // project_item.dart (ProjectItem), which this screen also uses.
 import 'home_empty_screen.dart';
+import 'seller_home_block.dart';
 
 /// How many project cards [_ProjectList] shows initially, and how many more
 /// "Yana ko'rsatish" reveals per tap. Kept small since each card is a full
@@ -70,7 +71,13 @@ class HomeWithProjectsScreen extends ConsumerWidget {
                   horizontal: DesignTokens.screenPaddingHorizontal,
                   vertical: DesignTokens.spacingLg,
                 ),
-                child: _ProjectList(projects: projects),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const SellerHomeBlock(), // shop owners only; nothing for others
+                    _ProjectList(projects: projects),
+                  ],
+                ),
               ),
             ),
           ),

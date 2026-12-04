@@ -9,9 +9,11 @@ import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
 import '../../widgets/common/app_image.dart';
+import '../../widgets/common/photo_viewer.dart';
 
 /// "Portfolio": the usta's own photos of finished work. Add from camera or
-/// gallery (with an optional caption), long-press a photo to delete it.
+/// gallery (with an optional caption), tap a photo to view it full screen,
+/// long-press it (or its bin) to delete it.
 class UstaPortfolioScreen extends ConsumerStatefulWidget {
   const UstaPortfolioScreen({super.key});
 
@@ -174,7 +176,15 @@ class _UstaPortfolioScreenState extends ConsumerState<UstaPortfolioScreen> {
                         crossAxisSpacing: DesignTokens.spacingSm,
                       ),
                       itemCount: items.length,
-                      itemBuilder: (_, i) => _PortfolioTile(item: items[i], onDelete: () => _delete(items[i])),
+                      itemBuilder: (_, i) => _PortfolioTile(
+                        item: items[i],
+                        onOpen: () => PhotoViewer.open(
+                          context,
+                          [for (final p in items) (url: p.imageUrl, caption: p.caption)],
+                          initialIndex: i,
+                        ),
+                        onDelete: () => _delete(items[i]),
+                      ),
                     ),
             ),
       ),
@@ -183,15 +193,17 @@ class _UstaPortfolioScreenState extends ConsumerState<UstaPortfolioScreen> {
 }
 
 class _PortfolioTile extends StatelessWidget {
-  const _PortfolioTile({required this.item, required this.onDelete});
+  const _PortfolioTile({required this.item, required this.onOpen, required this.onDelete});
 
   final PortfolioItem item;
+  final VoidCallback onOpen;
   final VoidCallback onDelete;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return GestureDetector(
+      onTap: onOpen,
       onLongPress: onDelete,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(DesignTokens.radiusMd),

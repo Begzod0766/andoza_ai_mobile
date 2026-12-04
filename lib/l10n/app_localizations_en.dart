@@ -402,6 +402,41 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopQuantityLabel => 'Quantity:';
 
   @override
+  String shopQuantityTotal(String price) {
+    return 'Total: $price';
+  }
+
+  @override
+  String get shopQuantityEnterTitle => 'Enter quantity';
+
+  @override
+  String get shopQuantityEditHint => 'Tap to type the quantity';
+
+  @override
+  String get shopUnitM2 => 'm²';
+
+  @override
+  String get shopUnitM => 'm';
+
+  @override
+  String get shopUnitRoll => 'roll';
+
+  @override
+  String get shopUnitBag => 'bag';
+
+  @override
+  String get shopUnitPiece => 'pc';
+
+  @override
+  String get shopUnitLitre => 'L';
+
+  @override
+  String get shopUnitSet => 'set';
+
+  @override
+  String get shopUnitKg => 'kg';
+
+  @override
   String get shopSpecCoverage => 'Coverage';
 
   @override
@@ -670,6 +705,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shopFilterRating => 'Rating';
+
+  @override
+  String get shopRecentSearches => 'Recent searches';
+
+  @override
+  String get shopRecentClear => 'Clear';
+
+  @override
+  String get shopSearchForProject => 'For your project';
+
+  @override
+  String get shopSearchCategories => 'Categories';
+
+  @override
+  String get mastersPopularTrades => 'Popular';
+
+  @override
+  String get mastersTopRated => 'Top-rated craftsmen';
+
+  @override
+  String get mastersOnMap => 'On the map';
+
+  @override
+  String mastersJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jobs',
+      one: '$count job',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mastersPriceFrom(String price) {
+    return 'from $price';
+  }
 
   @override
   String shopResultCount(int count) {
@@ -2003,6 +2075,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessFieldTelegram => 'Telegram (optional)';
 
   @override
+  String get businessFieldAddress => 'Address (street, building)';
+
+  @override
+  String get businessFieldLandmark => 'Landmark (optional)';
+
+  @override
+  String get businessErrorAddress => 'Enter the shop\'s address';
+
+  @override
+  String get shopLocationTitle => 'Shop on the map';
+
+  @override
+  String get shopLocationPick => 'Mark on the map (optional)';
+
+  @override
+  String get shopLocationChange => 'Change';
+
+  @override
+  String get shopLocationClear => 'Remove';
+
+  @override
+  String get shopLocationHint => 'Move the map so the pin sits on your shop';
+
+  @override
+  String get shopLocationConfirm => 'This is the place';
+
+  @override
+  String get shopLocationSet => 'Location set';
+
+  @override
   String get businessFieldPriceMin => 'From';
 
   @override
@@ -2199,9 +2301,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wallpaperDeleteConfirm => 'Remove this wallpaper from the Studio?';
 
   @override
-  String get wallpaperAddWarning => 'Want to add wallpaper?';
-
-  @override
   String get wallpaperFailed =>
       'Could not save the wallpaper. Please try again.';
 
@@ -2388,6 +2487,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ustaEditFailed => 'Could not save. Try again.';
+
+  @override
+  String get ustaLocationTitle => 'Location on the map';
+
+  @override
+  String get ustaLocationNone => 'No place chosen on the map';
+
+  @override
+  String get ustaLocationPrivacy =>
+      'Customers see an approximate area, not your exact address.';
+
+  @override
+  String get ustaLocationPick => 'Pick on the map';
+
+  @override
+  String get ustaLocationChange => 'Change';
+
+  @override
+  String get locationPickerTitle => 'Choose the place';
+
+  @override
+  String get locationPickerHint => 'Tap the map where you work';
+
+  @override
+  String get locationPickerConfirm => 'Use this place';
 
   @override
   String get shopEditTitle => 'Shop profile';
@@ -3356,4 +3480,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get templateEstimateHome => 'To the home screen';
+
+  @override
+  String get addTypeTitle => 'What are you adding?';
+
+  @override
+  String get addTypeFurniture => 'Furniture';
+
+  @override
+  String get addTypeFurnitureHint => 'We make a 3D model from a photo';
+
+  @override
+  String get addTypeWallpaper => 'Wallpaper';
+
+  @override
+  String get addTypeWallpaperHint => 'Photo, price, roll size';
+
+  @override
+  String get sellerHomeTitle => 'My shop';
+
+  @override
+  String sellerHomeCounts(int total, int pending, int rejected) {
+    return '$total products · $pending in review · $rejected rejected';
+  }
+
+  @override
+  String get sellerHomeSeeAll => 'See all';
+
+  @override
+  String get sellerHomeAdd => 'Add';
+
+  @override
+  String get wallpaperApprovedPhotoLocked =>
+      'An approved wallpaper\'s photo can\'t be changed — add a new wallpaper.';
+
+  @override
+  String get wallpaperRejectedResubmit => 'Saving sends it back for review.';
 }

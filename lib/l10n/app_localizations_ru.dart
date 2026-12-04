@@ -395,6 +395,41 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopQuantityLabel => 'Количество:';
 
   @override
+  String shopQuantityTotal(String price) {
+    return 'Итого: $price';
+  }
+
+  @override
+  String get shopQuantityEnterTitle => 'Введите количество';
+
+  @override
+  String get shopQuantityEditHint => 'Нажмите, чтобы ввести количество';
+
+  @override
+  String get shopUnitM2 => 'м²';
+
+  @override
+  String get shopUnitM => 'м';
+
+  @override
+  String get shopUnitRoll => 'рулон';
+
+  @override
+  String get shopUnitBag => 'мешок';
+
+  @override
+  String get shopUnitPiece => 'шт.';
+
+  @override
+  String get shopUnitLitre => 'л';
+
+  @override
+  String get shopUnitSet => 'компл.';
+
+  @override
+  String get shopUnitKg => 'кг';
+
+  @override
   String get shopSpecCoverage => 'Покрытие';
 
   @override
@@ -665,6 +700,44 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shopFilterRating => 'Рейтинг';
+
+  @override
+  String get shopRecentSearches => 'Недавние запросы';
+
+  @override
+  String get shopRecentClear => 'Очистить';
+
+  @override
+  String get shopSearchForProject => 'Для вашего проекта';
+
+  @override
+  String get shopSearchCategories => 'Категории';
+
+  @override
+  String get mastersPopularTrades => 'Часто ищут';
+
+  @override
+  String get mastersTopRated => 'Мастера с лучшим рейтингом';
+
+  @override
+  String get mastersOnMap => 'На карте';
+
+  @override
+  String mastersJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count работ',
+      few: '$count работы',
+      one: '$count работа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mastersPriceFrom(String price) {
+    return 'от $price';
+  }
 
   @override
   String shopResultCount(int count) {
@@ -2007,6 +2080,37 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessFieldTelegram => 'Telegram (необязательно)';
 
   @override
+  String get businessFieldAddress => 'Адрес (улица, дом)';
+
+  @override
+  String get businessFieldLandmark => 'Ориентир (необязательно)';
+
+  @override
+  String get businessErrorAddress => 'Укажите адрес магазина';
+
+  @override
+  String get shopLocationTitle => 'Магазин на карте';
+
+  @override
+  String get shopLocationPick => 'Отметить на карте (необязательно)';
+
+  @override
+  String get shopLocationChange => 'Изменить';
+
+  @override
+  String get shopLocationClear => 'Убрать';
+
+  @override
+  String get shopLocationHint =>
+      'Двигайте карту, чтобы булавка встала на магазин';
+
+  @override
+  String get shopLocationConfirm => 'Это место';
+
+  @override
+  String get shopLocationSet => 'Место отмечено';
+
+  @override
   String get businessFieldPriceMin => 'От';
 
   @override
@@ -2204,9 +2308,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wallpaperDeleteConfirm => 'Убрать обои из Студии?';
 
   @override
-  String get wallpaperAddWarning => 'Хотите добавить обои?';
-
-  @override
   String get wallpaperFailed =>
       'Не удалось сохранить обои. Попробуйте ещё раз.';
 
@@ -2391,6 +2492,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ustaEditFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
+  String get ustaLocationTitle => 'Местоположение на карте';
+
+  @override
+  String get ustaLocationNone => 'Место на карте не выбрано';
+
+  @override
+  String get ustaLocationPrivacy =>
+      'Клиентам показывается примерный район, а не точный адрес.';
+
+  @override
+  String get ustaLocationPick => 'Выбрать на карте';
+
+  @override
+  String get ustaLocationChange => 'Изменить';
+
+  @override
+  String get locationPickerTitle => 'Выберите место';
+
+  @override
+  String get locationPickerHint => 'Нажмите на карте, где вы работаете';
+
+  @override
+  String get locationPickerConfirm => 'Выбрать это место';
 
   @override
   String get shopEditTitle => 'Профиль магазина';
@@ -3360,4 +3486,41 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get templateEstimateHome => 'На главную';
+
+  @override
+  String get addTypeTitle => 'Что добавить?';
+
+  @override
+  String get addTypeFurniture => 'Мебель';
+
+  @override
+  String get addTypeFurnitureHint => 'Создадим 3D-модель по фото';
+
+  @override
+  String get addTypeWallpaper => 'Обои';
+
+  @override
+  String get addTypeWallpaperHint => 'Фото, цена, размер рулона';
+
+  @override
+  String get sellerHomeTitle => 'Мой магазин';
+
+  @override
+  String sellerHomeCounts(int total, int pending, int rejected) {
+    return 'Товаров: $total · на проверке: $pending · отклонено: $rejected';
+  }
+
+  @override
+  String get sellerHomeSeeAll => 'Смотреть все';
+
+  @override
+  String get sellerHomeAdd => 'Добавить';
+
+  @override
+  String get wallpaperApprovedPhotoLocked =>
+      'Фото одобренных обоев заменить нельзя — добавьте новые обои.';
+
+  @override
+  String get wallpaperRejectedResubmit =>
+      'После сохранения обои снова уйдут на проверку.';
 }

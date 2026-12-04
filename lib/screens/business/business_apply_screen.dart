@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 
 import '../../widgets/common/phone_field.dart';
 import '../../config/design_tokens.dart';
@@ -10,6 +11,7 @@ import '../../providers/business_provider.dart';
 import '../../services/api_client.dart';
 import '../../utils/phone.dart';
 import 'business_labels.dart';
+import 'shop_location_field.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 
 /// The application a person fills in to be a shop owner or an usta. It is only
@@ -31,6 +33,8 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
   final _telegram = TextEditingController();
   final _priceMin = TextEditingController();
   final _priceMax = TextEditingController();
+  final _address = TextEditingController();
+  final _landmark = TextEditingController();
   // What the user typed (the phone field starts pre-filled with +998).
   late final List<TextEditingController> _fields = [
     _name,
@@ -38,7 +42,10 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
     _telegram,
     _priceMin,
     _priceMax,
+    _address,
+    _landmark,
   ];
+  LatLng? _point;
   UstaTrade _trade = UstaTrade.elektrik;
   bool _busy = false;
   String? _error;
@@ -47,7 +54,7 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
 
   @override
   void dispose() {
-    for (final c in [_name, _district, _phone, _telegram, _priceMin, _priceMax]) {
+    for (final c in [_name, _district, _phone, _telegram, _priceMin, _priceMax, _address, _landmark]) {
       c.dispose();
     }
     super.dispose();
@@ -57,6 +64,10 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
     final l10n = AppLocalizations.of(context)!;
     final name = _name.text.trim();
     if (name.isEmpty) return setState(() => _error = l10n.businessErrorName);
+    // A shop has to say where it is: admins check it and buyers will look for it.
+    if (!_isUsta && _address.text.trim().isEmpty) {
+      return setState(() => _error = l10n.businessErrorAddress);
+    }
     // An usta must leave a number; a shop may leave none, but one it gives has
     // to be callable — the API refuses anything else with a 422.
     final phone = normalizeUzPhone(_phone.text);
@@ -90,6 +101,9 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
           district: _district.text,
           phone: phone,
           telegram: _telegram.text,
+          address: _address.text,
+          landmark: _landmark.text,
+          point: _point,
         );
       }
       ref.invalidate(accountRolesProvider);
@@ -113,7 +127,7 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
     return ListenableBuilder(
       listenable: Listenable.merge(_fields),
       builder: (context, _) => UnsavedChangesGuard(
-        hasChanges: !_busy && _fields.any((c) => c.text.trim().isNotEmpty),
+        hasChanges: !_busy && (_point != null || _fields.any((c) => c.text.trim().isNotEmpty)),
         child: Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
       appBar: AppBar(
@@ -152,6 +166,21 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
             ],
             const SizedBox(height: DesignTokens.spacingMd),
             _field(_district, l10n.businessFieldDistrict),
+            if (!_isUsta) ...[
+              const SizedBox(height: DesignTokens.spacingMd),
+              _field(_address, l10n.businessFieldAddress),
+              const SizedBox(height: DesignTokens.spacingMd),
+              _field(_landmark, l10n.businessFieldLandmark),
+              const SizedBox(height: DesignTokens.spacingMd),
+              ShopLocationField(
+                point: _point,
+                enabled: !_busy,
+                onChanged: (p) => setState(() {
+                  _point = p;
+                  _error = null;
+                }),
+              ),
+            ],
             const SizedBox(height: DesignTokens.spacingMd),
             _field(_phone, l10n.businessFieldPhone, phone: true),
             const SizedBox(height: DesignTokens.spacingMd),

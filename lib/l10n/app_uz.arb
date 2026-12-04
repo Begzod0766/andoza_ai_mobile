@@ -525,6 +525,28 @@
   "@shopQuantityLabel": {
     "description": "S3 product detail: label preceding the quantity stepper ('Quantity:')."
   },
+  "shopQuantityTotal": "Jami: {price}",
+  "@shopQuantityTotal": {"description": "S3 product detail: line under the quantity stepper with quantity × price, updated as the number changes.", "placeholders": {"price": {"type": "String"}}},
+  "shopQuantityEnterTitle": "Miqdorni kiriting",
+  "@shopQuantityEnterTitle": {"description": "Shop quantity stepper: title of the dialog that opens when the number is tapped, to type it."},
+  "shopQuantityEditHint": "Bosib, miqdorni yozing",
+  "@shopQuantityEditHint": {"description": "Shop quantity stepper: screen-reader hint on the number between − and +."},
+  "shopUnitM2": "m²",
+  "@shopUnitM2": {"description": "Selling unit: square metre (catalog value m2)."},
+  "shopUnitM": "m",
+  "@shopUnitM": {"description": "Selling unit: metre (catalog value m)."},
+  "shopUnitRoll": "rulon",
+  "@shopUnitRoll": {"description": "Selling unit: roll, e.g. wallpaper (catalog value rulon)."},
+  "shopUnitBag": "qop",
+  "@shopUnitBag": {"description": "Selling unit: bag, e.g. cement (catalog value qop)."},
+  "shopUnitPiece": "dona",
+  "@shopUnitPiece": {"description": "Selling unit: piece (catalog value dona)."},
+  "shopUnitLitre": "litr",
+  "@shopUnitLitre": {"description": "Selling unit: litre (catalog value litr)."},
+  "shopUnitSet": "komplekt",
+  "@shopUnitSet": {"description": "Selling unit: set (catalog value komplekt)."},
+  "shopUnitKg": "kg",
+  "@shopUnitKg": {"description": "Selling unit: kilogram (catalog value kg)."},
   "shopSpecCoverage": "Qoplama",
   "@shopSpecCoverage": {
     "description": "S3 product detail: spec row label for coverage."
@@ -868,6 +890,52 @@
   "shopFilterRating": "Reyting",
   "@shopFilterRating": {
     "description": "E10 search results: filter chip sorting by rating."
+  },
+  "shopRecentSearches": "Oxirgi qidiruvlar",
+  "@shopRecentSearches": {
+    "description": "Shop search page: heading over the searches saved on this device"
+  },
+  "shopRecentClear": "Tozalash",
+  "@shopRecentClear": {
+    "description": "Shop search page: button that forgets the recent searches"
+  },
+  "shopSearchForProject": "Loyihangiz uchun",
+  "@shopSearchForProject": {
+    "description": "Shop search page: heading over the categories the active project's estimate needs"
+  },
+  "shopSearchCategories": "Kategoriyalar",
+  "@shopSearchCategories": {
+    "description": "Shop search page: heading over all material categories"
+  },
+  "mastersPopularTrades": "Ko'p qidiriladi",
+  "@mastersPopularTrades": {
+    "description": "Masters search page: heading over the trades with the most craftsmen"
+  },
+  "mastersTopRated": "Eng yuqori reytingli ustalar",
+  "@mastersTopRated": {
+    "description": "Masters search page: heading over the recommended craftsmen (verified, then rating)"
+  },
+  "mastersOnMap": "Xaritada",
+  "@mastersOnMap": {
+    "description": "Masters search page: button that shows the current results on the map"
+  },
+  "mastersJobsCount": "{count, plural, other{{count} ta ish}}",
+  "@mastersJobsCount": {
+    "description": "Masters search card: jobs done through the app",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mastersPriceFrom": "{price} dan",
+  "@mastersPriceFrom": {
+    "description": "Masters search card: price when only the minimum is known",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "shopResultCount": "{count} ta natija",
   "@shopResultCount": {
@@ -2585,6 +2653,26 @@
   "businessFieldDistrict": "Tuman",
   "businessFieldPhone": "Telefon (+998...)",
   "businessFieldTelegram": "Telegram (ixtiyoriy)",
+  "businessFieldAddress": "Manzil (ko'cha, uy)",
+  "@businessFieldAddress": {"description": "Shop application/edit form: street address of the shop; required in the application."},
+  "businessFieldLandmark": "Mo'ljal (ixtiyoriy)",
+  "@businessFieldLandmark": {"description": "Shop application/edit form: a nearby landmark, e.g. 'next to the metro'."},
+  "businessErrorAddress": "Do'kon manzilini kiriting",
+  "@businessErrorAddress": {"description": "Shop application: error when the address is left empty."},
+  "shopLocationTitle": "Do'kon xaritada",
+  "@shopLocationTitle": {"description": "Shop application/edit form: heading of the map point field, and title of the full-screen picker."},
+  "shopLocationPick": "Xaritada belgilash (ixtiyoriy)",
+  "@shopLocationPick": {"description": "Shop application/edit form: button that opens the map picker when no point is set."},
+  "shopLocationChange": "O'zgartirish",
+  "@shopLocationChange": {"description": "Shop map point field: button to move an already set point."},
+  "shopLocationClear": "Olib tashlash",
+  "@shopLocationClear": {"description": "Shop map point field: button that removes the set point."},
+  "shopLocationHint": "Xaritani surib, pinni do'kon ustiga keltiring",
+  "@shopLocationHint": {"description": "Full-screen map picker: hint over the map; the pin stays in the middle and the map moves."},
+  "shopLocationConfirm": "Shu joy",
+  "@shopLocationConfirm": {"description": "Full-screen map picker: button that saves the point under the pin."},
+  "shopLocationSet": "Joy belgilandi",
+  "@shopLocationSet": {"description": "Shop map point field: status line when a point is set."},
   "businessFieldPriceMin": "Dan",
   "businessFieldPriceMax": "Gacha",
   "businessFieldPriceTitle": "Narx (so'm)",
@@ -2643,7 +2731,7 @@
   "wallpapersEmpty": "Hali oboy yo'q. Rasm olib, birinchi oboyni qo'shing.",
   "@wallpapersEmpty": { "description": "Empty state of the wallpapers tab" },
   "wallpaperAddTitle": "Oboy qo'shish",
-  "@wallpaperAddTitle": { "description": "Title of the add-wallpaper screen; also the link text in the add-product warning" },
+  "@wallpaperAddTitle": { "description": "Title of the add-wallpaper screen and of the wallpaper tab's add button" },
   "wallpaperEditTitle": "Oboyni tahrirlash",
   "@wallpaperEditTitle": { "description": "Title of the edit-wallpaper screen" },
   "wallpaperPhotoHint": "Oboyning naqshi aniq ko'rinadigan, tekis rasm. Bu rasm Studio'da devorga yopishtiriladi.",
@@ -2670,8 +2758,6 @@
   "@wallpaperRestore": { "description": "Button to bring back a wallpaper the shop removed" },
   "wallpaperDeleteConfirm": "Oboy Studio'dan olib tashlansinmi?",
   "@wallpaperDeleteConfirm": { "description": "Delete confirmation; must not promise permanent deletion" },
-  "wallpaperAddWarning": "Oboy qo'shmoqchimisiz?",
-  "@wallpaperAddWarning": { "description": "Hint in the add-product screen pointing to the wallpaper form" },
   "wallpaperFailed": "Oboyni saqlab bo'lmadi. Qayta urinib ko'ring.",
   "@wallpaperFailed": { "description": "Generic failure when saving a wallpaper" },
   "wallpaperSize": "{width} sm × {length} m",
@@ -2738,6 +2824,38 @@
   "ustaEditTitle": "Usta profilim",
   "ustaEditSave": "Saqlash",
   "ustaEditFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
+  "ustaLocationTitle": "Xaritadagi joylashuv",
+  "@ustaLocationTitle": {
+    "description": "Usta profile form: heading of the map-location section."
+  },
+  "ustaLocationNone": "Xaritada joy tanlanmagan",
+  "@ustaLocationNone": {
+    "description": "Usta profile form: shown when the usta has not picked a map point yet."
+  },
+  "ustaLocationPrivacy": "Mijozlarga aniq manzil emas, taxminiy hudud ko'rsatiladi.",
+  "@ustaLocationPrivacy": {
+    "description": "Usta profile form: privacy note under the map-location section."
+  },
+  "ustaLocationPick": "Xaritadan tanlash",
+  "@ustaLocationPick": {
+    "description": "Usta profile form: button that opens the map picker when no point is set."
+  },
+  "ustaLocationChange": "O'zgartirish",
+  "@ustaLocationChange": {
+    "description": "Usta profile form: button that opens the map picker to move an existing point."
+  },
+  "locationPickerTitle": "Joyni tanlang",
+  "@locationPickerTitle": {
+    "description": "Map picker screen: app bar title."
+  },
+  "locationPickerHint": "Ish joyingizni xaritada bosing",
+  "@locationPickerHint": {
+    "description": "Map picker screen: hint shown over the map."
+  },
+  "locationPickerConfirm": "Shu joyni tanlash",
+  "@locationPickerConfirm": {
+    "description": "Map picker screen: confirm button, enabled after a tap on the map."
+  },
   "shopEditTitle": "Do'kon profili",
   "addProductMoreAngles": "Boshqa burchaklar (ixtiyoriy)",
   "addProductMoreAnglesHint": "Chap, orqa va o'ng tomondan suratlar 3D modelni aniqroq qiladi.",
@@ -3712,5 +3830,27 @@
   "templateEstimateHome": "Bosh sahifaga",
   "@templateEstimateHome": {
     "description": "Button back to the home screen"
-  }
+  },
+  "addTypeTitle": "Nima qo'shasiz?",
+  "@addTypeTitle": {"description": "Bottom sheet title before adding a product: furniture or wallpaper"},
+  "addTypeFurniture": "Mebel",
+  "@addTypeFurniture": {"description": "Add-type sheet: furniture option"},
+  "addTypeFurnitureHint": "Rasmidan 3D model yaratamiz",
+  "@addTypeFurnitureHint": {"description": "Add-type sheet: furniture option subtitle"},
+  "addTypeWallpaper": "Oboy",
+  "@addTypeWallpaper": {"description": "Add-type sheet: wallpaper option"},
+  "addTypeWallpaperHint": "Rasm, narx, rulon o'lchami",
+  "@addTypeWallpaperHint": {"description": "Add-type sheet: wallpaper option subtitle"},
+  "sellerHomeTitle": "Mening do'konim",
+  "@sellerHomeTitle": {"description": "Title of the shop block on a shop owner's Home screen"},
+  "sellerHomeCounts": "{total} mahsulot · {pending} tekshiruvda · {rejected} rad etilgan",
+  "@sellerHomeCounts": {"description": "Shop block on Home: furniture + wallpaper counts", "placeholders": {"total": {"type": "int"}, "pending": {"type": "int"}, "rejected": {"type": "int"}}},
+  "sellerHomeSeeAll": "Hammasini ko'rish",
+  "@sellerHomeSeeAll": {"description": "Shop block on Home: link to Mahsulotlarim"},
+  "sellerHomeAdd": "Qo'shish",
+  "@sellerHomeAdd": {"description": "Shop block on Home: the add card at the end of the model row"},
+  "wallpaperApprovedPhotoLocked": "Tasdiqlangan oboy rasmini almashtirib bo'lmaydi — yangi oboy qo'shing.",
+  "@wallpaperApprovedPhotoLocked": {"description": "Edit-wallpaper screen: note on an approved wallpaper whose photo cannot change"},
+  "wallpaperRejectedResubmit": "Saqlangach qayta tekshiruvga yuboriladi.",
+  "@wallpaperRejectedResubmit": {"description": "Edit-wallpaper screen: note on a rejected wallpaper, saving sends it back to review"}
 }

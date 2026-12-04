@@ -93,6 +93,9 @@ class MockMaster {
     required this.experienceYears,
     required this.isOnline,
     required this.isVerified,
+    this.jobsCount = 0,
+    this.priceMin,
+    this.priceMax,
   });
 
   final Master master;
@@ -110,6 +113,13 @@ class MockMaster {
   final int experienceYears;
   final bool isOnline;
   final bool isVerified;
+
+  /// Jobs done through the app, as the backend counts them.
+  final int jobsCount;
+
+  /// The craftsman's price range in so'm; either may be missing.
+  final int? priceMin;
+  final int? priceMax;
 }
 
 /// Ustalar shown on the U1 map / U3 list, built from the real backend
@@ -182,6 +192,9 @@ MockMaster _toMockMaster(Usta usta) {
     // No presence signal on the backend yet — assume reachable.
     isOnline: true,
     isVerified: usta.verified,
+    jobsCount: usta.jobsCount,
+    priceMin: usta.priceMin,
+    priceMax: usta.priceMax,
   );
 }
 

@@ -187,4 +187,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(repo.calls, ['delete w1']);
   });
+
+  testWidgets('every furniture row shows an edit pencil that opens the edit sheet', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [businessRepositoryProvider.overrideWithValue(_FakeRepo())],
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('uz'),
+        home: ShopProductsScreen(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Tahrirlash'), findsNWidgets(2));
+    await tester.tap(find.byTooltip('Tahrirlash').first);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextField, 'Divan Milano'), findsOneWidget);
+  });
+
+  testWidgets('wallpaper rows show an edit pencil before the bin, except removed ones', (tester) async {
+    await openWallpapers(tester, _FakeRepo());
+    // w1 pending, w2 rejected: editable; w3 removed by the shop: only "Qaytarish".
+    expect(find.byTooltip('Tahrirlash'), findsNWidgets(2));
+    final pencil = tester.getCenter(find.byTooltip('Tahrirlash').first).dx;
+    final bin = tester.getCenter(find.byTooltip("O'chirish").first).dx;
+    expect(pencil, lessThan(bin));
+  });
 }

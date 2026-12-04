@@ -1,3 +1,5 @@
+import 'package:latlong2/latlong.dart';
+
 import '../models/business_profile.dart';
 import '../services/api_client.dart';
 
@@ -27,6 +29,9 @@ class BusinessRepository {
     String? district,
     String? phone,
     String? telegram,
+    String? address,
+    String? landmark,
+    LatLng? point,
   }) =>
       _client.post<ShopProfile>(
         '/seller/store',
@@ -35,13 +40,26 @@ class BusinessRepository {
           'district': ?_blankToNull(district),
           'phone': ?_blankToNull(phone),
           'telegram': ?_blankToNull(telegram),
+          'address': ?_blankToNull(address),
+          'landmark': ?_blankToNull(landmark),
+          if (point != null) ...{'lat': _round6(point.latitude), 'lng': _round6(point.longitude)},
         },
         fromJson: (j) => ShopProfile.fromJson(j as Map<String, dynamic>),
       );
 
   /// Changes only what is passed; blank name/phone are left alone, a blank
-  /// district/telegram clears the field.
-  Future<ShopProfile> updateShop({String? name, String? district, String? phone, String? telegram}) =>
+  /// district/telegram/address/landmark clears the field. [point] moves the
+  /// map pin; [clearPoint] takes it off the map (both sent as null).
+  Future<ShopProfile> updateShop({
+    String? name,
+    String? district,
+    String? phone,
+    String? telegram,
+    String? address,
+    String? landmark,
+    LatLng? point,
+    bool clearPoint = false,
+  }) =>
       _client.patch<ShopProfile>(
         '/seller/store',
         data: {
@@ -49,6 +67,10 @@ class BusinessRepository {
           'district': ?district,
           'phone': ?_blankToNull(phone),
           'telegram': ?telegram,
+          'address': ?address,
+          'landmark': ?landmark,
+          if (point != null) ...{'lat': _round6(point.latitude), 'lng': _round6(point.longitude)}
+          else if (clearPoint) ...{'lat': null, 'lng': null},
         },
         fromJson: (j) => ShopProfile.fromJson(j as Map<String, dynamic>),
       );
@@ -250,7 +272,8 @@ class BusinessRepository {
         fromJson: (j) => UstaProfile.fromJson(j as Map<String, dynamic>),
       );
 
-  /// Changes only what is passed.
+  /// Changes only what is passed. [point] is the usta's place on the map; the
+  /// API takes its latitude and longitude only together.
   Future<UstaProfile> updateUsta({
     String? name,
     UstaTrade? trade,
@@ -259,6 +282,7 @@ class BusinessRepository {
     String? telegram,
     int? priceMin,
     int? priceMax,
+    LatLng? point,
   }) =>
       _client.patch<UstaProfile>(
         '/usta/profile',
@@ -270,6 +294,8 @@ class BusinessRepository {
           'telegram': ?telegram,
           'price_min': ?priceMin,
           'price_max': ?priceMax,
+          'lat': ?point?.latitude,
+          'lng': ?point?.longitude,
         },
         fromJson: (j) => UstaProfile.fromJson(j as Map<String, dynamic>),
       );
@@ -374,3 +400,6 @@ String? _blankToNull(String? s) {
   final t = s?.trim();
   return (t == null || t.isEmpty) ? null : t;
 }
+
+/// The server keeps six decimals (about 10 cm); sending more only adds noise.
+double _round6(double v) => double.parse(v.toStringAsFixed(6));

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 
+import '../../widgets/common/location_picker.dart';
 import '../../widgets/common/phone_field.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -28,6 +30,9 @@ class _EditUstaScreenState extends ConsumerState<EditUstaScreen> {
   final _priceMax = TextEditingController();
   late final _fields = [_name, _district, _phone, _telegram, _priceMin, _priceMax];
   UstaTrade _trade = UstaTrade.elektrik;
+  LatLng? _point;
+  // Sent only when the usta picked a new point, so a save never moves it.
+  bool _pointChanged = false;
   bool _loaded = false;
   bool _saving = false;
   String? _error;
@@ -62,6 +67,7 @@ class _EditUstaScreenState extends ConsumerState<EditUstaScreen> {
     _priceMin.text = u.priceMin?.toString() ?? '';
     _priceMax.text = u.priceMax?.toString() ?? '';
     _trade = u.trade ?? _trade;
+    _point = (u.lat != null && u.lng != null) ? LatLng(u.lat!, u.lng!) : null;
   }
 
   Future<void> _save() async {
@@ -100,6 +106,7 @@ class _EditUstaScreenState extends ConsumerState<EditUstaScreen> {
             telegram: _telegram.text.trim(),
             priceMin: min,
             priceMax: max,
+            point: _pointChanged ? _point : null,
           );
       ref.invalidate(myUstaProvider);
       router.pop();
@@ -145,6 +152,15 @@ class _EditUstaScreenState extends ConsumerState<EditUstaScreen> {
                 ),
                 const SizedBox(height: DesignTokens.spacingSm),
                 TextField(controller: _district, decoration: InputDecoration(labelText: l10n.businessFieldDistrict)),
+                const SizedBox(height: DesignTokens.spacingSm),
+                LocationField(
+                  point: _point,
+                  onChanged: (p) => setState(() {
+                    _point = p;
+                    _pointChanged = true;
+                    _error = null;
+                  }),
+                ),
                 const SizedBox(height: DesignTokens.spacingSm),
                 PhoneField(controller: _phone, label: l10n.businessFieldPhone, hint: null),
                 const SizedBox(height: DesignTokens.spacingSm),

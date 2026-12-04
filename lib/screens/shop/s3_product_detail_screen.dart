@@ -9,7 +9,9 @@ import '../../models/shop_model.dart';
 import '../../providers/cart_provider.dart';
 import '../../providers/shop_provider.dart';
 import '../../utils/currency.dart';
+import '../../utils/shop_units.dart';
 import '../../widgets/common/app_image.dart';
+import '../../widgets/shop/quantity_stepper.dart';
 import 'furniture_detail_screen.dart' show StoreLinkRow;
 
 /// S3: Mahsulot kartasi — product detail with a blue recommendation card
@@ -33,6 +35,7 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
     final l10n = AppLocalizations.of(context)!;
     final product = widget.product;
     final defaultDealer = bestDealer(dealersForProduct(product));
+    final unit = shopUnitLabel(l10n, product.unit);
 
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -126,7 +129,7 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
                 Text(product.name, style: DesignTokens.heading3),
                 const SizedBox(height: DesignTokens.spacingXs),
                 Text(
-                  '${formatSom(defaultDealer.pricePerUnit)} / ${product.unit}',
+                  '${formatSom(defaultDealer.pricePerUnit)} / $unit',
                   style: DesignTokens.subtitle1.copyWith(
                     color: DesignTokens.primaryBlue,
                   ),
@@ -154,7 +157,7 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
                     child: Text(
                       l10n.shopProjectNeed(
                             formatQuantity(product.projectQuantity!),
-                            product.unit,
+                            unit,
                           ) +
                           (product.coverage != null
                               ? ' — ${product.coverage}'
@@ -167,32 +170,26 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
                   ),
                 ],
                 const SizedBox(height: DesignTokens.spacingLg),
-                Row(
-                  children: [
-                    Text(l10n.shopQuantityLabel, style: DesignTokens.body2),
-                    const Spacer(),
-                    _QtyButton(
-                      icon: Icons.remove,
-                      label: l10n.a11yQuantityDecrease,
-                      onTap: () => setState(
-                        () => _quantity = (_quantity - 1).clamp(1, 9999),
-                      ),
+                Text(l10n.shopQuantityLabel, style: DesignTokens.body2),
+                const SizedBox(height: DesignTokens.spacingSm),
+                Center(
+                  child: QuantityStepper(
+                    value: _quantity,
+                    unitLabel: unit,
+                    max: 9999,
+                    buttonSize: 48,
+                    onChanged: (v) => setState(() => _quantity = v),
+                  ),
+                ),
+                const SizedBox(height: DesignTokens.spacingSm),
+                Center(
+                  child: Text(
+                    l10n.shopQuantityTotal(
+                      formatSom((defaultDealer.pricePerUnit * _quantity).round()),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: DesignTokens.spacingMd,
-                      ),
-                      child: Text(
-                        '${formatQuantity(_quantity)} ${product.unit}',
-                        style: DesignTokens.subtitle2,
-                      ),
-                    ),
-                    _QtyButton(
-                      icon: Icons.add,
-                      label: l10n.a11yQuantityIncrease,
-                      onTap: () => setState(() => _quantity += 1),
-                    ),
-                  ],
+                    key: const ValueKey('qty-total'),
+                    style: DesignTokens.subtitle2,
+                  ),
                 ),
                 const SizedBox(height: DesignTokens.spacingLg),
                 if (product.coverage != null)
@@ -292,39 +289,6 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _QtyButton extends StatelessWidget {
-  const _QtyButton({
-    required this.icon,
-    required this.onTap,
-    required this.label,
-  });
-
-  final IconData icon;
-  final VoidCallback onTap;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
-        child: Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: DesignTokens.borderGrayAlt,
-            borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
-          ),
-          child: Icon(icon, size: DesignTokens.iconSm),
-        ),
       ),
     );
   }

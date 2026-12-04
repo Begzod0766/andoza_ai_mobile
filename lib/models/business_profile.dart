@@ -1,3 +1,5 @@
+import 'package:latlong2/latlong.dart';
+
 /// Where an application stands with the admins. Anything the server sends that
 /// we do not know is treated as pending — the safe reading (not live, not
 /// rejected) for a state the app cannot explain.
@@ -62,6 +64,9 @@ class ShopProfile {
     this.district,
     this.phone,
     this.telegram,
+    this.address,
+    this.landmark,
+    this.point,
     this.moderationNote,
   });
 
@@ -70,6 +75,14 @@ class ShopProfile {
   final String? district;
   final String? phone;
   final String? telegram;
+
+  /// Street address and a nearby landmark ("metro yonida"); null for shops
+  /// that applied before the form asked for them.
+  final String? address;
+  final String? landmark;
+
+  /// Where the shop is on the map, or null when the owner has not marked it.
+  final LatLng? point;
   final ModerationStatus status;
   final String? moderationNote;
 
@@ -79,6 +92,11 @@ class ShopProfile {
         district: json['district'] as String?,
         phone: json['phone'] as String?,
         telegram: json['telegram'] as String?,
+        address: json['address'] as String?,
+        landmark: json['landmark'] as String?,
+        point: json['lat'] is num && json['lng'] is num
+            ? LatLng((json['lat'] as num).toDouble(), (json['lng'] as num).toDouble())
+            : null,
         status: ModerationStatus.parse(json['status']),
         moderationNote: json['moderation_note'] as String?,
       );
@@ -127,11 +145,16 @@ class UstaProfile {
     this.jobsCount = 0,
     this.verified = false,
     this.moderationNote,
+    this.lat,
+    this.lng,
   });
 
   final String id;
   final String name;
   final UstaTrade? trade;
+  /// The usta's point on the Ustalar map; null until they pick one.
+  final double? lat;
+  final double? lng;
   final String? district;
   final String? phone;
   final String? telegram;
@@ -157,6 +180,8 @@ class UstaProfile {
         verified: json['verified'] as bool? ?? false,
         status: ModerationStatus.parse(json['status']),
         moderationNote: json['moderation_note'] as String?,
+        lat: (json['lat'] as num?)?.toDouble(),
+        lng: (json['lng'] as num?)?.toDouble(),
       );
 }
 

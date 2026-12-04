@@ -9,6 +9,7 @@ import 'package:tamir_uy_mobile_flutter/providers/apartment_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/cart_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/catalog_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/shop_provider.dart';
+import 'package:tamir_uy_mobile_flutter/screens/shop/e10_search_results_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/shop/furniture_detail_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/shop/s1_shop_home_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/shop/store_page_screen.dart';
@@ -104,6 +105,10 @@ Future<List<Uri>> _pump(
     initialLocation: initial,
     routes: [
       GoRoute(path: '/shop/s1', builder: (_, _) => const S1ShopHomeScreen()),
+      GoRoute(
+        path: '/shop/search',
+        builder: (_, _) => const E10SearchResultsScreen(),
+      ),
       GoRoute(
         path: '/shop/store/:storeId',
         builder: (_, state) =>
@@ -293,9 +298,13 @@ void main() {
       expect(find.text("Xonamga qo'yish"), findsOneWidget);
     });
 
-    testWidgets('the search asks the server once typing pauses', (tester) async {
+    testWidgets('the search page asks the server once typing pauses, '
+        'furniture included', (tester) async {
       searches.clear();
       await _pump(tester, '/shop/s1');
+      // S1's box opens the search page (E10); the typing happens there.
+      await tester.tap(find.text('Material qidirish...'));
+      await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField), 'st');
       await tester.enterText(find.byType(TextField), ' stol ');
       await tester.pump(const Duration(milliseconds: 400)); // the debounce
@@ -303,6 +312,18 @@ void main() {
       expect(searches, ['stol']);
       expect(find.text('Burchak divan'), findsNothing);
       expect(find.text('Mebel'), findsNothing);
+    });
+
+    testWidgets('a furniture name finds the furniture on the search page',
+        (tester) async {
+      await _pump(tester, '/shop/s1');
+      await tester.tap(find.text('Material qidirish...'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'divan');
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Mebel'), findsOneWidget);
+      expect(find.text('Burchak divan'), findsOneWidget);
     });
 
     testWidgets('no furniture, no section', (tester) async {

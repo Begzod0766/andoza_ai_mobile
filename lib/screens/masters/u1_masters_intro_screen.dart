@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import '../../config/design_tokens.dart';
+import '../../features/masters/master_search.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/masters_provider.dart';
 import '../../widgets/common/app_image.dart';
@@ -26,6 +27,55 @@ class U1MastersIntroScreen extends ConsumerStatefulWidget {
 class _U1MastersIntroScreenState extends ConsumerState<U1MastersIntroScreen> {
   Trade? _filter;
   String _query = '';
+  final _map = MapController();
+
+  /// Opens the search list (U3) from where the map is; «Xaritada» there
+  /// brings the search back here and the map frames its results.
+  Future<void> _openSearch() async {
+    final result = await context.push<MastersSearchResult>(
+      '/masters/u3',
+      extra: MastersSearchResult(query: _query, trade: _filter),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      _query = result.query;
+      _filter = result.trade;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _frameResults());
+  }
+
+  /// Moves the camera onto the matching pins. Craftsmen without a location
+  /// are in the list only, so they don't count here.
+  void _frameResults() {
+    if (!mounted) return;
+    final points = [
+      for (final m in filterMasters(
+        ref.read(mockMastersProvider),
+        query: _query,
+        trade: _filter,
+      ))
+        if (m.master.latitude != null && m.master.longitude != null)
+          LatLng(m.master.latitude!, m.master.longitude!),
+    ];
+    if (points.isEmpty) return;
+    if (points.length == 1) {
+      _map.move(points.first, 14);
+      return;
+    }
+    _map.fitCamera(
+      CameraFit.coordinates(
+        coordinates: points,
+        padding: const EdgeInsets.fromLTRB(48, 180, 48, 96),
+        maxZoom: 15,
+      ),
+    );
+  }
+
+  @override
+  void dispose() {
+    _map.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -39,20 +89,14 @@ class _U1MastersIntroScreenState extends ConsumerState<U1MastersIntroScreen> {
       error: ref.watch(mastersLoadErrorProvider),
       onRetry: () => ref.invalidate(mastersSource),
     );
-    final masters = allMasters.where((m) {
-      if (_filter != null && m.trade != _filter) return false;
-      if (_query.isNotEmpty &&
-          !m.master.name.toLowerCase().contains(_query.toLowerCase())) {
-        return false;
-      }
-      return true;
-    }).toList();
+    final masters = filterMasters(allMasters, query: _query, trade: _filter);
 
     return Scaffold(
       body: Stack(
         children: [
           Positioned.fill(
             child: FlutterMap(
+              mapController: _map,
               options: const MapOptions(
                 initialCenter: LatLng(41.2995, 69.2401),
                 initialZoom: 12,
@@ -133,24 +177,63 @@ class _U1MastersIntroScreenState extends ConsumerState<U1MastersIntroScreen> {
               padding: const EdgeInsets.all(DesignTokens.spacingMd),
               child: Column(
                 children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: DesignTokens.spacingMd,
-                    ),
-                    decoration: BoxDecoration(
-                      color: DesignTokens.white,
+                  // A button, not a field: searching happens on the list
+                  // page (U3), which has room for suggestions and results.
+                  Material(
+                    color: Colors.transparent,
+                    child: InkWell(
                       borderRadius: BorderRadius.circular(
                         DesignTokens.radiusFull,
                       ),
-                      boxShadow: const [DesignTokens.shadowCard],
-                    ),
-                    child: TextField(
-                      decoration: InputDecoration(
-                        border: InputBorder.none,
-                        hintText: l10n.mastersSearchHint,
-                        prefixIcon: const Icon(Icons.search),
+                      onTap: _openSearch,
+                      child: Ink(
+                        padding: const EdgeInsets.only(
+                          left: DesignTokens.spacingMd,
+                        ),
+                        decoration: BoxDecoration(
+                          color: DesignTokens.white,
+                          borderRadius: BorderRadius.circular(
+                            DesignTokens.radiusFull,
+                          ),
+                          boxShadow: const [DesignTokens.shadowCard],
+                        ),
+                        child: Row(
+                          children: [
+                            const Icon(
+                              Icons.search,
+                              color: DesignTokens.textGray,
+                            ),
+                            const SizedBox(width: DesignTokens.spacingSm),
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 14,
+                                ),
+                                child: Text(
+                                  _query.isEmpty
+                                      ? l10n.mastersSearchHint
+                                      : _query,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: DesignTokens.bodyMedium.copyWith(
+                                    color: _query.isEmpty
+                                        ? DesignTokens.textGray
+                                        : DesignTokens.textDark,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            if (_query.isNotEmpty)
+                              IconButton(
+                                icon: const Icon(Icons.close),
+                                tooltip: l10n.actionClose,
+                                onPressed: () => setState(() => _query = ''),
+                              )
+                            else
+                              const SizedBox(width: DesignTokens.spacingMd),
+                          ],
+                        ),
                       ),
-                      onChanged: (value) => setState(() => _query = value),
                     ),
                   ),
                   const SizedBox(height: DesignTokens.spacingSm),
@@ -200,7 +283,7 @@ class _U1MastersIntroScreenState extends ConsumerState<U1MastersIntroScreen> {
             top: 140,
             child: SafeArea(
               child: FloatingActionButton.small(
-                onPressed: () => context.push('/masters/u3'),
+                onPressed: _openSearch,
                 backgroundColor: DesignTokens.white,
                 tooltip: l10n.a11yMastersListView,
                 child: const Icon(

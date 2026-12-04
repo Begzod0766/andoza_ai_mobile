@@ -43,6 +43,31 @@ void main() {
     });
   });
 
+  group('ShopProfile', () {
+    test('reads the address, landmark and map point', () {
+      final s = ShopProfile.fromJson({
+        'id': 's1',
+        'name': 'Laminat uyi',
+        'status': 'pending',
+        'address': "Bozor ko'chasi 12",
+        'landmark': 'Metro yonida',
+        'lat': 41.311081,
+        'lng': 69,
+      });
+      expect(s.address, "Bozor ko'chasi 12");
+      expect(s.landmark, 'Metro yonida');
+      expect(s.point!.latitude, 41.311081);
+      expect(s.point!.longitude, 69.0);
+    });
+
+    test('an older shop without a location has none', () {
+      final s = ShopProfile.fromJson({'id': 's1', 'name': 'X', 'status': 'approved'});
+      expect(s.address, isNull);
+      expect(s.landmark, isNull);
+      expect(s.point, isNull);
+    });
+  });
+
   group('UstaProfile', () {
     test('parses the server shape, including the trade and prices', () {
       final u = UstaProfile.fromJson({

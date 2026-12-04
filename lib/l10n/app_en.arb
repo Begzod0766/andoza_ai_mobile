@@ -489,6 +489,17 @@
   "@shopQuantityLabel": {
     "description": "S3 product detail: label preceding the quantity stepper ('Quantity:')."
   },
+  "shopQuantityTotal": "Total: {price}",
+  "shopQuantityEnterTitle": "Enter quantity",
+  "shopQuantityEditHint": "Tap to type the quantity",
+  "shopUnitM2": "m²",
+  "shopUnitM": "m",
+  "shopUnitRoll": "roll",
+  "shopUnitBag": "bag",
+  "shopUnitPiece": "pc",
+  "shopUnitLitre": "L",
+  "shopUnitSet": "set",
+  "shopUnitKg": "kg",
   "shopSpecCoverage": "Coverage",
   "@shopSpecCoverage": {
     "description": "S3 product detail: spec row label for coverage."
@@ -712,6 +723,29 @@
   "shopFilterRating": "Rating",
   "@shopFilterRating": {
     "description": "E10 search results: filter chip sorting by rating."
+  },
+  "shopRecentSearches": "Recent searches",
+  "shopRecentClear": "Clear",
+  "shopSearchForProject": "For your project",
+  "shopSearchCategories": "Categories",
+  "mastersPopularTrades": "Popular",
+  "mastersTopRated": "Top-rated craftsmen",
+  "mastersOnMap": "On the map",
+  "mastersJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
+  "@mastersJobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mastersPriceFrom": "from {price}",
+  "@mastersPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "shopResultCount": "{count} results",
   "@shopResultCount": {
@@ -2508,6 +2542,16 @@
   "businessFieldDistrict": "District",
   "businessFieldPhone": "Phone (+998...)",
   "businessFieldTelegram": "Telegram (optional)",
+  "businessFieldAddress": "Address (street, building)",
+  "businessFieldLandmark": "Landmark (optional)",
+  "businessErrorAddress": "Enter the shop's address",
+  "shopLocationTitle": "Shop on the map",
+  "shopLocationPick": "Mark on the map (optional)",
+  "shopLocationChange": "Change",
+  "shopLocationClear": "Remove",
+  "shopLocationHint": "Move the map so the pin sits on your shop",
+  "shopLocationConfirm": "This is the place",
+  "shopLocationSet": "Location set",
   "businessFieldPriceMin": "From",
   "businessFieldPriceMax": "Up to",
   "businessFieldPriceTitle": "Price (UZS)",
@@ -2575,7 +2619,6 @@
   "wallpaperRemoved": "Removed",
   "wallpaperRestore": "Restore",
   "wallpaperDeleteConfirm": "Remove this wallpaper from the Studio?",
-  "wallpaperAddWarning": "Want to add wallpaper?",
   "wallpaperFailed": "Could not save the wallpaper. Please try again.",
   "wallpaperSize": "{width} cm × {length} m",
   "@wallpaperSize": { "placeholders": { "width": {"type":"String"}, "length": {"type":"String"} } },
@@ -2636,6 +2679,14 @@
   "ustaEditTitle": "My craftsman profile",
   "ustaEditSave": "Save",
   "ustaEditFailed": "Could not save. Try again.",
+  "ustaLocationTitle": "Location on the map",
+  "ustaLocationNone": "No place chosen on the map",
+  "ustaLocationPrivacy": "Customers see an approximate area, not your exact address.",
+  "ustaLocationPick": "Pick on the map",
+  "ustaLocationChange": "Change",
+  "locationPickerTitle": "Choose the place",
+  "locationPickerHint": "Tap the map where you work",
+  "locationPickerConfirm": "Use this place",
   "shopEditTitle": "Shop profile",
   "addProductMoreAngles": "More angles (optional)",
   "addProductMoreAnglesHint": "Photos from the left, back and right make the 3D model more accurate.",
@@ -3080,5 +3131,16 @@
   "templateEstimateTotal": "Approximate total",
   "templateEstimateNote": "Approximate, from the template sizes. Change a room in the Studio and the estimate updates.",
   "templateEstimateFailed": "Couldn't calculate the estimate",
-  "templateEstimateHome": "To the home screen"
+  "templateEstimateHome": "To the home screen",
+  "addTypeTitle": "What are you adding?",
+  "addTypeFurniture": "Furniture",
+  "addTypeFurnitureHint": "We make a 3D model from a photo",
+  "addTypeWallpaper": "Wallpaper",
+  "addTypeWallpaperHint": "Photo, price, roll size",
+  "sellerHomeTitle": "My shop",
+  "sellerHomeCounts": "{total} products · {pending} in review · {rejected} rejected",
+  "sellerHomeSeeAll": "See all",
+  "sellerHomeAdd": "Add",
+  "wallpaperApprovedPhotoLocked": "An approved wallpaper's photo can't be changed — add a new wallpaper.",
+  "wallpaperRejectedResubmit": "Saving sends it back for review."
 }

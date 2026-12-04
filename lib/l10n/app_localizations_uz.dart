@@ -397,6 +397,41 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopQuantityLabel => 'Miqdor:';
 
   @override
+  String shopQuantityTotal(String price) {
+    return 'Jami: $price';
+  }
+
+  @override
+  String get shopQuantityEnterTitle => 'Miqdorni kiriting';
+
+  @override
+  String get shopQuantityEditHint => 'Bosib, miqdorni yozing';
+
+  @override
+  String get shopUnitM2 => 'm²';
+
+  @override
+  String get shopUnitM => 'm';
+
+  @override
+  String get shopUnitRoll => 'rulon';
+
+  @override
+  String get shopUnitBag => 'qop';
+
+  @override
+  String get shopUnitPiece => 'dona';
+
+  @override
+  String get shopUnitLitre => 'litr';
+
+  @override
+  String get shopUnitSet => 'komplekt';
+
+  @override
+  String get shopUnitKg => 'kg';
+
+  @override
   String get shopSpecCoverage => 'Qoplama';
 
   @override
@@ -668,6 +703,42 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get shopFilterRating => 'Reyting';
+
+  @override
+  String get shopRecentSearches => 'Oxirgi qidiruvlar';
+
+  @override
+  String get shopRecentClear => 'Tozalash';
+
+  @override
+  String get shopSearchForProject => 'Loyihangiz uchun';
+
+  @override
+  String get shopSearchCategories => 'Kategoriyalar';
+
+  @override
+  String get mastersPopularTrades => 'Ko\'p qidiriladi';
+
+  @override
+  String get mastersTopRated => 'Eng yuqori reytingli ustalar';
+
+  @override
+  String get mastersOnMap => 'Xaritada';
+
+  @override
+  String mastersJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ta ish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mastersPriceFrom(String price) {
+    return '$price dan';
+  }
 
   @override
   String shopResultCount(int count) {
@@ -2004,6 +2075,37 @@ class AppLocalizationsUz extends AppLocalizations {
   String get businessFieldTelegram => 'Telegram (ixtiyoriy)';
 
   @override
+  String get businessFieldAddress => 'Manzil (ko\'cha, uy)';
+
+  @override
+  String get businessFieldLandmark => 'Mo\'ljal (ixtiyoriy)';
+
+  @override
+  String get businessErrorAddress => 'Do\'kon manzilini kiriting';
+
+  @override
+  String get shopLocationTitle => 'Do\'kon xaritada';
+
+  @override
+  String get shopLocationPick => 'Xaritada belgilash (ixtiyoriy)';
+
+  @override
+  String get shopLocationChange => 'O\'zgartirish';
+
+  @override
+  String get shopLocationClear => 'Olib tashlash';
+
+  @override
+  String get shopLocationHint =>
+      'Xaritani surib, pinni do\'kon ustiga keltiring';
+
+  @override
+  String get shopLocationConfirm => 'Shu joy';
+
+  @override
+  String get shopLocationSet => 'Joy belgilandi';
+
+  @override
   String get businessFieldPriceMin => 'Dan';
 
   @override
@@ -2201,9 +2303,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get wallpaperDeleteConfirm => 'Oboy Studio\'dan olib tashlansinmi?';
 
   @override
-  String get wallpaperAddWarning => 'Oboy qo\'shmoqchimisiz?';
-
-  @override
   String get wallpaperFailed =>
       'Oboyni saqlab bo\'lmadi. Qayta urinib ko\'ring.';
 
@@ -2389,6 +2488,31 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get ustaEditFailed => 'Saqlab bo\'lmadi. Qayta urinib ko\'ring.';
+
+  @override
+  String get ustaLocationTitle => 'Xaritadagi joylashuv';
+
+  @override
+  String get ustaLocationNone => 'Xaritada joy tanlanmagan';
+
+  @override
+  String get ustaLocationPrivacy =>
+      'Mijozlarga aniq manzil emas, taxminiy hudud ko\'rsatiladi.';
+
+  @override
+  String get ustaLocationPick => 'Xaritadan tanlash';
+
+  @override
+  String get ustaLocationChange => 'O\'zgartirish';
+
+  @override
+  String get locationPickerTitle => 'Joyni tanlang';
+
+  @override
+  String get locationPickerHint => 'Ish joyingizni xaritada bosing';
+
+  @override
+  String get locationPickerConfirm => 'Shu joyni tanlash';
 
   @override
   String get shopEditTitle => 'Do\'kon profili';
@@ -3365,4 +3489,41 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get templateEstimateHome => 'Bosh sahifaga';
+
+  @override
+  String get addTypeTitle => 'Nima qo\'shasiz?';
+
+  @override
+  String get addTypeFurniture => 'Mebel';
+
+  @override
+  String get addTypeFurnitureHint => 'Rasmidan 3D model yaratamiz';
+
+  @override
+  String get addTypeWallpaper => 'Oboy';
+
+  @override
+  String get addTypeWallpaperHint => 'Rasm, narx, rulon o\'lchami';
+
+  @override
+  String get sellerHomeTitle => 'Mening do\'konim';
+
+  @override
+  String sellerHomeCounts(int total, int pending, int rejected) {
+    return '$total mahsulot · $pending tekshiruvda · $rejected rad etilgan';
+  }
+
+  @override
+  String get sellerHomeSeeAll => 'Hammasini ko\'rish';
+
+  @override
+  String get sellerHomeAdd => 'Qo\'shish';
+
+  @override
+  String get wallpaperApprovedPhotoLocked =>
+      'Tasdiqlangan oboy rasmini almashtirib bo\'lmaydi — yangi oboy qo\'shing.';
+
+  @override
+  String get wallpaperRejectedResubmit =>
+      'Saqlangach qayta tekshiruvga yuboriladi.';
 }
