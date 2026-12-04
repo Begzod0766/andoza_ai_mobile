@@ -6,6 +6,8 @@ import '../../l10n/app_localizations.dart';
 import '../../models/shop_model.dart';
 import '../../providers/cart_provider.dart';
 import '../../utils/currency.dart';
+import '../../utils/shop_units.dart';
+import '../../widgets/shop/quantity_stepper.dart';
 
 /// S5: Savat — items grouped by dealer (each block: dealer header, item
 /// rows with quantity steppers, then that dealer's delivery fee), footer
@@ -173,6 +175,7 @@ class _DealerBlock extends StatelessWidget {
           const Divider(height: DesignTokens.spacingLg),
           for (final line in lines) ...[
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
                   child: Column(
@@ -180,7 +183,7 @@ class _DealerBlock extends StatelessWidget {
                     children: [
                       Text(line.product.name, style: DesignTokens.body2),
                       Text(
-                        formatSom(line.lineTotal),
+                        '${formatSom(line.dealer.pricePerUnit)} / ${shopUnitLabel(l10n, line.product.unit)}',
                         style: DesignTokens.caption.copyWith(
                           color: DesignTokens.textGray,
                         ),
@@ -188,21 +191,13 @@ class _DealerBlock extends StatelessWidget {
                     ],
                   ),
                 ),
+                // Up in the corner, away from "+": a slip next to the stepper
+                // used to throw the line out of the cart.
                 IconButton(
-                  icon: const Icon(Icons.remove_circle_outline, size: 20),
-                  tooltip: l10n.a11yQuantityDecrease,
-                  onPressed: () => onQuantityChanged(line, line.quantity - 1),
-                ),
-                Text(formatQuantity(line.quantity), style: DesignTokens.body2),
-                IconButton(
-                  icon: const Icon(Icons.add_circle_outline, size: 20),
-                  tooltip: l10n.a11yQuantityIncrease,
-                  onPressed: () => onQuantityChanged(line, line.quantity + 1),
-                ),
-                IconButton(
+                  constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
                   icon: const Icon(
                     Icons.close,
-                    size: 18,
+                    size: 20,
                     color: DesignTokens.textMuted,
                   ),
                   tooltip: l10n.a11yRemoveFromCart,
@@ -210,6 +205,28 @@ class _DealerBlock extends StatelessWidget {
                 ),
               ],
             ),
+            const SizedBox(height: DesignTokens.spacingXs),
+            Row(
+              children: [
+                QuantityStepper(
+                  value: line.quantity,
+                  unitLabel: shopUnitLabel(l10n, line.product.unit),
+                  max: maxLineQuantity,
+                  buttonSize: 44,
+                  textStyle: DesignTokens.subtitle1.copyWith(fontSize: 18),
+                  onChanged: (qty) => onQuantityChanged(line, qty),
+                ),
+                const SizedBox(width: DesignTokens.spacingSm),
+                Expanded(
+                  child: Text(
+                    formatSom(line.lineTotal),
+                    textAlign: TextAlign.end,
+                    style: DesignTokens.subtitle2,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: DesignTokens.spacingSm),
           ],
           const SizedBox(height: DesignTokens.spacingXs),
           Row(
