@@ -280,4 +280,140 @@ void main() {
       );
     });
   });
+
+  group('a refresh that fails for a transient reason keeps the session', () {
+    ApiClient makeClient(void Function() onCleared, void Function() onUnauth) {
+      final client = ApiClient(
+        baseUrl: 'http://test.local/api/v1',
+        onTokensCleared: () async => onCleared(),
+        onUnauthorized: onUnauth,
+      );
+      client.setAuthToken('expired-access');
+      client.setRefreshToken('good-refresh');
+      return client;
+    }
+
+    for (final status in [500, 502, 503, 504]) {
+      test('refresh answering $status does not sign out', () async {
+        var cleared = 0;
+        var unauthorized = 0;
+        final client = makeClient(() => cleared++, () => unauthorized++);
+        final adapter = _FakeAdapter((options) {
+          if (options.path.endsWith('/auth/refresh')) {
+            return _json({'detail': 'upstream'}, status);
+          }
+          return _json({'detail': 'expired'}, 401);
+        });
+        client.httpDioForTest.httpClientAdapter = adapter;
+        client.refreshDioForTest.httpClientAdapter = adapter;
+
+        await expectLater(
+          client.get<dynamic>('/apartments', fromJson: (j) => j),
+          throwsA(isA<ApiException>()
+              .having((e) => e.statusCode, 'status', isNot(401))),
+        );
+        expect(cleared, 0);
+        expect(unauthorized, 0);
+        expect(client.authToken, 'expired-access');
+
+        // Once the server is back, the same refresh token still works.
+        final ok = _FakeAdapter((options) {
+          if (options.path.endsWith('/auth/refresh')) {
+            return _json({'access_token': 'fresh', 'refresh_token': 'r2'}, 200);
+          }
+          return options.headers['Authorization'] == 'Bearer fresh'
+              ? _json([], 200)
+              : _json({'detail': 'expired'}, 401);
+        });
+        client.httpDioForTest.httpClientAdapter = ok;
+        client.refreshDioForTest.httpClientAdapter = ok;
+        await client.get<dynamic>('/apartments', fromJson: (j) => j);
+        expect(client.authToken, 'fresh');
+      });
+    }
+
+    test('refresh that times out / cannot connect does not sign out',
+        () async {
+      var cleared = 0;
+      var unauthorized = 0;
+      final client = makeClient(() => cleared++, () => unauthorized++);
+      final adapter = _FakeAdapter((options) {
+        if (options.path.endsWith('/auth/refresh')) {
+          throw DioException.connectionTimeout(
+            timeout: const Duration(seconds: 10),
+            requestOptions: options,
+          );
+        }
+        return _json({'detail': 'expired'}, 401);
+      });
+      client.httpDioForTest.httpClientAdapter = adapter;
+      client.refreshDioForTest.httpClientAdapter = adapter;
+
+      await expectLater(
+        client.get<dynamic>('/apartments', fromJson: (j) => j),
+        throwsA(isA<ApiException>()
+            .having((e) => e.statusCode, 'status', isNot(401))),
+      );
+      expect(cleared, 0);
+      expect(unauthorized, 0);
+    });
+
+    test('a replay failing with 5xx after a good refresh keeps the new tokens',
+        () async {
+      var cleared = 0;
+      var unauthorized = 0;
+      final refreshed = <String?>[];
+      final client = ApiClient(
+        baseUrl: 'http://test.local/api/v1',
+        onTokensCleared: () async => cleared++,
+        onUnauthorized: () => unauthorized++,
+        onTokensRefreshed: (a, r) async => refreshed.add(r),
+      );
+      client.setAuthToken('expired-access');
+      client.setRefreshToken('good-refresh');
+      final adapter = _FakeAdapter((options) {
+        if (options.path.endsWith('/auth/refresh')) {
+          return _json({'access_token': 'fresh', 'refresh_token': 'r2'}, 200);
+        }
+        if (options.headers['Authorization'] == 'Bearer fresh') {
+          return _json({'detail': 'boom'}, 500);
+        }
+        return _json({'detail': 'expired'}, 401);
+      });
+      client.httpDioForTest.httpClientAdapter = adapter;
+      client.refreshDioForTest.httpClientAdapter = adapter;
+
+      await expectLater(
+        client.get<dynamic>('/apartments', fromJson: (j) => j),
+        throwsA(isA<ApiException>()
+            .having((e) => e.statusCode, 'status', 500)),
+      );
+      expect(cleared, 0);
+      expect(unauthorized, 0);
+      expect(client.authToken, 'fresh');
+      expect(refreshed, ['r2']);
+    });
+
+    test('a refresh refused with 401 still signs out', () async {
+      var cleared = 0;
+      var unauthorized = 0;
+      final client = makeClient(() => cleared++, () => unauthorized++);
+      final adapter = _FakeAdapter((options) {
+        if (options.path.endsWith('/auth/refresh')) {
+          return _json({'detail': 'Invalid or expired refresh token.'}, 401);
+        }
+        return _json({'detail': 'expired'}, 401);
+      });
+      client.httpDioForTest.httpClientAdapter = adapter;
+      client.refreshDioForTest.httpClientAdapter = adapter;
+
+      await expectLater(
+        client.get<dynamic>('/apartments', fromJson: (j) => j),
+        throwsA(isA<ApiException>()
+            .having((e) => e.statusCode, 'status', 401)),
+      );
+      expect(cleared, 1);
+      expect(unauthorized, 1);
+    });
+  });
 }
