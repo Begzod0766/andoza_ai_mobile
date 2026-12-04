@@ -2575,7 +2575,6 @@
   "wallpaperRemoved": "Removed",
   "wallpaperRestore": "Restore",
   "wallpaperDeleteConfirm": "Remove this wallpaper from the Studio?",
-  "wallpaperAddWarning": "Want to add wallpaper?",
   "wallpaperFailed": "Could not save the wallpaper. Please try again.",
   "wallpaperSize": "{width} cm × {length} m",
   "@wallpaperSize": { "placeholders": { "width": {"type":"String"}, "length": {"type":"String"} } },
@@ -3015,5 +3014,16 @@
   "arScanOpeningOverlap": "There is already a door or window here",
   "arScanAimWallBase": "Move the target to the bottom of a wall",
   "arScanAddOpenings": "Add doors and windows",
-  "arScanOpeningsDone": "Done"
+  "arScanOpeningsDone": "Done",
+  "addTypeTitle": "What are you adding?",
+  "addTypeFurniture": "Furniture",
+  "addTypeFurnitureHint": "We make a 3D model from a photo",
+  "addTypeWallpaper": "Wallpaper",
+  "addTypeWallpaperHint": "Photo, price, roll size",
+  "sellerHomeTitle": "My shop",
+  "sellerHomeCounts": "{total} products · {pending} in review · {rejected} rejected",
+  "sellerHomeSeeAll": "See all",
+  "sellerHomeAdd": "Add",
+  "wallpaperApprovedPhotoLocked": "An approved wallpaper's photo can't be changed — add a new wallpaper.",
+  "wallpaperRejectedResubmit": "Saving sends it back for review."
 }

@@ -2575,7 +2575,6 @@
   "wallpaperRemoved": "Удалено",
   "wallpaperRestore": "Вернуть",
   "wallpaperDeleteConfirm": "Убрать обои из Студии?",
-  "wallpaperAddWarning": "Хотите добавить обои?",
   "wallpaperFailed": "Не удалось сохранить обои. Попробуйте ещё раз.",
   "wallpaperSize": "{width} см × {length} м",
   "@wallpaperSize": { "placeholders": { "width": {"type":"String"}, "length": {"type":"String"} } },
@@ -3015,5 +3014,16 @@
   "arScanOpeningOverlap": "Здесь уже есть дверь или окно",
   "arScanAimWallBase": "Наведите прицел на низ стены",
   "arScanAddOpenings": "Добавить двери и окна",
-  "arScanOpeningsDone": "Готово"
+  "arScanOpeningsDone": "Готово",
+  "addTypeTitle": "Что добавить?",
+  "addTypeFurniture": "Мебель",
+  "addTypeFurnitureHint": "Создадим 3D-модель по фото",
+  "addTypeWallpaper": "Обои",
+  "addTypeWallpaperHint": "Фото, цена, размер рулона",
+  "sellerHomeTitle": "Мой магазин",
+  "sellerHomeCounts": "Товаров: {total} · на проверке: {pending} · отклонено: {rejected}",
+  "sellerHomeSeeAll": "Смотреть все",
+  "sellerHomeAdd": "Добавить",
+  "wallpaperApprovedPhotoLocked": "Фото одобренных обоев заменить нельзя — добавьте новые обои.",
+  "wallpaperRejectedResubmit": "После сохранения обои снова уйдут на проверку."
 }

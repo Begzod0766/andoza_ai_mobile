@@ -2201,9 +2201,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get wallpaperDeleteConfirm => 'Oboy Studio\'dan olib tashlansinmi?';
 
   @override
-  String get wallpaperAddWarning => 'Oboy qo\'shmoqchimisiz?';
-
-  @override
   String get wallpaperFailed =>
       'Oboyni saqlab bo\'lmadi. Qayta urinib ko\'ring.';
 
@@ -3238,4 +3235,41 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get arScanOpeningsDone => 'Tayyor';
+
+  @override
+  String get addTypeTitle => 'Nima qo\'shasiz?';
+
+  @override
+  String get addTypeFurniture => 'Mebel';
+
+  @override
+  String get addTypeFurnitureHint => 'Rasmidan 3D model yaratamiz';
+
+  @override
+  String get addTypeWallpaper => 'Oboy';
+
+  @override
+  String get addTypeWallpaperHint => 'Rasm, narx, rulon o\'lchami';
+
+  @override
+  String get sellerHomeTitle => 'Mening do\'konim';
+
+  @override
+  String sellerHomeCounts(int total, int pending, int rejected) {
+    return '$total mahsulot · $pending tekshiruvda · $rejected rad etilgan';
+  }
+
+  @override
+  String get sellerHomeSeeAll => 'Hammasini ko\'rish';
+
+  @override
+  String get sellerHomeAdd => 'Qo\'shish';
+
+  @override
+  String get wallpaperApprovedPhotoLocked =>
+      'Tasdiqlangan oboy rasmini almashtirib bo\'lmaydi — yangi oboy qo\'shing.';
+
+  @override
+  String get wallpaperRejectedResubmit =>
+      'Saqlangach qayta tekshiruvga yuboriladi.';
 }
