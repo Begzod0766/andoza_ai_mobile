@@ -902,7 +902,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingPriceBody =>
-      'Get an accurate estimate and buy the materials you need right from the app.';
+      'Get an approximate estimate and buy the materials you need right from the app.';
 
   @override
   String get onboardingPriceSaved => 'You saved 4.2M';
@@ -3130,7 +3130,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guestFeatureBusiness => 'Seller and pro section';
 
   @override
-  String get guestFeatureMarketPrices => 'Exact market prices';
+  String get guestFeatureMarketPrices => 'Shop catalog prices';
 
   @override
   String get profileGuestTitle => 'Guest';

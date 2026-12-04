@@ -1699,7 +1699,7 @@ abstract class AppLocalizations {
   /// E7 onboarding slide 4 body.
   ///
   /// In uz, this message translates to:
-  /// **'Aniq smeta oling va kerakli materiallarni to\'g\'ridan-to\'g\'ri ilovadan xarid qiling.'**
+  /// **'Taxminiy smeta oling va kerakli materiallarni to\'g\'ridan-to\'g\'ri ilovadan xarid qiling.'**
   String get onboardingPriceBody;
 
   /// E7 onboarding slide 4: example savings figure.
@@ -5752,10 +5752,10 @@ abstract class AppLocalizations {
   /// **'Sotuvchi va usta bo\'limi'**
   String get guestFeatureBusiness;
 
-  /// Sign-up sheet: feature name (exact market prices on the estimate).
+  /// Sign-up sheet: feature name (estimate priced from the shop catalog).
   ///
   /// In uz, this message translates to:
-  /// **'Aniq bozor narxlari'**
+  /// **'Do\'kon katalogi narxlari'**
   String get guestFeatureMarketPrices;
 
   /// Profile for a guest (no account): card title.

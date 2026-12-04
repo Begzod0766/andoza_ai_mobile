@@ -1027,7 +1027,7 @@
   "@onboardingPriceTitle": {
     "description": "E7 onboarding slide 4 title ('See the price, get the materials')."
   },
-  "onboardingPriceBody": "Получите точную смету и купите нужные материалы прямо в приложении.",
+  "onboardingPriceBody": "Получите ориентировочную смету и купите нужные материалы прямо в приложении.",
   "@onboardingPriceBody": {
     "description": "E7 onboarding slide 4 body."
   },
@@ -2977,7 +2977,7 @@
   "guestFeatureOrder": "Заказ",
   "guestFeatureWorkshopLink": "Ссылка для мастерской",
   "guestFeatureBusiness": "Раздел продавца и мастера",
-  "guestFeatureMarketPrices": "Точные рыночные цены",
+  "guestFeatureMarketPrices": "Цены из каталога магазинов",
 
   "profileGuestTitle": "Гость",
   "profileGuestBody": "Вы не зарегистрированы. Если удалить приложение, ваши комнаты пропадут.",

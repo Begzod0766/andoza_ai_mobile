@@ -900,7 +900,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingPriceBody =>
-      'Получите точную смету и купите нужные материалы прямо в приложении.';
+      'Получите ориентировочную смету и купите нужные материалы прямо в приложении.';
 
   @override
   String get onboardingPriceSaved => 'Вы сэкономили 4.2 млн';
@@ -3132,7 +3132,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get guestFeatureBusiness => 'Раздел продавца и мастера';
 
   @override
-  String get guestFeatureMarketPrices => 'Точные рыночные цены';
+  String get guestFeatureMarketPrices => 'Цены из каталога магазинов';
 
   @override
   String get profileGuestTitle => 'Гость';

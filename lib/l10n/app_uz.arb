@@ -1161,7 +1161,7 @@
   "@onboardingPriceTitle": {
     "description": "E7 onboarding slide 4 title ('See the price, get the materials')."
   },
-  "onboardingPriceBody": "Aniq smeta oling va kerakli materiallarni to'g'ridan-to'g'ri ilovadan xarid qiling.",
+  "onboardingPriceBody": "Taxminiy smeta oling va kerakli materiallarni to'g'ridan-to'g'ri ilovadan xarid qiling.",
   "@onboardingPriceBody": {
     "description": "E7 onboarding slide 4 body."
   },
@@ -3413,9 +3413,9 @@
   "@guestFeatureBusiness": {
     "description": "Sign-up sheet: feature name (shop/usta business section)."
   },
-  "guestFeatureMarketPrices": "Aniq bozor narxlari",
+  "guestFeatureMarketPrices": "Do'kon katalogi narxlari",
   "@guestFeatureMarketPrices": {
-    "description": "Sign-up sheet: feature name (exact market prices on the estimate)."
+    "description": "Sign-up sheet: feature name (estimate priced from the shop catalog)."
   },
 
   "profileGuestTitle": "Mehmon",
