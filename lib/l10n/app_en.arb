@@ -713,6 +713,29 @@
   "@shopFilterRating": {
     "description": "E10 search results: filter chip sorting by rating."
   },
+  "shopRecentSearches": "Recent searches",
+  "shopRecentClear": "Clear",
+  "shopSearchForProject": "For your project",
+  "shopSearchCategories": "Categories",
+  "mastersPopularTrades": "Popular",
+  "mastersTopRated": "Top-rated craftsmen",
+  "mastersOnMap": "On the map",
+  "mastersJobsCount": "{count, plural, one{{count} job} other{{count} jobs}}",
+  "@mastersJobsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mastersPriceFrom": "from {price}",
+  "@mastersPriceFrom": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "shopResultCount": "{count} results",
   "@shopResultCount": {
     "description": "E10 search results: count of matching results.",

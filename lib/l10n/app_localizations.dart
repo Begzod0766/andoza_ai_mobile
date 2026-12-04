@@ -1294,6 +1294,60 @@ abstract class AppLocalizations {
   /// **'Reyting'**
   String get shopFilterRating;
 
+  /// Shop search page: heading over the searches saved on this device
+  ///
+  /// In uz, this message translates to:
+  /// **'Oxirgi qidiruvlar'**
+  String get shopRecentSearches;
+
+  /// Shop search page: button that forgets the recent searches
+  ///
+  /// In uz, this message translates to:
+  /// **'Tozalash'**
+  String get shopRecentClear;
+
+  /// Shop search page: heading over the categories the active project's estimate needs
+  ///
+  /// In uz, this message translates to:
+  /// **'Loyihangiz uchun'**
+  String get shopSearchForProject;
+
+  /// Shop search page: heading over all material categories
+  ///
+  /// In uz, this message translates to:
+  /// **'Kategoriyalar'**
+  String get shopSearchCategories;
+
+  /// Masters search page: heading over the trades with the most craftsmen
+  ///
+  /// In uz, this message translates to:
+  /// **'Ko\'p qidiriladi'**
+  String get mastersPopularTrades;
+
+  /// Masters search page: heading over the recommended craftsmen (verified, then rating)
+  ///
+  /// In uz, this message translates to:
+  /// **'Eng yuqori reytingli ustalar'**
+  String get mastersTopRated;
+
+  /// Masters search page: button that shows the current results on the map
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaritada'**
+  String get mastersOnMap;
+
+  /// Masters search card: jobs done through the app
+  ///
+  /// In uz, this message translates to:
+  /// **'{count, plural, other{{count} ta ish}}'**
+  String mastersJobsCount(int count);
+
+  /// Masters search card: price when only the minimum is known
+  ///
+  /// In uz, this message translates to:
+  /// **'{price} dan'**
+  String mastersPriceFrom(String price);
+
   /// E10 search results: count of matching results.
   ///
   /// In uz, this message translates to:

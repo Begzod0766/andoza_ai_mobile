@@ -68,7 +68,8 @@ import '../screens/shop/furniture_detail_screen.dart';
 import '../screens/shop/store_page_screen.dart';
 import '../providers/masters_provider.dart';
 import '../screens/masters/u1_masters_intro_screen.dart';
-import '../screens/masters/u3_request_booking_screen.dart';
+import '../features/masters/master_search.dart';
+import '../screens/masters/u3_masters_search_screen.dart';
 import '../screens/masters/u4_review_rating_screen.dart';
 import '../screens/masters/u5_booking_confirmation_screen.dart';
 import '../screens/profile/e4_profile_settings_screen.dart';
@@ -411,7 +412,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/masters/u3',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const U3RequestBookingScreen(),
+        builder: (context, state) => U3MastersSearchScreen(
+          initial: state.extra as MastersSearchResult?,
+        ),
       ),
       // Root navigator, like U3 it is pushed from: inside the shell it landed
       // under U3 and a tap on a list card did nothing.

@@ -667,6 +667,44 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopFilterRating => 'Рейтинг';
 
   @override
+  String get shopRecentSearches => 'Недавние запросы';
+
+  @override
+  String get shopRecentClear => 'Очистить';
+
+  @override
+  String get shopSearchForProject => 'Для вашего проекта';
+
+  @override
+  String get shopSearchCategories => 'Категории';
+
+  @override
+  String get mastersPopularTrades => 'Часто ищут';
+
+  @override
+  String get mastersTopRated => 'Мастера с лучшим рейтингом';
+
+  @override
+  String get mastersOnMap => 'На карте';
+
+  @override
+  String mastersJobsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count работ',
+      few: '$count работы',
+      one: '$count работа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mastersPriceFrom(String price) {
+    return 'от $price';
+  }
+
+  @override
   String shopResultCount(int count) {
     return '$count результатов';
   }
