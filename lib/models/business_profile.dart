@@ -127,11 +127,16 @@ class UstaProfile {
     this.jobsCount = 0,
     this.verified = false,
     this.moderationNote,
+    this.lat,
+    this.lng,
   });
 
   final String id;
   final String name;
   final UstaTrade? trade;
+  /// The usta's point on the Ustalar map; null until they pick one.
+  final double? lat;
+  final double? lng;
   final String? district;
   final String? phone;
   final String? telegram;
@@ -157,6 +162,8 @@ class UstaProfile {
         verified: json['verified'] as bool? ?? false,
         status: ModerationStatus.parse(json['status']),
         moderationNote: json['moderation_note'] as String?,
+        lat: (json['lat'] as num?)?.toDouble(),
+        lng: (json['lng'] as num?)?.toDouble(),
       );
 }
 

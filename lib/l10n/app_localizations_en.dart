@@ -2390,6 +2390,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ustaEditFailed => 'Could not save. Try again.';
 
   @override
+  String get ustaLocationTitle => 'Location on the map';
+
+  @override
+  String get ustaLocationNone => 'No place chosen on the map';
+
+  @override
+  String get ustaLocationPrivacy =>
+      'Customers see an approximate area, not your exact address.';
+
+  @override
+  String get ustaLocationPick => 'Pick on the map';
+
+  @override
+  String get ustaLocationChange => 'Change';
+
+  @override
+  String get locationPickerTitle => 'Choose the place';
+
+  @override
+  String get locationPickerHint => 'Tap the map where you work';
+
+  @override
+  String get locationPickerConfirm => 'Use this place';
+
+  @override
   String get shopEditTitle => 'Shop profile';
 
   @override

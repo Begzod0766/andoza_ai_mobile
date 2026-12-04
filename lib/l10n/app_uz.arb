@@ -2738,6 +2738,38 @@
   "ustaEditTitle": "Usta profilim",
   "ustaEditSave": "Saqlash",
   "ustaEditFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
+  "ustaLocationTitle": "Xaritadagi joylashuv",
+  "@ustaLocationTitle": {
+    "description": "Usta profile form: heading of the map-location section."
+  },
+  "ustaLocationNone": "Xaritada joy tanlanmagan",
+  "@ustaLocationNone": {
+    "description": "Usta profile form: shown when the usta has not picked a map point yet."
+  },
+  "ustaLocationPrivacy": "Mijozlarga aniq manzil emas, taxminiy hudud ko'rsatiladi.",
+  "@ustaLocationPrivacy": {
+    "description": "Usta profile form: privacy note under the map-location section."
+  },
+  "ustaLocationPick": "Xaritadan tanlash",
+  "@ustaLocationPick": {
+    "description": "Usta profile form: button that opens the map picker when no point is set."
+  },
+  "ustaLocationChange": "O'zgartirish",
+  "@ustaLocationChange": {
+    "description": "Usta profile form: button that opens the map picker to move an existing point."
+  },
+  "locationPickerTitle": "Joyni tanlang",
+  "@locationPickerTitle": {
+    "description": "Map picker screen: app bar title."
+  },
+  "locationPickerHint": "Ish joyingizni xaritada bosing",
+  "@locationPickerHint": {
+    "description": "Map picker screen: hint shown over the map."
+  },
+  "locationPickerConfirm": "Shu joyni tanlash",
+  "@locationPickerConfirm": {
+    "description": "Map picker screen: confirm button, enabled after a tap on the map."
+  },
   "shopEditTitle": "Do'kon profili",
   "addProductMoreAngles": "Boshqa burchaklar (ixtiyoriy)",
   "addProductMoreAnglesHint": "Chap, orqa va o'ng tomondan suratlar 3D modelni aniqroq qiladi.",
