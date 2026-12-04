@@ -628,20 +628,32 @@ String studioStageLabel(StudioStage stage, AppLocalizations l10n) =>
 };
 
 /// Opens the "Bosqichni tanlang" bottom sheet for [project], letting the user
-/// set its renovation stage. On select it PATCHes the apartment and
-/// invalidates [apartmentsProvider] so Home/E4/E5 refetch.
+/// set its renovation stage. The sheet only returns the picked number and
+/// closes at once; the PATCH runs here, after it is gone, and invalidates
+/// [apartmentsProvider] so Home/E4/E5 refetch. (Popping the sheet after the
+/// await used to pop Home itself when the user had already swiped the sheet
+/// away — a black screen on the simulator, 2026-12-04.)
 Future<void> _showStagePicker(
   BuildContext context,
   WidgetRef ref,
   ProjectItem project,
-) {
-  return showModalBottomSheet<void>(
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  final l10n = AppLocalizations.of(context)!;
+  final actions = ref.read(apartmentActionsProvider);
+  final picked = await showModalBottomSheet<int>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
     barrierColor: const Color(0x801E2439),
     builder: (_) => _StagePickerSheet(project: project),
   );
+  if (picked == null) return;
+  try {
+    await actions.setStudioStage(project.id, picked);
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(l10n.homeStageSaveError)));
+  }
 }
 
 /// Bottom sheet listing the web Studio's stages for the card's room (7, or 9
@@ -703,7 +715,7 @@ class _StagePickerSheet extends ConsumerWidget {
                       total: stages.length,
                       label: studioStageLabel(stage, l10n),
                       selected: i + 1 == current,
-                      onTap: () => _selectStage(context, ref, i + 1),
+                      onTap: () => _pick(context, i + 1),
                     ),
                     const SizedBox(height: DesignTokens.spacingSm),
                   ],
@@ -716,25 +728,11 @@ class _StagePickerSheet extends ConsumerWidget {
     );
   }
 
-  Future<void> _selectStage(
-    BuildContext context,
-    WidgetRef ref,
-    int number,
-  ) async {
-    final navigator = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    final l10n = AppLocalizations.of(context)!;
-    try {
-      await ref
-          .read(apartmentActionsProvider)
-          .setStudioStage(project.id, number);
-      navigator.pop();
-    } catch (_) {
-      navigator.pop();
-      messenger.showSnackBar(
-        SnackBar(content: Text(l10n.homeStageSaveError)),
-      );
-    }
+  /// Closes the sheet with [number]. A second tap while the sheet is already
+  /// closing is ignored, so it can never pop the route underneath.
+  void _pick(BuildContext context, int number) {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    Navigator.of(context).pop(number);
   }
 }
 
