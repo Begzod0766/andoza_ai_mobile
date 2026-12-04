@@ -6447,6 +6447,24 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Saqlangach qayta tekshiruvga yuboriladi.'**
   String get wallpaperRejectedResubmit;
+
+  /// Wizard wall step: label of the field where the wall's length is typed in metres (besides the slider).
+  ///
+  /// In uz, this message translates to:
+  /// **'Aniq uzunlik'**
+  String get wizardWallLengthField;
+
+  /// One-screen room form: label of the optional field naming the new project; empty keeps the default name.
+  ///
+  /// In uz, this message translates to:
+  /// **'Loyiha nomi'**
+  String get quickRoomProjectName;
+
+  /// Snack bar shown to a guest (no account) coming back from the 3D Studio, at most every 3 days; its action is the sign-up button.
+  ///
+  /// In uz, this message translates to:
+  /// **'Siz mehmon sifatida ishlayapsiz. Ro\'yxatdan o\'tsangiz, xonalaringiz hisobingizda saqlanadi va boshqa qurilmada ham ochiladi.'**
+  String get guestStudioNudge;
 }
 
 class _AppLocalizationsDelegate

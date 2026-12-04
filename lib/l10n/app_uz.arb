@@ -3852,5 +3852,17 @@
   "wallpaperApprovedPhotoLocked": "Tasdiqlangan oboy rasmini almashtirib bo'lmaydi — yangi oboy qo'shing.",
   "@wallpaperApprovedPhotoLocked": {"description": "Edit-wallpaper screen: note on an approved wallpaper whose photo cannot change"},
   "wallpaperRejectedResubmit": "Saqlangach qayta tekshiruvga yuboriladi.",
-  "@wallpaperRejectedResubmit": {"description": "Edit-wallpaper screen: note on a rejected wallpaper, saving sends it back to review"}
+  "@wallpaperRejectedResubmit": {"description": "Edit-wallpaper screen: note on a rejected wallpaper, saving sends it back to review"},
+  "wizardWallLengthField": "Aniq uzunlik",
+  "@wizardWallLengthField": {
+    "description": "Wizard wall step: label of the field where the wall's length is typed in metres (besides the slider)."
+  },
+  "quickRoomProjectName": "Loyiha nomi",
+  "@quickRoomProjectName": {
+    "description": "One-screen room form: label of the optional field naming the new project; empty keeps the default name."
+  },
+  "guestStudioNudge": "Siz mehmon sifatida ishlayapsiz. Ro'yxatdan o'tsangiz, xonalaringiz hisobingizda saqlanadi va boshqa qurilmada ham ochiladi.",
+  "@guestStudioNudge": {
+    "description": "Snack bar shown to a guest (no account) coming back from the 3D Studio, at most every 3 days; its action is the sign-up button."
+  }
 }

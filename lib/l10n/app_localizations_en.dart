@@ -3516,4 +3516,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wallpaperRejectedResubmit => 'Saving sends it back for review.';
+
+  @override
+  String get wizardWallLengthField => 'Exact length';
+
+  @override
+  String get quickRoomProjectName => 'Project name';
+
+  @override
+  String get guestStudioNudge =>
+      'You\'re working as a guest. Sign up to keep your rooms in your account and open them on other devices.';
 }

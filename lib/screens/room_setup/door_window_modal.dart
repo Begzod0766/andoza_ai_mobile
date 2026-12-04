@@ -15,13 +15,23 @@ class _SizePreset {
       '${(width * 100).toStringAsFixed(0)}×${(height * 100).toStringAsFixed(0)}';
 }
 
-const _presets = [
+const _doorPresets = [
   _SizePreset(0.90, 2.05),
   _SizePreset(0.80, 2.05),
   _SizePreset(0.70, 2.00),
-  _SizePreset(1.65, 1.80),
-  _SizePreset(1.20, 1.40),
 ];
+
+const _windowPresets = [
+  _SizePreset(1.20, 1.40),
+  _SizePreset(1.65, 1.80),
+  _SizePreset(1.00, 1.40),
+];
+
+/// The size pills for [type]: a window's own, a door's (and a balcony door's)
+/// own — room-types QA 2026-12-03 (K10): one mixed list, and «Deraza» kept
+/// the door's 90×205.
+List<_SizePreset> _presetsFor(OpeningType type) =>
+    type == OpeningType.dual ? _windowPresets : _doorPresets;
 
 /// Values an existing opening opens the sheet with (metres).
 class DoorWindowInitial {
@@ -84,7 +94,7 @@ class DoorWindowModal extends StatefulWidget {
 
 class _DoorWindowModalState extends State<DoorWindowModal> {
   OpeningType _selectedType = OpeningType.single;
-  _SizePreset? _selectedPreset = _presets.first;
+  _SizePreset? _selectedPreset = _doorPresets.first;
   double _offset = 1.0;
   final _width = TextEditingController();
   final _height = TextEditingController();
@@ -125,6 +135,16 @@ class _DoorWindowModalState extends State<DoorWindowModal> {
     final v = double.tryParse(c.text.trim().replaceAll(',', '.'));
     return v == null || v <= 0 ? null : v / 100;
   }
+
+  /// A picked size pill follows the type: a window starts at a window size.
+  /// Typed sizes ("Boshqa") stay.
+  void _pickType(OpeningType type) => setState(() {
+        _selectedType = type;
+        final presets = _presetsFor(type);
+        if (_selectedPreset != null && !presets.contains(_selectedPreset)) {
+          _selectedPreset = presets.first;
+        }
+      });
 
   bool get _sillShown => widget.showSill && _selectedType == OpeningType.dual;
 
@@ -195,18 +215,17 @@ class _DoorWindowModalState extends State<DoorWindowModal> {
               _TypeChip(
                 label: l10n.openingTypeDoor,
                 selected: _selectedType == OpeningType.single,
-                onTap: () => setState(() => _selectedType = OpeningType.single),
+                onTap: () => _pickType(OpeningType.single),
               ),
               _TypeChip(
                 label: l10n.openingTypeWindow,
                 selected: _selectedType == OpeningType.dual,
-                onTap: () => setState(() => _selectedType = OpeningType.dual),
+                onTap: () => _pickType(OpeningType.dual),
               ),
               _TypeChip(
                 label: l10n.openingTypeBalcony,
                 selected: _selectedType == OpeningType.sliding,
-                onTap: () =>
-                    setState(() => _selectedType = OpeningType.sliding),
+                onTap: () => _pickType(OpeningType.sliding),
               ),
             ],
           ),
@@ -217,7 +236,7 @@ class _DoorWindowModalState extends State<DoorWindowModal> {
             spacing: DesignTokens.spacingSm,
             runSpacing: DesignTokens.spacingSm,
             children: [
-              for (final preset in _presets)
+              for (final preset in _presetsFor(_selectedType))
                 _SizeChip(
                   label: preset.label,
                   selected: _selectedPreset == preset,

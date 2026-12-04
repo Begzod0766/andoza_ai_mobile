@@ -72,3 +72,43 @@ String wizardRoomName(AppLocalizations l10n, String? roomType) =>
     roomType == null
         ? l10n.roomSetupDefaultProjectName
         : roomTypeLabel(l10n, roomType);
+
+/// The names a room gets when made without one, in every app language (and
+/// the web's). Lower-case.
+const _kDefaultRoomNames = {
+  'xona',
+  'комната',
+  'room',
+  "mehmonxona ta'miri",
+  'ремонт гостиной',
+  'living room renovation',
+};
+
+final _numberSuffix = RegExp(r'\s+\d+$');
+
+/// The name a room is shown by — the web's `roomShownName`
+/// (frontend/src/lib/roomList.ts). A room still on a default name («Xona»,
+/// maybe numbered) whose kind is known shows the kind; a name the person typed
+/// is never replaced (room-types QA 2026-12-03, K4).
+String roomShownName(AppLocalizations l10n, String? name, String? type) {
+  final n = (name ?? '').trim();
+  final base = n.replaceFirst(_numberSuffix, '').toLowerCase();
+  final isDefault = n.isEmpty || _kDefaultRoomNames.contains(base);
+  if (isDefault && kRoomTypes.contains(type)) return roomTypeLabel(l10n, type!);
+  return n.isEmpty ? l10n.roomDefaultName : n;
+}
+
+/// [roomShownName] for a list of `(name, type)` rooms; names that repeat are
+/// numbered in list order, as the web's room list does.
+List<String> roomShownNames(AppLocalizations l10n, List<(String?, String?)> rooms) {
+  final names = [for (final (n, t) in rooms) roomShownName(l10n, n, t)];
+  final total = <String, int>{};
+  for (final n in names) {
+    total[n] = (total[n] ?? 0) + 1;
+  }
+  final seen = <String, int>{};
+  return [
+    for (final n in names)
+      if (total[n]! > 1) '$n ${seen[n] = (seen[n] ?? 0) + 1}' else n,
+  ];
+}

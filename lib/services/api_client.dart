@@ -77,9 +77,11 @@ class ApiClient {
     _dio = Dio(baseOptions);
 
     // Bare client used to refresh the access token and to replay the original
-    // request after a refresh. It has NO interceptors, so calling it never
-    // re-enters the refresh flow (no 401 loop, no QueuedInterceptor deadlock).
-    _refreshDio = Dio(baseOptions);
+    // request after a refresh. It has no auth/refresh interceptors, so calling
+    // it never re-enters the refresh flow (no 401 loop, no QueuedInterceptor
+    // deadlock) — only an error logger that passes every error on unchanged.
+    _refreshDio = Dio(baseOptions)
+      ..interceptors.add(_RefreshErrorLogInterceptor());
 
     // Order matters. The refresh interceptor goes first so that when it
     // successfully refreshes + replays a 401'd request it can `resolve` the
@@ -97,6 +99,14 @@ class ApiClient {
 
   late final Dio _dio;
   late final Dio _refreshDio;
+
+  /// Where a failed refresh (or replay) is logged. Swapped only by tests.
+  @visibleForTesting
+  static void Function(String message) refreshErrorLog = _debugLog;
+
+  static void _debugLog(String message) {
+    if (kDebugMode) debugPrint(message);
+  }
   final Duration connectTimeout;
   final Duration receiveTimeout;
 
@@ -698,6 +708,22 @@ class _LanguageInterceptor extends Interceptor {
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     options.headers['Accept-Language'] = _language();
     handler.next(options);
+  }
+}
+
+/// Logs a failed call of the bare refresh Dio — `/auth/refresh` or the replay
+/// after it — by method, path and status (or error type) only: never a body, a
+/// header or a token (room-types QA 2026-12-03, K14: refresh left no trace).
+class _RefreshErrorLogInterceptor extends Interceptor {
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    final o = err.requestOptions;
+    final status = err.response?.statusCode;
+    ApiClient.refreshErrorLog(
+      'refresh client: ${o.method} ${o.path} failed '
+      '(${status != null ? 'HTTP $status' : err.type.name})',
+    );
+    handler.next(err);
   }
 }
 

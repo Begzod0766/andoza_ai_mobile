@@ -6,6 +6,7 @@ import '../../config/design_tokens.dart';
 import '../../features/new_project/rect_room_flow.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/room_plan.dart';
+import '../../providers/room_persistence_provider.dart';
 import '../../utils/room_type_size.dart';
 import '../../widgets/room/isometric_room_view.dart';
 import '../../widgets/room/room_type_picker.dart';
@@ -28,6 +29,7 @@ class QuickRoomScreen extends ConsumerStatefulWidget {
   static const lengthKey = Key('quickRoomLength');
   static const heightKey = Key('quickRoomHeight');
   static const widthPlusKey = Key('quickRoomWidthPlus');
+  static const projectNameKey = Key('quickRoomProjectName');
 
   @override
   ConsumerState<QuickRoomScreen> createState() => _QuickRoomScreenState();
@@ -54,6 +56,12 @@ class _QuickRoomScreenState extends ConsumerState<QuickRoomScreen> {
   final _widthCtrl = TextEditingController();
   final _lengthCtrl = TextEditingController();
   final _heightCtrl = TextEditingController();
+  final _projectNameCtrl = TextEditingController();
+
+  /// This room starts a project of its own, so its name is asked here
+  /// (room-types QA 2026-12-03, K10: it was always «Mening uyim N»).
+  late final bool _asksProjectName =
+      ref.read(roomPersistenceProvider.notifier).newProjectPending;
 
   @override
   void initState() {
@@ -73,6 +81,7 @@ class _QuickRoomScreenState extends ConsumerState<QuickRoomScreen> {
     _widthCtrl.dispose();
     _lengthCtrl.dispose();
     _heightCtrl.dispose();
+    _projectNameCtrl.dispose();
     super.dispose();
   }
 
@@ -235,6 +244,22 @@ class _QuickRoomScreenState extends ConsumerState<QuickRoomScreen> {
                 DesignTokens.screenPaddingHorizontal,
               ),
               children: [
+                if (_asksProjectName) ...[
+                  TextField(
+                    key: QuickRoomScreen.projectNameKey,
+                    controller: _projectNameCtrl,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: l10n.quickRoomProjectName,
+                      hintText: l10n.projectDefaultName,
+                      isDense: true,
+                    ),
+                    onChanged: (v) => ref
+                        .read(roomPersistenceProvider.notifier)
+                        .setNewProjectName(v),
+                  ),
+                  const SizedBox(height: DesignTokens.spacingLg),
+                ],
                 Text(l10n.quickRoomType, style: DesignTokens.subtitle2),
                 const SizedBox(height: DesignTokens.spacingSm),
                 RoomTypePicker(value: _roomType, onChanged: _setRoomType),

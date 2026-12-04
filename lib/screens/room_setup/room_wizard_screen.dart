@@ -155,6 +155,23 @@ class _RoomWizardScreenState extends ConsumerState<RoomWizardScreen> {
   /// but 5 m was used.
   bool _ceilingOk = true;
 
+  /// The wall limits (the slider's 1–10 m).
+  static const _wallMin = 1.0;
+  static const _wallMax = 10.0;
+
+  /// False while the length typed on a wall step is not a number in range.
+  bool _wallOk = true;
+
+  void _setWallLengthText(int index, String raw) {
+    final v = double.tryParse(raw.trim().replaceAll(',', '.'));
+    if (v == null || v < _wallMin || v > _wallMax) {
+      setState(() => _wallOk = false);
+    } else {
+      _wallOk = true;
+      _setWallLength(index, v);
+    }
+  }
+
   void _setCeiling(double h) {
     setState(() {
       _height = h;
@@ -305,8 +322,20 @@ class _RoomWizardScreenState extends ConsumerState<RoomWizardScreen> {
                     )
                   : (_step <= 4
                       ? _WallStep(
-                          wall: activeWall!,
-                          onLength: (v) => _setWallLength(activeIndex!, v),
+                          key: ValueKey(activeWall!.type),
+                          wall: activeWall,
+                          onLength: (v) {
+                            _wallOk = true;
+                            _setWallLength(activeIndex!, v);
+                          },
+                          onLengthText: (raw) =>
+                              _setWallLengthText(activeIndex!, raw),
+                          lengthError: _wallOk
+                              ? null
+                              : l10n.quickRoomOutOfRange(
+                                  _wallMin.toStringAsFixed(0),
+                                  _wallMax.toStringAsFixed(0),
+                                ),
                           onAddOpening: () => _showAddOpeningSheet(activeIndex!),
                         )
                       : _SummaryStep(
@@ -340,7 +369,8 @@ class _RoomWizardScreenState extends ConsumerState<RoomWizardScreen> {
                       child: SizedBox(
                         height: DesignTokens.buttonHeightLarge,
                         child: ElevatedButton(
-                          onPressed: _step == 0 && !_ceilingOk
+                          onPressed: (_step == 0 && !_ceilingOk) ||
+                                  (activeIndex != null && !_wallOk)
                               ? null
                               : () => setState(() => _step++),
                           child: Text(l10n.actionNext),
@@ -369,7 +399,10 @@ class _RoomWizardScreenState extends ConsumerState<RoomWizardScreen> {
 
   void _back() {
     if (_step > 0) {
-      setState(() => _step--);
+      setState(() {
+        _step--;
+        _wallOk = true;
+      });
     } else {
       Navigator.of(context).pop();
     }
@@ -515,16 +548,45 @@ class _CeilingStep extends StatelessWidget {
   }
 }
 
-class _WallStep extends StatelessWidget {
+class _WallStep extends StatefulWidget {
   const _WallStep({
     required this.wall,
     required this.onLength,
+    required this.onLengthText,
     required this.onAddOpening,
+    this.lengthError,
+    super.key,
   });
 
   final WallMeasurement wall;
   final ValueChanged<double> onLength;
+
+  /// The length typed into the field (room-types QA 2026-12-03, K10: only the
+  /// slider set it, ≈3 pt per 10 cm).
+  final ValueChanged<String> onLengthText;
   final VoidCallback onAddOpening;
+  final String? lengthError;
+
+  @override
+  State<_WallStep> createState() => _WallStepState();
+}
+
+class _WallStepState extends State<_WallStep> {
+  late final _lengthCtrl =
+      TextEditingController(text: widget.wall.length.toStringAsFixed(2));
+
+  @override
+  void dispose() {
+    _lengthCtrl.dispose();
+    super.dispose();
+  }
+
+  WallMeasurement get wall => widget.wall;
+
+  void _slid(double v) {
+    _lengthCtrl.text = v.toStringAsFixed(2);
+    widget.onLength(v);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -572,7 +634,19 @@ class _WallStep extends StatelessWidget {
           max: 10,
           divisions: 90,
           activeColor: DesignTokens.primaryBlue,
-          onChanged: onLength,
+          onChanged: _slid,
+        ),
+        TextField(
+          key: const Key('wizardWallLength'),
+          controller: _lengthCtrl,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: InputDecoration(
+            labelText: l10n.wizardWallLengthField,
+            suffixText: 'm',
+            errorText: widget.lengthError,
+            isDense: true,
+          ),
+          onChanged: widget.onLengthText,
         ),
         if (wall.openings.isNotEmpty) ...[
           const SizedBox(height: DesignTokens.spacingSm),
@@ -602,7 +676,7 @@ class _WallStep extends StatelessWidget {
         ],
         const SizedBox(height: DesignTokens.spacingSm),
         OutlinedButton.icon(
-          onPressed: onAddOpening,
+          onPressed: widget.onAddOpening,
           icon: const Icon(Icons.add),
           label: Text(l10n.openingAddSpaced),
         ),

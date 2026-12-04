@@ -151,4 +151,20 @@ void main() {
     // 3.0 m wall, 1.0 m door: the left edge can be at most 2.0 m.
     expect(added.single, closeTo(2.0, 1e-9));
   });
+
+  // Room-types QA 2026-12-03 (K10): picking «Deraza» kept the door's 90×205,
+  // and the door list offered window sizes.
+  testWidgets('a window gets window sizes, a door door sizes', (tester) async {
+    final added = await _pump(tester);
+    expect(find.text('90×205'), findsOneWidget);
+    expect(find.text('120×140'), findsNothing);
+    await tester.tap(find.text(l10n.openingTypeWindow));
+    await tester.pump();
+    expect(find.text('90×205'), findsNothing);
+    expect(find.text('120×140'), findsOneWidget);
+    await tester.tap(find.text(l10n.openingAddToWall));
+    expect(added.single.type, OpeningType.dual);
+    expect(added.single.width, isNot(0.90));
+    expect(added.single.height, lessThan(2.0));
+  });
 }

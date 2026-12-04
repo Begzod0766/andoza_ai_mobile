@@ -334,6 +334,27 @@ class _WallMeasurementsScreenState
   }
 }
 
+/// Where a window's sill sits when none is given — the Studio's 0.9 m.
+const kDefaultWindowSillM = 0.9;
+
+/// [opening] on [wall] drawn in [wallRect]: at its own width and height, a
+/// door on the floor and a window on a [kDefaultWindowSillM] sill, never above
+/// the ceiling (room-types QA 2026-12-03, K10: every opening was drawn from
+/// floor to ceiling).
+Rect openingElevationRect(Rect wallRect, WallMeasurement wall, WallOpening opening) {
+  final pxPerM = wallRect.width / wall.length;
+  final pxPerMUp = wallRect.height / wall.height;
+  final sill = opening.type == OpeningType.dual ? kDefaultWindowSillM : 0.0;
+  final bottom = wallRect.bottom - sill * pxPerMUp;
+  final top = (bottom - opening.height * pxPerMUp).clamp(wallRect.top, bottom);
+  return Rect.fromLTRB(
+    wallRect.left + opening.offset * pxPerM,
+    top,
+    wallRect.left + (opening.offset + opening.width) * pxPerM,
+    bottom,
+  );
+}
+
 class WallElevationPainter extends CustomPainter {
   final WallMeasurement wall;
 
@@ -359,10 +380,8 @@ class WallElevationPainter extends CustomPainter {
     );
 
     for (final opening in wall.openings) {
-      final openingX = padding + (opening.offset / wall.length) * width;
-      final openingWidth = (opening.width / wall.length) * width;
       canvas.drawRect(
-        Rect.fromLTWH(openingX, padding, openingWidth, height),
+        openingElevationRect(wallRect, wall, opening),
         Paint()..color = DesignTokens.accentOrange.withValues(alpha: 0.3),
       );
     }

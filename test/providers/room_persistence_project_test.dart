@@ -287,5 +287,41 @@ void main() {
         expect(repo.names, ['Мой дом']);
       },
     );
+    // Room-types QA 2026-12-03 (K10): a new project was always «Mening uyim N».
+  group('a name the user typed for the new project', () {
+    test('names the project', () async {
+      final p = c.read(roomPersistenceProvider.notifier)
+        ..startNewProject()
+        ..setNewProjectName('  Dachadagi uy ');
+      newLocalRoom();
+      await p.ensurePersisted(override: _body);
+      expect(repo.names, ['Dachadagi uy']);
+    });
+
+    test('gets a number when taken, and a blank name keeps the default', () async {
+      repo.existing = const ['Dacha'];
+      final p = c.read(roomPersistenceProvider.notifier)
+        ..startNewProject()
+        ..setNewProjectName('Dacha');
+      newLocalRoom();
+      await p.ensurePersisted(override: _body);
+      p
+        ..startNewProject()
+        ..setNewProjectName('   ');
+      newLocalRoom();
+      await p.ensurePersisted(override: _body);
+      expect(repo.names, ['Dacha 2', 'My home']); // the container's default locale
+    });
+
+    test('is forgotten when another new project starts', () async {
+      final p = c.read(roomPersistenceProvider.notifier)
+        ..startNewProject()
+        ..setNewProjectName('Eski nom')
+        ..startNewProject();
+      newLocalRoom();
+      await p.ensurePersisted(override: _body);
+      expect(repo.names, ['My home']);
+    });
   });
+});
 }
