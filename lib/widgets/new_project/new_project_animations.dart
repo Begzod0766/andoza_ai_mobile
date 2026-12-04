@@ -479,3 +479,101 @@ class _DrawPainter extends CustomPainter {
   @override
   bool shouldRepaint(_DrawPainter old) => old.t != t || old.l10n != l10n;
 }
+
+// ---------------------------------------------------------------------------
+// Ready-made template: a flat's floor plan appears room by room, each with
+// its floor area — the rooms a template makes in one tap.
+// ---------------------------------------------------------------------------
+
+class TemplatePlanAnimation extends StatelessWidget {
+  const TemplatePlanAnimation({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return LoopingAnimation(
+      period: const Duration(milliseconds: 3200),
+      staticT: 0.8,
+      builder: (context, t) => CustomPaint(painter: _TemplatePainter(t)),
+    );
+  }
+}
+
+class _TemplatePainter extends CustomPainter {
+  _TemplatePainter(this.t);
+
+  final double t;
+
+  /// The plan's rooms in metres (left, top, width, height), drawn in order.
+  static const _rooms = [
+    Rect.fromLTWH(0, 0, 5, 4),
+    Rect.fromLTWH(5, 0, 3.5, 4),
+    Rect.fromLTWH(0, 4, 3.5, 3),
+    Rect.fromLTWH(3.5, 4, 2, 3),
+  ];
+  static const _planW = 8.5;
+  static const _planH = 7.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final out = 1 - _phase(t, 0.92, 1.0);
+    final scale = math.min(
+      (size.width - 40) / _planW,
+      (size.height - 20) / _planH,
+    );
+    final origin = Offset(
+      (size.width - _planW * scale) / 2,
+      (size.height - _planH * scale) / 2,
+    );
+    // The flat's outline first, faint: the empty «korobka».
+    final shell = Rect.fromLTWH(
+      origin.dx,
+      origin.dy,
+      _planW * scale,
+      _planH * scale,
+    );
+    canvas.drawRect(
+      shell,
+      Paint()
+        ..color = DesignTokens.textMuted.withValues(alpha: 0.35 * out)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+    for (var i = 0; i < _rooms.length; i++) {
+      final a = _phase(t, 0.08 + 0.14 * i, 0.22 + 0.14 * i) * out;
+      if (a <= 0) continue;
+      final m = _rooms[i];
+      final full = Rect.fromLTWH(
+        origin.dx + m.left * scale,
+        origin.dy + m.top * scale,
+        m.width * scale,
+        m.height * scale,
+      );
+      final r = Rect.fromCenter(
+        center: full.center,
+        width: full.width * (0.85 + 0.15 * a),
+        height: full.height * (0.85 + 0.15 * a),
+      );
+      canvas.drawRect(
+        r,
+        Paint()..color = DesignTokens.primaryBlue.withValues(alpha: 0.12 * a),
+      );
+      canvas.drawRect(
+        r,
+        Paint()
+          ..color = DesignTokens.primaryBlue.withValues(alpha: a)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2,
+      );
+      _paintNumber(
+        canvas,
+        '${(m.width * m.height).round()} m²',
+        r.center,
+        alpha: a,
+        color: DesignTokens.primaryBlue,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TemplatePainter old) => old.t != t;
+}

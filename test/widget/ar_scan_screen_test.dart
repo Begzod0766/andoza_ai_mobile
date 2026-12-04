@@ -151,8 +151,8 @@ void main() {
       await pumpLocalized(tester, const Scaffold(body: NewProjectSheet()));
       // The cards loop, so the sheet never settles: one frame is enough.
       await tester.pump();
-      expect(find.text(l10n.newProjectArScanTitle), findsOneWidget);
-      expect(find.text(l10n.newProjectLidarTitle), findsNothing);
+      expect(find.text(l10n.newProjectCameraTitle), findsOneWidget);
+      expect(find.text(l10n.newProjectCameraDeviceAndroid), findsOneWidget);
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }

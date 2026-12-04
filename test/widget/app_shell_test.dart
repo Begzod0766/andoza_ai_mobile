@@ -50,9 +50,9 @@ GoRouter _testRouter({String initial = '/'}) => _router = GoRouter(
       builder: (_, _) => const Text('STUDIO'),
     ),
     GoRoute(
-      path: '/wizard',
+      path: '/setup/quick',
       parentNavigatorKey: _rootKey,
-      builder: (_, _) => const Text('WIZARD'),
+      builder: (_, _) => const Text('QUICK'),
     ),
     // A root-navigator screen, like /setup/summary or /onboarding/e8.
     GoRoute(
@@ -297,9 +297,9 @@ void main() {
         await _pumpShell(tester, initial: '/outside', disableAnimations: true);
         await tester.tap(find.text('OUTSIDE ADD'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('3D Master'));
+        await tester.tap(find.text("Xonamni o'zim chizaman"));
         await tester.pumpAndSettle();
-        expect(find.text('WIZARD'), findsOneWidget);
+        expect(find.text('QUICK'), findsOneWidget);
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         expect(find.text('OUTSIDE ADD'), findsOneWidget);

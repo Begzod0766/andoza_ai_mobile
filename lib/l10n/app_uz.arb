@@ -3507,5 +3507,210 @@
   "arScanOpeningsDone": "Tayyor",
   "@arScanOpeningsDone": {
     "description": "Android ARCore scanner: pill that ends marking doors and windows"
+  },
+  "newProjectTaskSubtitle": "Xonangizni qanday kiritamiz?",
+  "@newProjectTaskSubtitle": {
+    "description": "Subtitle of the new project sheet: how to enter the room"
+  },
+  "newProjectSelfTitle": "Xonamni o'zim chizaman",
+  "@newProjectSelfTitle": {
+    "description": "Card: enter the room size yourself"
+  },
+  "newProjectSelfCaption": "Eni, bo'yi va balandligini yozasiz",
+  "@newProjectSelfCaption": {
+    "description": "Caption of the self-entry card"
+  },
+  "newProjectSelfTime": "Taxminan 1–2 daqiqa",
+  "@newProjectSelfTime": {
+    "description": "Approximate time of the self-entry path"
+  },
+  "newProjectAnyPhone": "Har qanday telefon",
+  "@newProjectAnyPhone": {
+    "description": "Device line: works on any phone"
+  },
+  "newProjectSelfResult": "3D xona va taxminiy smeta",
+  "@newProjectSelfResult": {
+    "description": "Result line of the self-entry card"
+  },
+  "newProjectCameraTitle": "Xonamni kamera orqali o'lchayman",
+  "@newProjectCameraTitle": {
+    "description": "Card: measure the room with the camera"
+  },
+  "newProjectCameraCaption": "Telefonni xona bo'ylab aylantirasiz",
+  "@newProjectCameraCaption": {
+    "description": "Caption of the camera card"
+  },
+  "newProjectCameraTime": "Taxminan 2–5 daqiqa",
+  "@newProjectCameraTime": {
+    "description": "Approximate time of the camera path (range, not measured on every phone)"
+  },
+  "newProjectCameraDeviceIphone": "iPhone Pro (LiDAR)",
+  "@newProjectCameraDeviceIphone": {
+    "description": "Device line while support is unknown: iPhone with LiDAR"
+  },
+  "newProjectCameraDeviceOk": "Sizning telefoningiz mos",
+  "@newProjectCameraDeviceOk": {
+    "description": "Device line: this phone supports the scanner"
+  },
+  "newProjectCameraDeviceNoLidar": "iPhone 12 Pro yoki yangirog'i kerak",
+  "@newProjectCameraDeviceNoLidar": {
+    "description": "Device line: this iPhone has no LiDAR"
+  },
+  "newProjectCameraDeviceAndroid": "ARCore qo'llaydigan telefon",
+  "@newProjectCameraDeviceAndroid": {
+    "description": "Device line on Android"
+  },
+  "newProjectCameraResult": "Aniq shakl, eshik va derazalar",
+  "@newProjectCameraResult": {
+    "description": "Result line of the camera card"
+  },
+  "newProjectTemplateTitle": "Tayyor xona namunasi orqali boshlayman",
+  "@newProjectTemplateTitle": {
+    "description": "Card: start from a ready-made room template"
+  },
+  "newProjectTemplateCaption": "Odatiy o'lchamni tanlab, keyin o'zgartirasiz",
+  "@newProjectTemplateCaption": {
+    "description": "Caption of the template card"
+  },
+  "newProjectTemplateTime": "Taxminan 30 soniya",
+  "@newProjectTemplateTime": {
+    "description": "Approximate time of the template path"
+  },
+  "newProjectTemplateResult": "Darhol taxminiy smeta",
+  "@newProjectTemplateResult": {
+    "description": "Result line of the template card"
+  },
+  "newProjectTimeLabel": "Vaqt",
+  "@newProjectTimeLabel": {
+    "description": "Screen reader label before the time line"
+  },
+  "newProjectDeviceLabel": "Qurilma",
+  "@newProjectDeviceLabel": {
+    "description": "Screen reader label before the device line"
+  },
+  "newProjectResultLabel": "Natija",
+  "@newProjectResultLabel": {
+    "description": "Screen reader label before the result line"
+  },
+  "quickRoomTitle": "Xona o'lchamlari",
+  "@quickRoomTitle": {
+    "description": "Title of the one-screen room size form"
+  },
+  "quickRoomType": "Xona turi",
+  "@quickRoomType": {
+    "description": "Room type label on the size form"
+  },
+  "quickRoomWidth": "Eni (m)",
+  "@quickRoomWidth": {
+    "description": "Width field label, metres"
+  },
+  "quickRoomLength": "Bo'yi (m)",
+  "@quickRoomLength": {
+    "description": "Length field label, metres"
+  },
+  "quickRoomHeight": "Balandligi (m)",
+  "@quickRoomHeight": {
+    "description": "Ceiling height label, metres"
+  },
+  "quickRoomOutOfRange": "{min}–{max} m oralig'ida kiriting",
+  "@quickRoomOutOfRange": {
+    "description": "Error under a size field out of range",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "quickRoomFloorArea": "pol maydoni",
+  "@quickRoomFloorArea": {
+    "description": "Caption under the floor area figure"
+  },
+  "quickRoomOpenings": "Eshik va derazalarni qo'shish",
+  "@quickRoomOpenings": {
+    "description": "Link: add doors and windows wall by wall"
+  },
+  "quickRoomOpeningsHint": "Ixtiyoriy: har devorni alohida o'lchab, smetani aniqlashtiradi",
+  "@quickRoomOpeningsHint": {
+    "description": "Hint under the doors/windows link"
+  },
+  "quickRoomDrawShape": "Xona to'rtburchak emasmi? Shaklini chizing",
+  "@quickRoomDrawShape": {
+    "description": "Link to the drawing screen for non-rectangular rooms"
+  },
+  "quickRoomViewSmeta": "Smetani ko'rish",
+  "@quickRoomViewSmeta": {
+    "description": "Primary button: see the estimate"
+  },
+  "quickRoomStartDesign": "Bezashni boshlash (3D)",
+  "@quickRoomStartDesign": {
+    "description": "Secondary button: open the 3D Studio"
+  },
+  "templatesTitle": "Tayyor namuna",
+  "@templatesTitle": {
+    "description": "Title of the template picker"
+  },
+  "templatesFlatHeader": "Butun kvartira (korobka)",
+  "@templatesFlatHeader": {
+    "description": "Section: whole bare flat templates"
+  },
+  "templatesFlatName": "{count} xonali kvartira",
+  "@templatesFlatName": {
+    "description": "Name of an N-room flat template and its project",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesFlatArea": "~{area} m² · xonalar: {rooms}",
+  "@templatesFlatArea": {
+    "description": "Under a flat template: room floor area and room count",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "rooms": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesRoomHeader": "Bitta xona",
+  "@templatesRoomHeader": {
+    "description": "Section: single room templates"
+  },
+  "templatesApproxNote": "Hammasi taxminiy — keyin o'zgartirasiz. Koridor hisobga olinmagan.",
+  "@templatesApproxNote": {
+    "description": "Note: templates are approximate"
+  },
+  "templatesCreating": "Kvartira yaratilmoqda…",
+  "@templatesCreating": {
+    "description": "Shown while a flat is being created"
+  },
+  "templatesCreateFailed": "Kvartirani yaratib bo'lmadi. Qayta urinib ko'ring.",
+  "@templatesCreateFailed": {
+    "description": "Snackbar when the flat could not be created"
+  },
+  "templateEstimateTitle": "Kvartira smetasi",
+  "@templateEstimateTitle": {
+    "description": "Title of the flat estimate result"
+  },
+  "templateEstimateTotal": "Taxminiy jami",
+  "@templateEstimateTotal": {
+    "description": "Label of the flat estimate total"
+  },
+  "templateEstimateNote": "Namuna o'lchamlari bo'yicha taxminiy hisob. Xonani Studio'da o'zgartirsangiz, smeta yangilanadi.",
+  "@templateEstimateNote": {
+    "description": "Note under the flat estimate"
+  },
+  "templateEstimateFailed": "Smetani hisoblab bo'lmadi",
+  "@templateEstimateFailed": {
+    "description": "Shown when the flat estimate could not be loaded"
+  },
+  "templateEstimateHome": "Bosh sahifaga",
+  "@templateEstimateHome": {
+    "description": "Button back to the home screen"
   }
 }

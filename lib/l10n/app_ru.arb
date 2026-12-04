@@ -3007,5 +3007,78 @@
   "arScanOpeningOverlap": "Здесь уже есть дверь или окно",
   "arScanAimWallBase": "Наведите прицел на низ стены",
   "arScanAddOpenings": "Добавить двери и окна",
-  "arScanOpeningsDone": "Готово"
+  "arScanOpeningsDone": "Готово",
+  "newProjectTaskSubtitle": "Как добавим вашу комнату?",
+  "newProjectSelfTitle": "Введу размеры сам",
+  "newProjectSelfCaption": "Вы вводите ширину, длину и высоту",
+  "newProjectSelfTime": "Примерно 1–2 минуты",
+  "newProjectAnyPhone": "Любой телефон",
+  "newProjectSelfResult": "3D-комната и примерная смета",
+  "newProjectCameraTitle": "Измерю комнату камерой",
+  "newProjectCameraCaption": "Вы обводите комнату телефоном",
+  "newProjectCameraTime": "Примерно 2–5 минут",
+  "newProjectCameraDeviceIphone": "iPhone Pro (LiDAR)",
+  "newProjectCameraDeviceOk": "Ваш телефон подходит",
+  "newProjectCameraDeviceNoLidar": "Нужен iPhone 12 Pro или новее",
+  "newProjectCameraDeviceAndroid": "Телефон с поддержкой ARCore",
+  "newProjectCameraResult": "Точная форма, двери и окна",
+  "newProjectTemplateTitle": "Начну с готового шаблона",
+  "newProjectTemplateCaption": "Выберите типовой размер, потом измените",
+  "newProjectTemplateTime": "Примерно 30 секунд",
+  "newProjectTemplateResult": "Сразу примерная смета",
+  "newProjectTimeLabel": "Время",
+  "newProjectDeviceLabel": "Устройство",
+  "newProjectResultLabel": "Результат",
+  "quickRoomTitle": "Размеры комнаты",
+  "quickRoomType": "Тип комнаты",
+  "quickRoomWidth": "Ширина (м)",
+  "quickRoomLength": "Длина (м)",
+  "quickRoomHeight": "Высота (м)",
+  "quickRoomOutOfRange": "Введите от {min} до {max} м",
+  "@quickRoomOutOfRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "quickRoomFloorArea": "площадь пола",
+  "quickRoomOpenings": "Добавить двери и окна",
+  "quickRoomOpeningsHint": "Необязательно: уточнит смету по каждой стене",
+  "quickRoomDrawShape": "Комната не прямоугольная? Нарисуйте форму",
+  "quickRoomViewSmeta": "Посмотреть смету",
+  "quickRoomStartDesign": "Начать дизайн (3D)",
+  "templatesTitle": "Готовый шаблон",
+  "templatesFlatHeader": "Вся квартира (коробка)",
+  "templatesFlatName": "{count}-комнатная квартира",
+  "@templatesFlatName": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesFlatArea": "~{area} м² · помещений: {rooms}",
+  "@templatesFlatArea": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "rooms": {
+        "type": "int"
+      }
+    }
+  },
+  "templatesRoomHeader": "Одна комната",
+  "templatesApproxNote": "Всё примерно — потом измените. Коридор не учтён.",
+  "templatesCreating": "Создаём квартиру…",
+  "templatesCreateFailed": "Не удалось создать квартиру. Попробуйте ещё раз.",
+  "templateEstimateTitle": "Смета квартиры",
+  "templateEstimateTotal": "Примерно всего",
+  "templateEstimateNote": "Примерный расчёт по размерам шаблона. Измените комнату в Студии — смета обновится.",
+  "templateEstimateFailed": "Не удалось рассчитать смету",
+  "templateEstimateHome": "На главную"
 }

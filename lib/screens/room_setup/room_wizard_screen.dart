@@ -3,28 +3,46 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/new_project/rect_room_flow.dart';
 import '../../l10n/app_localizations.dart';
-import '../../models/design_selection_model.dart';
 import '../../models/room_model.dart';
 import '../../models/room_plan.dart';
-import '../../providers/design_provider.dart';
 import '../../providers/room_persistence_provider.dart';
 import '../../providers/room_provider.dart';
 import '../../utils/room_type_size.dart';
 import '../studio/studio_webview_screen.dart';
 import '../../widgets/room/isometric_room_view.dart';
 import '../../widgets/room/room_type_picker.dart';
-import '../home/home_empty_screen.dart';
 import 'door_window_modal.dart';
 import 'wall_measurements_screen.dart';
 import '../../utils/opening_position.dart';
+
+/// The sizes the one-screen form hands to the wizard (see
+/// [RoomWizardScreen.seed]): [width] spans walls B/D, [length] walls A/C.
+class WizardSeed {
+  const WizardSeed({
+    required this.width,
+    required this.length,
+    required this.height,
+    this.roomType,
+  });
+
+  final double width;
+  final double length;
+  final double height;
+  final String? roomType;
+}
 
 /// Native room-capture wizard: an isometric 3D room preview on top, and a
 /// single flow of steps below — ceiling height → each wall's length + openings
 /// → summary. Replaces the WebView `/wizard`, giving a fully native experience
 /// (instant, offline, no web dependency) with the same shape as the web wizard.
 class RoomWizardScreen extends ConsumerStatefulWidget {
-  const RoomWizardScreen({super.key});
+  const RoomWizardScreen({this.seed, super.key});
+
+  /// Sizes already entered on the one-screen form: the wizard starts with
+  /// them, at wall A, for the doors and windows.
+  final WizardSeed? seed;
 
   @override
   ConsumerState<RoomWizardScreen> createState() => _RoomWizardScreenState();
@@ -63,6 +81,14 @@ class _RoomWizardScreenState extends ConsumerState<RoomWizardScreen> {
     _length = kNoTypeSizeM.length; // walls A/C span
     _width = kNoTypeSizeM.width; // walls B/D span
     _height = 2.8;
+    final seed = widget.seed;
+    if (seed != null) {
+      _length = seed.length;
+      _width = seed.width;
+      _height = seed.height;
+      _roomType = seed.roomType;
+      _step = 1;
+    }
     _ceilingController.text = _height.toStringAsFixed(2);
   }
 
@@ -404,31 +430,7 @@ class _RoomWizardScreenState extends ConsumerState<RoomWizardScreen> {
   /// pushed into [activeRoomProvider] by [setPlan]) keeps every downstream
   /// display consumer working. Persistence for this plain axis rectangle is the
   /// unchanged legacy A–D bounding path (see [_goStudio]'s [ensurePersisted]).
-  void _setupRoom() {
-    final roomId = DateTime.now().microsecondsSinceEpoch.toString();
-    ref.read(activeRoomPlanProvider.notifier).setPlan(
-          _plan,
-          legacyRoomId: roomId,
-          legacyName: _roomName,
-        );
-    ref.read(activeDesignProvider.notifier).setLocal(
-          DesignSelection(
-            id: '${roomId}_design',
-            roomId: roomId,
-            stage: DesignStage.floor,
-            renovationStage: RenovationStage.suvoq,
-          ),
-        );
-    ref.read(homeStateProvider.notifier).addProject(
-          ProjectItem(
-            id: roomId,
-            name: _roomName,
-            location: '',
-            roomCount: 1,
-            createdAt: DateTime.now(),
-          ),
-        );
-  }
+  void _setupRoom() => setUpRectRoom(ref, _plan, name: _roomName);
 }
 
 // ---------------------------------------------------------------------------

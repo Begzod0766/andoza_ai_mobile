@@ -59,7 +59,9 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
     _ceiling = _plan.ceilingHeightM;
   }
 
-  Future<void> _continue() async {
+  /// Saves the scanned room, then opens the Studio — or, with [toSmeta],
+  /// the estimate of the room just saved (E1 reads the active room).
+  Future<void> _continue({bool toSmeta = false}) async {
     setState(() => _busy = true);
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
@@ -120,7 +122,11 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       }
       // Straight after a scan the user wants THAT room, not the flat's earlier
       // scans stacked around it.
-      router.pushReplacement('/studio/$roomId?focus=1');
+      if (toSmeta) {
+        router.go('/estimation/e1');
+      } else {
+        router.pushReplacement('/studio/$roomId?focus=1');
+      }
       // Non-blocking: the user is already in the studio; the root
       // ScaffoldMessenger keeps this snackbar visible across the transition so
       // a silently lost mesh is at least noticed.
@@ -240,7 +246,16 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
               ),
             const SizedBox(height: DesignTokens.spacingXl),
 
-            // Actions.
+            // Actions. The smeta first: the estimate path comes first (founder
+            // review, 2026-12-04).
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: _busy ? null : () => _continue(toSmeta: true),
+                child: Text(l10n.quickRoomViewSmeta),
+              ),
+            ),
+            const SizedBox(height: DesignTokens.spacingSm),
             Row(
               children: [
                 Expanded(
@@ -253,7 +268,7 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
                 ),
                 const SizedBox(width: DesignTokens.spacingMd),
                 Expanded(
-                  child: FilledButton(
+                  child: OutlinedButton(
                     onPressed: _busy ? null : _continue,
                     child: _busy
                         ? const SizedBox(

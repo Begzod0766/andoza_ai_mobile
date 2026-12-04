@@ -789,6 +789,9 @@ class _DrawRoomScreenState extends ConsumerState<DrawRoomScreen>
             onHeight: (h) => setState(() => _height = h),
             onFinish:
                 plan.isValid && !_saving && _closed ? _finish : null,
+            onSmeta: plan.isValid && !_saving && _closed
+                ? () => _finish(toSmeta: true)
+                : null,
           ),
         ],
       ),
@@ -820,13 +823,15 @@ class _DrawRoomScreenState extends ConsumerState<DrawRoomScreen>
     return l10n.drawHintClose;
   }
 
-  Future<void> _finish() async {
+  Future<void> _finish({bool toSmeta = false}) async {
     setState(() => _saving = true);
     final plan = _plan;
     final saved = await saveDrawnRoom(
       () => handoffRoomPlan(ref, plan),
       onSaved: (roomId) {
-        if (mounted) context.go('/studio/$roomId');
+        if (mounted) {
+          context.go(drawnRoomDestination(roomId, toSmeta: toSmeta));
+        }
       },
     );
     if (!mounted) return;
@@ -836,11 +841,19 @@ class _DrawRoomScreenState extends ConsumerState<DrawRoomScreen>
       final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(l10n.roomSaveFailed),
-        action: SnackBarAction(label: l10n.actionRetry, onPressed: _finish),
+        action: SnackBarAction(
+          label: l10n.actionRetry,
+          onPressed: () => _finish(toSmeta: toSmeta),
+        ),
       ));
     }
   }
 }
+
+/// Where a saved drawing goes: the Studio, or — «Smetani ko'rish» — the
+/// estimate of the room just saved (E1 reads the active room).
+String drawnRoomDestination(String roomId, {required bool toSmeta}) =>
+    toSmeta ? '/estimation/e1' : '/studio/$roomId';
 
 /// Saves the drawn room and hands its id to [onSaved]. False when the save
 /// threw or the server gave no room — the caller stays on the drawing then,
@@ -1149,6 +1162,7 @@ class _BottomPanel extends StatelessWidget {
     required this.saving,
     required this.onHeight,
     required this.onFinish,
+    required this.onSmeta,
   });
 
   final RoomPlan plan;
@@ -1157,6 +1171,9 @@ class _BottomPanel extends StatelessWidget {
   final bool saving;
   final ValueChanged<double> onHeight;
   final VoidCallback? onFinish;
+
+  /// Saves and opens the estimate; null until the shape can be saved.
+  final VoidCallback? onSmeta;
 
   @override
   Widget build(BuildContext context) {
@@ -1245,6 +1262,16 @@ class _BottomPanel extends StatelessWidget {
                         : (reason ?? l10n.drawTitle)),
               ),
             ),
+            if (onSmeta != null) ...[
+              const SizedBox(height: DesignTokens.spacingXs),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: onSmeta,
+                  child: Text(l10n.quickRoomViewSmeta),
+                ),
+              ),
+            ],
           ],
         ),
       ),
