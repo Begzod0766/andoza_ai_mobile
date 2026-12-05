@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:logger/logger.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../config/app_config.dart';
 import 'sse_client.dart';
@@ -57,6 +58,8 @@ class ApiClient {
     this.language,
     this.connectTimeout = const Duration(seconds: 10),
     this.receiveTimeout = const Duration(seconds: 30),
+    String? Function()? clientPlatform,
+    Future<String?> Function()? appVersion,
   }) {
     final baseOptions = BaseOptions(
       baseUrl: baseUrl,
@@ -80,13 +83,21 @@ class ApiClient {
     // request after a refresh. It has no auth/refresh interceptors, so calling
     // it never re-enters the refresh flow (no 401 loop, no QueuedInterceptor
     // deadlock) — only an error logger that passes every error on unchanged.
+    final clientInfo = _ClientInfoInterceptor(
+      clientPlatform ?? defaultClientPlatform,
+      appVersion ?? defaultAppVersion,
+    );
     _refreshDio = Dio(baseOptions)
+      ..interceptors.add(clientInfo)
       ..interceptors.add(_RefreshErrorLogInterceptor());
 
     // Order matters. The refresh interceptor goes first so that when it
     // successfully refreshes + replays a 401'd request it can `resolve` the
     // error before the auth interceptor's `onUnauthorized` would fire. Auth
-    // second (attaches the bearer token before logging). Logging last.
+    // second (attaches the bearer token before logging). Logging last. The
+    // client-info headers go before all of them, so a replayed request keeps
+    // them too.
+    _dio.interceptors.add(clientInfo);
     _dio.interceptors.add(_buildRefreshInterceptor());
     _dio.interceptors.add(_AuthInterceptor(() => _authToken, onUnauthorized));
     if (language != null) _dio.interceptors.add(_LanguageInterceptor(language!));
@@ -99,6 +110,30 @@ class ApiClient {
 
   late final Dio _dio;
   late final Dio _refreshDio;
+
+  /// `X-Client-Platform`: `ios` or `android`; null elsewhere (tests, desktop),
+  /// and then the header is left out. Lets the admin request log tell iOS from
+  /// Android instead of showing the Dart user agent.
+  static String? defaultClientPlatform() => switch (defaultTargetPlatform) {
+        TargetPlatform.iOS => 'ios',
+        TargetPlatform.android => 'android',
+        _ => null,
+      };
+
+  static Future<String?>? _appVersion;
+
+  /// `X-App-Version`: the installed `version+buildNumber`, e.g. `1.0.5+38`.
+  /// Read once per process; null if the platform cannot say.
+  static Future<String?> defaultAppVersion() => _appVersion ??= () async {
+        try {
+          final info = await PackageInfo.fromPlatform();
+          return info.buildNumber.isEmpty
+              ? info.version
+              : '${info.version}+${info.buildNumber}';
+        } catch (_) {
+          return null;
+        }
+      }();
 
   /// Where a failed refresh (or replay) is logged. Swapped only by tests.
   @visibleForTesting
@@ -696,6 +731,27 @@ class _AuthInterceptor extends Interceptor {
       _onUnauthorized?.call();
     }
     handler.next(err);
+  }
+}
+
+/// Adds `X-Client-Platform` and `X-App-Version` to every request (the backend
+/// treats both as optional, so older builds without them keep working).
+class _ClientInfoInterceptor extends Interceptor {
+  _ClientInfoInterceptor(this._platform, this._version);
+
+  final String? Function() _platform;
+  final Future<String?> Function() _version;
+
+  @override
+  Future<void> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    final platform = _platform();
+    if (platform != null) options.headers['X-Client-Platform'] = platform;
+    final version = await _version();
+    if (version != null) options.headers['X-App-Version'] = version;
+    handler.next(options);
   }
 }
 
