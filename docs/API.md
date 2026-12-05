@@ -15,6 +15,7 @@ Studio "Frame load interrupted" bilan ochilmaydi (handoff §9.1).
 - **Asos:** Dio. Ulanish timeout'i 10 s, javob kutish 30 s.
 - **Sarlavhalar:**
   - har so'rovda `X-Client-Type: mobile` — backend tokenlarni cookie'da emas, javob tanasida qaytaradi;
+  - har so'rovda `X-Client-Platform: ios|android` va `X-App-Version: <version>+<build>` (masalan `1.0.5+38`) — admin «So'rovlar jurnali» iOS va Android'ni ajratadi; backend ikkalasini ixtiyoriy deb qabul qiladi, eski build'lar header'siz ishlayveradi. Studio WebView so'rovlarida bu header'lar yo'q;
   - login qilingan bo'lsa, `Authorization: Bearer <access token>`.
 - **Token yangilash:**
   - 401 kelsa (auth yo'llaridan boshqa joyda), klient `POST /auth/refresh` ni `Cookie: refresh_token=…` bilan chaqiradi.
