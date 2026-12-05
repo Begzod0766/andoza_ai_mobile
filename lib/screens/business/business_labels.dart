@@ -25,6 +25,15 @@ String statusLabel(AppLocalizations l10n, ModerationStatus s) => switch (s) {
       ModerationStatus.rejected => l10n.businessStatusRejected,
     };
 
+/// A shop order's stage, as the shop sees it.
+String sellerOrderStageLabel(AppLocalizations l, SellerOrderStage s) => switch (s) {
+  SellerOrderStage.accepted => l.orderStepAccepted,
+  SellerOrderStage.gathering => l.orderStepGathering,
+  SellerOrderStage.onTheWay => l.orderStepOnTheWay,
+  SellerOrderStage.delivered => l.orderStepDelivered,
+  SellerOrderStage.unknown => '',
+};
+
 /// Digits only, at most 12 of them (under a trillion so'm). Without the cap a
 /// longer number did not fit an int, `int.tryParse` gave null and the price
 /// was saved as "not given" without a word.

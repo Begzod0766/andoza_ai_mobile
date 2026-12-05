@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../utils/phone.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../features/seller_mode/seller_mode.dart';
 import '../../features/tour/home_tour_launcher.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/business_provider.dart';
@@ -37,15 +39,19 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
       data: (user) => user?.phone,
       orElse: () => null,
     );
-    final projectCount = ref.watch(projectsProvider).maybeWhen(
-      data: (projects) => projects.length,
-      orElse: () => 0,
-    );
-    final orderCount = ref.watch(serverOrdersProvider).maybeWhen(
-      data: (data) => data.length,
-      orElse: () => ref.watch(ordersProvider).length,
-    );
+    final projectCount = ref
+        .watch(projectsProvider)
+        .maybeWhen(data: (projects) => projects.length, orElse: () => 0);
+    final orderCount = ref
+        .watch(serverOrdersProvider)
+        .maybeWhen(
+          data: (data) => data.length,
+          orElse: () => ref.watch(ordersProvider).length,
+        );
     final savings = estimateSavingsTotal(ref.watch(estimateProvider));
+    final isShopOwner =
+        ref.watch(accountRolesProvider).valueOrNull?.isShopOwner ?? false;
+    final sellerMode = ref.watch(sellerModeProvider);
 
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -135,7 +141,9 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
           // offered the way in.
           _MenuTile(
             icon: Icons.storefront_outlined,
-            label: (ref.watch(accountRolesProvider).valueOrNull?.hasBusiness ?? false)
+            label:
+                (ref.watch(accountRolesProvider).valueOrNull?.hasBusiness ??
+                    false)
                 ? l10n.profileMenuBusiness
                 : l10n.profileMenuBecomePartner,
             onTap: () async {
@@ -145,6 +153,24 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
               }
             },
           ),
+          // «Sotuvchi rejimi» switch, for shop owners only: the seller panel
+          // is their default; the buyer UI keeps their projects and Studio.
+          if (isShopOwner)
+            _MenuTile(
+              icon: sellerMode ? Icons.home_outlined : Icons.storefront,
+              label: sellerMode
+                  ? l10n.sellerModeToBuyer
+                  : l10n.sellerModeToSeller,
+              subtitle: sellerMode
+                  ? l10n.sellerModeToBuyerHint
+                  : l10n.sellerModeToSellerHint,
+              onTap: () async {
+                await ref
+                    .read(buyerModePreferredProvider.notifier)
+                    .set(sellerMode);
+                if (context.mounted) context.go('/');
+              },
+            ),
           // The web mebel workshop; on the web too a phone reaches it only
           // from the profile.
           _MenuTile(
@@ -153,11 +179,14 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
             subtitle: l10n.profileMenuMebelHint,
             onTap: () => context.push('/mebel'),
           ),
-          _MenuTile(
-            icon: Icons.architecture_outlined,
-            label: l10n.profileMenuProjects,
-            onTap: () => context.push('/profile/e5'),
-          ),
+          // Projects open the Studio: not in seller mode (they are kept, and
+          // show again in the buyer mode).
+          if (!sellerMode)
+            _MenuTile(
+              icon: Icons.architecture_outlined,
+              label: l10n.profileMenuProjects,
+              onTap: () => context.push('/profile/e5'),
+            ),
           _MenuTile(
             icon: Icons.shopping_bag_outlined,
             label: l10n.profileMenuOrders,
@@ -175,18 +204,22 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
             label: l10n.profileMenuSettings,
             onTap: () => context.push('/profile/settings'),
           ),
-          _MenuTile(
-            icon: Icons.help_outline,
-            label: l10n.profileMenuHelp,
-            onTap: () {
-              context.go('/');
-              // The home screen mounts on the next frame and its launcher
-              // only reacts to changes after mounting, so bump the request
-              // once the route has been built.
-              final tour = ref.read(homeTourRequestProvider.notifier);
-              WidgetsBinding.instance.addPostFrameCallback((_) => tour.state++);
-            },
-          ),
+          // The Home tour walks the projects Home, which seller mode has not.
+          if (!sellerMode)
+            _MenuTile(
+              icon: Icons.help_outline,
+              label: l10n.profileMenuHelp,
+              onTap: () {
+                context.go('/');
+                // The home screen mounts on the next frame and its launcher
+                // only reacts to changes after mounting, so bump the request
+                // once the route has been built.
+                final tour = ref.read(homeTourRequestProvider.notifier);
+                WidgetsBinding.instance.addPostFrameCallback(
+                  (_) => tour.state++,
+                );
+              },
+            ),
           const SizedBox(height: DesignTokens.spacingSm),
           if (!guest)
             _MenuTile(
@@ -199,7 +232,9 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
           const Divider(),
           _MenuTile(
             icon: Icons.delete_forever_outlined,
-            label: guest ? l10n.profileGuestDelete : l10n.profileMenuDeleteAccount,
+            label: guest
+                ? l10n.profileGuestDelete
+                : l10n.profileMenuDeleteAccount,
             isDestructive: true,
             onTap: () => confirmAndDeleteAccount(context, ref, guest: guest),
           ),
@@ -227,7 +262,11 @@ class _GuestCard extends StatelessWidget {
           const CircleAvatar(
             radius: 32,
             backgroundColor: DesignTokens.borderGray,
-            child: Icon(Icons.person_outline, color: DesignTokens.textGray, size: 32),
+            child: Icon(
+              Icons.person_outline,
+              color: DesignTokens.textGray,
+              size: 32,
+            ),
           ),
           const SizedBox(height: DesignTokens.spacingSm),
           Text(l10n.profileGuestTitle, style: DesignTokens.heading3),
@@ -307,55 +346,55 @@ class _MenuTile extends StatelessWidget {
     return Semantics(
       button: true,
       child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: DesignTokens.spacingSm),
-        child: Row(
-          children: [
-            Icon(
-              icon,
-              color: isDestructive
-                  ? DesignTokens.errorRed
-                  : DesignTokens.textGray,
-            ),
-            const SizedBox(width: DesignTokens.spacingMd),
-            Expanded(
-              child: subtitle == null
-                  ? Text(
-                      label,
-                      style: DesignTokens.body2.copyWith(color: color),
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          label,
-                          style: DesignTokens.body2.copyWith(color: color),
-                        ),
-                        Text(
-                          subtitle!,
-                          style: DesignTokens.caption.copyWith(
-                            color: DesignTokens.textGray,
-                          ),
-                        ),
-                      ],
-                    ),
-            ),
-            if (trailing != null) ...[
-              Text(
-                trailing!,
-                style: DesignTokens.body2.copyWith(
-                  color: DesignTokens.textGray,
-                ),
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: DesignTokens.spacingSm),
+          child: Row(
+            children: [
+              Icon(
+                icon,
+                color: isDestructive
+                    ? DesignTokens.errorRed
+                    : DesignTokens.textGray,
               ),
-              const SizedBox(width: DesignTokens.spacingXs),
+              const SizedBox(width: DesignTokens.spacingMd),
+              Expanded(
+                child: subtitle == null
+                    ? Text(
+                        label,
+                        style: DesignTokens.body2.copyWith(color: color),
+                      )
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            label,
+                            style: DesignTokens.body2.copyWith(color: color),
+                          ),
+                          Text(
+                            subtitle!,
+                            style: DesignTokens.caption.copyWith(
+                              color: DesignTokens.textGray,
+                            ),
+                          ),
+                        ],
+                      ),
+              ),
+              if (trailing != null) ...[
+                Text(
+                  trailing!,
+                  style: DesignTokens.body2.copyWith(
+                    color: DesignTokens.textGray,
+                  ),
+                ),
+                const SizedBox(width: DesignTokens.spacingXs),
+              ],
+              if (!isDestructive)
+                const Icon(Icons.chevron_right, color: DesignTokens.textMuted),
             ],
-            if (!isDestructive)
-              const Icon(Icons.chevron_right, color: DesignTokens.textMuted),
-          ],
+          ),
         ),
-      ),
       ),
     );
   }

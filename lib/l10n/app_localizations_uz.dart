@@ -3553,4 +3553,31 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get guestStudioNudge =>
       'Siz mehmon sifatida ishlayapsiz. Ro\'yxatdan o\'tsangiz, xonalaringiz hisobingizda saqlanadi va boshqa qurilmada ham ochiladi.';
+
+  @override
+  String get navAddProduct => 'Mahsulot qo\'shish';
+
+  @override
+  String get sellerModeToBuyer => 'Xaridor rejimiga o\'tish';
+
+  @override
+  String get sellerModeToBuyerHint => 'Studio va loyihalaringiz';
+
+  @override
+  String get sellerModeToSeller => 'Sotuvchi rejimiga qaytish';
+
+  @override
+  String get sellerModeToSellerHint =>
+      'Do\'koningiz, mahsulotlar va buyurtmalar';
+
+  @override
+  String get sellerPanelStats => 'Statistika';
+
+  @override
+  String get sellerPanelOrdersEmpty => 'Hali buyurtma yo\'q';
+
+  @override
+  String sellerPanelOrderItems(int count) {
+    return '$count ta mahsulot';
+  }
 }

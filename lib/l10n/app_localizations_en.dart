@@ -3543,4 +3543,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guestStudioNudge =>
       'You\'re working as a guest. Sign up to keep your rooms in your account and open them on other devices.';
+
+  @override
+  String get navAddProduct => 'Add a product';
+
+  @override
+  String get sellerModeToBuyer => 'Switch to buyer mode';
+
+  @override
+  String get sellerModeToBuyerHint => 'Studio and your projects';
+
+  @override
+  String get sellerModeToSeller => 'Back to seller mode';
+
+  @override
+  String get sellerModeToSellerHint => 'Your shop, products and orders';
+
+  @override
+  String get sellerPanelStats => 'Statistics';
+
+  @override
+  String get sellerPanelOrdersEmpty => 'No orders yet';
+
+  @override
+  String sellerPanelOrderItems(int count) {
+    return '$count item(s)';
+  }
 }

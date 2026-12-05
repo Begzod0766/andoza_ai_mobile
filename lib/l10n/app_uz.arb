@@ -3886,5 +3886,21 @@
   "guestStudioNudge": "Siz mehmon sifatida ishlayapsiz. Ro'yxatdan o'tsangiz, xonalaringiz hisobingizda saqlanadi va boshqa qurilmada ham ochiladi.",
   "@guestStudioNudge": {
     "description": "Snack bar shown to a guest (no account) coming back from the 3D Studio, at most every 3 days; its action is the sign-up button."
-  }
+  },
+  "navAddProduct": "Mahsulot qo'shish",
+  "@navAddProduct": {"description": "Bottom bar \"+\" in seller mode, read out by screen readers: opens the furniture/wallpaper choice"},
+  "sellerModeToBuyer": "Xaridor rejimiga o'tish",
+  "@sellerModeToBuyer": {"description": "Profil, seller mode: opens the ordinary buyer UI (Studio, projects)"},
+  "sellerModeToBuyerHint": "Studio va loyihalaringiz",
+  "@sellerModeToBuyerHint": {"description": "Subtitle under sellerModeToBuyer"},
+  "sellerModeToSeller": "Sotuvchi rejimiga qaytish",
+  "@sellerModeToSeller": {"description": "Profil, buyer mode of a shop owner: returns to the seller panel"},
+  "sellerModeToSellerHint": "Do'koningiz, mahsulotlar va buyurtmalar",
+  "@sellerModeToSellerHint": {"description": "Subtitle under sellerModeToSeller"},
+  "sellerPanelStats": "Statistika",
+  "@sellerPanelStats": {"description": "Seller panel on Home: heading of the numbers from /seller/stats"},
+  "sellerPanelOrdersEmpty": "Hali buyurtma yo'q",
+  "@sellerPanelOrdersEmpty": {"description": "Seller panel on Home: orders section with no orders"},
+  "sellerPanelOrderItems": "{count} ta mahsulot",
+  "@sellerPanelOrderItems": {"description": "Seller panel on Home: an order row's item count", "placeholders": {"count": {"type": "int"}}}
 }

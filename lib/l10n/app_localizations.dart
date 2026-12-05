@@ -6507,6 +6507,54 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Siz mehmon sifatida ishlayapsiz. Ro\'yxatdan o\'tsangiz, xonalaringiz hisobingizda saqlanadi va boshqa qurilmada ham ochiladi.'**
   String get guestStudioNudge;
+
+  /// Bottom bar "+" in seller mode, read out by screen readers: opens the furniture/wallpaper choice
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot qo\'shish'**
+  String get navAddProduct;
+
+  /// Profil, seller mode: opens the ordinary buyer UI (Studio, projects)
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaridor rejimiga o\'tish'**
+  String get sellerModeToBuyer;
+
+  /// Subtitle under sellerModeToBuyer
+  ///
+  /// In uz, this message translates to:
+  /// **'Studio va loyihalaringiz'**
+  String get sellerModeToBuyerHint;
+
+  /// Profil, buyer mode of a shop owner: returns to the seller panel
+  ///
+  /// In uz, this message translates to:
+  /// **'Sotuvchi rejimiga qaytish'**
+  String get sellerModeToSeller;
+
+  /// Subtitle under sellerModeToSeller
+  ///
+  /// In uz, this message translates to:
+  /// **'Do\'koningiz, mahsulotlar va buyurtmalar'**
+  String get sellerModeToSellerHint;
+
+  /// Seller panel on Home: heading of the numbers from /seller/stats
+  ///
+  /// In uz, this message translates to:
+  /// **'Statistika'**
+  String get sellerPanelStats;
+
+  /// Seller panel on Home: orders section with no orders
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali buyurtma yo\'q'**
+  String get sellerPanelOrdersEmpty;
+
+  /// Seller panel on Home: an order row's item count
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta mahsulot'**
+  String sellerPanelOrderItems(int count);
 }
 
 class _AppLocalizationsDelegate

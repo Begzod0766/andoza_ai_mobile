@@ -13,7 +13,7 @@ import '../screens/room_setup/room_wizard_screen.dart';
 import '../screens/room_setup/draw_room_screen.dart';
 import '../screens/studio/studio_webview_screen.dart';
 import '../screens/splash/splash_screen.dart';
-import '../screens/home/home_with_projects_screen.dart';
+import '../screens/home/home_route.dart';
 import '../screens/room_setup/dimensions_entry_screen.dart';
 import '../screens/room_setup/quick_room_screen.dart';
 import '../screens/room_setup/room_templates_screen.dart';
@@ -173,7 +173,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => NoTransitionPage(
               name: state.path,
               child: const PushPermissionPrompt(
-                child: HomeWithProjectsScreen(),
+                child: HomeRoute(),
               ),
             ),
           ),

@@ -7,7 +7,6 @@ import '../../features/tour/home_tour_launcher.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/empty_state_pattern.dart';
 import '../room_setup/new_project_sheet.dart';
-import 'seller_home_block.dart';
 
 // The home-screen state provider + merge logic and the ProjectItem/HomeState
 // data classes were relocated to lib/providers/projects_provider.dart and
@@ -167,7 +166,6 @@ class HomeEmptyBody extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Align(alignment: Alignment.centerRight, child: HomeTourHelpButton()),
-            const SellerHomeBlock(), // shop owners only; nothing for others
             // Three story-circle onboarding shortcuts.
             // Top-aligned so a one-line label doesn't drop its circle lower.
             Row(

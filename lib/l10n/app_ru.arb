@@ -3153,5 +3153,13 @@
   "wallpaperRejectedResubmit": "После сохранения обои снова уйдут на проверку.",
   "wizardWallLengthField": "Точная длина",
   "quickRoomProjectName": "Название проекта",
-  "guestStudioNudge": "Вы работаете как гость. Зарегистрируйтесь — комнаты сохранятся в аккаунте и откроются на другом устройстве."
+  "guestStudioNudge": "Вы работаете как гость. Зарегистрируйтесь — комнаты сохранятся в аккаунте и откроются на другом устройстве.",
+  "navAddProduct": "Добавить товар",
+  "sellerModeToBuyer": "Перейти в режим покупателя",
+  "sellerModeToBuyerHint": "Студия и ваши проекты",
+  "sellerModeToSeller": "Вернуться в режим продавца",
+  "sellerModeToSellerHint": "Ваш магазин, товары и заказы",
+  "sellerPanelStats": "Статистика",
+  "sellerPanelOrdersEmpty": "Заказов пока нет",
+  "sellerPanelOrderItems": "Товаров: {count}"
 }

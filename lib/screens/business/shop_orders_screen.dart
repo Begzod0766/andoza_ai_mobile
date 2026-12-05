@@ -10,14 +10,7 @@ import '../../providers/business_provider.dart';
 import '../../utils/currency.dart';
 import '../../utils/error_mapper.dart';
 import '../../widgets/periodic_refresh.dart';
-
-String _stageLabel(AppLocalizations l, SellerOrderStage s) => switch (s) {
-  SellerOrderStage.accepted => l.orderStepAccepted,
-  SellerOrderStage.gathering => l.orderStepGathering,
-  SellerOrderStage.onTheWay => l.orderStepOnTheWay,
-  SellerOrderStage.delivered => l.orderStepDelivered,
-  SellerOrderStage.unknown => '',
-};
+import 'business_labels.dart';
 
 String _advanceLabel(AppLocalizations l, SellerOrderStage target) =>
     switch (target) {
@@ -182,7 +175,7 @@ class _OrderTile extends ConsumerWidget {
                   borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
                 ),
                 child: Text(
-                  _stageLabel(l10n, order.status),
+                  sellerOrderStageLabel(l10n, order.status),
                   style: DesignTokens.caption.copyWith(
                     color: _statusColor,
                     fontWeight: FontWeight.bold,
