@@ -81,6 +81,15 @@ base64 -w0 AndozaAI_AppStore.mobileprovision > profile.b64
 - `IOS_BUNDLE_ID` = `uz.andozaai.app`
 - `IOS_TEAM_ID` = your 10-char Team ID (portal → Membership, or the profile's team)
 
+**ShareExtension profile** → `IOS_SHARE_PROFILE_BASE64` (+ `IOS_SHARE_PROFILE_NAME`).
+The app embeds a second target, `uz.andozaai.app.ShareExtension`, which needs its own
+App Store profile: repeat the steps above for App ID `uz.andozaai.app.ShareExtension`
+with the same certificate (current name: `Andoza ShareExt AppStore`).
+
+CI signs manually: the committed project keeps Xcode's automatic signing for local
+builds, and `ios.yml` runs `ios/ci/set_release_signing.py` in the runner's checkout to
+switch Release of both targets to `Apple Distribution` + these profiles.
+
 Inspect a profile locally if unsure of the name/team:
 ```bash
 openssl smime -inform DER -verify -noverify -in AndozaAI_AppStore.mobileprovision \
@@ -116,6 +125,8 @@ Add under **Settings → Secrets and variables → Actions** (or via `gh` below)
 | `IOS_P12_PASSWORD` | §1 step 4 |
 | `IOS_PROFILE_BASE64` | §2 |
 | `IOS_PROFILE_NAME` | §2 (exact profile name) |
+| `IOS_SHARE_PROFILE_BASE64` | §2, ShareExtension profile |
+| `IOS_SHARE_PROFILE_NAME` | §2, its exact name |
 | `IOS_BUNDLE_ID` | `uz.andozaai.app` |
 | `IOS_TEAM_ID` | §2 (10-char team id) |
 | `ASC_KEY_BASE64` | §3 |
@@ -137,6 +148,8 @@ gh secret set IOS_P12_BASE64        < ios_dist.p12.b64
 gh secret set IOS_P12_PASSWORD      --body 'CHOOSE_A_STRONG_PASSWORD'
 gh secret set IOS_PROFILE_BASE64    < profile.b64
 gh secret set IOS_PROFILE_NAME      --body 'AndozaAI AppStore'
+gh secret set IOS_SHARE_PROFILE_BASE64 < share_profile.b64
+gh secret set IOS_SHARE_PROFILE_NAME   --body 'Andoza ShareExt AppStore'
 gh secret set IOS_BUNDLE_ID         --body 'uz.andozaai.app'
 gh secret set IOS_TEAM_ID           --body 'ABCDE12345'
 gh secret set ASC_KEY_BASE64        < asc_key.b64
@@ -183,6 +196,9 @@ Artifacts produced:
 What to look for in `xcodebuild.log`:
 - `No profiles for 'uz.andozaai.app' were found` → `IOS_PROFILE_BASE64`
   / `IOS_BUNDLE_ID` mismatch, or the profile doesn't include the §1 cert.
+  The same for `uz.andozaai.app.ShareExtension` → `IOS_SHARE_PROFILE_*`.
+- `No Release configuration for: …` (from `set_release_signing.py`) → a target's
+  bundle id changed; update the script call in `ios.yml`.
 - `Code Signing Error … requires a provisioning profile` → profile not installed /
   wrong name in `ExportOptions.plist` (`IOS_PROFILE_NAME`).
 - `The specified item could not be found in the keychain` → `IOS_P12_PASSWORD` wrong or

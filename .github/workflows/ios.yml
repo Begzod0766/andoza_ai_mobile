@@ -5,12 +5,15 @@ name: iOS Build & TestFlight
 # driven and debugged from Linux via the uploaded artifacts/logs.
 #
 # Required GitHub repository secrets (Settings -> Secrets and variables -> Actions):
-#   IOS_P12_BASE64       base64 of the distribution cert + key .p12
+#   IOS_P12_BASE64       base64 of the Apple Distribution cert + key .p12
 #   IOS_P12_PASSWORD     password used when the .p12 was exported
 #   IOS_PROFILE_BASE64   base64 of the App Store provisioning .mobileprovision
 #   IOS_TEAM_ID          10-char Apple Developer Team ID
 #   IOS_BUNDLE_ID        uz.andozaai.app  (the iOS bundle id)
-#   IOS_PROFILE_NAME     the provisioning profile's exact name
+#   IOS_PROFILE_NAME     the app profile's exact name ("Andoza AppStore")
+#   IOS_SHARE_PROFILE_BASE64  base64 of the ShareExtension App Store profile
+#                             (bundle id <IOS_BUNDLE_ID>.ShareExtension)
+#   IOS_SHARE_PROFILE_NAME    that profile's exact name ("Andoza ShareExt AppStore")
 #   ASC_KEY_BASE64       base64 of the App Store Connect API key AuthKey_XXXX.p8
 #   ASC_KEY_ID           the API key id (the XXXX in the filename)
 #   ASC_ISSUER_ID        the App Store Connect issuer id (a UUID)
@@ -63,11 +66,12 @@ jobs:
           fi
           pod --version
 
-      - name: Install Apple signing (cert + provisioning profile)
+      - name: Install Apple signing (cert + provisioning profiles)
         env:
           IOS_P12_BASE64: ${{ secrets.IOS_P12_BASE64 }}
           IOS_P12_PASSWORD: ${{ secrets.IOS_P12_PASSWORD }}
           IOS_PROFILE_BASE64: ${{ secrets.IOS_PROFILE_BASE64 }}
+          IOS_SHARE_PROFILE_BASE64: ${{ secrets.IOS_SHARE_PROFILE_BASE64 }}
         run: |
           set -euo pipefail
           CERT_PATH="$RUNNER_TEMP/dist_cert.p12"
@@ -75,40 +79,76 @@ jobs:
           KEYCHAIN_PASSWORD="$(openssl rand -base64 24)"
 
           # Decode the certificate.
-          echo "$IOS_P12_BASE64" | base64 -d > "$CERT_PATH"
+          echo "$IOS_P12_BASE64" | base64 -D > "$CERT_PATH"
+          echo "p12: $(wc -c < "$CERT_PATH" | tr -d ' ') bytes"
 
-          # Create and unlock a throwaway keychain, and make it searchable.
+          # Create and unlock a throwaway keychain, and put it in the search
+          # list BEFORE importing: macOS 15 refuses to import into a keychain
+          # that is not searchable ("The specified keychain could not be found").
           security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
           security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
           security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
-
-          # Import the cert; allow codesign/security tools to use it non-interactively.
-          security import "$CERT_PATH" -P "$IOS_P12_PASSWORD" \
-            -A -t cert -f pkcs12 -keychain "$KEYCHAIN_PATH"
-          security set-key-partition-list -S apple-tool:,apple:,codesign: \
-            -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" >/dev/null
-
-          # Put our keychain first in the search list (keep the login keychain too).
-          security list-keychains -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          security list-keychains -d user -s "$KEYCHAIN_PATH" \
+            $(security list-keychains -d user | tr -d '"')
           security default-keychain -s "$KEYCHAIN_PATH"
+          security list-keychains -d user
 
-          # Install the provisioning profile where Xcode looks for it.
-          PROFILES_DIR="$HOME/Library/MobileDevice/Provisioning Profiles"
-          mkdir -p "$PROFILES_DIR"
-          echo "$IOS_PROFILE_BASE64" | base64 -d > "$PROFILES_DIR/build_pp.mobileprovision"
+          import_p12() {
+            security import "$1" -P "$IOS_P12_PASSWORD" -f pkcs12 \
+              -k "$KEYCHAIN_PATH" -T /usr/bin/codesign -T /usr/bin/security \
+              -T /usr/bin/productbuild
+          }
+          if ! import_p12 "$CERT_PATH"; then
+            # Show the .p12's algorithms (no secrets) and repack it with
+            # SHA1-3DES for both bags, which every macOS security accepts.
+            echo "::warning::.p12 import failed; repacking it with SHA1-3DES and retrying"
+            /usr/bin/openssl pkcs12 -in "$CERT_PATH" -info -noout \
+              -passin env:IOS_P12_PASSWORD 2>&1 | grep -viE 'bag attributes|localKeyID|friendlyName' || true
+            PEM="$RUNNER_TEMP/dist.pem"
+            /usr/bin/openssl pkcs12 -in "$CERT_PATH" -nodes \
+              -passin env:IOS_P12_PASSWORD -out "$PEM"
+            /usr/bin/openssl pkcs12 -export -in "$PEM" \
+              -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \
+              -passout env:IOS_P12_PASSWORD -out "$RUNNER_TEMP/dist_repacked.p12"
+            rm -f "$PEM"
+            import_p12 "$RUNNER_TEMP/dist_repacked.p12"
+          fi
+          security set-key-partition-list -S apple-tool:,apple:,codesign: \
+            -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH" >/dev/null
+          # Prove the identity is usable (prints only the certificate name).
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
 
-      - name: Fill ExportOptions.plist from secrets
+          # Install both App Store profiles (app + ShareExtension) where Xcode
+          # looks for them: Xcode 16 reads UserData, older Xcode MobileDevice.
+          for dir in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" \
+                     "$HOME/Library/MobileDevice/Provisioning Profiles"; do
+            mkdir -p "$dir"
+            echo "$IOS_PROFILE_BASE64" | base64 -d > "$dir/ci_app.mobileprovision"
+            echo "$IOS_SHARE_PROFILE_BASE64" | base64 -d > "$dir/ci_share.mobileprovision"
+          done
+
+      - name: Fill ExportOptions.plist and switch Release to manual signing
         env:
           IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
           IOS_BUNDLE_ID: ${{ secrets.IOS_BUNDLE_ID }}
           IOS_PROFILE_NAME: ${{ secrets.IOS_PROFILE_NAME }}
+          IOS_SHARE_PROFILE_NAME: ${{ secrets.IOS_SHARE_PROFILE_NAME }}
         run: |
           set -euo pipefail
           sed -i '' \
             -e "s|__TEAM_ID__|${IOS_TEAM_ID}|g" \
             -e "s|__BUNDLE_ID__|${IOS_BUNDLE_ID}|g" \
             -e "s|__PROFILE_NAME__|${IOS_PROFILE_NAME}|g" \
+            -e "s|__SHARE_PROFILE_NAME__|${IOS_SHARE_PROFILE_NAME}|g" \
             ios/ExportOptions.plist
+          # The committed project signs automatically (fine on a Mac with an
+          # Apple account). The runner has no account, so only here, in this
+          # checkout, Release of Runner and ShareExtension is switched to
+          # manual "Apple Distribution" signing with the installed profiles.
+          python3 ios/ci/set_release_signing.py ios/Runner.xcodeproj/project.pbxproj \
+            "$IOS_TEAM_ID" \
+            "${IOS_BUNDLE_ID}=${IOS_PROFILE_NAME}" \
+            "${IOS_BUNDLE_ID}.ShareExtension=${IOS_SHARE_PROFILE_NAME}"
           # Show the result WITHOUT leaking the team id into logs.
           plutil -p ios/ExportOptions.plist | sed "s|${IOS_TEAM_ID}|***TEAM_ID***|g"
 
@@ -192,5 +232,9 @@ jobs:
         if: always()
         run: |
           rm -f "$HOME/.appstoreconnect/private_keys/"AuthKey_*.p8 || true
-          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/build_pp.mobileprovision" || true
+          rm -f "$RUNNER_TEMP"/dist_*.p12 "$RUNNER_TEMP/dist.pem" || true
+          for dir in "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles" \
+                     "$HOME/Library/MobileDevice/Provisioning Profiles"; do
+            rm -f "$dir/ci_app.mobileprovision" "$dir/ci_share.mobileprovision" || true
+          done
           security delete-keychain "$RUNNER_TEMP/app-signing.keychain-db" || true
