@@ -96,6 +96,16 @@ to'liq balandlikda ochiladi; holati `newProjectSheetOpenProvider`
 modal oyna bo'lib ochiladi va «Orqaga» o'sha ekranga qaytaradi). Tugallanmagan skaner
 bo'lsa, menyu uni davom ettirishni taklif qiladi.
 
+**Sotuvchi rejimi** (`features/seller_mode/seller_mode.dart`, tester 11-band,
+A varianti): `shop_owner` uchun standart. `sellerModeProvider` true bo'lsa Uy `/`
+(`screens/home/home_route.dart`) — sotuvchi paneli (`seller_panel_screen.dart`:
+do'kon, `GET /seller/stats` raqamlari, `SellerHomeBlock` mahsulotlari, oxirgi
+`GET /seller/orders` buyurtmalari), "+" esa `showAddProductTypeSheet` ni ochadi;
+Studio, «Loyihalarim» va Uy turi ko'rinmaydi. Profil → «Xaridor rejimiga o'tish»
+oddiy UI ni ochadi (loyihalar joyida), u yerdan «Sotuvchi rejimiga qaytish».
+Tanlov qurilmada (`shared_preferences`, `app_mode.buyer_preferred`). Oddiy
+foydalanuvchi va do'konsiz usta uchun hech narsa o'zgarmaydi.
+
 Oynada uchta vazifa kartasi bor, har birida vaqt, qurilma va natija qatori:
 «Xonamni o'zim chizaman» → `/setup/quick` (tur, eni, bo'yi, balandlik bitta
 ekranda; eshik/deraza uchun `/wizard` shu o'lchamlar bilan, to'rtburchak bo'lmasa

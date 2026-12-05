@@ -3153,5 +3153,13 @@
   "wallpaperRejectedResubmit": "Saving sends it back for review.",
   "wizardWallLengthField": "Exact length",
   "quickRoomProjectName": "Project name",
-  "guestStudioNudge": "You're working as a guest. Sign up to keep your rooms in your account and open them on other devices."
+  "guestStudioNudge": "You're working as a guest. Sign up to keep your rooms in your account and open them on other devices.",
+  "navAddProduct": "Add a product",
+  "sellerModeToBuyer": "Switch to buyer mode",
+  "sellerModeToBuyerHint": "Studio and your projects",
+  "sellerModeToSeller": "Back to seller mode",
+  "sellerModeToSellerHint": "Your shop, products and orders",
+  "sellerPanelStats": "Statistics",
+  "sellerPanelOrdersEmpty": "No orders yet",
+  "sellerPanelOrderItems": "{count} item(s)"
 }

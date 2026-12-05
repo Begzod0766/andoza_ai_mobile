@@ -158,24 +158,24 @@ void main() {
       expect(find.text('Mening uyim'), findsWidgets);
     });
 
-    testWidgets('a shop owner with projects sees the shop block above them', (t) async {
+    // Since «Sotuvchi rejimi» the block lives in the seller panel; the
+    // projects Home (a shop owner's buyer mode) does not show it again.
+    testWidgets('a shop owner with projects (buyer mode) sees no shop block', (t) async {
       await _pump(t,
           roles: _shopOwner,
           home: const Scaffold(body: HomeWithProjectsScreen()),
           extra: [apartmentsProvider.overrideWith((ref) async => oneProject)]);
-      expect(find.text("Mening do'konim"), findsOneWidget);
-      final shopY = t.getTopLeft(find.text("Mening do'konim")).dy;
-      final projectY = t.getTopLeft(find.text('Mening uyim').first).dy;
-      expect(shopY, lessThan(projectY));
+      expect(find.text("Mening do'konim"), findsNothing);
+      expect(find.text('Mening uyim'), findsWidgets);
     });
 
-    testWidgets('a shop owner without projects sees the shop block', (t) async {
+    testWidgets('a shop owner without projects (buyer mode) sees no shop block', (t) async {
       await _pump(t,
           roles: _shopOwner,
           home: const Scaffold(body: HomeWithProjectsScreen()),
           extra: [apartmentsProvider.overrideWith((ref) async => <Apartment>[])],
           settle: false);
-      expect(find.text("Mening do'konim"), findsOneWidget);
+      expect(find.text("Mening do'konim"), findsNothing);
     });
 
     testWidgets('an ordinary user without projects sees no shop block', (t) async {

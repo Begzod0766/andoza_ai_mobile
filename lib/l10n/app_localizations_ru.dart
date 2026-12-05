@@ -3550,4 +3550,30 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get guestStudioNudge =>
       'Вы работаете как гость. Зарегистрируйтесь — комнаты сохранятся в аккаунте и откроются на другом устройстве.';
+
+  @override
+  String get navAddProduct => 'Добавить товар';
+
+  @override
+  String get sellerModeToBuyer => 'Перейти в режим покупателя';
+
+  @override
+  String get sellerModeToBuyerHint => 'Студия и ваши проекты';
+
+  @override
+  String get sellerModeToSeller => 'Вернуться в режим продавца';
+
+  @override
+  String get sellerModeToSellerHint => 'Ваш магазин, товары и заказы';
+
+  @override
+  String get sellerPanelStats => 'Статистика';
+
+  @override
+  String get sellerPanelOrdersEmpty => 'Заказов пока нет';
+
+  @override
+  String sellerPanelOrderItems(int count) {
+    return 'Товаров: $count';
+  }
 }

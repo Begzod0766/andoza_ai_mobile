@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../features/room_scan/pending_scan_store.dart';
+import '../features/seller_mode/seller_mode.dart';
 import '../features/tour/home_tour_keys.dart';
 import '../features/tour/home_tour_steps.dart';
 import '../features/tour/startup_dialogs.dart';
@@ -9,6 +10,7 @@ import '../providers/business_provider.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/nav/magic_nav_bar.dart';
 import '../features/new_project/new_project_sheet_state.dart';
+import 'business/add_product_type_sheet.dart';
 import 'room_setup/new_project_sheet.dart';
 import 'room_setup/new_project_sheet_layer.dart';
 import 'scanning/flat_scan_review_page.dart';
@@ -19,7 +21,9 @@ import 'scanning/room_scan_review_page.dart';
 /// itself. [MagicNavBar] draws five equal slots; the active one's icon sits
 /// in a blue circle raised over a notch and slides to the tapped slot (owner
 /// design of 2026-11-20, replacing the flat bar with a separate "+" button).
-/// The "+" slot opens the new-project sheet (A3).
+/// The "+" slot opens the new-project sheet (A3) — or, in «Sotuvchi rejimi»
+/// (a shop owner's default, see [sellerModeProvider]), the "what do you add"
+/// choice for a new product.
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({required this.child, super.key});
 
@@ -185,6 +189,7 @@ class _ShellNavBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final sellerMode = ref.watch(sellerModeProvider);
     return MagicNavBar(
       // While the sheet is open the circle sits on "+"; closing it brings the
       // circle back to the tab of the current route.
@@ -193,6 +198,10 @@ class _ShellNavBar extends ConsumerWidget {
       onTap: (i) {
         final route = _routes[i];
         if (route == null) {
+          if (sellerMode) {
+            showAddProductTypeSheet(context);
+            return;
+          }
           if (sheetOpen) {
             ref.read(newProjectSheetOpenProvider.notifier).state = false;
           } else {
@@ -211,14 +220,23 @@ class _ShellNavBar extends ConsumerWidget {
           label: l10n.navShop,
           key: tourKeys.of(HomeTourTarget.shop),
         ),
-        MagicNavItem(
-          icon: Icons.add,
-          activeIcon: Icons.add,
-          // Short under the icon; the full "add a new project" is read out.
-          label: l10n.newProjectTitle,
-          semanticLabel: l10n.navAddProject,
-          key: tourKeys.of(HomeTourTarget.newProject),
-        ),
+        if (sellerMode)
+          // Short under the icon; the full "add a product" is read out.
+          MagicNavItem(
+            icon: Icons.add,
+            activeIcon: Icons.add,
+            label: l10n.sellerHomeAdd,
+            semanticLabel: l10n.navAddProduct,
+          )
+        else
+          MagicNavItem(
+            icon: Icons.add,
+            activeIcon: Icons.add,
+            // Short under the icon; the full "add a new project" is read out.
+            label: l10n.newProjectTitle,
+            semanticLabel: l10n.navAddProject,
+            key: tourKeys.of(HomeTourTarget.newProject),
+          ),
         MagicNavItem(
           icon: Icons.groups_outlined,
           activeIcon: Icons.groups,
