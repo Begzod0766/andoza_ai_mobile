@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
-  Placeholders __TEAM_ID__ / __BUNDLE_ID__ / __PROFILE_NAME__ are substituted by
+  Placeholders __TEAM_ID__ / __BUNDLE_ID__ / __PROFILE_NAME__ /
+  __SHARE_PROFILE_NAME__ (the ShareExtension's profile) are substituted by
   the CI workflow (ios.yml) with `sed` from repository secrets, so no real Apple
   Team ID or provisioning-profile name is ever committed to git.
 
@@ -20,6 +21,8 @@
 	<dict>
 		<key>__BUNDLE_ID__</key>
 		<string>__PROFILE_NAME__</string>
+		<key>__BUNDLE_ID__.ShareExtension</key>
+		<string>__SHARE_PROFILE_NAME__</string>
 	</dict>
 	<key>uploadBitcode</key>
 	<false/>

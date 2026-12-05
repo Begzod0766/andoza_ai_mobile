@@ -63,7 +63,7 @@ emulyatorlarda u ilovani yiqitardi.
 - Versiyani `Generated.xcconfig` dan oladi, shuning uchun u har doim ilova versiyasiga teng bo'ladi.
 - App Group kerak emas: ulashilgan matn ilovaga `andozaai-share://pin?text=…` URL'i orqali beriladi.
 - Xcode'dan archive qilinganda (Automatic signing) extension'ning App ID va profili avtomatik yaratiladi.
-- CI'da qo'lda imzolash (`ios.yml`) uchun extension'ga ham alohida App Store provisioning profile va `ExportOptions.plist`'da ikkinchi qator kerak bo'ladi.
+- CI'da (`ios.yml`) qo'lda imzolanadi: extension'ning alohida App Store profili (`IOS_SHARE_PROFILE_BASE64`, `IOS_SHARE_PROFILE_NAME`) o'rnatiladi, `ExportOptions.plist`'da ikkinchi qator bor, `ios/ci/set_release_signing.py` esa faqat runner'dagi nusxada Release'ni `Apple Distribution` + profillarga o'tkazadi (lokal avtomatik imzolash o'zgarmaydi).
 
 ## iOS: IPA va App Store Connect'ga yuklash
 
