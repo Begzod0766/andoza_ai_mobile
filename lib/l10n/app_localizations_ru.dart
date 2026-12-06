@@ -275,6 +275,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get studioStageDemontaj => 'Демонтаж';
+
+  @override
   String get studioStageQuvurlar => 'Трубы';
 
   @override

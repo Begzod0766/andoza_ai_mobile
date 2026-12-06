@@ -276,6 +276,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get studioStageDemontaj => 'Demolition';
+
+  @override
   String get studioStageQuvurlar => 'Pipes';
 
   @override

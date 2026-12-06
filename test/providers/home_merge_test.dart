@@ -3,6 +3,7 @@ import 'package:riverpod/riverpod.dart';
 import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
 import 'package:tamir_uy_mobile_flutter/models/design_selection_model.dart';
 import 'package:tamir_uy_mobile_flutter/models/project_item.dart';
+import 'package:tamir_uy_mobile_flutter/models/studio_stage.dart';
 import 'package:tamir_uy_mobile_flutter/providers/apartment_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/projects_provider.dart';
 
@@ -87,29 +88,58 @@ void main() {
     test('K3: the card follows the Studio stages of the room it opens',
         () async {
       final container = await _container([
-        _apartment(id: 'wet', renovationStage: 9, rooms: [
+        _apartment(id: 'wet', renovationStage: 10, rooms: [
           RoomOut(id: 'r-old', apartmentId: 'wet', name: 'Yotoqxona', roomType: 'yotoqxona', updatedAt: DateTime(2026, 1, 1)),
-          // Most recently edited → «Davom etish» opens it → 9 stages.
+          // Most recently edited → «Davom etish» opens it → 10 stages.
           RoomOut(id: 'r-new', apartmentId: 'wet', name: 'Hammom', roomType: 'hammom', updatedAt: DateTime(2026, 5, 1)),
         ]),
-        _apartment(id: 'dry', renovationStage: 8, rooms: [
+        _apartment(id: 'wet9', renovationStage: 9, rooms: [
+          RoomOut(id: 'r9', apartmentId: 'wet9', name: 'Oshxona', roomType: 'oshxona', updatedAt: DateTime(2026)),
+        ]),
+        _apartment(id: 'dry', renovationStage: 9, rooms: [
           RoomOut(id: 'r1', apartmentId: 'dry', name: 'Mehmonxona', updatedAt: DateTime(2026)),
         ]),
-        // No room yet: an ordinary 7-stage list.
+        // No room yet: an ordinary 8-stage list.
         _apartment(id: 'empty', renovationStage: 2),
       ]);
       final byId = {
         for (final p in container.read(projectsProvider).requireValue) p.id: p,
       };
-      expect(byId['wet']!.studioStages, hasLength(9));
-      expect(byId['wet']!.studioStageNumber, 9);
+      expect(byId['wet']!.studioStages, hasLength(10));
+      expect(byId['wet']!.studioStageNumber, 10);
       expect(byId['wet']!.isStudioFinished, isTrue);
-      // An old «8 = santexnika» on a 7-stage room clamps to the last stage.
-      expect(byId['dry']!.studioStages, hasLength(7));
-      expect(byId['dry']!.studioStageNumber, 7);
-      expect(byId['empty']!.studioStages, hasLength(7));
+      // 9 of 10 (Chiroq) is not finished any more.
+      expect(byId['wet9']!.studioStageNumber, 9);
+      expect(byId['wet9']!.isStudioFinished, isFalse);
+      // A 9 on an 8-stage room clamps to the last stage, Mebel.
+      expect(byId['dry']!.studioStages, hasLength(8));
+      expect(byId['dry']!.studioStageNumber, 8);
+      expect(byId['dry']!.isStudioFinished, isTrue);
+      expect(byId['empty']!.studioStages, hasLength(8));
       expect(byId['empty']!.studioStageNumber, 2);
       expect(byId['empty']!.isStudioFinished, isFalse);
+    });
+
+    test('«Davom etish» opens the card\'s room at the card\'s stage', () async {
+      final container = await _container([
+        _apartment(id: 'a', renovationStage: 3, rooms: [
+          RoomOut(id: 'r-a', apartmentId: 'a', name: 'Hammom', roomType: 'hammom', updatedAt: DateTime(2026)),
+        ]),
+        _apartment(id: 'b', renovationStage: 8, rooms: [
+          RoomOut(id: 'r-b', apartmentId: 'b', name: 'Mehmonxona', updatedAt: DateTime(2026)),
+        ]),
+        _apartment(id: 'c', renovationStage: 1),
+      ]);
+      final byId = {
+        for (final p in container.read(projectsProvider).requireValue) p.id: p,
+      };
+      // Bathroom stage 3 = Suvoq (Demontaj, Quvurlar, Suvoq).
+      expect(byId['a']!.studioStage, StudioStage.suvoq);
+      expect(byId['a']!.studioResumePath, '/studio/r-a?phase=suvoq');
+      // The last stage opens the finished room, as the Studio does with no link.
+      expect(byId['b']!.studioResumePath, '/studio/r-b');
+      // No room yet: nothing to open.
+      expect(byId['c']!.studioResumePath, isNull);
     });
 
     test('appends a local-only optimistic project after the server ones',

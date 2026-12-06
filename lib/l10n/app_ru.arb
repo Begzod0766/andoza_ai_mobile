@@ -333,11 +333,15 @@
   },
   "homeStageProgress": "Этап {current}/{total}",
   "@homeStageProgress": {
-    "description": "Home/E5 project card: renovation stage progress, N of the web Studio's stages for the card's room (7, or 9 for a bathroom/kitchen).",
+    "description": "Home/E5 project card: renovation stage progress, N of the web Studio's stages for the card's room (8, or 10 for a bathroom/kitchen).",
     "placeholders": {
       "current": { "type": "int" },
       "total": { "type": "int" }
     }
+  },
+  "studioStageDemontaj": "Демонтаж",
+  "@studioStageDemontaj": {
+    "description": "Name of the web Studio's renovation stage 'demontaj' (stripping the old finish; same text as the Studio's stage list), shown on the Home card's stage picker."
   },
   "studioStageQuvurlar": "Трубы",
   "@studioStageQuvurlar": {

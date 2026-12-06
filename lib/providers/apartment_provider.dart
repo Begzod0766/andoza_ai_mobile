@@ -77,10 +77,10 @@ class ApartmentActions {
   final Ref _ref;
 
   /// Persists [number] — a 1-based position in the card room's web Studio
-  /// stage list (1..7, or 1..9 for a bathroom/kitchen; QA K3) — as
+  /// stage list (1..8, or 1..10 for a bathroom/kitchen; QA K3) — as
   /// [apartmentId]'s `renovation_stage`, then invalidates [apartmentsProvider]
   /// so Home/E4/E5 refetch. Throws when the server rejects it (a backend
-  /// still at `le=8` answers 9 with a 422); the caller shows the error.
+  /// still at `le=9` answers 10 with a 422); the caller shows the error.
   Future<void> setStudioStage(String apartmentId, int number) async {
     await _ref
         .read(apartmentRepositoryProvider)

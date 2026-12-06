@@ -1,6 +1,7 @@
 /// The web Studio's renovation stages — the canonical list since the owner's
 /// decision of 2026-12-04 (QA K3). Mirrors `RENO_STAGES` / `visibleStages` in
-/// the andoza_ai frontend (`frontend/src/lib/phases.ts`).
+/// the andoza_ai frontend (`frontend/src/lib/phases.ts`); Demontaj came first
+/// with andoza_ai#497 (QA 2026-12-06: the card said 1/7, the Studio 8/8).
 ///
 /// Only the Home/E5 project card and its stage picker use this list. The
 /// app's own 8-stage [RenovationStage] enum stays for the design, estimate and
@@ -8,8 +9,10 @@
 library;
 
 /// In Studio order. [quvurlar] and [jihozlar] (the two plumbing stages) show
-/// only in a bathroom or a kitchen.
+/// only in a bathroom or a kitchen. [name] is the web `PhaseKey`, the value
+/// the Studio takes as `?phase=` ([phaseKey]).
 enum StudioStage {
+  demontaj,
   quvurlar,
   suvoq,
   shpaklovka,
@@ -19,6 +22,11 @@ enum StudioStage {
   jihozlar,
   chiroq,
   mebel,
+}
+
+extension StudioStagePhase on StudioStage {
+  /// The web `PhaseKey`: what the Studio's `?phase=` takes.
+  String get phaseKey => name;
 }
 
 /// Room types that get the plumbing stages (web `PLUMBING_ROOMS`).
@@ -58,11 +66,12 @@ String? effectiveRoomType(String? roomType, String? roomName) {
 }
 
 /// The stages the Studio shows for a room of [roomType] (already resolved by
-/// [effectiveRoomType]): 9 for a bathroom/kitchen, 7 for anything else.
+/// [effectiveRoomType]): 10 for a bathroom/kitchen, 8 for anything else.
 List<StudioStage> studioStagesFor(String? roomType) =>
     kPlumbingRoomTypes.contains(roomType)
         ? StudioStage.values
         : const [
+            StudioStage.demontaj,
             StudioStage.suvoq,
             StudioStage.shpaklovka,
             StudioStage.boyoq,
@@ -75,17 +84,21 @@ List<StudioStage> studioStagesFor(String? roomType) =>
 /// Reads the stored `apartment.renovation_stage` as a 1-based position in the
 /// card room's Studio list of [count] stages, clamped into `1..count`.
 ///
-/// Mapping of the old 8-stage values (1 suvoq, 2 shpaklovka, 3 bo'yoq/oboi,
-/// 4 pol, 5 mebel, 6 elektr, 7 yorug'lik, 8 santexnika = finished):
-/// - on a 7-stage room: 1–4 keep their exact meaning (Suvoq, Shpaklovka,
-///   Bo'yoq, Pol); 5–7 become Montaj, Chiroq, Mebel; 8 «finished» clamps to
-///   7 = Mebel, still the finished room;
-/// - on a 9-stage room 1–8 are read as the position as they are (1 = Quvurlar).
-///
-/// The value is read as-is (identity + clamp) on purpose: a value written
-/// after this change cannot be told from an old one, so any other mapping
-/// would shift every newly saved stage on each read. The old values were
-/// nearly all the default 1 anyway (QA K3: the card was always «1/8»).
-/// The same clamp covers a card whose room changes between a 9- and a
-/// 7-stage room (8 or 9 → 7).
+/// Read as-is (identity + clamp): a value written now cannot be told from an
+/// older one. Values saved before Demontaj joined the list (2026-12-06) read
+/// one stage earlier than meant; nearly all were the default 1, which is now
+/// Demontaj — «not started», as before. The same clamp covers a card whose
+/// room changes between a 10- and an 8-stage room (9 or 10 → 8).
 int studioStagePosition(int stored, int count) => stored.clamp(1, count);
+
+/// Where «Davom etish» opens [roomId] in the Studio: at [stage] through
+/// `?phase=`, so the Studio shows the card's stage. The last stage, Mebel,
+/// opens with no link, which the Studio already shows as the finished room
+/// (web `initialPhaseFor` / `initialViewStage`).
+String studioResumePath(String roomId, StudioStage stage) =>
+    stage == StudioStage.mebel
+        ? '/studio/$roomId'
+        : Uri(
+            path: '/studio/$roomId',
+            queryParameters: {'phase': stage.phaseKey},
+          ).toString();
