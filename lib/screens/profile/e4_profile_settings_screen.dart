@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../utils/phone.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../features/app_mode/app_mode.dart';
 import '../../features/seller_mode/seller_mode.dart';
 import '../../features/tour/home_tour_launcher.dart';
 import '../../providers/auth_provider.dart';
@@ -166,8 +167,8 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
                   : l10n.sellerModeToSellerHint,
               onTap: () async {
                 await ref
-                    .read(buyerModePreferredProvider.notifier)
-                    .set(sellerMode);
+                    .read(appModePreferenceProvider.notifier)
+                    .set(sellerMode ? AppMode.buyer : AppMode.seller);
                 if (context.mounted) context.go('/');
               },
             ),

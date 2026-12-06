@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tamir_uy_mobile_flutter/features/app_mode/app_mode.dart';
 import 'package:tamir_uy_mobile_flutter/features/seller_mode/seller_mode.dart';
 import 'package:tamir_uy_mobile_flutter/features/tour/home_tour_store.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
@@ -260,18 +261,18 @@ void main() {
       await t.tap(find.text(l10n.sellerModeToBuyer));
       await t.pumpAndSettle();
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool(buyerModePrefKey), isTrue);
+      expect(prefs.getString(appModePrefKey), 'buyer');
     });
 
     testWidgets('a stored buyer choice survives a restart', (t) async {
-      final c = await _pumpApp(t, roles: _shopOwner, prefs: {buyerModePrefKey: true});
+      final c = await _pumpApp(t, roles: _shopOwner, prefs: {appModePrefKey: 'buyer'});
       expect(c.read(sellerModeProvider), isFalse);
       expect(find.text('Mening uyim'), findsWidgets);
       expect(find.bySemanticsLabel(l10n.navAddProject), findsOneWidget);
     });
 
     testWidgets('a stored buyer choice changes nothing for an ordinary user', (t) async {
-      await _pumpApp(t, roles: AccountRoles.plainUser, prefs: {buyerModePrefKey: true});
+      await _pumpApp(t, roles: AccountRoles.plainUser, prefs: {appModePrefKey: 'buyer'});
       await _goProfile(t);
       expect(find.text(l10n.sellerModeToSeller), findsNothing);
     });
