@@ -3174,7 +3174,6 @@
   "sellerProductsFilterEmpty": "No products with this status",
   "sellerProductNoPrice": "No price",
   "navBadgeSemantic": "{label}, {count} new",
-  "navBadgeSemantic": "{label}, {count} new",
   "navOrders": "Orders",
   "navInquiries": "Inquiries",
   "navAddWork": "Add work",

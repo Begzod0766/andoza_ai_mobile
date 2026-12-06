@@ -3174,7 +3174,6 @@
   "sellerProductsFilterEmpty": "Нет товаров с этим статусом",
   "sellerProductNoPrice": "Без цены",
   "navBadgeSemantic": "{label}, новых: {count}",
-  "navBadgeSemantic": "{label}, новых: {count}",
   "navOrders": "Заказы",
   "navInquiries": "Обращения",
   "navAddWork": "Добавить работу",

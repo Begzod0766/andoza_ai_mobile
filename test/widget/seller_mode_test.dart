@@ -185,7 +185,7 @@ void main() {
       // Stats from GET /seller/stats.
       expect(find.text('17'), findsOneWidget);
       expect(find.text(l10n.sellerStatPlacements), findsOneWidget);
-      expect(find.text(l10n.sellerStatInquiries), findsOneWidget);
+      expect(find.text(l10n.sellerStatInquiries), findsNWidgets(2), reason: 'stat tile + the menu tab');
       // Orders from GET /seller/orders.
       expect(find.text(l10n.shopOrdersTitle), findsNWidgets(2), reason: 'panel title + the menu tab');
       expect(find.text("2 400 000 so'm"), findsOneWidget);
