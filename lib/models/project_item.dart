@@ -1,5 +1,6 @@
 import 'design_selection_model.dart';
 import 'studio_stage.dart';
+import 'studio_stage.dart' as studio_stage show studioResumePath;
 
 class ProjectItem {
   final String id;
@@ -64,13 +65,23 @@ class ProjectItem {
     this.studioRoomType,
   });
 
-  /// The web Studio's stages for the room «Davom etish» opens: 9 for a
-  /// bathroom/kitchen, else 7 (QA K3, owner's decision 2026-12-04).
+  /// The web Studio's stages for the room «Davom etish» opens: 10 for a
+  /// bathroom/kitchen, else 8 (QA K3, owner's decision 2026-12-04).
   List<StudioStage> get studioStages => studioStagesFor(studioRoomType);
 
   /// The card's «Bosqich N/…»: the stored stage clamped into [studioStages].
   int get studioStageNumber =>
       studioStagePosition(renovationStageNumber, studioStages.length);
+
+  /// The card's stage in [studioStages].
+  StudioStage get studioStage => studioStages[studioStageNumber - 1];
+
+  /// The Studio route «Davom etish» pushes: the room at the card's stage
+  /// (QA 2026-12-06). Null when the project has no server room yet.
+  String? get studioResumePath {
+    final roomId = studioRoomId;
+    return roomId == null ? null : studio_stage.studioResumePath(roomId, studioStage);
+  }
 
   /// At the Studio's last stage (Mebel) — the «Tugallangan» filter.
   bool get isStudioFinished => studioStageNumber == studioStages.length;

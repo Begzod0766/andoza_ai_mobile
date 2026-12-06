@@ -277,6 +277,9 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get studioStageDemontaj => 'Demontaj';
+
+  @override
   String get studioStageQuvurlar => 'Quvurlar';
 
   @override

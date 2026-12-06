@@ -64,7 +64,7 @@ ProjectItem _apartmentToProject(Apartment a) {
     roomIds: [for (final r in rooms) r.id],
     renovationStageNumber: a.renovationStage,
     // The card's stage list follows the room it resumes (rooms.first): a
-    // bathroom or a kitchen has the Studio's 9 stages, any other room 7.
+    // bathroom or a kitchen has the Studio's 10 stages, any other room 8.
     studioRoomType: rooms.isEmpty
         ? null
         : effectiveRoomType(rooms.first.roomType, rooms.first.name),

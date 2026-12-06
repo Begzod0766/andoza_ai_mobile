@@ -512,9 +512,11 @@ class _ProjectCard extends ConsumerWidget {
               // studio for this apartment's most-recently-edited room. Falls
               // back to the native design flow if the project has no rooms yet.
               onPressed: () {
-                final roomId = project.studioRoomId;
-                if (roomId != null) {
-                  context.push('/studio/$roomId');
+                // At the card's stage (`?phase=`), so the Studio shows
+                // the same «Bosqich N/M» (QA 2026-12-06).
+                final path = project.studioResumePath;
+                if (path != null) {
+                  context.push(path);
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
@@ -609,6 +611,7 @@ class _EstimateChip extends ConsumerWidget {
 /// The web Studio's name for [stage], as its stage list shows it.
 String studioStageLabel(StudioStage stage, AppLocalizations l10n) =>
     switch (stage) {
+  StudioStage.demontaj => l10n.studioStageDemontaj,
   StudioStage.quvurlar => l10n.studioStageQuvurlar,
   StudioStage.suvoq => l10n.studioStageSuvoq,
   StudioStage.shpaklovka => l10n.studioStageShpaklovka,
@@ -649,7 +652,7 @@ Future<void> _showStagePicker(
   }
 }
 
-/// Bottom sheet listing the web Studio's stages for the card's room (7, or 9
+/// Bottom sheet listing the web Studio's stages for the card's room (8, or 10
 /// for a bathroom/kitchen) with the current one highlighted. Selecting one
 /// persists its 1-based position as `apartment.renovation_stage`.
 class _StagePickerSheet extends ConsumerWidget {
@@ -697,7 +700,7 @@ class _StagePickerSheet extends ConsumerWidget {
           ),
           Text(l10n.homeStagePickerTitle, style: DesignTokens.heading3),
           const SizedBox(height: DesignTokens.spacingLg),
-          // Nine rows (a bathroom/kitchen) can outgrow a small phone: scroll.
+          // Ten rows (a bathroom/kitchen) can outgrow a small phone: scroll.
           Flexible(
             child: SingleChildScrollView(
               child: Column(

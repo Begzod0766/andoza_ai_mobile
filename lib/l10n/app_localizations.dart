@@ -592,11 +592,17 @@ abstract class AppLocalizations {
   /// **'Bu loyihada hali xona yo\'q'**
   String get homeNoRoomYet;
 
-  /// Home/E5 project card: renovation stage progress, N of the web Studio's stages for the card's room (7, or 9 for a bathroom/kitchen).
+  /// Home/E5 project card: renovation stage progress, N of the web Studio's stages for the card's room (8, or 10 for a bathroom/kitchen).
   ///
   /// In uz, this message translates to:
   /// **'Bosqich {current}/{total}'**
   String homeStageProgress(int current, int total);
+
+  /// Name of the web Studio's renovation stage 'demontaj' (stripping the old finish; same text as the Studio's stage list), shown on the Home card's stage picker.
+  ///
+  /// In uz, this message translates to:
+  /// **'Demontaj'**
+  String get studioStageDemontaj;
 
   /// Name of the web Studio's renovation stage 'quvurlar' (same text as the Studio's stage list), shown on the Home card's stage picker.
   ///

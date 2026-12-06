@@ -11,7 +11,8 @@ import 'package:tamir_uy_mobile_flutter/screens/home/home_with_projects_screen.d
 import '../support/localized_pump.dart';
 
 /// QA K3: the Home card and its stage picker show the web Studio's stage
-/// list (7, or 9 for a bathroom/kitchen), not the app's 8-stage enum.
+/// list (8, or 10 for a bathroom/kitchen, Demontaj first), not the app's
+/// 8-stage enum.
 
 class _FakeRepo implements ApartmentRepository {
   _FakeRepo({this.fail = false, this.gate});
@@ -25,7 +26,7 @@ class _FakeRepo implements ApartmentRepository {
   Future<Apartment> updateApartment(String id,
       {int? renovationStage, String? name, String? address}) async {
     if (gate != null) await gate!.future;
-    // Prod rejects 9 with a 422 until andoza_ai raises le=8 → le=9.
+    // Prod rejects 10 with a 422 until andoza_ai raises le=9 → le=10.
     if (fail) throw Exception('422');
     stages.add(renovationStage);
     return _flat(id, renovationStage ?? 1, null);
@@ -82,50 +83,52 @@ Future<void> _openPicker(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets('an ordinary room: «Bosqich 3/7» and a 7-segment bar', (tester) async {
+  testWidgets('an ordinary room: «Bosqich 3/8» and an 8-segment bar', (tester) async {
     await _pump(tester, stage: 3, roomType: 'yotoqxona');
-    expect(find.textContaining('Bosqich 3/7'), findsWidgets);
-    expect(find.textContaining('/8'), findsNothing);
+    expect(find.textContaining('Bosqich 3/8'), findsWidgets);
+    expect(find.textContaining('/7'), findsNothing);
   });
 
-  testWidgets('an old stage 8 on an ordinary room clamps to 7/7', (tester) async {
-    await _pump(tester, stage: 8);
-    expect(find.textContaining('Bosqich 7/7'), findsWidgets);
+  testWidgets('a stage 9 or 10 on an ordinary room clamps to 8/8', (tester) async {
+    await _pump(tester, stage: 10);
+    expect(find.textContaining('Bosqich 8/8'), findsWidgets);
   });
 
-  testWidgets('a bathroom: «Bosqich 1/9», the picker lists the 9 Studio stages',
+  testWidgets('a bathroom: «Bosqich 1/10», the picker lists the 10 Studio stages',
       (tester) async {
     await _pump(tester, stage: 1, roomType: 'hammom');
-    expect(find.textContaining('Bosqich 1/9'), findsWidgets);
+    expect(find.textContaining('Bosqich 1/10'), findsWidgets);
     await _openPicker(tester);
-    expect(find.text('Bosqich 1/9 · Quvurlar'), findsOneWidget);
-    expect(find.text('Bosqich 7/9 · Jihozlar'), findsOneWidget);
-    expect(find.text('Bosqich 9/9 · Mebel'), findsOneWidget);
+    expect(find.text('Bosqich 1/10 · Demontaj'), findsOneWidget);
+    expect(find.text('Bosqich 2/10 · Quvurlar'), findsOneWidget);
+    expect(find.text('Bosqich 8/10 · Jihozlar'), findsOneWidget);
+    expect(find.text('Bosqich 10/10 · Mebel'), findsOneWidget);
   });
 
   testWidgets('picking a stage saves its 1-based position', (tester) async {
     final repo = await _pump(tester, stage: 1, roomType: 'oshxona');
     await _openPicker(tester);
-    await tester.ensureVisible(find.text('Bosqich 9/9 · Mebel'));
-    await tester.tap(find.text('Bosqich 9/9 · Mebel'));
+    await tester.ensureVisible(find.text('Bosqich 10/10 · Mebel'));
+    await tester.tap(find.text('Bosqich 10/10 · Mebel'));
     await tester.pumpAndSettle();
-    expect(repo.stages, [9]);
+    expect(repo.stages, [10]);
   });
 
   testWidgets('the picker of an ordinary room has no plumbing stages', (tester) async {
     await _pump(tester, stage: 1, roomType: 'mehmonxona');
     await _openPicker(tester);
-    expect(find.text('Bosqich 5/7 · Montaj'), findsOneWidget);
+    expect(find.text('Bosqich 1/8 · Demontaj'), findsOneWidget);
+    expect(find.text('Bosqich 6/8 · Montaj'), findsOneWidget);
     expect(find.textContaining('Quvurlar'), findsNothing);
     expect(find.textContaining('Jihozlar'), findsNothing);
   });
 
-  testWidgets('a rejected save (backend still le=8) shows the error snackbar',
+  testWidgets('a rejected save (backend still le=9) shows the error snackbar',
       (tester) async {
     await _pump(tester, stage: 1, roomType: 'hammom', fail: true);
     await _openPicker(tester);
-    await tester.ensureVisible(find.text('Bosqich 9/9 · Mebel'));
-    await tester.tap(find.text('Bosqich 9/9 · Mebel'));
+    await tester.ensureVisible(find.text('Bosqich 10/10 · Mebel'));
+    await tester.tap(find.text('Bosqich 10/10 · Mebel'));
     await tester.pumpAndSettle();
     expect(find.text("Bosqichni saqlab bo'lmadi"), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -138,7 +141,7 @@ void main() {
     final gate = Completer<void>();
     final repo = await _pump(tester, stage: 1, roomType: 'yotoqxona', gate: gate);
     await _openPicker(tester);
-    await tester.tap(find.text('Bosqich 2/7 · Shpaklovka'));
+    await tester.tap(find.text('Bosqich 3/8 · Shpaklovka'));
     await tester.pump(const Duration(milliseconds: 50));
     // The user swipes the sheet away (a barrier tap here) before the PATCH
     // returns, while the sheet is still on its way out.
@@ -148,19 +151,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
-    expect(find.text('Bosqich 2/7 · Shpaklovka'), findsNothing);
-    expect(repo.stages, [2]);
+    expect(find.text('Bosqich 3/8 · Shpaklovka'), findsNothing);
+    expect(repo.stages, [3]);
   });
 
   testWidgets('a double tap on a stage saves once and keeps Home', (tester) async {
     final repo = await _pump(tester, stage: 1, roomType: 'yotoqxona');
     await _openPicker(tester);
-    await tester.tap(find.text('Bosqich 3/7 · Bo\'yoq/Oboi'));
+    await tester.tap(find.text('Bosqich 4/8 · Bo\'yoq/Oboi'));
     await tester.pump();
-    await tester.tap(find.text('Bosqich 3/7 · Bo\'yoq/Oboi'), warnIfMissed: false);
+    await tester.tap(find.text('Bosqich 4/8 · Bo\'yoq/Oboi'), warnIfMissed: false);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
-    expect(repo.stages, [3]);
+    expect(repo.stages, [4]);
   });
 }
