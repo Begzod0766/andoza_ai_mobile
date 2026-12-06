@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../config/design_tokens.dart';
+import '../../l10n/app_localizations.dart';
 
 /// One slot of [MagicNavBar]. [label] is the text shown under it and, unless
 /// [semanticLabel] is given, the slot's one accessible name; [key] goes on the
@@ -12,6 +13,7 @@ class MagicNavItem {
     required this.label,
     this.semanticLabel,
     this.key,
+    this.badgeCount = 0,
   });
 
   final IconData icon;
@@ -19,6 +21,9 @@ class MagicNavItem {
   final String label;
   final String? semanticLabel;
   final Key? key;
+
+  /// New-items count drawn as a red pill on the icon; nothing when 0.
+  final int badgeCount;
 }
 
 /// "Magic" bottom menu: equal slots on a white bar; the selected slot's icon
@@ -132,6 +137,19 @@ class _MagicNavBarState extends State<MagicNavBar> {
                         ),
                       ),
                     ),
+                  for (var i = 0; i < widget.items.length; i++)
+                    if (widget.items[i].badgeCount > 0)
+                      Positioned(
+                        left: (i + 0.5) * slot + (i == selected ? 12 : 6),
+                        top: i == selected
+                            ? MagicNavBar.overhang - MagicNavBar._circleRadius
+                            : MagicNavBar.overhang + 8,
+                        child: IgnorePointer(
+                          child: ExcludeSemantics(
+                            child: _Badge(count: widget.items[i].badgeCount),
+                          ),
+                        ),
+                      ),
                 ],
               );
             },
@@ -167,7 +185,12 @@ class _MagicNavBarState extends State<MagicNavBar> {
       key: item.key,
       button: true,
       selected: active,
-      label: item.semanticLabel ?? item.label,
+      label: item.badgeCount > 0
+          ? AppLocalizations.of(context)!.navBadgeSemantic(
+              item.semanticLabel ?? item.label,
+              item.badgeCount,
+            )
+          : item.semanticLabel ?? item.label,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => widget.onTap(i),
@@ -183,6 +206,36 @@ class _MagicNavBarState extends State<MagicNavBar> {
             const SizedBox(height: 3),
             label,
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Small red count pill; '9+' above nine.
+class _Badge extends StatelessWidget {
+  const _Badge({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: DesignTokens.errorRed,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: DesignTokens.white, width: 1),
+      ),
+      child: Text(
+        count > 9 ? '9+' : '$count',
+        style: const TextStyle(
+          color: DesignTokens.white,
+          fontSize: 10,
+          height: 1.1,
+          fontWeight: FontWeight.w700,
         ),
       ),
     );

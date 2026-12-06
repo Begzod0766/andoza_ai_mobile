@@ -3920,5 +3920,7 @@
   "sellerProductsFilterEmpty": "Bu holatda mahsulot yo'q",
   "@sellerProductsFilterEmpty": {"description": "Mahsulotlarim: empty list under a status filter"},
   "sellerProductNoPrice": "Narx yo'q",
-  "@sellerProductNoPrice": {"description": "Seller panel product card: the model has no price yet (short, fits a narrow card)"}
+  "@sellerProductNoPrice": {"description": "Seller panel product card: the model has no price yet (short, fits a narrow card)"},
+  "navBadgeSemantic": "{label}, {count} ta yangi",
+  "@navBadgeSemantic": {"description": "Bottom menu slot accessible name when it has a count badge", "placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}}
 }

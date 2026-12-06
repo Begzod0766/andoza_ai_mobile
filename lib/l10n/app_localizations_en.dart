@@ -3593,4 +3593,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerProductNoPrice => 'No price';
+
+  @override
+  String navBadgeSemantic(String label, int count) {
+    return '$label, $count new';
+  }
 }

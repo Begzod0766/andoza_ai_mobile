@@ -3600,4 +3600,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sellerProductNoPrice => 'Без цены';
+
+  @override
+  String navBadgeSemantic(String label, int count) {
+    return '$label, новых: $count';
+  }
 }

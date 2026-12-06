@@ -3172,5 +3172,6 @@
   "sellerAttentionRejected": "{count} product(s) rejected — take a look",
   "sellerProductsFilterAll": "All",
   "sellerProductsFilterEmpty": "No products with this status",
-  "sellerProductNoPrice": "No price"
+  "sellerProductNoPrice": "No price",
+  "navBadgeSemantic": "{label}, {count} new"
 }

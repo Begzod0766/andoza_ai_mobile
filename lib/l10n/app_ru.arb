@@ -3172,5 +3172,6 @@
   "sellerAttentionRejected": "Отклонено товаров: {count} — проверьте",
   "sellerProductsFilterAll": "Все",
   "sellerProductsFilterEmpty": "Нет товаров с этим статусом",
-  "sellerProductNoPrice": "Без цены"
+  "sellerProductNoPrice": "Без цены",
+  "navBadgeSemantic": "{label}, новых: {count}"
 }

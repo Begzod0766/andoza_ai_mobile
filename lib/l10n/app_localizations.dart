@@ -6603,6 +6603,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Narx yo\'q'**
   String get sellerProductNoPrice;
+
+  /// Bottom menu slot accessible name when it has a count badge
+  ///
+  /// In uz, this message translates to:
+  /// **'{label}, {count} ta yangi'**
+  String navBadgeSemantic(String label, int count);
 }
 
 class _AppLocalizationsDelegate
