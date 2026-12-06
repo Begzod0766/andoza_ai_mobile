@@ -71,6 +71,9 @@ class _FakeRepo implements BusinessRepository {
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError('${invocation.memberName}');
 }
 
+/// [f] inside the lists, not the status filter chips above them.
+Finder _inList(Finder f) => find.descendant(of: find.byType(TabBarView), matching: f);
+
 void main() {
   testWidgets('lists products with status; only approved ones have a visibility switch', (tester) async {
     final repo = _FakeRepo();
@@ -87,7 +90,7 @@ void main() {
 
     expect(find.text('Divan Milano'), findsOneWidget);
     expect(find.text('4 500 000 so\'m'), findsOneWidget);
-    expect(find.text('Tasdiqlangan'), findsOneWidget);
+    expect(_inList(find.text('Tasdiqlangan')), findsOneWidget);
     expect(find.byType(Switch), findsOneWidget);
 
     await tester.tap(find.byType(Switch));
@@ -160,7 +163,7 @@ void main() {
     expect(find.text('Gul oboy'), findsOneWidget);
     expect(find.text("85 000 so'm · 106 sm × 10 m"), findsOneWidget);
     expect(find.text("Ko'rib chiqilmoqda"), findsOneWidget);
-    expect(find.text('Rad etilgan'), findsOneWidget);
+    expect(_inList(find.text('Rad etilgan')), findsOneWidget);
     expect(find.text('Sabab: Xira rasm'), findsOneWidget);
     expect(find.textContaining('53 sm × 10.5 m'), findsOneWidget);
   });
@@ -265,8 +268,11 @@ void main() {
     await tester.tap(find.text('Oboylar'));
     await tester.pumpAndSettle();
     final list = find.byType(ListView).last;
-    await tester.drag(list, const Offset(0, -5000));
-    await tester.pumpAndSettle();
+    // Twice: a lazy list's end is only an estimate during the first drag.
+    for (var i = 0; i < 2; i++) {
+      await tester.drag(list, const Offset(0, -5000));
+      await tester.pumpAndSettle();
+    }
     // The whole row (its Material), not only its title.
     expectClearOfFab(
         tester, find.ancestor(of: find.text('Oboy 10'), matching: find.byType(Material)).first);

@@ -3150,7 +3150,6 @@
   "addTypeWallpaper": "Обои",
   "addTypeWallpaperHint": "Фото, цена, размер рулона",
   "sellerHomeTitle": "Мой магазин",
-  "sellerHomeCounts": "Товаров: {total} · на проверке: {pending} · отклонено: {rejected}",
   "sellerHomeSeeAll": "Смотреть все",
   "sellerHomeAdd": "Добавить",
   "wallpaperApprovedPhotoLocked": "Фото одобренных обоев заменить нельзя — добавьте новые обои.",
@@ -3165,5 +3164,13 @@
   "sellerModeToSellerHint": "Ваш магазин, товары и заказы",
   "sellerPanelStats": "Статистика",
   "sellerPanelOrdersEmpty": "Заказов пока нет",
-  "sellerPanelOrderItems": "Товаров: {count}"
+  "sellerPanelOrderItems": "Товаров: {count}",
+  "sellerStatCatalog": "В каталоге",
+  "sellerStatReview": "На проверке",
+  "sellerStatInquiries": "Обращения",
+  "sellerStatPlacements": "В комнатах",
+  "sellerAttentionRejected": "Отклонено товаров: {count} — проверьте",
+  "sellerProductsFilterAll": "Все",
+  "sellerProductsFilterEmpty": "Нет товаров с этим статусом",
+  "sellerProductNoPrice": "Без цены"
 }

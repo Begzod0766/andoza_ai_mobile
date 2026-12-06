@@ -3529,11 +3529,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get sellerHomeTitle => 'Mening do\'konim';
 
   @override
-  String sellerHomeCounts(int total, int pending, int rejected) {
-    return '$total mahsulot · $pending tekshiruvda · $rejected rad etilgan';
-  }
-
-  @override
   String get sellerHomeSeeAll => 'Hammasini ko\'rish';
 
   @override
@@ -3583,4 +3578,30 @@ class AppLocalizationsUz extends AppLocalizations {
   String sellerPanelOrderItems(int count) {
     return '$count ta mahsulot';
   }
+
+  @override
+  String get sellerStatCatalog => 'Katalogda';
+
+  @override
+  String get sellerStatReview => 'Tekshiruvda';
+
+  @override
+  String get sellerStatInquiries => 'Murojaatlar';
+
+  @override
+  String get sellerStatPlacements => 'Xonalarda';
+
+  @override
+  String sellerAttentionRejected(int count) {
+    return '$count ta mahsulot rad etildi — ko\'rib chiqing';
+  }
+
+  @override
+  String get sellerProductsFilterAll => 'Hammasi';
+
+  @override
+  String get sellerProductsFilterEmpty => 'Bu holatda mahsulot yo\'q';
+
+  @override
+  String get sellerProductNoPrice => 'Narx yo\'q';
 }
