@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../features/app_mode/app_mode.dart';
+import '../features/app_mode/mode_nav.dart';
 import '../features/room_scan/pending_scan_store.dart';
 import '../features/seller_mode/seller_mode.dart';
 import '../features/tour/home_tour_keys.dart';
@@ -28,19 +30,6 @@ class AppShell extends ConsumerStatefulWidget {
   const AppShell({required this.child, super.key});
 
   final Widget child;
-
-  /// The menu slot a shell [location] belongs to: Uy 0, Do'kon 1, Ustalar 3,
-  /// Profil 4 (slot 2 is the "+"); null for a route that is no tab.
-  static int? tabIndexFor(String location) {
-    if (location == '/') return 0;
-    final head = location.split('/').take(2).join('/');
-    return switch (head) {
-      '/shop' => 1,
-      '/masters' => 3,
-      '/profile' => 4,
-      _ => null,
-    };
-  }
 
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
@@ -193,7 +182,7 @@ class _ShellNavBar extends ConsumerWidget {
     return MagicNavBar(
       // While the sheet is open the circle sits on "+"; closing it brings the
       // circle back to the tab of the current route.
-      selectedIndex: sheetOpen ? 2 : AppShell.tabIndexFor(location),
+      selectedIndex: sheetOpen ? 2 : tabIndexFor(AppMode.buyer, location),
       raisedBackground: sheetOpen,
       onTap: (i) {
         final route = _routes[i];
