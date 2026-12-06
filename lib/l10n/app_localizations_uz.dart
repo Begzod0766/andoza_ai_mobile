@@ -3609,4 +3609,16 @@ class AppLocalizationsUz extends AppLocalizations {
   String navBadgeSemantic(String label, int count) {
     return '$label, $count ta yangi';
   }
+
+  @override
+  String get navOrders => 'Buyurtmalar';
+
+  @override
+  String get navInquiries => 'Murojaatlar';
+
+  @override
+  String get navAddWork => 'Ish qo\'shish';
+
+  @override
+  String get navAddWorkSemantic => 'Portfolioga ish qo\'shish';
 }

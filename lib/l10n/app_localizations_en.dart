@@ -3598,4 +3598,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String navBadgeSemantic(String label, int count) {
     return '$label, $count new';
   }
+
+  @override
+  String get navOrders => 'Orders';
+
+  @override
+  String get navInquiries => 'Inquiries';
+
+  @override
+  String get navAddWork => 'Add work';
+
+  @override
+  String get navAddWorkSemantic => 'Add a work to the portfolio';
 }

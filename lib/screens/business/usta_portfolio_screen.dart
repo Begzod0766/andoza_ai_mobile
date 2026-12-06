@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
+import 'portfolio_add_flow.dart';
 import '../../widgets/common/app_image.dart';
 import '../../widgets/common/photo_viewer.dart';
 
@@ -30,72 +30,12 @@ class _UstaPortfolioScreenState extends ConsumerState<UstaPortfolioScreen> {
   }
 
   Future<void> _add() async {
-    final l10n = AppLocalizations.of(context)!;
-    final source = await showModalBottomSheet<ImageSource>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
-            title: Text(l10n.addProductCamera),
-            onTap: () => Navigator.pop(ctx, ImageSource.camera),
-          ),
-          ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
-            title: Text(l10n.addProductGallery),
-            onTap: () => Navigator.pop(ctx, ImageSource.gallery),
-          ),
-        ]),
-      ),
-    );
-    if (source == null) return;
-    final picked = await ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
-    if (picked == null || !mounted) return;
-
-    final caption = TextEditingController();
-    final go = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.ustaPortfolioAdd),
-        content: TextField(
-          controller: caption,
-          maxLength: 200,
-          decoration: InputDecoration(labelText: l10n.ustaPortfolioCaption),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.shopProductCancel)),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.ustaPortfolioUpload)),
-        ],
-      ),
-    );
-    final text = caption.text;
-    caption.dispose();
-    if (go != true || !mounted) return;
-
     setState(() => _busy = true);
     try {
-      final bytes = await picked.readAsBytes();
-      await ref.read(businessRepositoryProvider).addPortfolioItem(
-            bytes,
-            picked.name.isEmpty ? 'photo.jpg' : picked.name,
-            _contentType(picked),
-            caption: text,
-          );
-      ref.invalidate(myPortfolioProvider);
-    } catch (e) {
-      _snack(mapErrorWithServerDetail(e));
+      await addPortfolioWork(context, ref);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-  }
-
-  String _contentType(XFile f) {
-    final mime = f.mimeType;
-    if (mime == 'image/png' || mime == 'image/webp' || mime == 'image/jpeg') return mime!;
-    final n = f.name.toLowerCase();
-    if (n.endsWith('.png')) return 'image/png';
-    if (n.endsWith('.webp')) return 'image/webp';
-    return 'image/jpeg';
   }
 
   Future<void> _delete(PortfolioItem item) async {

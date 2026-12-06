@@ -3922,5 +3922,13 @@
   "sellerProductNoPrice": "Narx yo'q",
   "@sellerProductNoPrice": {"description": "Seller panel product card: the model has no price yet (short, fits a narrow card)"},
   "navBadgeSemantic": "{label}, {count} ta yangi",
-  "@navBadgeSemantic": {"description": "Bottom menu slot accessible name when it has a count badge", "placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}}
+  "@navBadgeSemantic": {"description": "Bottom menu slot accessible name when it has a count badge", "placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}},
+  "navOrders": "Buyurtmalar",
+  "@navOrders": {"description": "Bottom navigation tab in seller mode: incoming orders"},
+  "navInquiries": "Murojaatlar",
+  "@navInquiries": {"description": "Bottom navigation tab in seller and usta modes: inquiries / client leads"},
+  "navAddWork": "Ish qo'shish",
+  "@navAddWork": {"description": "Bottom bar \"+\" label in usta mode: add a portfolio work"},
+  "navAddWorkSemantic": "Portfolioga ish qo'shish",
+  "@navAddWorkSemantic": {"description": "Bottom bar \"+\" in usta mode, read out by screen readers"}
 }

@@ -6609,6 +6609,30 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{label}, {count} ta yangi'**
   String navBadgeSemantic(String label, int count);
+
+  /// Bottom navigation tab in seller mode: incoming orders
+  ///
+  /// In uz, this message translates to:
+  /// **'Buyurtmalar'**
+  String get navOrders;
+
+  /// Bottom navigation tab in seller and usta modes: inquiries / client leads
+  ///
+  /// In uz, this message translates to:
+  /// **'Murojaatlar'**
+  String get navInquiries;
+
+  /// Bottom bar "+" label in usta mode: add a portfolio work
+  ///
+  /// In uz, this message translates to:
+  /// **'Ish qo\'shish'**
+  String get navAddWork;
+
+  /// Bottom bar "+" in usta mode, read out by screen readers
+  ///
+  /// In uz, this message translates to:
+  /// **'Portfolioga ish qo\'shish'**
+  String get navAddWorkSemantic;
 }
 
 class _AppLocalizationsDelegate

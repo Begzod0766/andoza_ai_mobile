@@ -187,7 +187,7 @@ void main() {
       expect(find.text(l10n.sellerStatPlacements), findsOneWidget);
       expect(find.text(l10n.sellerStatInquiries), findsOneWidget);
       // Orders from GET /seller/orders.
-      expect(find.text(l10n.shopOrdersTitle), findsOneWidget);
+      expect(find.text(l10n.shopOrdersTitle), findsNWidgets(2), reason: 'panel title + the menu tab');
       expect(find.text("2 400 000 so'm"), findsOneWidget);
       // No projects, no Studio entry.
       expect(find.text('Mening uyim'), findsNothing);

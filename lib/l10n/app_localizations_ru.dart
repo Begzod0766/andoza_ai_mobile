@@ -3605,4 +3605,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String navBadgeSemantic(String label, int count) {
     return '$label, новых: $count';
   }
+
+  @override
+  String get navOrders => 'Заказы';
+
+  @override
+  String get navInquiries => 'Обращения';
+
+  @override
+  String get navAddWork => 'Добавить работу';
+
+  @override
+  String get navAddWorkSemantic => 'Добавить работу в портфолио';
 }
