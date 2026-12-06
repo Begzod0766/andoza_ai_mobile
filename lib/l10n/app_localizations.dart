@@ -6466,12 +6466,6 @@ abstract class AppLocalizations {
   /// **'Mening do\'konim'**
   String get sellerHomeTitle;
 
-  /// Shop block on Home: furniture + wallpaper counts
-  ///
-  /// In uz, this message translates to:
-  /// **'{total} mahsulot · {pending} tekshiruvda · {rejected} rad etilgan'**
-  String sellerHomeCounts(int total, int pending, int rejected);
-
   /// Shop block on Home: link to Mahsulotlarim
   ///
   /// In uz, this message translates to:
@@ -6561,6 +6555,54 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{count} ta mahsulot'**
   String sellerPanelOrderItems(int count);
+
+  /// Seller panel stat tile: models visible in the catalog (short, fits a quarter of the row)
+  ///
+  /// In uz, this message translates to:
+  /// **'Katalogda'**
+  String get sellerStatCatalog;
+
+  /// Seller panel stat tile and product chip: models waiting for moderation (short)
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshiruvda'**
+  String get sellerStatReview;
+
+  /// Seller panel stat tile: new buyer inquiries (short)
+  ///
+  /// In uz, this message translates to:
+  /// **'Murojaatlar'**
+  String get sellerStatInquiries;
+
+  /// Seller panel stat tile: how many times the shop's models were placed in rooms (short)
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonalarda'**
+  String get sellerStatPlacements;
+
+  /// Seller panel warning when some models were rejected; tapping opens the rejected list
+  ///
+  /// In uz, this message translates to:
+  /// **'{count} ta mahsulot rad etildi — ko\'rib chiqing'**
+  String sellerAttentionRejected(int count);
+
+  /// Mahsulotlarim: filter chip that shows models in every status
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammasi'**
+  String get sellerProductsFilterAll;
+
+  /// Mahsulotlarim: empty list under a status filter
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu holatda mahsulot yo\'q'**
+  String get sellerProductsFilterEmpty;
+
+  /// Seller panel product card: the model has no price yet (short, fits a narrow card)
+  ///
+  /// In uz, this message translates to:
+  /// **'Narx yo\'q'**
+  String get sellerProductNoPrice;
 }
 
 class _AppLocalizationsDelegate

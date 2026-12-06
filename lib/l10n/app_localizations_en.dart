@@ -3520,11 +3520,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerHomeTitle => 'My shop';
 
   @override
-  String sellerHomeCounts(int total, int pending, int rejected) {
-    return '$total products · $pending in review · $rejected rejected';
-  }
-
-  @override
   String get sellerHomeSeeAll => 'See all';
 
   @override
@@ -3572,4 +3567,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String sellerPanelOrderItems(int count) {
     return '$count item(s)';
   }
+
+  @override
+  String get sellerStatCatalog => 'In catalog';
+
+  @override
+  String get sellerStatReview => 'In review';
+
+  @override
+  String get sellerStatInquiries => 'Inquiries';
+
+  @override
+  String get sellerStatPlacements => 'In rooms';
+
+  @override
+  String sellerAttentionRejected(int count) {
+    return '$count product(s) rejected — take a look';
+  }
+
+  @override
+  String get sellerProductsFilterAll => 'All';
+
+  @override
+  String get sellerProductsFilterEmpty => 'No products with this status';
+
+  @override
+  String get sellerProductNoPrice => 'No price';
 }

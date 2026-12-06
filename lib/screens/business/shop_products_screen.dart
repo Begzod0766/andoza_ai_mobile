@@ -14,8 +14,22 @@ import 'style_chips.dart';
 /// "Mahsulotlarim": the shop's own 3D models in every moderation status, with
 /// the few things an owner may change on a phone — name, price, hiding an
 /// approved model from the catalog, deleting. New ones are made from a photo (AddProductScreen).
+///
+/// [status] opens it filtered to one moderation status (a stat tile or the
+/// rejected-models warning on the seller panel); chips under the tabs change
+/// or clear the filter.
 class ShopProductsScreen extends ConsumerStatefulWidget {
-  const ShopProductsScreen({super.key});
+  const ShopProductsScreen({super.key, this.status});
+
+  final ModerationStatus? status;
+
+  /// `?status=approved|pending|rejected` → that status; anything else → none.
+  static ModerationStatus? statusFromQuery(String? value) => switch (value) {
+        'approved' => ModerationStatus.approved,
+        'pending' => ModerationStatus.pending,
+        'rejected' => ModerationStatus.rejected,
+        _ => null,
+      };
 
   @override
   ConsumerState<ShopProductsScreen> createState() => _ShopProductsScreenState();
@@ -25,6 +39,7 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs = TabController(length: 2, vsync: this)
     ..addListener(() => setState(() {}));
+  late ModerationStatus? _filter = widget.status;
 
   @override
   void dispose() {
@@ -47,10 +62,57 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
           onPressed: () => context.canPop() ? context.pop() : context.go('/business'),
         ),
         title: Text(l10n.shopProductsTitle, style: DesignTokens.heading3),
-        bottom: TabBar(controller: _tabs, tabs: [
-          Tab(text: l10n.wallpaperTabFurniture),
-          Tab(text: l10n.wallpaperTabWallpapers),
-        ]),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(kTextTabBarHeight + 52),
+          child: Column(
+            children: [
+              TabBar(controller: _tabs, tabs: [
+                Tab(text: l10n.wallpaperTabFurniture),
+                Tab(text: l10n.wallpaperTabWallpapers),
+              ]),
+              SizedBox(
+                height: 52,
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: DesignTokens.screenPaddingHorizontal,
+                    vertical: 8,
+                  ),
+                  child: Row(children: [
+                    for (final (status, label) in [
+                      (null, l10n.sellerProductsFilterAll),
+                      (ModerationStatus.approved, l10n.businessStatusApproved),
+                      (ModerationStatus.pending, l10n.sellerStatReview),
+                      (ModerationStatus.rejected, l10n.businessStatusRejected),
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.only(right: DesignTokens.spacingSm),
+                        child: ChoiceChip(
+                          label: Text(label),
+                          selected: _filter == status,
+                          showCheckmark: false,
+                          backgroundColor: DesignTokens.white,
+                          selectedColor: DesignTokens.primaryTint,
+                          side: BorderSide(
+                            color: _filter == status
+                                ? DesignTokens.primaryBlue
+                                : DesignTokens.borderGrayAlt,
+                          ),
+                          labelStyle: DesignTokens.body2.copyWith(
+                            color: _filter == status
+                                ? DesignTokens.primaryBlue
+                                : DesignTokens.textGray,
+                            fontWeight: _filter == status ? FontWeight.w600 : null,
+                          ),
+                          onSelected: (_) => setState(() => _filter = status),
+                        ),
+                      ),
+                  ]),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
@@ -65,7 +127,10 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
         icon: Icon(wallpapers ? Icons.wallpaper_outlined : Icons.add_a_photo_outlined),
         label: Text(wallpapers ? l10n.wallpaperAddTitle : l10n.addProductTitle),
       ),
-      body: TabBarView(controller: _tabs, children: const [_FurnitureList(), _WallpaperList()]),
+      body: TabBarView(controller: _tabs, children: [
+        _FurnitureList(filter: _filter),
+        _WallpaperList(filter: _filter),
+      ]),
     );
   }
 }
@@ -83,8 +148,32 @@ EdgeInsets _listPadding(BuildContext context) => EdgeInsets.fromLTRB(
       _fabHeight + 16 * 2 + MediaQuery.paddingOf(context).bottom,
     );
 
+/// "Nothing in this status" under a filter that matches none of the models.
+Widget _filteredEmpty(AppLocalizations l10n) => ListView(children: [
+      Padding(
+        padding: const EdgeInsets.all(DesignTokens.spacingLg),
+        child: Text(l10n.sellerProductsFilterEmpty,
+            textAlign: TextAlign.center,
+            style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+      ),
+    ]);
+
+List<ShopProduct> _filterFurniture(List<ShopProduct> items, ModerationStatus? f) =>
+    f == null ? items : items.where((p) => p.status == f).toList();
+
+List<ShopWallpaper> _filterWallpapers(List<ShopWallpaper> items, ModerationStatus? f) =>
+    f == null ? items : items.where((w) => _wallpaperStatus(w) == f).toList();
+
+ModerationStatus _wallpaperStatus(ShopWallpaper w) => switch (w.status) {
+      'approved' => ModerationStatus.approved,
+      'rejected' => ModerationStatus.rejected,
+      _ => ModerationStatus.pending,
+    };
+
 class _FurnitureList extends ConsumerWidget {
-  const _FurnitureList();
+  const _FurnitureList({required this.filter});
+
+  final ModerationStatus? filter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -99,7 +188,10 @@ class _FurnitureList extends ConsumerWidget {
                   child: Text(l10n.businessLoadFailed, textAlign: TextAlign.center),
                 ),
               ]),
-              data: (items) => items.isEmpty
+              data: (all) {
+                final items = _filterFurniture(all, filter);
+                if (all.isNotEmpty && items.isEmpty) return _filteredEmpty(l10n);
+                return items.isEmpty
                   ? ListView(children: [
                       Padding(
                         padding: const EdgeInsets.all(DesignTokens.spacingLg),
@@ -113,14 +205,17 @@ class _FurnitureList extends ConsumerWidget {
                       itemCount: items.length,
                       separatorBuilder: (_, _) => const SizedBox(height: DesignTokens.spacingSm),
                       itemBuilder: (_, i) => _ProductTile(product: items[i]),
-                    ),
+                    );
+              },
             ),
     );
   }
 }
 
 class _WallpaperList extends ConsumerWidget {
-  const _WallpaperList();
+  const _WallpaperList({required this.filter});
+
+  final ModerationStatus? filter;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -135,7 +230,10 @@ class _WallpaperList extends ConsumerWidget {
                 child: Text(l10n.businessLoadFailed, textAlign: TextAlign.center),
               ),
             ]),
-            data: (items) => items.isEmpty
+            data: (all) {
+              final items = _filterWallpapers(all, filter);
+              if (all.isNotEmpty && items.isEmpty) return _filteredEmpty(l10n);
+              return items.isEmpty
                 ? ListView(children: [
                     Padding(
                       padding: const EdgeInsets.all(DesignTokens.spacingLg),
@@ -149,7 +247,8 @@ class _WallpaperList extends ConsumerWidget {
                     itemCount: items.length,
                     separatorBuilder: (_, _) => const SizedBox(height: DesignTokens.spacingSm),
                     itemBuilder: (_, i) => _WallpaperTile(wallpaper: items[i]),
-                  ),
+                  );
+            },
           ),
     );
   }
@@ -202,11 +301,7 @@ class _WallpaperTile extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final repo = ref.read(businessRepositoryProvider);
     final removed = wallpaper.isRemovedByShop;
-    final status = switch (wallpaper.status) {
-      'approved' => ModerationStatus.approved,
-      'rejected' => ModerationStatus.rejected,
-      _ => ModerationStatus.pending,
-    };
+    final status = _wallpaperStatus(wallpaper);
     final chipColor = switch (status) {
       ModerationStatus.approved => DesignTokens.successGreen,
       ModerationStatus.rejected => DesignTokens.errorRed,

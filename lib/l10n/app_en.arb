@@ -3150,7 +3150,6 @@
   "addTypeWallpaper": "Wallpaper",
   "addTypeWallpaperHint": "Photo, price, roll size",
   "sellerHomeTitle": "My shop",
-  "sellerHomeCounts": "{total} products · {pending} in review · {rejected} rejected",
   "sellerHomeSeeAll": "See all",
   "sellerHomeAdd": "Add",
   "wallpaperApprovedPhotoLocked": "An approved wallpaper's photo can't be changed — add a new wallpaper.",
@@ -3165,5 +3164,13 @@
   "sellerModeToSellerHint": "Your shop, products and orders",
   "sellerPanelStats": "Statistics",
   "sellerPanelOrdersEmpty": "No orders yet",
-  "sellerPanelOrderItems": "{count} item(s)"
+  "sellerPanelOrderItems": "{count} item(s)",
+  "sellerStatCatalog": "In catalog",
+  "sellerStatReview": "In review",
+  "sellerStatInquiries": "Inquiries",
+  "sellerStatPlacements": "In rooms",
+  "sellerAttentionRejected": "{count} product(s) rejected — take a look",
+  "sellerProductsFilterAll": "All",
+  "sellerProductsFilterEmpty": "No products with this status",
+  "sellerProductNoPrice": "No price"
 }

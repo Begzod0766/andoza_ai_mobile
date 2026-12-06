@@ -3526,11 +3526,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sellerHomeTitle => 'Мой магазин';
 
   @override
-  String sellerHomeCounts(int total, int pending, int rejected) {
-    return 'Товаров: $total · на проверке: $pending · отклонено: $rejected';
-  }
-
-  @override
   String get sellerHomeSeeAll => 'Смотреть все';
 
   @override
@@ -3579,4 +3574,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String sellerPanelOrderItems(int count) {
     return 'Товаров: $count';
   }
+
+  @override
+  String get sellerStatCatalog => 'В каталоге';
+
+  @override
+  String get sellerStatReview => 'На проверке';
+
+  @override
+  String get sellerStatInquiries => 'Обращения';
+
+  @override
+  String get sellerStatPlacements => 'В комнатах';
+
+  @override
+  String sellerAttentionRejected(int count) {
+    return 'Отклонено товаров: $count — проверьте';
+  }
+
+  @override
+  String get sellerProductsFilterAll => 'Все';
+
+  @override
+  String get sellerProductsFilterEmpty => 'Нет товаров с этим статусом';
+
+  @override
+  String get sellerProductNoPrice => 'Без цены';
 }

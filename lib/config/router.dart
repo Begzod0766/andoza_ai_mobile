@@ -376,7 +376,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(
             path: '/business/products',
-            builder: (context, state) => const ShopProductsScreen(),
+            builder: (context, state) => ShopProductsScreen(
+              status: ShopProductsScreen.statusFromQuery(
+                  state.uri.queryParameters['status']),
+            ),
           ),
         ],
       ),

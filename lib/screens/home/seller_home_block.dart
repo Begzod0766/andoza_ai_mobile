@@ -8,14 +8,13 @@ import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/currency.dart';
 import '../../widgets/common/app_image.dart';
-import '../business/add_product_type_sheet.dart';
-import '../business/business_labels.dart';
 import '../business/shop_products_screen.dart';
 
-/// "Mening do'konim" on a shop owner's Home: the shop's status, how many of
-/// its models are live / in review / rejected, and a row of them with photos
-/// (furniture and wallpaper), ending in an "add" card. Everyone else gets
-/// nothing here, so the Home of an ordinary user is unchanged.
+/// "Mahsulotlarim" on the seller panel: a row of the shop's models (furniture
+/// and wallpaper) with photo, a two-line name, the price and a small status
+/// chip, under one "see all" link. The shop's name and status are the panel's
+/// header and the counts are its stat tiles, so neither is repeated here.
+/// Everyone but a shop owner gets nothing.
 ///
 /// Built only from existing seller endpoints (`/seller/furniture`,
 /// `/seller/wallpapers`); the role comes from `/account/roles`.
@@ -26,17 +25,35 @@ class SellerHomeBlock extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final roles = ref.watch(accountRolesProvider).valueOrNull;
     if (roles == null || !roles.isShopOwner) return const SizedBox.shrink();
-    return Padding(
-      padding: const EdgeInsets.only(bottom: DesignTokens.spacingLg),
-      child: _ShopCard(roles: roles),
+    return const Padding(
+      padding: EdgeInsets.only(bottom: DesignTokens.spacingLg),
+      child: _ProductsRow(),
     );
   }
 }
 
-class _ShopCard extends ConsumerWidget {
-  const _ShopCard({required this.roles});
+/// The shop's wallpapers that are still its own: one the shop removed stays
+/// in the list as rejected, but it is not shown or counted.
+List<ShopWallpaper> ownWallpapers(WidgetRef ref) =>
+    (ref.watch(shopWallpapersProvider).valueOrNull ?? const <ShopWallpaper>[])
+        .where((w) => !w.isRemovedByShop)
+        .toList();
 
-  final AccountRoles roles;
+/// How many of the shop's models (furniture and wallpaper) were rejected.
+int rejectedModelCount(WidgetRef ref) {
+  final furniture = ref.watch(myProductsProvider).valueOrNull ?? const <ShopProduct>[];
+  return furniture.where((p) => p.status == ModerationStatus.rejected).length +
+      ownWallpapers(ref).where((w) => wallpaperStatus(w) == ModerationStatus.rejected).length;
+}
+
+ModerationStatus wallpaperStatus(ShopWallpaper w) => switch (w.status) {
+  'approved' => ModerationStatus.approved,
+  'rejected' => ModerationStatus.rejected,
+  _ => ModerationStatus.pending,
+};
+
+class _ProductsRow extends ConsumerWidget {
+  const _ProductsRow();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -44,126 +61,109 @@ class _ShopCard extends ConsumerWidget {
     final products = ref.watch(myProductsProvider);
     final wallpapers = ref.watch(shopWallpapersProvider);
     final furniture = products.valueOrNull ?? const <ShopProduct>[];
-    // A wallpaper the shop removed stays in the list as rejected; it is not
-    // the shop's any more, so it is not shown or counted here.
-    final papers = (wallpapers.valueOrNull ?? const <ShopWallpaper>[])
-        .where((w) => !w.isRemovedByShop)
-        .toList();
+    final papers = ownWallpapers(ref);
     final loading = products.isLoading || wallpapers.isLoading;
-
-    final statuses = [
-      for (final p in furniture) p.status,
-      for (final w in papers) _wallpaperStatus(w),
-    ];
-    final pending = statuses.where((s) => s == ModerationStatus.pending).length;
-    final rejected = statuses.where((s) => s == ModerationStatus.rejected).length;
 
     Future<void> refresh() async {
       ref.invalidate(myProductsProvider);
       ref.invalidate(shopWallpapersProvider);
     }
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(vertical: DesignTokens.spacingMd),
-      decoration: BoxDecoration(
-        color: DesignTokens.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: DesignTokens.borderGrayAlt),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacingMd),
-            child: Row(
-              children: [
-                const Icon(Icons.storefront_outlined, color: DesignTokens.primaryBlue),
-                const SizedBox(width: DesignTokens.spacingSm),
-                Flexible(child: Text(l10n.sellerHomeTitle, style: DesignTokens.subtitle1)),
-                if (roles.storeStatus != null) ...[
-                  const SizedBox(width: DesignTokens.spacingSm),
-                  Text(
-                    statusLabel(l10n, roles.storeStatus!),
-                    style: DesignTokens.caption.copyWith(
-                        color: _statusColor(roles.storeStatus!), fontWeight: FontWeight.w700),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          if (!loading) ...[
-            const SizedBox(height: 4),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacingMd),
-              child: Text(
-                l10n.sellerHomeCounts(statuses.length, pending, rejected),
-                style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
-              ),
-            ),
-          ],
-          const SizedBox(height: DesignTokens.spacingSm),
-          SizedBox(
-            height: _ModelCard.height,
-            child: loading
-                ? const Center(child: CircularProgressIndicator())
-                : ListView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacingMd),
-                    children: [
-                      for (final p in furniture)
-                        _ModelCard(
-                          imageUrl: p.thumbnailUrl,
-                          fallbackIcon: Icons.chair_alt_outlined,
-                          name: p.name,
-                          price: p.priceUzs,
-                          status: p.status,
-                          onTap: () => showEditProductSheet(context, ref, p),
-                        ),
-                      for (final w in papers)
-                        _ModelCard(
-                          imageUrl: w.url,
-                          fallbackIcon: Icons.wallpaper_outlined,
-                          name: w.name,
-                          price: w.priceUzs,
-                          status: _wallpaperStatus(w),
-                          onTap: () => context
-                              .push('/business/add-wallpaper', extra: w)
-                              .then((_) => ref.invalidate(shopWallpapersProvider)),
-                        ),
-                      _AddCard(
-                        label: l10n.sellerHomeAdd,
-                        onTap: () async {
-                          if (await showAddProductTypeSheet(context) != null) await refresh();
-                        },
-                      ),
-                    ],
-                  ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: DesignTokens.spacingXs),
-            child: TextButton(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(l10n.shopProductsTitle, style: DesignTokens.subtitle1)),
+            TextButton(
               onPressed: () => context.push('/business/products').then((_) => refresh()),
               child: Text('${l10n.sellerHomeSeeAll} ›'),
             ),
-          ),
-        ],
-      ),
+          ],
+        ),
+        const SizedBox(height: DesignTokens.spacingXs),
+        SizedBox(
+          height: _ModelCard.height,
+          child: loading
+              ? const Center(child: CircularProgressIndicator())
+              : (furniture.isEmpty && papers.isEmpty)
+              ? Center(
+                  child: Text(
+                    l10n.shopProductsEmpty,
+                    textAlign: TextAlign.center,
+                    style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
+                  ),
+                )
+              : ListView(
+                  scrollDirection: Axis.horizontal,
+                  clipBehavior: Clip.none,
+                  children: [
+                    for (final p in furniture)
+                      _ModelCard(
+                        imageUrl: p.thumbnailUrl,
+                        fallbackIcon: Icons.chair_alt_outlined,
+                        name: p.name,
+                        price: p.priceUzs,
+                        status: p.status,
+                        onTap: () => showEditProductSheet(context, ref, p),
+                      ),
+                    for (final w in papers)
+                      _ModelCard(
+                        imageUrl: w.url,
+                        fallbackIcon: Icons.wallpaper_outlined,
+                        name: w.name,
+                        price: w.priceUzs,
+                        status: wallpaperStatus(w),
+                        onTap: () => context
+                            .push('/business/add-wallpaper', extra: w)
+                            .then((_) => ref.invalidate(shopWallpapersProvider)),
+                      ),
+                  ],
+                ),
+        ),
+      ],
     );
   }
 }
 
-ModerationStatus _wallpaperStatus(ShopWallpaper w) => switch (w.status) {
-      'approved' => ModerationStatus.approved,
-      'rejected' => ModerationStatus.rejected,
-      _ => ModerationStatus.pending,
-    };
+/// A small coloured status chip: «Tasdiqlangan», «Tekshiruvda», «Rad etilgan».
+class SellerStatusChip extends StatelessWidget {
+  const SellerStatusChip({super.key, required this.status});
 
-Color _statusColor(ModerationStatus s) => switch (s) {
-      ModerationStatus.approved => DesignTokens.successGreen,
-      ModerationStatus.rejected => DesignTokens.errorRed,
-      ModerationStatus.pending => DesignTokens.accentOrange,
+  final ModerationStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final (label, fg, bg) = switch (status) {
+      ModerationStatus.approved => (
+        l10n.businessStatusApproved,
+        DesignTokens.successText,
+        const Color(0xFFDCFCE7),
+      ),
+      ModerationStatus.pending => (
+        l10n.sellerStatReview,
+        DesignTokens.accentOrangeStrong,
+        const Color(0xFFFFEDD5),
+      ),
+      ModerationStatus.rejected => (
+        l10n.businessStatusRejected,
+        DesignTokens.errorText,
+        const Color(0xFFFEE2E2),
+      ),
     };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999)),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: DesignTokens.caption.copyWith(color: fg, fontSize: 11, fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+}
 
 class _ModelCard extends StatelessWidget {
   const _ModelCard({
@@ -175,8 +175,12 @@ class _ModelCard extends StatelessWidget {
     required this.onTap,
   });
 
-  static const double width = 120;
-  static const double height = 176;
+  static const double width = 132;
+  static const double imageHeight = 112;
+
+  /// The row's height: room for the card plus some slack for larger text;
+  /// the card itself is only as tall as its content.
+  static const double height = 232;
 
   final String? imageUrl;
   final IconData fallbackIcon;
@@ -188,91 +192,96 @@ class _ModelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final placeholder = ColoredBox(
-      color: DesignTokens.backgroundLight,
-      child: Icon(fallbackIcon, color: DesignTokens.textMuted),
-    );
-    // An approved model shows its price; one still in review or rejected
-    // shows that instead, since it is not in the catalog yet.
-    final subtitle = status == ModerationStatus.approved
-        ? (price == null ? l10n.shopProductNoPrice : formatSom(price!))
-        : statusLabel(l10n, status);
-    return Padding(
-      padding: const EdgeInsets.only(right: DesignTokens.spacingSm),
-      child: SizedBox(
-        width: width,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-          onTap: onTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                child: SizedBox(
-                  width: width,
-                  height: width,
-                  child: (imageUrl ?? '').isEmpty
-                      ? placeholder
-                      : AppImage(
-                          url: imageUrl!,
-                          width: width,
-                          height: width,
-                          placeholder: const ColoredBox(color: DesignTokens.backgroundLight),
-                          errorWidget: placeholder,
-                        ),
-                ),
-              ),
-              const SizedBox(height: 6),
-              Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: DesignTokens.subtitle2),
-              Text(
-                subtitle,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: DesignTokens.caption.copyWith(
-                  color: status == ModerationStatus.approved
-                      ? DesignTokens.textGray
-                      : _statusColor(status),
-                  fontWeight: status == ModerationStatus.approved ? null : FontWeight.w700,
-                ),
-              ),
-            ],
+    final placeholder = DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [DesignTokens.primaryTint, Color(0xFFF4F7FE)],
+        ),
+      ),
+      child: Center(
+        child: Container(
+          width: 48,
+          height: 48,
+          decoration: BoxDecoration(
+            color: DesignTokens.white.withValues(alpha: 0.85),
+            shape: BoxShape.circle,
           ),
+          child: Icon(fallbackIcon, color: DesignTokens.primaryBlue, size: 26),
         ),
       ),
     );
-  }
-}
-
-class _AddCard extends StatelessWidget {
-  const _AddCard({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: _ModelCard.width,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: _ModelCard.width,
-              height: _ModelCard.width,
-              decoration: BoxDecoration(
-                color: DesignTokens.primaryTint,
-                borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+    return Padding(
+      padding: const EdgeInsets.only(right: DesignTokens.spacingSm),
+      child: Align(
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: width,
+          child: Material(
+            color: DesignTokens.white,
+            borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Ink(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                  border: Border.all(color: DesignTokens.borderGrayAlt),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      width: width,
+                      height: imageHeight,
+                      child: (imageUrl ?? '').isEmpty
+                          ? placeholder
+                          : AppImage(
+                              url: imageUrl!,
+                              width: width,
+                              height: imageHeight,
+                              placeholder: const ColoredBox(color: DesignTokens.backgroundLight),
+                              errorWidget: placeholder,
+                            ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // Two lines for every name, so prices and chips line
+                          // up across the row.
+                          SizedBox(
+                            height: 36,
+                            child: Text(
+                              name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: DesignTokens.subtitle2.copyWith(fontSize: 14, height: 1.25),
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            price == null ? l10n.sellerProductNoPrice : formatSom(price!),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: DesignTokens.caption.copyWith(
+                              color: price == null ? DesignTokens.textGray : DesignTokens.textDark,
+                              fontWeight: price == null ? null : FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          SellerStatusChip(status: status),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              child: const Icon(Icons.add, size: 36, color: DesignTokens.primaryBlue),
             ),
-            const SizedBox(height: 6),
-            Text(label,
-                style: DesignTokens.subtitle2.copyWith(color: DesignTokens.primaryBlue)),
-          ],
+          ),
         ),
       ),
     );

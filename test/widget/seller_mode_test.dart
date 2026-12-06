@@ -156,6 +156,13 @@ Future<ProviderContainer> _pumpApp(
   return container;
 }
 
+/// The bottom bar's «Mahsulot qo'shish» slot (the panel has its own button
+/// with the same label).
+Finder _navAddProduct() => find.descendant(
+      of: find.byWidgetPredicate((w) => w.runtimeType.toString() == '_ShellNavBar'),
+      matching: find.bySemanticsLabel(l10n.navAddProduct),
+    );
+
 Future<void> _goProfile(WidgetTester t) async {
   await t.tap(find.bySemanticsLabel('Profil'));
   await t.pumpAndSettle();
@@ -171,27 +178,27 @@ void main() {
       final c = await _pumpApp(t, roles: _shopOwner);
       expect(c.read(sellerModeProvider), isTrue);
       expect(find.text('Mebel Markaz'), findsOneWidget);
-      expect(find.text(l10n.sellerHomeTitle), findsOneWidget, reason: 'products block, once');
+      expect(find.text(l10n.shopProductsTitle), findsOneWidget, reason: 'products block, once');
       expect(find.text('Divan Milano'), findsWidgets);
       expect(find.text('Tulqin'), findsOneWidget);
       // Stats from GET /seller/stats.
       expect(find.text('17'), findsOneWidget);
-      expect(find.text(l10n.shopStatsPlacements), findsOneWidget);
-      expect(find.text(l10n.shopStatsNewInquiries), findsOneWidget);
+      expect(find.text(l10n.sellerStatPlacements), findsOneWidget);
+      expect(find.text(l10n.sellerStatInquiries), findsOneWidget);
       // Orders from GET /seller/orders.
       expect(find.text(l10n.shopOrdersTitle), findsOneWidget);
       expect(find.text("2 400 000 so'm"), findsOneWidget);
       // No projects, no Studio entry.
       expect(find.text('Mening uyim'), findsNothing);
       expect(find.bySemanticsLabel(l10n.navAddProject), findsNothing);
-      expect(find.bySemanticsLabel(l10n.navAddProduct), findsOneWidget);
+      expect(_navAddProduct(), findsOneWidget);
     });
 
     testWidgets('an ordinary user keeps the projects Home and new-project "+"', (t) async {
       final c = await _pumpApp(t, roles: AccountRoles.plainUser);
       expect(c.read(sellerModeProvider), isFalse);
       expect(find.text('Mening uyim'), findsWidgets);
-      expect(find.text(l10n.sellerHomeTitle), findsNothing);
+      expect(find.text(l10n.shopProductsTitle), findsNothing);
       expect(find.bySemanticsLabel(l10n.navAddProject), findsOneWidget);
       expect(find.bySemanticsLabel(l10n.navAddProduct), findsNothing);
     });
@@ -214,7 +221,7 @@ void main() {
   group('"+" in seller mode', () {
     testWidgets('asks what to add and opens that form', (t) async {
       await _pumpApp(t, roles: _shopOwner);
-      await t.tap(find.bySemanticsLabel(l10n.navAddProduct));
+      await t.tap(_navAddProduct());
       await t.pumpAndSettle();
       expect(find.text(l10n.addTypeTitle), findsOneWidget);
       await t.tap(find.text('Mebel'));
@@ -234,7 +241,7 @@ void main() {
       expect(c.read(sellerModeProvider), isFalse);
       // Lands on Home: the seller's own projects are there.
       expect(find.text('Mening uyim'), findsWidgets);
-      expect(find.text(l10n.sellerHomeTitle), findsNothing, reason: 'shop block not shown twice');
+      expect(find.text(l10n.shopProductsTitle), findsNothing, reason: 'shop block not shown twice');
       expect(find.bySemanticsLabel(l10n.navAddProject), findsOneWidget);
 
       await _goProfile(t);

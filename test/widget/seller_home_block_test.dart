@@ -78,25 +78,30 @@ void main() {
   group('SellerHomeBlock', () {
     testWidgets('is empty for an ordinary user', (t) async {
       await _pump(t, roles: AccountRoles.plainUser);
-      expect(find.text("Mening do'konim"), findsNothing);
+      expect(find.text('Mahsulotlarim'), findsNothing);
       expect(find.text('Divan Milano'), findsNothing);
     });
 
     testWidgets('is empty for an usta without a shop', (t) async {
       await _pump(t, roles: const AccountRoles(roles: ['user', 'usta']));
-      expect(find.text("Mening do'konim"), findsNothing);
+      expect(find.text('Mahsulotlarim'), findsNothing);
     });
 
-    testWidgets('a shop owner sees the shop, counts and every model', (t) async {
+    testWidgets('a shop owner sees every model with its price and status', (t) async {
       await _pump(t, roles: _shopOwner);
-      expect(find.text("Mening do'konim"), findsOneWidget);
-      expect(find.text('Tasdiqlangan'), findsOneWidget);
-      expect(find.text('3 mahsulot · 1 tekshiruvda · 1 rad etilgan'), findsOneWidget);
+      expect(find.text('Mahsulotlarim'), findsOneWidget);
+      // The shop's name, status and counts are the panel's header and stat
+      // tiles; the block does not repeat them.
+      expect(find.text('Mebel Markaz'), findsNothing);
+      expect(find.textContaining('mahsulot ·'), findsNothing);
       expect(find.text('Divan Milano'), findsOneWidget);
       expect(find.text('Stol'), findsOneWidget);
       expect(find.text('Tulqin'), findsOneWidget);
       expect(find.text("1 200 000 so'm"), findsOneWidget);
-      expect(find.text("Qo'shish"), findsOneWidget);
+      expect(find.text("150 000 so'm"), findsOneWidget, reason: 'price shown even when rejected');
+      expect(find.text('Tasdiqlangan'), findsOneWidget);
+      expect(find.text('Tekshiruvda'), findsOneWidget);
+      expect(find.text('Rad etilgan'), findsOneWidget);
     });
 
     testWidgets('"see all" opens Mahsulotlarim', (t) async {
@@ -121,17 +126,6 @@ void main() {
       expect(find.text('Tahrirlash'), findsOneWidget);
       expect(find.widgetWithText(TextField, 'Divan Milano'), findsOneWidget);
     });
-
-    testWidgets('"+" asks what to add, then opens that form', (t) async {
-      await _pump(t, roles: _shopOwner);
-      await t.ensureVisible(find.text("Qo'shish"));
-      await t.tap(find.text("Qo'shish"));
-      await t.pumpAndSettle();
-      expect(find.text('Nima qo\'shasiz?'), findsOneWidget);
-      await t.tap(find.text('Oboy'));
-      await t.pumpAndSettle();
-      expect(find.text('WALLPAPER FORM new'), findsOneWidget);
-    });
   });
 
   group('Home screen', () {
@@ -154,7 +148,7 @@ void main() {
           roles: AccountRoles.plainUser,
           home: const Scaffold(body: HomeWithProjectsScreen()),
           extra: [apartmentsProvider.overrideWith((ref) async => oneProject)]);
-      expect(find.text("Mening do'konim"), findsNothing);
+      expect(find.text('Mahsulotlarim'), findsNothing);
       expect(find.text('Mening uyim'), findsWidgets);
     });
 
@@ -165,7 +159,7 @@ void main() {
           roles: _shopOwner,
           home: const Scaffold(body: HomeWithProjectsScreen()),
           extra: [apartmentsProvider.overrideWith((ref) async => oneProject)]);
-      expect(find.text("Mening do'konim"), findsNothing);
+      expect(find.text('Mahsulotlarim'), findsNothing);
       expect(find.text('Mening uyim'), findsWidgets);
     });
 
@@ -175,7 +169,7 @@ void main() {
           home: const Scaffold(body: HomeWithProjectsScreen()),
           extra: [apartmentsProvider.overrideWith((ref) async => <Apartment>[])],
           settle: false);
-      expect(find.text("Mening do'konim"), findsNothing);
+      expect(find.text('Mahsulotlarim'), findsNothing);
     });
 
     testWidgets('an ordinary user without projects sees no shop block', (t) async {
@@ -184,7 +178,7 @@ void main() {
           home: const Scaffold(body: HomeWithProjectsScreen()),
           extra: [apartmentsProvider.overrideWith((ref) async => <Apartment>[])],
           settle: false);
-      expect(find.text("Mening do'konim"), findsNothing);
+      expect(find.text('Mahsulotlarim'), findsNothing);
     });
   });
 
