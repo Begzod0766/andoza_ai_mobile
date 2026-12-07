@@ -210,7 +210,7 @@ class _StatsSection extends ConsumerWidget {
             _StatTile(
               value: s.inquiriesNew,
               label: l10n.sellerStatInquiries,
-              onTap: () => context.push('/business/inquiries'),
+              onTap: () => context.go('/business/inquiries'),
             ),
             const SizedBox(width: DesignTokens.spacingSm),
             _StatTile(
@@ -282,7 +282,7 @@ class _OrdersSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final orders = ref.watch(mySellerOrdersProvider);
-    void openAll() => context.push('/business/orders');
+    void openAll() => context.go('/business/orders');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

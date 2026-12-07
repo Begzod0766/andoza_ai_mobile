@@ -1,3 +1,7 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
 import 'app_mode.dart';
 
 /// What the middle "+" slot does in each mode.
@@ -71,4 +75,13 @@ int? tabIndexFor(AppMode mode, String location) {
     if (route != null && _head(route) == head) return i;
   }
   return null;
+}
+
+/// True when the current route is a bottom-menu tab of the active mode, so
+/// its screen is a root and shows no back arrow.
+bool isTabRoot(WidgetRef ref, BuildContext context) {
+  final mode = ref.watch(appModeProvider);
+  // A screen mounted outside a router (widget tests) is never a tab root.
+  if (GoRouter.maybeOf(context) == null) return false;
+  return tabIndexFor(mode, GoRouterState.of(context).matchedLocation) != null;
 }
