@@ -96,15 +96,21 @@ to'liq balandlikda ochiladi; holati `newProjectSheetOpenProvider`
 modal oyna bo'lib ochiladi va «Orqaga» o'sha ekranga qaytaradi). Tugallanmagan skaner
 bo'lsa, menyu uni davom ettirishni taklif qiladi.
 
-**Sotuvchi rejimi** (`features/seller_mode/seller_mode.dart`, tester 11-band,
-A varianti): `shop_owner` uchun standart. `sellerModeProvider` true bo'lsa Uy `/`
-(`screens/home/home_route.dart`) — sotuvchi paneli (`seller_panel_screen.dart`:
-do'kon, `GET /seller/stats` raqamlari, `SellerHomeBlock` mahsulotlari, oxirgi
-`GET /seller/orders` buyurtmalari), "+" esa `showAddProductTypeSheet` ni ochadi;
-Studio, «Loyihalarim» va Uy turi ko'rinmaydi. Profil → «Xaridor rejimiga o'tish»
-oddiy UI ni ochadi (loyihalar joyida), u yerdan «Sotuvchi rejimiga qaytish».
-Tanlov qurilmada (`shared_preferences`, `app_mode.buyer_preferred`). Oddiy
-foydalanuvchi va do'konsiz usta uchun hech narsa o'zgarmaydi.
+**Rol rejimlari** (`lib/features/app_mode/`, dizayn
+`docs/superpowers/specs/2026-12-06-role-modes-nav-design.md`): `appModeProvider`
+(`AppMode`: `buyer`, `seller`, `usta`) rollardan va qurilmadagi tanlovdan
+(`shared_preferences`, `app_mode.preferred`; eski `app_mode.buyer_preferred` bir
+marta ko'chiriladi) hisoblanadi. Rollar hali kelmagan yoki xato bo'lsa — `buyer`.
+Standart: do'kon bo'lsa `seller`, faqat usta bo'lsa `usta`. Har rejimning 5 sloti
+`mode_nav.dart` (`modeNavSlots`, `tabIndexFor`, `plusActionFor`) da:
+- buyer: Uy · Do'kon · [+ yangi loyiha] · Ustalar · Profil (o'zgarmagan);
+- seller: Uy (sotuvchi paneli) · Buyurtmalar · [+ mahsulot] · Murojaatlar · Profil;
+- usta: Uy (`usta_panel_screen.dart`) · Do'kon · [+ portfolioga ish] · Murojaatlar
+  (`/business/leads`) · Profil.
+Buyurtmalar/Murojaatlar belgisidagi raqamlar — `nav_badges.dart` (faqat joriy
+rejim manbalari o'qiladi). Tab bo'lgan `/business/...` ekranlarida orqaga strelka
+yo'q (`isTabRoot`). Profil'da mavjud boshqa rejimlarga o'tish tugmalari; almashganda
+`/` ga o'tiladi. `sellerModeProvider` endi `appModeProvider == seller` dan olinadi.
 
 Oynada uchta vazifa kartasi bor, har birida vaqt, qurilma va natija qatori:
 «Xonamni o'zim chizaman» → `/setup/quick` (tur, eni, bo'yi, balandlik bitta

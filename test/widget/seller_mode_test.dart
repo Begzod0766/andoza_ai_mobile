@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tamir_uy_mobile_flutter/features/app_mode/app_mode.dart';
 import 'package:tamir_uy_mobile_flutter/features/seller_mode/seller_mode.dart';
 import 'package:tamir_uy_mobile_flutter/features/tour/home_tour_store.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
@@ -16,6 +17,7 @@ import 'package:tamir_uy_mobile_flutter/providers/orders_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/auth_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/app_shell.dart';
 import 'package:tamir_uy_mobile_flutter/screens/home/home_route.dart';
+import 'package:tamir_uy_mobile_flutter/screens/home/usta_panel_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/profile/e4_profile_settings_screen.dart';
 
 const _shopOwner = AccountRoles(
@@ -141,6 +143,8 @@ Future<ProviderContainer> _pumpApp(
     shopWallpapersProvider.overrideWith((ref) async => _wallpapers),
     myStatsProvider.overrideWith((ref) async => _stats),
     mySellerOrdersProvider.overrideWith((ref) async => _orders),
+    myLeadsProvider.overrideWith((ref) async => <UstaLead>[]),
+    myPortfolioProvider.overrideWith((ref) async => <PortfolioItem>[]),
   ]);
   addTearDown(container.dispose);
   await t.pumpWidget(UncontrolledProviderScope(
@@ -184,9 +188,9 @@ void main() {
       // Stats from GET /seller/stats.
       expect(find.text('17'), findsOneWidget);
       expect(find.text(l10n.sellerStatPlacements), findsOneWidget);
-      expect(find.text(l10n.sellerStatInquiries), findsOneWidget);
+      expect(find.text(l10n.sellerStatInquiries), findsNWidgets(2), reason: 'stat tile + the menu tab');
       // Orders from GET /seller/orders.
-      expect(find.text(l10n.shopOrdersTitle), findsOneWidget);
+      expect(find.text(l10n.shopOrdersTitle), findsNWidgets(2), reason: 'panel title + the menu tab');
       expect(find.text("2 400 000 so'm"), findsOneWidget);
       // No projects, no Studio entry.
       expect(find.text('Mening uyim'), findsNothing);
@@ -203,10 +207,10 @@ void main() {
       expect(find.bySemanticsLabel(l10n.navAddProduct), findsNothing);
     });
 
-    testWidgets('an usta without a shop is an ordinary user here', (t) async {
+    testWidgets('an usta without a shop is not in seller mode; Home is the usta panel', (t) async {
       final c = await _pumpApp(t, roles: const AccountRoles(roles: ['user', 'usta']));
       expect(c.read(sellerModeProvider), isFalse);
-      expect(find.text('Mening uyim'), findsWidgets);
+      expect(find.byType(UstaPanelScreen), findsOneWidget);
     });
 
     testWidgets('an ordinary user sees no mode switch in Profil', (t) async {
@@ -260,18 +264,18 @@ void main() {
       await t.tap(find.text(l10n.sellerModeToBuyer));
       await t.pumpAndSettle();
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getBool(buyerModePrefKey), isTrue);
+      expect(prefs.getString(appModePrefKey), 'buyer');
     });
 
     testWidgets('a stored buyer choice survives a restart', (t) async {
-      final c = await _pumpApp(t, roles: _shopOwner, prefs: {buyerModePrefKey: true});
+      final c = await _pumpApp(t, roles: _shopOwner, prefs: {appModePrefKey: 'buyer'});
       expect(c.read(sellerModeProvider), isFalse);
       expect(find.text('Mening uyim'), findsWidgets);
       expect(find.bySemanticsLabel(l10n.navAddProject), findsOneWidget);
     });
 
     testWidgets('a stored buyer choice changes nothing for an ordinary user', (t) async {
-      await _pumpApp(t, roles: AccountRoles.plainUser, prefs: {buyerModePrefKey: true});
+      await _pumpApp(t, roles: AccountRoles.plainUser, prefs: {appModePrefKey: 'buyer'});
       await _goProfile(t);
       expect(find.text(l10n.sellerModeToSeller), findsNothing);
     });

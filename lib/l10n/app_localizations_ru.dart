@@ -3565,6 +3565,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sellerModeToSellerHint => 'Ваш магазин, товары и заказы';
 
   @override
+  String get ustaModeToUsta => 'Вернуться в режим мастера';
+
+  @override
+  String get ustaModeToUstaHint => 'Заявки, портфолио и ваши проекты';
+
+  @override
   String get sellerPanelStats => 'Статистика';
 
   @override
@@ -3600,4 +3606,60 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sellerProductNoPrice => 'Без цены';
+
+  @override
+  String navBadgeSemantic(String label, int count) {
+    return '$label, новых: $count';
+  }
+
+  @override
+  String get navOrders => 'Заказы';
+
+  @override
+  String get navInquiries => 'Обращения';
+
+  @override
+  String get navAddWork => 'Добавить работу';
+
+  @override
+  String get navAddWorkSemantic => 'Добавить работу в портфолио';
+
+  @override
+  String get ustaPanelStatNew => 'Новые';
+
+  @override
+  String get ustaPanelStatTotal => 'Всего заявок';
+
+  @override
+  String get ustaPanelStatPortfolio => 'Портфолио';
+
+  @override
+  String get ustaPanelRecent => 'Последние заявки';
+
+  @override
+  String get ustaPanelNoLeads => 'Заявок пока нет';
+
+  @override
+  String get ustaPanelNoLeadsHint =>
+      'Если портфолио заполнено, клиенты пишут быстрее';
+
+  @override
+  String get ustaPanelPortfolioEmpty =>
+      'Добавьте фото своих работ — клиенты выбирают по ним';
+
+  @override
+  String get ustaPanelProjects => 'Мои проекты';
+
+  @override
+  String get ustaPanelRejectedFix => 'Исправить и отправить снова';
+
+  @override
+  String get ustaPanelIntro =>
+      'Теперь это ваша панель мастера. Проекты ниже, полное приложение покупателя — Профиль → Режим покупателя';
+
+  @override
+  String get portfolioUploading => 'Загрузка…';
+
+  @override
+  String get portfolioUploaded => 'Работа добавлена в портфолио';
 }

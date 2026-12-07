@@ -3569,6 +3569,12 @@ class AppLocalizationsUz extends AppLocalizations {
       'Do\'koningiz, mahsulotlar va buyurtmalar';
 
   @override
+  String get ustaModeToUsta => 'Usta rejimiga qaytish';
+
+  @override
+  String get ustaModeToUstaHint => 'So\'rovlar, portfolio va loyihalaringiz';
+
+  @override
   String get sellerPanelStats => 'Statistika';
 
   @override
@@ -3604,4 +3610,60 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get sellerProductNoPrice => 'Narx yo\'q';
+
+  @override
+  String navBadgeSemantic(String label, int count) {
+    return '$label, $count ta yangi';
+  }
+
+  @override
+  String get navOrders => 'Buyurtmalar';
+
+  @override
+  String get navInquiries => 'Murojaatlar';
+
+  @override
+  String get navAddWork => 'Ish qo\'shish';
+
+  @override
+  String get navAddWorkSemantic => 'Portfolioga ish qo\'shish';
+
+  @override
+  String get ustaPanelStatNew => 'Yangi';
+
+  @override
+  String get ustaPanelStatTotal => 'Jami so\'rov';
+
+  @override
+  String get ustaPanelStatPortfolio => 'Portfolio';
+
+  @override
+  String get ustaPanelRecent => 'Oxirgi so\'rovlar';
+
+  @override
+  String get ustaPanelNoLeads => 'Hali so\'rov yo\'q';
+
+  @override
+  String get ustaPanelNoLeadsHint =>
+      'Portfolio to\'liq bo\'lsa, mijozlar tezroq yozadi';
+
+  @override
+  String get ustaPanelPortfolioEmpty =>
+      'Ishlaringiz rasmini qo\'shing — mijozlar shunga qarab tanlaydi';
+
+  @override
+  String get ustaPanelProjects => 'Mening loyihalarim';
+
+  @override
+  String get ustaPanelRejectedFix => 'Tuzatib qayta yuborish';
+
+  @override
+  String get ustaPanelIntro =>
+      'Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to\'liq xaridor ilovasi — Profil → Xaridor rejimi';
+
+  @override
+  String get portfolioUploading => 'Yuklanmoqda…';
+
+  @override
+  String get portfolioUploaded => 'Ish portfolioga qo\'shildi';
 }

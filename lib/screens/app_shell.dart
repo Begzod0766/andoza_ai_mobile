@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../features/app_mode/app_mode.dart';
+import '../features/app_mode/mode_nav.dart';
+import '../features/app_mode/nav_badges.dart';
 import '../features/room_scan/pending_scan_store.dart';
-import '../features/seller_mode/seller_mode.dart';
 import '../features/tour/home_tour_keys.dart';
 import '../features/tour/home_tour_steps.dart';
 import '../features/tour/startup_dialogs.dart';
@@ -11,42 +13,32 @@ import '../l10n/app_localizations.dart';
 import '../widgets/nav/magic_nav_bar.dart';
 import '../features/new_project/new_project_sheet_state.dart';
 import 'business/add_product_type_sheet.dart';
+import 'business/portfolio_add_flow.dart';
 import 'room_setup/new_project_sheet.dart';
 import 'room_setup/new_project_sheet_layer.dart';
 import 'scanning/flat_scan_review_page.dart';
 import 'scanning/room_scan_review_page.dart';
 
-/// Shared app shell: the bottom menu (Uy / Do'kon / "+" / Ustalar / Profil) —
+/// Shared app shell: the bottom menu — per mode (see [modeNavSlots]): buyer
+/// Uy / Do'kon / "+" / Ustalar / Profil, seller Uy / Buyurtmalar / "+" /
+/// Murojaatlar / Profil, usta Uy / Do'kon / "+" / So'rovlar / Profil —
 /// a shared nav-level element, not something any individual screen renders
 /// itself. [MagicNavBar] draws five equal slots; the active one's icon sits
 /// in a blue circle raised over a notch and slides to the tapped slot (owner
 /// design of 2026-11-20, replacing the flat bar with a separate "+" button).
 /// The "+" slot opens the new-project sheet (A3) — or, in «Sotuvchi rejimi»
-/// (a shop owner's default, see [sellerModeProvider]), the "what do you add"
+/// (a shop owner's default, see [appModeProvider]), the "what do you add"
 /// choice for a new product.
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({required this.child, super.key});
 
   final Widget child;
 
-  /// The menu slot a shell [location] belongs to: Uy 0, Do'kon 1, Ustalar 3,
-  /// Profil 4 (slot 2 is the "+"); null for a route that is no tab.
-  static int? tabIndexFor(String location) {
-    if (location == '/') return 0;
-    final head = location.split('/').take(2).join('/');
-    return switch (head) {
-      '/shop' => 1,
-      '/masters' => 3,
-      '/profile' => 4,
-      _ => null,
-    };
-  }
-
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends ConsumerState<AppShell> {
+class _AppShellState extends ConsumerState<AppShell> with WidgetsBindingObserver {
   String? _lastLocation;
 
   // Token restore happens at app bootstrap (SplashScreen) — before the auth
@@ -56,6 +48,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // The shell mounts exactly once per authenticated session (see the
     // comment above), which makes it the one place to ask, at most once per
     // app open, whether a LiDAR scan interrupted before "Davom etish" (app
@@ -76,6 +69,19 @@ class _AppShellState extends ConsumerState<AppShell> {
         if (mounted) _openPendingBusinessSetup();
       });
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  /// Counters on the menu are refreshed when the app comes back to the front.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) return;
+    refreshNavBadges(ref, [for (final s in modeNavSlots(ref.read(appModeProvider))) s.badge]);
   }
 
   /// Opens the business application someone registered for, if any.
@@ -183,29 +189,98 @@ class _ShellNavBar extends ConsumerWidget {
   final bool sheetOpen;
   final HomeTourKeys tourKeys;
 
-  /// Tab routes by slot; slot 2 is the "+" (new project), not a route.
-  static const _routes = ['/', '/shop/s1', null, '/masters/u1', '/profile'];
+  MagicNavItem _item(AppLocalizations l10n, AppMode mode, ModeNavSlot slot, int count) {
+    // Tour targets exist only in the buyer menu.
+    final buyer = mode == AppMode.buyer;
+    switch (slot.route) {
+      case null:
+        return switch (plusActionFor(mode)) {
+          // Short under the icon; the full "add a new project" is read out.
+          PlusAction.newProject => MagicNavItem(
+              icon: Icons.add,
+              activeIcon: Icons.add,
+              label: l10n.newProjectTitle,
+              semanticLabel: l10n.navAddProject,
+              key: tourKeys.of(HomeTourTarget.newProject),
+            ),
+          // Short under the icon; the full "add a product" is read out.
+          PlusAction.addProduct => MagicNavItem(
+              icon: Icons.add,
+              activeIcon: Icons.add,
+              label: l10n.sellerHomeAdd,
+              semanticLabel: l10n.navAddProduct,
+            ),
+          PlusAction.addPortfolioWork => MagicNavItem(
+              icon: Icons.add_a_photo_outlined,
+              activeIcon: Icons.add_a_photo,
+              label: l10n.navAddWork,
+              semanticLabel: l10n.navAddWorkSemantic,
+            ),
+        };
+      case '/':
+        return MagicNavItem(icon: Icons.home_outlined, activeIcon: Icons.home, label: l10n.navHome);
+      case '/shop/s1':
+        return MagicNavItem(
+          icon: Icons.storefront_outlined,
+          activeIcon: Icons.storefront,
+          label: l10n.navShop,
+          key: buyer ? tourKeys.of(HomeTourTarget.shop) : null,
+        );
+      case '/masters/u1':
+        return MagicNavItem(
+          icon: Icons.groups_outlined,
+          activeIcon: Icons.groups,
+          label: l10n.navMasters,
+          key: buyer ? tourKeys.of(HomeTourTarget.masters) : null,
+        );
+      case '/business/orders':
+        return MagicNavItem(
+          icon: Icons.receipt_long,
+          activeIcon: Icons.receipt_long,
+          label: l10n.navOrders,
+          badgeCount: count,
+        );
+      case '/business/inquiries':
+      case '/business/leads':
+        return MagicNavItem(
+          icon: Icons.chat_bubble_outline,
+          activeIcon: Icons.chat_bubble,
+          label: l10n.navInquiries,
+          badgeCount: count,
+        );
+      default:
+        return MagicNavItem(icon: Icons.person_outline, activeIcon: Icons.person, label: l10n.navProfile);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final sellerMode = ref.watch(sellerModeProvider);
+    final mode = ref.watch(appModeProvider);
+    final slots = modeNavSlots(mode);
     return MagicNavBar(
       // While the sheet is open the circle sits on "+"; closing it brings the
       // circle back to the tab of the current route.
-      selectedIndex: sheetOpen ? 2 : AppShell.tabIndexFor(location),
+      selectedIndex: sheetOpen && plusActionFor(mode) == PlusAction.newProject
+          ? 2
+          : tabIndexFor(mode, location),
       raisedBackground: sheetOpen,
       onTap: (i) {
-        final route = _routes[i];
+        final route = slots[i].route;
         if (route == null) {
-          if (sellerMode) {
-            showAddProductTypeSheet(context);
-            return;
-          }
+          // The sheet is only closed by "+" (any mode); it never starts the
+          // mode's own action over it.
           if (sheetOpen) {
             ref.read(newProjectSheetOpenProvider.notifier).state = false;
-          } else {
-            showNewProjectSheet(context);
+            return;
+          }
+          switch (plusActionFor(mode)) {
+            case PlusAction.addProduct:
+              showAddProductTypeSheet(context);
+            case PlusAction.addPortfolioWork:
+              addPortfolioWork(context, ref);
+            case PlusAction.newProject:
+              showNewProjectSheet(context);
           }
           return;
         }
@@ -213,37 +288,8 @@ class _ShellNavBar extends ConsumerWidget {
         context.go(route);
       },
       items: [
-        MagicNavItem(icon: Icons.home_outlined, activeIcon: Icons.home, label: l10n.navHome),
-        MagicNavItem(
-          icon: Icons.storefront_outlined,
-          activeIcon: Icons.storefront,
-          label: l10n.navShop,
-          key: tourKeys.of(HomeTourTarget.shop),
-        ),
-        if (sellerMode)
-          // Short under the icon; the full "add a product" is read out.
-          MagicNavItem(
-            icon: Icons.add,
-            activeIcon: Icons.add,
-            label: l10n.sellerHomeAdd,
-            semanticLabel: l10n.navAddProduct,
-          )
-        else
-          MagicNavItem(
-            icon: Icons.add,
-            activeIcon: Icons.add,
-            // Short under the icon; the full "add a new project" is read out.
-            label: l10n.newProjectTitle,
-            semanticLabel: l10n.navAddProject,
-            key: tourKeys.of(HomeTourTarget.newProject),
-          ),
-        MagicNavItem(
-          icon: Icons.groups_outlined,
-          activeIcon: Icons.groups,
-          label: l10n.navMasters,
-          key: tourKeys.of(HomeTourTarget.masters),
-        ),
-        MagicNavItem(icon: Icons.person_outline, activeIcon: Icons.person, label: l10n.navProfile),
+        for (final slot in slots)
+          _item(l10n, mode, slot, ref.watch(navBadgeCountProvider(slot.badge))),
       ],
     );
   }

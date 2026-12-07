@@ -3558,6 +3558,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerModeToSellerHint => 'Your shop, products and orders';
 
   @override
+  String get ustaModeToUsta => 'Back to master mode';
+
+  @override
+  String get ustaModeToUstaHint => 'Requests, portfolio and your projects';
+
+  @override
   String get sellerPanelStats => 'Statistics';
 
   @override
@@ -3593,4 +3599,60 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerProductNoPrice => 'No price';
+
+  @override
+  String navBadgeSemantic(String label, int count) {
+    return '$label, $count new';
+  }
+
+  @override
+  String get navOrders => 'Orders';
+
+  @override
+  String get navInquiries => 'Inquiries';
+
+  @override
+  String get navAddWork => 'Add work';
+
+  @override
+  String get navAddWorkSemantic => 'Add a work to the portfolio';
+
+  @override
+  String get ustaPanelStatNew => 'New';
+
+  @override
+  String get ustaPanelStatTotal => 'All requests';
+
+  @override
+  String get ustaPanelStatPortfolio => 'Portfolio';
+
+  @override
+  String get ustaPanelRecent => 'Latest requests';
+
+  @override
+  String get ustaPanelNoLeads => 'No requests yet';
+
+  @override
+  String get ustaPanelNoLeadsHint =>
+      'Customers write sooner when the portfolio is full';
+
+  @override
+  String get ustaPanelPortfolioEmpty =>
+      'Add photos of your work — customers choose by them';
+
+  @override
+  String get ustaPanelProjects => 'My projects';
+
+  @override
+  String get ustaPanelRejectedFix => 'Fix and resubmit';
+
+  @override
+  String get ustaPanelIntro =>
+      'This is now your master panel. Your projects are below; the full buyer app is under Profile → Buyer mode';
+
+  @override
+  String get portfolioUploading => 'Uploading…';
+
+  @override
+  String get portfolioUploaded => 'Work added to the portfolio';
 }

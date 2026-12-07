@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/app_mode/mode_nav.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
@@ -28,11 +29,15 @@ class UstaLeadsScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: DesignTokens.backgroundLight,
         elevation: 0,
-        leading: IconButton(
-          tooltip: AppLocalizations.of(context)!.actionBack,
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/business'),
-        ),
+        leading: isTabRoot(ref, context)
+            ? null
+            : IconButton(
+                tooltip: l10n.actionBack,
+                icon: const Icon(Icons.arrow_back),
+                onPressed: () =>
+                    context.canPop() ? context.pop() : context.go('/business'),
+              ),
+        automaticallyImplyLeading: false,
         title: Text(l10n.ustaLeadsTitle, style: DesignTokens.heading3),
       ),
       body: RefreshIndicator(
