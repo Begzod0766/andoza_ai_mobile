@@ -3162,6 +3162,8 @@
   "sellerModeToBuyerHint": "Студия и ваши проекты",
   "sellerModeToSeller": "Вернуться в режим продавца",
   "sellerModeToSellerHint": "Ваш магазин, товары и заказы",
+  "ustaModeToUsta": "Вернуться в режим мастера",
+  "ustaModeToUstaHint": "Заявки, портфолио и ваши проекты",
   "sellerPanelStats": "Статистика",
   "sellerPanelOrdersEmpty": "Заказов пока нет",
   "sellerPanelOrderItems": "Товаров: {count}",

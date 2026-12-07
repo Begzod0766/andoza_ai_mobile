@@ -3569,6 +3569,12 @@ class AppLocalizationsUz extends AppLocalizations {
       'Do\'koningiz, mahsulotlar va buyurtmalar';
 
   @override
+  String get ustaModeToUsta => 'Usta rejimiga qaytish';
+
+  @override
+  String get ustaModeToUstaHint => 'So\'rovlar, portfolio va loyihalaringiz';
+
+  @override
   String get sellerPanelStats => 'Statistika';
 
   @override

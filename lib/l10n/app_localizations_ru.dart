@@ -3565,6 +3565,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sellerModeToSellerHint => 'Ваш магазин, товары и заказы';
 
   @override
+  String get ustaModeToUsta => 'Вернуться в режим мастера';
+
+  @override
+  String get ustaModeToUstaHint => 'Заявки, портфолио и ваши проекты';
+
+  @override
   String get sellerPanelStats => 'Статистика';
 
   @override

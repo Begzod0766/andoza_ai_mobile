@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:tamir_uy_mobile_flutter/features/app_mode/app_mode.dart';
+import 'package:tamir_uy_mobile_flutter/screens/home/usta_panel_screen.dart';
 import 'package:tamir_uy_mobile_flutter/widgets/nav/magic_nav_bar.dart';
 import 'package:tamir_uy_mobile_flutter/features/tour/home_tour_store.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
@@ -266,5 +268,50 @@ void main() {
     expect(_labels(t)[3], l10n.navInquiries);
     expect(t.widget<MagicNavBar>(_bar).items[3].badgeCount, 0);
     expect(t.widget<MagicNavBar>(_bar).items[1].badgeCount, 1);
+  });
+
+  group('profile mode switcher', () {
+    const both = AccountRoles(
+      roles: ['user', 'shop_owner', 'usta'],
+      storeStatus: ModerationStatus.approved,
+      ustaStatus: ModerationStatus.approved,
+    );
+
+    testWidgets('shop + usta in seller mode: tiles to usta and to buyer', (t) async {
+      await _pumpApp(t, roles: both, initial: '/profile');
+      expect(find.text(l10n.ustaModeToUsta), findsOneWidget);
+      expect(find.text(l10n.sellerModeToBuyer), findsOneWidget);
+      expect(find.text(l10n.sellerModeToSeller), findsNothing);
+    });
+
+    testWidgets('tap «Usta rejimiga qaytish» → usta menu and Home', (t) async {
+      await _pumpApp(t, roles: both, initial: '/business/orders');
+      expect(find.text('ORDERS LIST'), findsOneWidget);
+      final c = ProviderScope.containerOf(t.element(find.byType(AppShell)));
+      GoRouter.of(t.element(find.byType(AppShell))).go('/profile');
+      await t.pumpAndSettle();
+      await t.tap(find.text(l10n.ustaModeToUsta));
+      await t.pumpAndSettle();
+      expect(c.read(appModeProvider), AppMode.usta);
+      expect(find.text('ORDERS LIST'), findsNothing);
+      expect(_labels(t), [
+        l10n.navHome, l10n.navShop, l10n.navAddWork, l10n.navInquiries, l10n.navProfile,
+      ]);
+      expect(find.byType(UstaPanelScreen), findsOneWidget);
+    });
+
+    testWidgets('plain user: no mode tile', (t) async {
+      await _pumpApp(t, roles: const AccountRoles(roles: ['user']), initial: '/profile');
+      expect(find.text(l10n.ustaModeToUsta), findsNothing);
+      expect(find.text(l10n.sellerModeToBuyer), findsNothing);
+      expect(find.text(l10n.sellerModeToSeller), findsNothing);
+    });
+
+    testWidgets('usta only, buyer mode: one tile back to usta', (t) async {
+      await _pumpApp(t, roles: _usta, initial: '/profile', prefs: {appModePrefKey: 'buyer'});
+      expect(find.text(l10n.ustaModeToUsta), findsOneWidget);
+      expect(find.text(l10n.sellerModeToBuyer), findsNothing);
+      expect(find.text(l10n.sellerModeToSeller), findsNothing);
+    });
   });
 }

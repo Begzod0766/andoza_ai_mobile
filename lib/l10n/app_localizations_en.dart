@@ -3558,6 +3558,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerModeToSellerHint => 'Your shop, products and orders';
 
   @override
+  String get ustaModeToUsta => 'Back to master mode';
+
+  @override
+  String get ustaModeToUstaHint => 'Requests, portfolio and your projects';
+
+  @override
   String get sellerPanelStats => 'Statistics';
 
   @override

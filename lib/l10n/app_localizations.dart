@@ -6538,6 +6538,18 @@ abstract class AppLocalizations {
   /// **'Do\'koningiz, mahsulotlar va buyurtmalar'**
   String get sellerModeToSellerHint;
 
+  /// Profil, buyer/seller mode of a usta: returns to the usta panel
+  ///
+  /// In uz, this message translates to:
+  /// **'Usta rejimiga qaytish'**
+  String get ustaModeToUsta;
+
+  /// Subtitle under ustaModeToUsta
+  ///
+  /// In uz, this message translates to:
+  /// **'So\'rovlar, portfolio va loyihalaringiz'**
+  String get ustaModeToUstaHint;
+
   /// Seller panel on Home: heading of the numbers from /seller/stats
   ///
   /// In uz, this message translates to:

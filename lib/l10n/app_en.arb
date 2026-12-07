@@ -3162,6 +3162,8 @@
   "sellerModeToBuyerHint": "Studio and your projects",
   "sellerModeToSeller": "Back to seller mode",
   "sellerModeToSellerHint": "Your shop, products and orders",
+  "ustaModeToUsta": "Back to master mode",
+  "ustaModeToUstaHint": "Requests, portfolio and your projects",
   "sellerPanelStats": "Statistics",
   "sellerPanelOrdersEmpty": "No orders yet",
   "sellerPanelOrderItems": "{count} item(s)",

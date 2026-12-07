@@ -6,7 +6,6 @@ import '../../utils/phone.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../features/app_mode/app_mode.dart';
-import '../../features/seller_mode/seller_mode.dart';
 import '../../features/tour/home_tour_launcher.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/business_provider.dart';
@@ -50,9 +49,9 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
           orElse: () => ref.watch(ordersProvider).length,
         );
     final savings = estimateSavingsTotal(ref.watch(estimateProvider));
-    final isShopOwner =
-        ref.watch(accountRolesProvider).valueOrNull?.isShopOwner ?? false;
-    final sellerMode = ref.watch(sellerModeProvider);
+    final roles = ref.watch(accountRolesProvider).valueOrNull;
+    final modes = roles == null ? const <AppMode>[] : availableModes(roles);
+    final mode = ref.watch(appModeProvider);
 
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -154,21 +153,27 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
               }
             },
           ),
-          // «Sotuvchi rejimi» switch, for shop owners only: the seller panel
-          // is their default; the buyer UI keeps their projects and Studio.
-          if (isShopOwner)
+          // One tile per other mode this account may use (shop owner, usta,
+          // buyer); a plain user has none.
+          for (final m in modes.where((m) => m != mode))
             _MenuTile(
-              icon: sellerMode ? Icons.home_outlined : Icons.storefront,
-              label: sellerMode
-                  ? l10n.sellerModeToBuyer
-                  : l10n.sellerModeToSeller,
-              subtitle: sellerMode
-                  ? l10n.sellerModeToBuyerHint
-                  : l10n.sellerModeToSellerHint,
+              icon: switch (m) {
+                AppMode.buyer => Icons.home_outlined,
+                AppMode.seller => Icons.storefront,
+                AppMode.usta => Icons.handyman_outlined,
+              },
+              label: switch (m) {
+                AppMode.buyer => l10n.sellerModeToBuyer,
+                AppMode.seller => l10n.sellerModeToSeller,
+                AppMode.usta => l10n.ustaModeToUsta,
+              },
+              subtitle: switch (m) {
+                AppMode.buyer => l10n.sellerModeToBuyerHint,
+                AppMode.seller => l10n.sellerModeToSellerHint,
+                AppMode.usta => l10n.ustaModeToUstaHint,
+              },
               onTap: () async {
-                await ref
-                    .read(appModePreferenceProvider.notifier)
-                    .set(sellerMode ? AppMode.buyer : AppMode.seller);
+                await ref.read(appModePreferenceProvider.notifier).set(m);
                 if (context.mounted) context.go('/');
               },
             ),
@@ -182,7 +187,7 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
           ),
           // Projects open the Studio: not in seller mode (they are kept, and
           // show again in the buyer mode).
-          if (!sellerMode)
+          if (mode == AppMode.buyer || mode == AppMode.usta)
             _MenuTile(
               icon: Icons.architecture_outlined,
               label: l10n.profileMenuProjects,
@@ -206,7 +211,7 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/profile/settings'),
           ),
           // The Home tour walks the projects Home, which seller mode has not.
-          if (!sellerMode)
+          if (mode == AppMode.buyer || mode == AppMode.usta)
             _MenuTile(
               icon: Icons.help_outline,
               label: l10n.profileMenuHelp,
