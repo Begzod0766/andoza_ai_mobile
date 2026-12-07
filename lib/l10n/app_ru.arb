@@ -3177,5 +3177,15 @@
   "navOrders": "Заказы",
   "navInquiries": "Обращения",
   "navAddWork": "Добавить работу",
-  "navAddWorkSemantic": "Добавить работу в портфолио"
+  "navAddWorkSemantic": "Добавить работу в портфолио",
+  "ustaPanelStatNew": "Новые",
+  "ustaPanelStatTotal": "Всего заявок",
+  "ustaPanelStatPortfolio": "Портфолио",
+  "ustaPanelRecent": "Последние заявки",
+  "ustaPanelNoLeads": "Заявок пока нет",
+  "ustaPanelNoLeadsHint": "Если портфолио заполнено, клиенты пишут быстрее",
+  "ustaPanelPortfolioEmpty": "Добавьте фото своих работ — клиенты выбирают по ним",
+  "ustaPanelProjects": "Мои проекты",
+  "ustaPanelRejectedFix": "Исправить и отправить снова",
+  "ustaPanelIntro": "Теперь это ваша панель мастера. Проекты ниже, полное приложение покупателя — Профиль → Режим покупателя"
 }

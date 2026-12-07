@@ -149,6 +149,8 @@ Future<ProviderContainer> _pumpApp(
     shopWallpapersProvider.overrideWith((ref) async => _wallpapers),
     myStatsProvider.overrideWith((ref) async => _stats),
     mySellerOrdersProvider.overrideWith((ref) async => _orders),
+    myLeadsProvider.overrideWith((ref) async => <UstaLead>[]),
+    myPortfolioProvider.overrideWith((ref) async => <PortfolioItem>[]),
     ...extra,
   ]);
   addTearDown(container.dispose);

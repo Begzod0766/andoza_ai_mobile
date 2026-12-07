@@ -6633,6 +6633,66 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Portfolioga ish qo\'shish'**
   String get navAddWorkSemantic;
+
+  /// Usta panel stat card: new (unseen) requests
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi'**
+  String get ustaPanelStatNew;
+
+  /// Usta panel stat card: total requests
+  ///
+  /// In uz, this message translates to:
+  /// **'Jami so\'rov'**
+  String get ustaPanelStatTotal;
+
+  /// Usta panel stat card: portfolio works count
+  ///
+  /// In uz, this message translates to:
+  /// **'Portfolio'**
+  String get ustaPanelStatPortfolio;
+
+  /// Usta panel section title: latest customer requests
+  ///
+  /// In uz, this message translates to:
+  /// **'Oxirgi so\'rovlar'**
+  String get ustaPanelRecent;
+
+  /// Usta panel: empty requests list
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali so\'rov yo\'q'**
+  String get ustaPanelNoLeads;
+
+  /// Usta panel: tip under the empty requests list
+  ///
+  /// In uz, this message translates to:
+  /// **'Portfolio to\'liq bo\'lsa, mijozlar tezroq yozadi'**
+  String get ustaPanelNoLeadsHint;
+
+  /// Usta panel: empty portfolio state
+  ///
+  /// In uz, this message translates to:
+  /// **'Ishlaringiz rasmini qo\'shing — mijozlar shunga qarab tanlaydi'**
+  String get ustaPanelPortfolioEmpty;
+
+  /// Usta panel section title: the usta's own Studio projects
+  ///
+  /// In uz, this message translates to:
+  /// **'Mening loyihalarim'**
+  String get ustaPanelProjects;
+
+  /// Usta panel: button shown when the usta profile was rejected; opens the edit form
+  ///
+  /// In uz, this message translates to:
+  /// **'Tuzatib qayta yuborish'**
+  String get ustaPanelRejectedFix;
+
+  /// Usta panel: one-time dismissible intro card
+  ///
+  /// In uz, this message translates to:
+  /// **'Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to\'liq xaridor ilovasi — Profil → Xaridor rejimi'**
+  String get ustaPanelIntro;
 }
 
 class _AppLocalizationsDelegate

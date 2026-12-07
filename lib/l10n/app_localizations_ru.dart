@@ -3617,4 +3617,37 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get navAddWorkSemantic => 'Добавить работу в портфолио';
+
+  @override
+  String get ustaPanelStatNew => 'Новые';
+
+  @override
+  String get ustaPanelStatTotal => 'Всего заявок';
+
+  @override
+  String get ustaPanelStatPortfolio => 'Портфолио';
+
+  @override
+  String get ustaPanelRecent => 'Последние заявки';
+
+  @override
+  String get ustaPanelNoLeads => 'Заявок пока нет';
+
+  @override
+  String get ustaPanelNoLeadsHint =>
+      'Если портфолио заполнено, клиенты пишут быстрее';
+
+  @override
+  String get ustaPanelPortfolioEmpty =>
+      'Добавьте фото своих работ — клиенты выбирают по ним';
+
+  @override
+  String get ustaPanelProjects => 'Мои проекты';
+
+  @override
+  String get ustaPanelRejectedFix => 'Исправить и отправить снова';
+
+  @override
+  String get ustaPanelIntro =>
+      'Теперь это ваша панель мастера. Проекты ниже, полное приложение покупателя — Профиль → Режим покупателя';
 }

@@ -3177,5 +3177,15 @@
   "navOrders": "Orders",
   "navInquiries": "Inquiries",
   "navAddWork": "Add work",
-  "navAddWorkSemantic": "Add a work to the portfolio"
+  "navAddWorkSemantic": "Add a work to the portfolio",
+  "ustaPanelStatNew": "New",
+  "ustaPanelStatTotal": "All requests",
+  "ustaPanelStatPortfolio": "Portfolio",
+  "ustaPanelRecent": "Latest requests",
+  "ustaPanelNoLeads": "No requests yet",
+  "ustaPanelNoLeadsHint": "Customers write sooner when the portfolio is full",
+  "ustaPanelPortfolioEmpty": "Add photos of your work — customers choose by them",
+  "ustaPanelProjects": "My projects",
+  "ustaPanelRejectedFix": "Fix and resubmit",
+  "ustaPanelIntro": "This is now your usta panel. Your projects are below; the full buyer app is under Profile → Buyer mode"
 }

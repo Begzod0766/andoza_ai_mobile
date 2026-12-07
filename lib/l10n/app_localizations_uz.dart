@@ -3621,4 +3621,37 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get navAddWorkSemantic => 'Portfolioga ish qo\'shish';
+
+  @override
+  String get ustaPanelStatNew => 'Yangi';
+
+  @override
+  String get ustaPanelStatTotal => 'Jami so\'rov';
+
+  @override
+  String get ustaPanelStatPortfolio => 'Portfolio';
+
+  @override
+  String get ustaPanelRecent => 'Oxirgi so\'rovlar';
+
+  @override
+  String get ustaPanelNoLeads => 'Hali so\'rov yo\'q';
+
+  @override
+  String get ustaPanelNoLeadsHint =>
+      'Portfolio to\'liq bo\'lsa, mijozlar tezroq yozadi';
+
+  @override
+  String get ustaPanelPortfolioEmpty =>
+      'Ishlaringiz rasmini qo\'shing — mijozlar shunga qarab tanlaydi';
+
+  @override
+  String get ustaPanelProjects => 'Mening loyihalarim';
+
+  @override
+  String get ustaPanelRejectedFix => 'Tuzatib qayta yuborish';
+
+  @override
+  String get ustaPanelIntro =>
+      'Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to\'liq xaridor ilovasi — Profil → Xaridor rejimi';
 }

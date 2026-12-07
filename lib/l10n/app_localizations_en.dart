@@ -3610,4 +3610,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navAddWorkSemantic => 'Add a work to the portfolio';
+
+  @override
+  String get ustaPanelStatNew => 'New';
+
+  @override
+  String get ustaPanelStatTotal => 'All requests';
+
+  @override
+  String get ustaPanelStatPortfolio => 'Portfolio';
+
+  @override
+  String get ustaPanelRecent => 'Latest requests';
+
+  @override
+  String get ustaPanelNoLeads => 'No requests yet';
+
+  @override
+  String get ustaPanelNoLeadsHint =>
+      'Customers write sooner when the portfolio is full';
+
+  @override
+  String get ustaPanelPortfolioEmpty =>
+      'Add photos of your work — customers choose by them';
+
+  @override
+  String get ustaPanelProjects => 'My projects';
+
+  @override
+  String get ustaPanelRejectedFix => 'Fix and resubmit';
+
+  @override
+  String get ustaPanelIntro =>
+      'This is now your usta panel. Your projects are below; the full buyer app is under Profile → Buyer mode';
 }

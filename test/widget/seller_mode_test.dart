@@ -17,6 +17,7 @@ import 'package:tamir_uy_mobile_flutter/providers/orders_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/auth_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/app_shell.dart';
 import 'package:tamir_uy_mobile_flutter/screens/home/home_route.dart';
+import 'package:tamir_uy_mobile_flutter/screens/home/usta_panel_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/profile/e4_profile_settings_screen.dart';
 
 const _shopOwner = AccountRoles(
@@ -142,6 +143,8 @@ Future<ProviderContainer> _pumpApp(
     shopWallpapersProvider.overrideWith((ref) async => _wallpapers),
     myStatsProvider.overrideWith((ref) async => _stats),
     mySellerOrdersProvider.overrideWith((ref) async => _orders),
+    myLeadsProvider.overrideWith((ref) async => <UstaLead>[]),
+    myPortfolioProvider.overrideWith((ref) async => <PortfolioItem>[]),
   ]);
   addTearDown(container.dispose);
   await t.pumpWidget(UncontrolledProviderScope(
@@ -204,10 +207,10 @@ void main() {
       expect(find.bySemanticsLabel(l10n.navAddProduct), findsNothing);
     });
 
-    testWidgets('an usta without a shop is an ordinary user here', (t) async {
+    testWidgets('an usta without a shop is not in seller mode; Home is the usta panel', (t) async {
       final c = await _pumpApp(t, roles: const AccountRoles(roles: ['user', 'usta']));
       expect(c.read(sellerModeProvider), isFalse);
-      expect(find.text('Mening uyim'), findsWidgets);
+      expect(find.byType(UstaPanelScreen), findsOneWidget);
     });
 
     testWidgets('an ordinary user sees no mode switch in Profil', (t) async {
