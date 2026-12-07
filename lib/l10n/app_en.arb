@@ -3189,5 +3189,7 @@
   "ustaPanelPortfolioEmpty": "Add photos of your work — customers choose by them",
   "ustaPanelProjects": "My projects",
   "ustaPanelRejectedFix": "Fix and resubmit",
-  "ustaPanelIntro": "This is now your usta panel. Your projects are below; the full buyer app is under Profile → Buyer mode"
+  "ustaPanelIntro": "This is now your master panel. Your projects are below; the full buyer app is under Profile → Buyer mode",
+  "portfolioUploading": "Uploading…",
+  "portfolioUploaded": "Work added to the portfolio"
 }

@@ -78,10 +78,15 @@ int? tabIndexFor(AppMode mode, String location) {
 }
 
 /// True when the current route is a bottom-menu tab of the active mode, so
-/// its screen is a root and shows no back arrow.
+/// its screen is a root and shows no back arrow. A tab page that was pushed
+/// (the router can pop) is not a root.
 bool isTabRoot(WidgetRef ref, BuildContext context) {
   final mode = ref.watch(appModeProvider);
   // A screen mounted outside a router (widget tests) is never a tab root.
-  if (GoRouter.maybeOf(context) == null) return false;
+  final router = GoRouter.maybeOf(context);
+  if (router == null) return false;
+  // A tab page pushed on top of another page (Profile → Biznes → Buyurtmalar)
+  // can go back, so it keeps its arrow.
+  if (router.canPop()) return false;
   return tabIndexFor(mode, GoRouterState.of(context).matchedLocation) != null;
 }

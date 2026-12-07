@@ -89,5 +89,13 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString(appModePrefKey), 'usta');
     });
+
+    test('set before the load drops the legacy flag', () async {
+      final r = await _resolve(_both, prefs: {legacyBuyerPrefKey: true});
+      await r.$1.read(appModePreferenceProvider.notifier).set(AppMode.usta);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey(legacyBuyerPrefKey), isFalse);
+      expect(prefs.getString(appModePrefKey), 'usta');
+    });
   });
 }

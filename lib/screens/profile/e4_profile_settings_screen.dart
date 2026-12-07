@@ -210,8 +210,9 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
             label: l10n.profileMenuSettings,
             onTap: () => context.push('/profile/settings'),
           ),
-          // The Home tour walks the projects Home, which seller mode has not.
-          if (mode == AppMode.buyer || mode == AppMode.usta)
+          // The Home tour only exists on the buyer Home (its launcher lives in
+          // HomeWithProjectsScreen); seller and usta modes have other Homes.
+          if (mode == AppMode.buyer)
             _MenuTile(
               icon: Icons.help_outline,
               label: l10n.profileMenuHelp,

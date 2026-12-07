@@ -3660,4 +3660,10 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get ustaPanelIntro =>
       'Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to\'liq xaridor ilovasi — Profil → Xaridor rejimi';
+
+  @override
+  String get portfolioUploading => 'Yuklanmoqda…';
+
+  @override
+  String get portfolioUploaded => 'Ish portfolioga qo\'shildi';
 }

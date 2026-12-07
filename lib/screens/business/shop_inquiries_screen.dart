@@ -104,6 +104,7 @@ class _InquiryTile extends ConsumerWidget {
           .read(businessRepositoryProvider)
           .setInquiryStatus(lead.id, status);
       ref.invalidate(myInquiriesProvider);
+      ref.invalidate(myStatsProvider); // the «Murojaatlar» badge
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.ustaEditFailed)));
     }

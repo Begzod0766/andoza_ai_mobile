@@ -57,6 +57,7 @@ class AppModePreference extends Notifier<AppMode?> {
     state = mode;
     final prefs = await _prefs();
     await prefs?.setString(appModePrefKey, mode.name);
+    await prefs?.remove(legacyBuyerPrefKey); // a fresh choice beats the old flag
   }
 
   Future<SharedPreferences?> _prefs() async {

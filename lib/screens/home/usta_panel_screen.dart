@@ -152,13 +152,13 @@ class _IntroCard extends StatelessWidget {
   }
 }
 
-class _Header extends StatelessWidget {
+class _Header extends ConsumerWidget {
   const _Header({required this.roles});
 
   final AccountRoles roles;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final status = roles.ustaStatus;
     return Column(
@@ -185,7 +185,7 @@ class _Header extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    roles.ustaName ?? '',
+                    roles.ustaName ?? ref.watch(myUstaProvider).valueOrNull?.name ?? '',
                     style: DesignTokens.heading3,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,

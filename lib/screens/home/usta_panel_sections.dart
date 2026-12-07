@@ -253,11 +253,8 @@ class UstaPortfolioSection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final portfolio = ref.watch(myPortfolioProvider);
 
-    Future<void> add() async {
-      if (await addPortfolioWork(context, ref)) {
-        ref.invalidate(myPortfolioProvider);
-      }
-    }
+    // The flow invalidates the portfolio itself.
+    Future<void> add() => addPortfolioWork(context, ref);
 
     final addButton = SizedBox(
       width: double.infinity,
@@ -277,7 +274,13 @@ class UstaPortfolioSection extends ConsumerWidget {
             height: 96,
             child: Center(child: CircularProgressIndicator()),
           ),
-          error: (_, _) => const _LoadFailed(),
+          error: (_, _) => Column(
+            children: [
+              const _LoadFailed(),
+              const SizedBox(height: DesignTokens.spacingMd),
+              addButton,
+            ],
+          ),
           data: (items) {
             if (items.isEmpty) {
               return Container(

@@ -19,7 +19,9 @@ import 'room_setup/new_project_sheet_layer.dart';
 import 'scanning/flat_scan_review_page.dart';
 import 'scanning/room_scan_review_page.dart';
 
-/// Shared app shell: the bottom menu (Uy / Do'kon / "+" / Ustalar / Profil) —
+/// Shared app shell: the bottom menu — per mode (see [modeNavSlots]): buyer
+/// Uy / Do'kon / "+" / Ustalar / Profil, seller Uy / Buyurtmalar / "+" /
+/// Murojaatlar / Profil, usta Uy / Do'kon / "+" / So'rovlar / Profil —
 /// a shared nav-level element, not something any individual screen renders
 /// itself. [MagicNavBar] draws five equal slots; the active one's icon sits
 /// in a blue circle raised over a notch and slides to the tapped slot (owner
@@ -259,22 +261,26 @@ class _ShellNavBar extends ConsumerWidget {
     return MagicNavBar(
       // While the sheet is open the circle sits on "+"; closing it brings the
       // circle back to the tab of the current route.
-      selectedIndex: sheetOpen ? 2 : tabIndexFor(mode, location),
+      selectedIndex: sheetOpen && plusActionFor(mode) == PlusAction.newProject
+          ? 2
+          : tabIndexFor(mode, location),
       raisedBackground: sheetOpen,
       onTap: (i) {
         final route = slots[i].route;
         if (route == null) {
+          // The sheet is only closed by "+" (any mode); it never starts the
+          // mode's own action over it.
+          if (sheetOpen) {
+            ref.read(newProjectSheetOpenProvider.notifier).state = false;
+            return;
+          }
           switch (plusActionFor(mode)) {
             case PlusAction.addProduct:
               showAddProductTypeSheet(context);
             case PlusAction.addPortfolioWork:
               addPortfolioWork(context, ref);
             case PlusAction.newProject:
-              if (sheetOpen) {
-                ref.read(newProjectSheetOpenProvider.notifier).state = false;
-              } else {
-                showNewProjectSheet(context);
-              }
+              showNewProjectSheet(context);
           }
           return;
         }

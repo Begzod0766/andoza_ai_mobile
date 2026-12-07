@@ -6,12 +6,31 @@ import '../../l10n/app_localizations.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
 
+/// True while [addPortfolioWork] runs, so a second tap (shell "+" or the usta
+/// panel button) cannot start a second pick or upload.
+final portfolioAddInFlightProvider = StateProvider<bool>((ref) => false);
+
 /// Adds a work to the usta's portfolio: camera/gallery choice, optional
 /// caption, upload. Shared by the portfolio screen and the usta "+" slot.
-/// Returns true if a photo was uploaded; shows the error snackbar itself.
+/// Returns true if a photo was uploaded; shows the progress, success and
+/// error snackbars itself, and ignores the call while another is running.
 Future<bool> addPortfolioWork(BuildContext context, WidgetRef ref) async {
+  // Everything the flow needs after an await is read here: the caller may
+  // leave the screen (and unmount [ref]) while the upload runs.
+  final container = ProviderScope.containerOf(context);
+  if (container.read(portfolioAddInFlightProvider)) return false;
+  container.read(portfolioAddInFlightProvider.notifier).state = true;
+  try {
+    return await _addPortfolioWork(context, container);
+  } finally {
+    container.read(portfolioAddInFlightProvider.notifier).state = false;
+  }
+}
+
+Future<bool> _addPortfolioWork(BuildContext context, ProviderContainer container) async {
   final l10n = AppLocalizations.of(context)!;
   final messenger = ScaffoldMessenger.of(context);
+  final repo = container.read(businessRepositoryProvider);
   final source = await showModalBottomSheet<ImageSource>(
     context: context,
     builder: (ctx) => SafeArea(
@@ -53,18 +72,26 @@ Future<bool> addPortfolioWork(BuildContext context, WidgetRef ref) async {
   caption.dispose();
   if (go != true || !context.mounted) return false;
 
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Text(l10n.portfolioUploading), duration: const Duration(minutes: 1)));
   try {
     final bytes = await picked.readAsBytes();
-    await ref.read(businessRepositoryProvider).addPortfolioItem(
+    await repo.addPortfolioItem(
           bytes,
           picked.name.isEmpty ? 'photo.jpg' : picked.name,
           _contentType(picked),
           caption: text,
         );
-    ref.invalidate(myPortfolioProvider);
+    container.invalidate(myPortfolioProvider);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(l10n.portfolioUploaded)));
     return true;
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(mapErrorWithServerDetail(e))));
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(mapErrorWithServerDetail(e))));
     return false;
   }
 }

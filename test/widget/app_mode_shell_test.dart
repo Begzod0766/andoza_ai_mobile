@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tamir_uy_mobile_flutter/features/app_mode/app_mode.dart';
+import 'package:tamir_uy_mobile_flutter/features/new_project/new_project_sheet_state.dart';
+import 'package:tamir_uy_mobile_flutter/screens/business/portfolio_add_flow.dart';
 import 'package:tamir_uy_mobile_flutter/screens/home/usta_panel_screen.dart';
 import 'package:tamir_uy_mobile_flutter/widgets/nav/magic_nav_bar.dart';
 import 'package:tamir_uy_mobile_flutter/features/tour/home_tour_store.dart';
@@ -225,6 +227,29 @@ void main() {
     await t.tap(_inBar(find.text(l10n.navInquiries)));
     await t.pumpAndSettle();
     expect(find.text('LEADS LIST'), findsOneWidget);
+  });
+
+  testWidgets('usta: sheet open keeps the circle off "+" and "+" only closes it', (t) async {
+    final c = await _pumpApp(t, roles: _usta);
+    c.read(newProjectSheetOpenProvider.notifier).state = true;
+    await t.pump(const Duration(milliseconds: 500));
+    expect(t.widget<MagicNavBar>(_bar).selectedIndex, 0);
+    await t.tap(_inBar(find.text(l10n.navAddWork)));
+    await t.pump(const Duration(milliseconds: 500));
+    expect(c.read(newProjectSheetOpenProvider), isFalse);
+    expect(find.text(l10n.addProductCamera), findsNothing);
+  });
+
+  testWidgets('portfolio add ignores a second call while one is in flight', (t) async {
+    final c = await _pumpApp(t, roles: _usta);
+    c.read(portfolioAddInFlightProvider.notifier).state = true;
+    late bool result;
+    await t.runAsync(() async {
+      result = await addPortfolioWork(t.element(_bar), t.state<ConsumerState>(find.byType(AppShell)).ref);
+    });
+    await t.pump();
+    expect(result, isFalse);
+    expect(find.text(l10n.addProductCamera), findsNothing);
   });
 
   testWidgets('buyer menu is unchanged, no badges, no business request', (t) async {

@@ -3648,5 +3648,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ustaPanelIntro =>
-      'This is now your usta panel. Your projects are below; the full buyer app is under Profile → Buyer mode';
+      'This is now your master panel. Your projects are below; the full buyer app is under Profile → Buyer mode';
+
+  @override
+  String get portfolioUploading => 'Uploading…';
+
+  @override
+  String get portfolioUploaded => 'Work added to the portfolio';
 }

@@ -3954,5 +3954,9 @@
   "ustaPanelRejectedFix": "Tuzatib qayta yuborish",
   "@ustaPanelRejectedFix": {"description": "Usta panel: button shown when the usta profile was rejected; opens the edit form"},
   "ustaPanelIntro": "Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to'liq xaridor ilovasi — Profil → Xaridor rejimi",
-  "@ustaPanelIntro": {"description": "Usta panel: one-time dismissible intro card"}
+  "@ustaPanelIntro": {"description": "Usta panel: one-time dismissible intro card"},
+  "portfolioUploading": "Yuklanmoqda…",
+  "@portfolioUploading": {"description": "Snackbar while a portfolio photo uploads (shell + button / usta panel)"},
+  "portfolioUploaded": "Ish portfolioga qo'shildi",
+  "@portfolioUploaded": {"description": "Snackbar after a portfolio photo was added"}
 }

@@ -6705,6 +6705,18 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to\'liq xaridor ilovasi — Profil → Xaridor rejimi'**
   String get ustaPanelIntro;
+
+  /// Snackbar while a portfolio photo uploads (shell + button / usta panel)
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuklanmoqda…'**
+  String get portfolioUploading;
+
+  /// Snackbar after a portfolio photo was added
+  ///
+  /// In uz, this message translates to:
+  /// **'Ish portfolioga qo\'shildi'**
+  String get portfolioUploaded;
 }
 
 class _AppLocalizationsDelegate

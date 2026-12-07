@@ -3656,4 +3656,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get ustaPanelIntro =>
       'Теперь это ваша панель мастера. Проекты ниже, полное приложение покупателя — Профиль → Режим покупателя';
+
+  @override
+  String get portfolioUploading => 'Загрузка…';
+
+  @override
+  String get portfolioUploaded => 'Работа добавлена в портфолио';
 }
