@@ -452,6 +452,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopUnitKg => 'kg';
 
   @override
+  String get currencySom => 'so\'m';
+
+  @override
   String get shopSpecCoverage => 'Qoplama';
 
   @override
@@ -772,11 +775,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get mastersSearchHint => 'Qanday usta kerak?';
 
   @override
-  String mastersRatingReviews(String rating, int count) {
-    return '$rating ($count sharh)';
-  }
-
-  @override
   String mastersAreaDistance(String area, String distance) {
     return '$area · ~$distance km';
   }
@@ -786,9 +784,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get mastersStatRating => 'reyting';
-
-  @override
-  String get mastersStatReviews => 'sharh';
 
   @override
   String get mastersStatJobs => 'ishlar';
@@ -3627,6 +3622,12 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get navAddWorkSemantic => 'Portfolioga ish qo\'shish';
+
+  @override
+  String get navAddWorkShort => 'Ish';
+
+  @override
+  String get navNewProjectShort => 'Loyiha';
 
   @override
   String get ustaPanelStatNew => 'Yangi';

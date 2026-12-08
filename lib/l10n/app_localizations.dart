@@ -916,6 +916,12 @@ abstract class AppLocalizations {
   /// **'kg'**
   String get shopUnitKg;
 
+  /// Currency word after a price (Uzbek som), e.g. "345 210 so'm".
+  ///
+  /// In uz, this message translates to:
+  /// **'so\'m'**
+  String get currencySom;
+
   /// S3 product detail: spec row label for coverage.
   ///
   /// In uz, this message translates to:
@@ -1480,12 +1486,6 @@ abstract class AppLocalizations {
   /// **'Qanday usta kerak?'**
   String get mastersSearchHint;
 
-  /// U1/U2 master pin sheet: rating followed by review count.
-  ///
-  /// In uz, this message translates to:
-  /// **'{rating} ({count} sharh)'**
-  String mastersRatingReviews(String rating, int count);
-
   /// Masters: approximate area name plus distance in km.
   ///
   /// In uz, this message translates to:
@@ -1503,12 +1503,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'reyting'**
   String get mastersStatRating;
-
-  /// U4 master profile: stat card label for reviews.
-  ///
-  /// In uz, this message translates to:
-  /// **'sharh'**
-  String get mastersStatReviews;
 
   /// U4 master profile: stat card label for completed jobs.
   ///
@@ -6645,6 +6639,18 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Portfolioga ish qo\'shish'**
   String get navAddWorkSemantic;
+
+  /// Bottom bar "+" label in usta mode, short enough to fit one slot (the full text is navAddWorkSemantic)
+  ///
+  /// In uz, this message translates to:
+  /// **'Ish'**
+  String get navAddWorkShort;
+
+  /// Bottom bar "+" label in buyer mode, short enough to fit one slot (the full text is navAddProject)
+  ///
+  /// In uz, this message translates to:
+  /// **'Loyiha'**
+  String get navNewProjectShort;
 
   /// Usta panel stat card: new (unseen) requests
   ///

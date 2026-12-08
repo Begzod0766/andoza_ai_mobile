@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/currency.dart';
+import '../../utils/shop_units.dart';
 import '../../utils/error_mapper.dart';
 import '../../widgets/periodic_refresh.dart';
 import 'business_labels.dart';
@@ -143,7 +144,7 @@ class _OrderTile extends ConsumerWidget {
     final date =
         '${d.day.toString().padLeft(2, '0')}.${d.month.toString().padLeft(2, '0')}.${d.year}';
     final items = order.lines
-        .map((l) => '${l.productName} × ${_qty(l.quantity)} ${l.unit}'.trim())
+        .map((l) => '${l.productName} × ${_qty(l.quantity)} ${shopUnitLabel(l10n, l.unit)}'.trim())
         .join(', ');
     final phone = order.phone;
     final address = order.deliveryAddress;
@@ -190,7 +191,7 @@ class _OrderTile extends ConsumerWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            '$date · ${formatSom(order.totalUzs)}',
+            '$date · ${formatSom(order.totalUzs, l10n)}',
             style: DesignTokens.caption.copyWith(color: DesignTokens.textMuted),
           ),
           if (items.isNotEmpty) ...[

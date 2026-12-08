@@ -512,6 +512,7 @@
   "shopUnitLitre": "L",
   "shopUnitSet": "set",
   "shopUnitKg": "kg",
+  "currencySom": "UZS",
   "shopSpecCoverage": "Coverage",
   "@shopSpecCoverage": {
     "description": "S3 product detail: spec row label for coverage."
@@ -776,18 +777,6 @@
   "@mastersSearchHint": {
     "description": "U1 masters map: search field hint ('What kind of master do you need?')."
   },
-  "mastersRatingReviews": "{rating} ({count} reviews)",
-  "@mastersRatingReviews": {
-    "description": "U1/U2 master pin sheet: rating followed by review count.",
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "mastersAreaDistance": "{area} · ~{distance} km",
   "@mastersAreaDistance": {
     "description": "Masters: approximate area name plus distance in km.",
@@ -807,10 +796,6 @@
   "mastersStatRating": "rating",
   "@mastersStatRating": {
     "description": "U4 master profile: stat card label for rating."
-  },
-  "mastersStatReviews": "reviews",
-  "@mastersStatReviews": {
-    "description": "U4 master profile: stat card label for reviews."
   },
   "mastersStatJobs": "jobs",
   "@mastersStatJobs": {
@@ -3180,6 +3165,8 @@
   "navInquiries": "Inquiries",
   "navAddWork": "Add work",
   "navAddWorkSemantic": "Add a work to the portfolio",
+  "navAddWorkShort": "Work",
+  "navNewProjectShort": "Project",
   "ustaPanelStatNew": "New",
   "ustaPanelStatTotal": "All requests",
   "ustaPanelStatPortfolio": "Portfolio",

@@ -75,7 +75,7 @@ class _E2MaterialCostsScreenState extends ConsumerState<E2MaterialCostsScreen> {
                   children: [
                     Text(l10n.estimateMaterialsTotal, style: DesignTokens.subtitle2),
                     Text(
-                      formatSom(materialTotal.round()),
+                      formatSom(materialTotal.round(), l10n),
                       style: DesignTokens.subtitle2.copyWith(
                         color: DesignTokens.primaryBlue,
                       ),
@@ -123,7 +123,7 @@ class _E2MaterialCostsScreenState extends ConsumerState<E2MaterialCostsScreen> {
                           ),
                         ),
                         Text(
-                          formatSom((materialTotal + laborTotal).round()),
+                          formatSom((materialTotal + laborTotal).round(), l10n),
                           style: DesignTokens.subtitle1.copyWith(
                             color: DesignTokens.white,
                           ),
@@ -159,17 +159,18 @@ class _LineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
         Expanded(
           child: Text(
             '${item.description} · ${formatQuantity(item.quantity)} '
-            '× ${formatSom(item.unitPrice.round())}',
+            '× ${formatSom(item.unitPrice.round(), l10n)}',
             style: DesignTokens.body2,
           ),
         ),
         Text(
-          formatSom(item.lineTotal.round()),
+          formatSom(item.lineTotal.round(), l10n),
           style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
         ),
       ],

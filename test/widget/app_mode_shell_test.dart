@@ -225,7 +225,7 @@ void main() {
           ]),
     ]);
     expect(_labels(t), [
-      l10n.navHome, l10n.navShop, l10n.navAddWork, l10n.navInquiries, l10n.navProfile,
+      l10n.navHome, l10n.navShop, l10n.navAddWorkShort, l10n.navInquiries, l10n.navProfile,
     ]);
     expect(_inBar(find.text('2')), findsOneWidget);
     await t.tap(_inBar(find.text(l10n.navInquiries)));
@@ -238,7 +238,7 @@ void main() {
     c.read(newProjectSheetOpenProvider.notifier).state = true;
     await t.pump(const Duration(milliseconds: 500));
     expect(t.widget<MagicNavBar>(_bar).selectedIndex, 0);
-    await t.tap(_inBar(find.text(l10n.navAddWork)));
+    await t.tap(_inBar(find.text(l10n.navAddWorkShort)));
     await t.pump(const Duration(milliseconds: 500));
     expect(c.read(newProjectSheetOpenProvider), isFalse);
     expect(find.text(l10n.addProductCamera), findsNothing);
@@ -273,7 +273,7 @@ void main() {
       }),
     ]);
     expect(_labels(t), [
-      l10n.navHome, l10n.navShop, l10n.newProjectTitle, l10n.navMasters, l10n.navProfile,
+      l10n.navHome, l10n.navShop, l10n.navNewProjectShort, l10n.navMasters, l10n.navProfile,
     ]);
     expect(t.widget<MagicNavBar>(_bar).items.every((i) => i.badgeCount == 0), isTrue);
     expect(calls, 0);
@@ -285,7 +285,7 @@ void main() {
       accountRolesProvider.overrideWith((ref) => never.future),
     ]);
     expect(_labels(t), [
-      l10n.navHome, l10n.navShop, l10n.newProjectTitle, l10n.navMasters, l10n.navProfile,
+      l10n.navHome, l10n.navShop, l10n.navNewProjectShort, l10n.navMasters, l10n.navProfile,
     ]);
     await t.pump(const Duration(seconds: 10));
   });
@@ -324,7 +324,7 @@ void main() {
       expect(c.read(appModeProvider), AppMode.usta);
       expect(find.text('ORDERS LIST'), findsNothing);
       expect(_labels(t), [
-        l10n.navHome, l10n.navShop, l10n.navAddWork, l10n.navInquiries, l10n.navProfile,
+        l10n.navHome, l10n.navShop, l10n.navAddWorkShort, l10n.navInquiries, l10n.navProfile,
       ]);
       expect(find.byType(UstaPanelScreen), findsOneWidget);
     });

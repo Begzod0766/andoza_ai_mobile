@@ -163,7 +163,7 @@ void main() {
     tester,
   ) async {
     await _pumpShell(tester);
-    expect(find.text('Yangi loyiha'), findsOneWidget);
+    expect(find.text('Loyiha'), findsOneWidget);
     expect(find.bySemanticsLabel("Yangi loyiha qo'shish"), findsOneWidget);
   });
 

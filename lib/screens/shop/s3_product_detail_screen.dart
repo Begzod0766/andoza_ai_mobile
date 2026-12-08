@@ -129,7 +129,7 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
                 Text(product.name, style: DesignTokens.heading3),
                 const SizedBox(height: DesignTokens.spacingXs),
                 Text(
-                  '${formatSom(defaultDealer.pricePerUnit)} / $unit',
+                  formatPricePerUnit(l10n, defaultDealer.pricePerUnit, product.unit),
                   style: DesignTokens.subtitle1.copyWith(
                     color: DesignTokens.primaryBlue,
                   ),
@@ -185,7 +185,7 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
                 Center(
                   child: Text(
                     l10n.shopQuantityTotal(
-                      formatSom((defaultDealer.pricePerUnit * _quantity).round()),
+                      formatSom((defaultDealer.pricePerUnit * _quantity).round(), l10n),
                     ),
                     key: const ValueKey('qty-total'),
                     style: DesignTokens.subtitle2,
@@ -281,6 +281,7 @@ class _S3ProductDetailScreenState extends ConsumerState<S3ProductDetailScreen> {
                     l10n.shopAddToCartPrice(
                       formatSom(
                         (defaultDealer.pricePerUnit * _quantity).round(),
+                        l10n,
                       ),
                     ),
                   ),

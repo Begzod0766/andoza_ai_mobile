@@ -84,12 +84,12 @@ class E3LaborCostsScreen extends ConsumerWidget {
                     children: [
                       _SummaryRow(
                         label: l10n.shopMaterials,
-                        value: formatSom(materials.round()),
+                        value: formatSom(materials.round(), l10n),
                       ),
                       const SizedBox(height: DesignTokens.spacingXs),
                       _SummaryRow(
                         label: l10n.estimateLabor,
-                        value: formatSom(labor.round()),
+                        value: formatSom(labor.round(), l10n),
                       ),
                       if (savings > 0) ...[
                         const SizedBox(height: DesignTokens.spacingXs),
@@ -98,7 +98,7 @@ class E3LaborCostsScreen extends ConsumerWidget {
                             stageLabel(savingsStage.name) ??
                                 l10n.estimateStageFallback,
                           ),
-                          value: '− ${formatSom(savings.round())}',
+                          value: '− ${formatSom(savings.round(), l10n)}',
                           valueColor: DesignTokens.successGreen,
                         ),
                       ],
@@ -124,7 +124,7 @@ class E3LaborCostsScreen extends ConsumerWidget {
                     children: [
                       Text(l10n.estimateNewTotal, style: DesignTokens.subtitle1),
                       Text(
-                        formatSom(estimate.totalPrice.round()),
+                        formatSom(estimate.totalPrice.round(), l10n),
                         style: DesignTokens.heading3.copyWith(
                           color: DesignTokens.primaryBlue,
                         ),
@@ -167,6 +167,7 @@ class _TierCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
@@ -195,7 +196,7 @@ class _TierCard extends StatelessWidget {
             const SizedBox(width: DesignTokens.spacingSm),
             Expanded(child: Text(tier.label(AppLocalizations.of(context)!), style: DesignTokens.subtitle2)),
             Text(
-              formatSom(total.round()),
+              formatSom(total.round(), l10n),
               style: DesignTokens.subtitle2.copyWith(
                 color: DesignTokens.primaryBlue,
               ),

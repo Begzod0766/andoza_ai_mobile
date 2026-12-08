@@ -199,7 +199,8 @@ class _ShellNavBar extends ConsumerWidget {
           PlusAction.newProject => MagicNavItem(
               icon: Icons.add,
               activeIcon: Icons.add,
-              label: l10n.newProjectTitle,
+              // «Новый проект» was cut to «Новый про…» in RU (QA 2026-12-08).
+              label: l10n.navNewProjectShort,
               semanticLabel: l10n.navAddProject,
               key: tourKeys.of(HomeTourTarget.newProject),
             ),
@@ -210,10 +211,12 @@ class _ShellNavBar extends ConsumerWidget {
               label: l10n.sellerHomeAdd,
               semanticLabel: l10n.navAddProduct,
             ),
+          // Short under the icon (RU «Добавить работу» was cut to
+          // «Добавить р…»); the full "add a work" is read out.
           PlusAction.addPortfolioWork => MagicNavItem(
               icon: Icons.add_a_photo_outlined,
               activeIcon: Icons.add_a_photo,
-              label: l10n.navAddWork,
+              label: l10n.navAddWorkShort,
               semanticLabel: l10n.navAddWorkSemantic,
             ),
         };

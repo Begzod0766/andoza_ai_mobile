@@ -84,12 +84,12 @@ class S5ShoppingCartScreen extends ConsumerWidget {
                       children: [
                         _SummaryRow(
                           label: l10n.shopMaterials,
-                          value: formatSom(materialsTotal),
+                          value: formatSom(materialsTotal, l10n),
                         ),
                         const SizedBox(height: DesignTokens.spacingXs),
                         _SummaryRow(
                           label: l10n.shopDelivery,
-                          value: formatSom(deliveryTotal),
+                          value: formatSom(deliveryTotal, l10n),
                         ),
                         const Divider(height: DesignTokens.spacingLg),
                         Row(
@@ -97,7 +97,7 @@ class S5ShoppingCartScreen extends ConsumerWidget {
                           children: [
                             Text(l10n.shopGrandTotal, style: DesignTokens.subtitle1),
                             Text(
-                              formatSom(grandTotal),
+                              formatSom(grandTotal, l10n),
                               style: DesignTokens.heading3.copyWith(
                                 color: DesignTokens.primaryBlue,
                               ),
@@ -183,7 +183,7 @@ class _DealerBlock extends StatelessWidget {
                     children: [
                       Text(line.product.name, style: DesignTokens.body2),
                       Text(
-                        '${formatSom(line.dealer.pricePerUnit)} / ${shopUnitLabel(l10n, line.product.unit)}',
+                        formatPricePerUnit(l10n, line.dealer.pricePerUnit, line.product.unit),
                         style: DesignTokens.caption.copyWith(
                           color: DesignTokens.textGray,
                         ),
@@ -219,7 +219,7 @@ class _DealerBlock extends StatelessWidget {
                 const SizedBox(width: DesignTokens.spacingSm),
                 Expanded(
                   child: Text(
-                    formatSom(line.lineTotal),
+                    formatSom(line.lineTotal, l10n),
                     textAlign: TextAlign.end,
                     style: DesignTokens.subtitle2,
                   ),
@@ -239,7 +239,7 @@ class _DealerBlock extends StatelessWidget {
                 ),
               ),
               Text(
-                formatSom(deliveryFeeFor(dealer)),
+                formatSom(deliveryFeeFor(dealer), l10n),
                 style: DesignTokens.caption.copyWith(
                   color: DesignTokens.textGray,
                 ),

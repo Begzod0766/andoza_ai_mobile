@@ -264,7 +264,7 @@ class _ModelCard extends StatelessWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            price == null ? l10n.sellerProductNoPrice : formatSom(price!),
+                            price == null ? l10n.sellerProductNoPrice : formatSom(price!, l10n),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: DesignTokens.caption.copyWith(

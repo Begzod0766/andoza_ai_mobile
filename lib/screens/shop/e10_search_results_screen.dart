@@ -541,7 +541,7 @@ class _ResultRow extends ConsumerWidget {
                       ],
                     ),
                     Text(
-                      '${formatSom(product.pricePerUnit)} / ${product.unit}',
+                      formatPricePerUnit(l10n, product.pricePerUnit, product.unit),
                       style: DesignTokens.caption.copyWith(
                         color: DesignTokens.primaryBlue,
                       ),

@@ -111,17 +111,12 @@ class U4ReviewRatingScreen extends ConsumerWidget {
                       label: l10n.mastersStatRating,
                     ),
                   ),
+                  // Only what the backend sends: completed jobs, the same
+                  // number as the list card. No reviews count exists yet.
                   const SizedBox(width: DesignTokens.spacingSm),
                   Expanded(
                     child: _StatCard(
-                      value: '${m.master.reviewCount}',
-                      label: l10n.mastersStatReviews,
-                    ),
-                  ),
-                  const SizedBox(width: DesignTokens.spacingSm),
-                  Expanded(
-                    child: _StatCard(
-                      value: '${m.experienceYears * 40}',
+                      value: '${m.jobsCount}',
                       label: l10n.mastersStatJobs,
                     ),
                   ),

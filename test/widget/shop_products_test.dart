@@ -238,7 +238,9 @@ void main() {
 
   void expectClearOfFab(WidgetTester tester, Finder last) {
     final fab = tester.getRect(find.byType(FloatingActionButton));
-    expect(tester.getRect(last).bottom, lessThanOrEqualTo(fab.top),
+    // QA 2026-12-08 #1: a few pixels of clearance read as «covered»; keep
+    // a clear gap between the last row and the button.
+    expect(tester.getRect(last).bottom + 16, lessThanOrEqualTo(fab.top),
         reason: 'the last row ends above the button');
   }
 

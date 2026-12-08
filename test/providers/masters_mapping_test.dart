@@ -148,7 +148,7 @@ void main() {
       expect(byId['nogeo']!.longitude, isNull);
     });
 
-    test('district → areaName, verified → isVerified, jobsCount → reviewCount',
+    test('district → areaName, verified → isVerified, jobsCount → jobsCount (not reviews)',
         () async {
       final masters = await _masters([
         _usta(
@@ -164,7 +164,10 @@ void main() {
       expect(m.areaName, 'Chilonzor');
       expect(m.isVerified, isTrue);
       expect(m.isOnline, isTrue); // no backend presence signal → assumed online
-      expect(m.master.reviewCount, 36);
+      // The backend has no reviews count; jobs are not passed off as reviews
+      // (QA 2026-12-08 #5).
+      expect(m.jobsCount, 36);
+      expect(m.master.reviewCount, 0);
       expect(m.master.specialty, 'elektrik');
       // ~1 year of experience per dozen jobs → 36/12 = 3.
       expect(m.experienceYears, 3);

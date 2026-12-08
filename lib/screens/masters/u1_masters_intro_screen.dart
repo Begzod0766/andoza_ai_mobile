@@ -433,7 +433,10 @@ class _PinSheet extends StatelessWidget {
                 size: 16,
               ),
               Text(
-                ' ${l10n.mastersRatingReviews('${master.master.rating}', master.master.reviewCount)}',
+                // Rating and jobs, like the U3 list card (no reviews count on the
+                // backend; QA 2026-12-08 #5).
+                ' ${master.master.rating}'
+                '${master.jobsCount > 0 ? ' · ${l10n.mastersJobsCount(master.jobsCount)}' : ''}',
                 style: DesignTokens.caption,
               ),
               const SizedBox(width: DesignTokens.spacingMd),

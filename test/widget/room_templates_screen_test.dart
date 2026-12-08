@@ -151,8 +151,8 @@ void main() {
     expect(calls, ['continue']);
     expect(find.text(l10n.templateEstimateTitle), findsOneWidget);
     // r1..r4 priced 1..4 mln: the total is their sum.
-    expect(find.text(formatSom(10000000)), findsOneWidget);
-    expect(find.text(formatSom(4000000)), findsOneWidget);
+    expect(find.text(formatSom(10000000, l10n)), findsOneWidget);
+    expect(find.text(formatSom(4000000, l10n)), findsOneWidget);
     expect(find.text(l10n.roomMehmonxona), findsOneWidget);
   });
 

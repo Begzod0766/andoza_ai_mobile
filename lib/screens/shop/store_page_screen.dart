@@ -289,6 +289,7 @@ class _MaterialCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Semantics(
       button: true,
       child: InkWell(
@@ -322,7 +323,7 @@ class _MaterialCard extends StatelessWidget {
               ),
               const Spacer(),
               Text(
-                '${formatSom(product.pricePerUnit)} / ${product.unit}',
+                formatPricePerUnit(l10n, product.pricePerUnit, product.unit),
                 style: DesignTokens.subtitle2.copyWith(
                   color: DesignTokens.primaryBlue,
                 ),
