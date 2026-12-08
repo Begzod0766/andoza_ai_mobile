@@ -273,7 +273,7 @@ void main() {
       }),
     ]);
     expect(_labels(t), [
-      l10n.navHome, l10n.navShop, l10n.newProjectTitle, l10n.navMasters, l10n.navProfile,
+      l10n.navHome, l10n.navShop, l10n.navNewProjectShort, l10n.navMasters, l10n.navProfile,
     ]);
     expect(t.widget<MagicNavBar>(_bar).items.every((i) => i.badgeCount == 0), isTrue);
     expect(calls, 0);
@@ -285,7 +285,7 @@ void main() {
       accountRolesProvider.overrideWith((ref) => never.future),
     ]);
     expect(_labels(t), [
-      l10n.navHome, l10n.navShop, l10n.newProjectTitle, l10n.navMasters, l10n.navProfile,
+      l10n.navHome, l10n.navShop, l10n.navNewProjectShort, l10n.navMasters, l10n.navProfile,
     ]);
     await t.pump(const Duration(seconds: 10));
   });

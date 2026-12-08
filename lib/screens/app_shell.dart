@@ -199,7 +199,8 @@ class _ShellNavBar extends ConsumerWidget {
           PlusAction.newProject => MagicNavItem(
               icon: Icons.add,
               activeIcon: Icons.add,
-              label: l10n.newProjectTitle,
+              // «Новый проект» was cut to «Новый про…» in RU (QA 2026-12-08).
+              label: l10n.navNewProjectShort,
               semanticLabel: l10n.navAddProject,
               key: tourKeys.of(HomeTourTarget.newProject),
             ),

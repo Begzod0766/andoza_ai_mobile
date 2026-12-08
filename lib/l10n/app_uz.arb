@@ -3927,6 +3927,8 @@
   "@navAddWorkSemantic": {"description": "Bottom bar \"+\" in usta mode, read out by screen readers"},
   "navAddWorkShort": "Ish",
   "@navAddWorkShort": {"description": "Bottom bar \"+\" label in usta mode, short enough to fit one slot (the full text is navAddWorkSemantic)"},
+  "navNewProjectShort": "Loyiha",
+  "@navNewProjectShort": {"description": "Bottom bar \"+\" label in buyer mode, short enough to fit one slot (the full text is navAddProject)"},
   "ustaPanelStatNew": "Yangi",
   "@ustaPanelStatNew": {"description": "Usta panel stat card: new (unseen) requests"},
   "ustaPanelStatTotal": "Jami so'rov",

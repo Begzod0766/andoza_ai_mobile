@@ -3627,6 +3627,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get navAddWorkShort => 'Ish';
 
   @override
+  String get navNewProjectShort => 'Loyiha';
+
+  @override
   String get ustaPanelStatNew => 'Yangi';
 
   @override

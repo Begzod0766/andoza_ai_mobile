@@ -12,5 +12,13 @@ void main() {
       final longest = others.map((s) => s.length).reduce((a, b) => a > b ? a : b);
       expect(l.navAddWorkShort.length, lessThanOrEqualTo(longest));
     });
+
+    // Same bar in buyer mode: «Новый проект» was cut to «Новый про…».
+    test('buyer "+" tab label fits like the other tabs ($code)', () {
+      final l = lookupAppLocalizations(Locale(code));
+      final others = [l.navHome, l.navShop, l.navMasters, l.navProfile];
+      final longest = others.map((s) => s.length).reduce((a, b) => a > b ? a : b);
+      expect(l.navNewProjectShort.length, lessThanOrEqualTo(longest));
+    });
   }
 }

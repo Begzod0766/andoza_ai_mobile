@@ -3623,6 +3623,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navAddWorkShort => 'Работа';
 
   @override
+  String get navNewProjectShort => 'Проект';
+
+  @override
   String get ustaPanelStatNew => 'Новые';
 
   @override

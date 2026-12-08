@@ -3616,6 +3616,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navAddWorkShort => 'Work';
 
   @override
+  String get navNewProjectShort => 'Project';
+
+  @override
   String get ustaPanelStatNew => 'New';
 
   @override

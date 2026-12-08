@@ -6646,6 +6646,12 @@ abstract class AppLocalizations {
   /// **'Ish'**
   String get navAddWorkShort;
 
+  /// Bottom bar "+" label in buyer mode, short enough to fit one slot (the full text is navAddProject)
+  ///
+  /// In uz, this message translates to:
+  /// **'Loyiha'**
+  String get navNewProjectShort;
+
   /// Usta panel stat card: new (unseen) requests
   ///
   /// In uz, this message translates to:
