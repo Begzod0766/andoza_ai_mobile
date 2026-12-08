@@ -3654,12 +3654,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ustaPanelRejectedFix => 'Исправить и отправить снова';
 
   @override
-  String get ustaPanelIntro =>
-      'Теперь это ваша панель мастера. Проекты ниже, полное приложение покупателя — Профиль → Режим покупателя';
-
-  @override
   String get portfolioUploading => 'Загрузка…';
 
   @override
   String get portfolioUploaded => 'Работа добавлена в портфолио';
+
+  @override
+  String get appModeHintSeller =>
+      'Теперь у вас меню продавца. В режим покупателя можно перейти в Профиле или через значок вверху';
+
+  @override
+  String get appModeHintUsta =>
+      'Теперь у вас меню мастера. В режим покупателя можно перейти в Профиле или через значок вверху';
+
+  @override
+  String get appModeBuyer => 'Покупатель';
+
+  @override
+  String get appModeSeller => 'Продавец';
+
+  @override
+  String get appModeUsta => 'Мастер';
+
+  @override
+  String get appModeSheetTitle => 'Выберите режим';
+
+  @override
+  String get appModeSwitcherTooltip => 'Сменить режим';
 }

@@ -3658,12 +3658,31 @@ class AppLocalizationsUz extends AppLocalizations {
   String get ustaPanelRejectedFix => 'Tuzatib qayta yuborish';
 
   @override
-  String get ustaPanelIntro =>
-      'Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to\'liq xaridor ilovasi — Profil → Xaridor rejimi';
-
-  @override
   String get portfolioUploading => 'Yuklanmoqda…';
 
   @override
   String get portfolioUploaded => 'Ish portfolioga qo\'shildi';
+
+  @override
+  String get appModeHintSeller =>
+      'Endi sizda sotuvchi menyusi. Xaridor rejimiga Profil\'dan yoki tepadagi belgidan o\'tishingiz mumkin';
+
+  @override
+  String get appModeHintUsta =>
+      'Endi sizda usta menyusi. Xaridor rejimiga Profil\'dan yoki tepadagi belgidan o\'tishingiz mumkin';
+
+  @override
+  String get appModeBuyer => 'Xaridor';
+
+  @override
+  String get appModeSeller => 'Sotuvchi';
+
+  @override
+  String get appModeUsta => 'Usta';
+
+  @override
+  String get appModeSheetTitle => 'Rejimni tanlang';
+
+  @override
+  String get appModeSwitcherTooltip => 'Rejimni almashtirish';
 }

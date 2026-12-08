@@ -111,6 +111,11 @@ Buyurtmalar/Murojaatlar belgisidagi raqamlar — `nav_badges.dart` (faqat joriy
 rejim manbalari o'qiladi). Tab bo'lgan `/business/...` ekranlarida orqaga strelka
 yo'q (`isTabRoot`). Profil'da mavjud boshqa rejimlarga o'tish tugmalari; almashganda
 `/` ga o'tiladi. `sellerModeProvider` endi `appModeProvider == seller` dan olinadi.
+Bir nechta rejimli hisobda Uy (`home_route.dart`) tepasida rejim belgisi bor
+(`screens/home/mode_switcher.dart`: «Sotuvchi ▾» → root navigator'dagi sheet, tanlansa
+Profil tugmalari kabi `/` ga). Sotuvchi/usta rejimida bir marta eslatma kartasi chiqadi
+(`features/app_mode/mode_hint.dart`, bayroq `app_mode.hint_shown`); xaridor rejimida va
+oddiy foydalanuvchida chiqmaydi. Dizayn: `docs/superpowers/specs/2026-12-08-mode-hint-switcher-design.md`.
 
 Oynada uchta vazifa kartasi bor, har birida vaqt, qurilma va natija qatori:
 «Xonamni o'zim chizaman» → `/setup/quick` (tur, eni, bo'yi, balandlik bitta

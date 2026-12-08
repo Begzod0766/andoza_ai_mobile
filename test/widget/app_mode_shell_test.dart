@@ -6,6 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tamir_uy_mobile_flutter/features/app_mode/app_mode.dart';
+import 'package:tamir_uy_mobile_flutter/features/app_mode/mode_hint.dart';
+import 'package:tamir_uy_mobile_flutter/screens/home/mode_switcher.dart';
+import 'package:tamir_uy_mobile_flutter/screens/home/home_with_projects_screen.dart';
+import 'package:tamir_uy_mobile_flutter/screens/home/seller_panel_screen.dart';
 import 'package:tamir_uy_mobile_flutter/features/new_project/new_project_sheet_state.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/portfolio_add_flow.dart';
 import 'package:tamir_uy_mobile_flutter/screens/home/usta_panel_screen.dart';
@@ -337,6 +341,130 @@ void main() {
       expect(find.text(l10n.ustaModeToUsta), findsOneWidget);
       expect(find.text(l10n.sellerModeToBuyer), findsNothing);
       expect(find.text(l10n.sellerModeToSeller), findsNothing);
+    });
+  });
+
+  group('one-time mode hint', () {
+    testWidgets('seller mode: shown once, flag stored, gone on the next start', (t) async {
+      await _pumpApp(t, roles: _shopOwner);
+      expect(find.byType(SellerPanelScreen), findsOneWidget);
+      expect(find.text(l10n.appModeHintSeller), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool(modeHintShownKey), isTrue);
+
+      // A fresh app on the same device storage: never visible, not even on
+      // the first frame before the flag has been read.
+      await t.pumpWidget(const SizedBox());
+      await _pumpApp(t, roles: _shopOwner, prefs: {modeHintShownKey: true}, settle: false);
+      expect(find.text(l10n.appModeHintSeller), findsNothing);
+      await t.pumpAndSettle();
+      expect(find.text(l10n.appModeHintSeller), findsNothing);
+    });
+
+    testWidgets('close button hides it', (t) async {
+      await _pumpApp(t, roles: _shopOwner);
+      await t.tap(find.byKey(const Key('mode-hint-close')));
+      await t.pumpAndSettle();
+      expect(find.text(l10n.appModeHintSeller), findsNothing);
+    });
+
+    testWidgets('usta mode: usta wording', (t) async {
+      await _pumpApp(t, roles: _usta);
+      expect(find.byType(UstaPanelScreen), findsOneWidget);
+      expect(find.text(l10n.appModeHintUsta), findsOneWidget);
+      expect(find.text(l10n.appModeHintSeller), findsNothing);
+    });
+
+    testWidgets('buyer mode of a shop owner: no hint, flag not stored', (t) async {
+      await _pumpApp(t, roles: _shopOwner, prefs: {appModePrefKey: 'buyer'});
+      expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+      expect(find.text(l10n.appModeHintSeller), findsNothing);
+      expect(find.text(l10n.appModeHintUsta), findsNothing);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool(modeHintShownKey), isNull);
+    });
+
+    testWidgets('plain user: no hint', (t) async {
+      await _pumpApp(t, roles: const AccountRoles(roles: ['user']));
+      expect(find.text(l10n.appModeHintSeller), findsNothing);
+      expect(find.text(l10n.appModeHintUsta), findsNothing);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getBool(modeHintShownKey), isNull);
+    });
+  });
+
+  group('home mode switcher', () {
+    const both = AccountRoles(
+      roles: ['user', 'shop_owner', 'usta'],
+      storeStatus: ModerationStatus.approved,
+      ustaStatus: ModerationStatus.approved,
+    );
+    final chip = find.byType(ModeSwitcherChip);
+
+    testWidgets('plain user: no switcher on Home', (t) async {
+      await _pumpApp(t, roles: const AccountRoles(roles: ['user']));
+      expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+      expect(chip, findsNothing);
+    });
+
+    testWidgets('roles still loading: no switcher', (t) async {
+      final never = Completer<AccountRoles>();
+      await _pumpApp(t, roles: AccountRoles.plainUser, settle: false, extra: [
+        accountRolesProvider.overrideWith((ref) => never.future),
+      ]);
+      expect(chip, findsNothing);
+      await t.pump(const Duration(seconds: 10));
+    });
+
+    testWidgets('seller Home shows «Sotuvchi»; sheet lists all modes; pick usta', (t) async {
+      final c = await _pumpApp(t, roles: both, prefs: {modeHintShownKey: true});
+      expect(find.descendant(of: chip, matching: find.text(l10n.appModeSeller)), findsOneWidget);
+      await t.tap(chip);
+      await t.pumpAndSettle();
+      final sheet = find.byType(ModeSwitcherSheet);
+      expect(sheet, findsOneWidget);
+      for (final label in [l10n.appModeSeller, l10n.appModeUsta, l10n.appModeBuyer]) {
+        expect(find.descendant(of: sheet, matching: find.text(label)), findsOneWidget);
+      }
+      await t.tap(find.descendant(of: sheet, matching: find.text(l10n.appModeUsta)));
+      await t.pumpAndSettle();
+      expect(c.read(appModeProvider), AppMode.usta);
+      expect(find.byType(ModeSwitcherSheet), findsNothing);
+      expect(find.byType(UstaPanelScreen), findsOneWidget);
+      expect(_labels(t)[1], l10n.navShop);
+      expect(find.descendant(of: chip, matching: find.text(l10n.appModeUsta)), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(appModePrefKey), 'usta');
+    });
+
+    testWidgets('shop owner picks buyer: buyer Home keeps the switcher', (t) async {
+      await _pumpApp(t, roles: _shopOwner, prefs: {modeHintShownKey: true});
+      await t.tap(chip);
+      await t.pumpAndSettle();
+      await t.tap(find.descendant(of: find.byType(ModeSwitcherSheet), matching: find.text(l10n.appModeBuyer)));
+      await t.pumpAndSettle();
+      expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+      expect(find.descendant(of: chip, matching: find.text(l10n.appModeBuyer)), findsOneWidget,
+          reason: 'buyer Home of a shop owner keeps the switcher');
+      expect(_labels(t)[1], l10n.navShop);
+    });
+
+    testWidgets('usta only: switcher on the usta panel with usta and buyer', (t) async {
+      await _pumpApp(t, roles: _usta, prefs: {modeHintShownKey: true});
+      expect(find.descendant(of: chip, matching: find.text(l10n.appModeUsta)), findsOneWidget);
+      await t.tap(chip);
+      await t.pumpAndSettle();
+      final sheet = find.byType(ModeSwitcherSheet);
+      expect(find.descendant(of: sheet, matching: find.text(l10n.appModeSeller)), findsNothing);
+      expect(find.descendant(of: sheet, matching: find.text(l10n.appModeBuyer)), findsOneWidget);
+    });
+
+    testWidgets('sheet covers the nav bar (root navigator)', (t) async {
+      await _pumpApp(t, roles: _shopOwner, prefs: {modeHintShownKey: true});
+      await t.tap(chip);
+      await t.pumpAndSettle();
+      final sheetCtx = t.element(find.byType(ModeSwitcherSheet));
+      expect(Navigator.of(sheetCtx), same(_rootKey.currentState));
     });
   });
 }
