@@ -1,0 +1,186 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../config/design_tokens.dart';
+import '../../features/app_mode/app_mode.dart';
+import '../../features/app_mode/mode_hint.dart';
+import '../../l10n/app_localizations.dart';
+
+IconData modeIcon(AppMode m) => switch (m) {
+      AppMode.buyer => Icons.home_outlined,
+      AppMode.seller => Icons.storefront,
+      AppMode.usta => Icons.handyman_outlined,
+    };
+
+String modeName(AppLocalizations l10n, AppMode m) => switch (m) {
+      AppMode.buyer => l10n.appModeBuyer,
+      AppMode.seller => l10n.appModeSeller,
+      AppMode.usta => l10n.appModeUsta,
+    };
+
+/// Switches to [m] like the Profil tiles: remember it and go to Home.
+Future<void> switchAppMode(BuildContext context, WidgetRef ref, AppMode m) async {
+  await ref.read(modeHintProvider.notifier).dismiss();
+  await ref.read(appModePreferenceProvider.notifier).set(m);
+  if (context.mounted) context.go('/');
+}
+
+/// «Sotuvchi ▾»: the current mode at the top of Home, for accounts with more
+/// than one mode. Opens [ModeSwitcherSheet].
+class ModeSwitcherChip extends ConsumerWidget {
+  const ModeSwitcherChip({super.key, required this.modes});
+
+  final List<AppMode> modes;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final mode = ref.watch(appModeProvider);
+    return Semantics(
+      button: true,
+      label: '${l10n.appModeSwitcherTooltip}: ${modeName(l10n, mode)}',
+      excludeSemantics: true,
+      child: Material(
+        color: DesignTokens.primaryTint,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: () => _open(context, ref),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 40),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 6, 8, 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(modeIcon(mode), size: 18, color: DesignTokens.primaryBlue),
+                  const SizedBox(width: 6),
+                  Text(
+                    modeName(l10n, mode),
+                    style: DesignTokens.body2.copyWith(
+                      color: DesignTokens.primaryBlue,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const Icon(Icons.expand_more, size: 20, color: DesignTokens.primaryBlue),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _open(BuildContext context, WidgetRef ref) async {
+    final picked = await showModalBottomSheet<AppMode>(
+      context: context,
+      // Above the shell's bottom bar, so it cannot swallow the sheet's taps.
+      useRootNavigator: true,
+      showDragHandle: true,
+      builder: (_) => ModeSwitcherSheet(modes: modes, current: ref.read(appModeProvider)),
+    );
+    if (picked == null || !context.mounted) return;
+    if (picked == ref.read(appModeProvider)) return;
+    await switchAppMode(context, ref, picked);
+  }
+}
+
+/// The list of modes the account may use; pops the one picked.
+class ModeSwitcherSheet extends StatelessWidget {
+  const ModeSwitcherSheet({super.key, required this.modes, required this.current});
+
+  final List<AppMode> modes;
+  final AppMode current;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: DesignTokens.spacingMd),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                DesignTokens.screenPaddingHorizontal,
+                0,
+                DesignTokens.screenPaddingHorizontal,
+                DesignTokens.spacingSm,
+              ),
+              child: Text(l10n.appModeSheetTitle, style: DesignTokens.heading3),
+            ),
+            for (final m in modes)
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: DesignTokens.screenPaddingHorizontal,
+                ),
+                leading: Icon(modeIcon(m), color: DesignTokens.primaryBlue),
+                title: Text(modeName(l10n, m), style: DesignTokens.body1),
+                subtitle: Text(
+                  switch (m) {
+                    AppMode.buyer => l10n.sellerModeToBuyerHint,
+                    AppMode.seller => l10n.sellerModeToSellerHint,
+                    AppMode.usta => l10n.ustaModeToUstaHint,
+                  },
+                  style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
+                ),
+                trailing: m == current
+                    ? const Icon(Icons.check, color: DesignTokens.primaryBlue)
+                    : null,
+                selected: m == current,
+                onTap: () => Navigator.of(context).pop(m),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// One-time «Endi sizda sotuvchi menyusi…» card under the chip.
+class ModeHintBanner extends StatelessWidget {
+  const ModeHintBanner({super.key, required this.mode, required this.onClose});
+
+  final AppMode mode;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(DesignTokens.spacingMd, 4, 4, DesignTokens.spacingSm),
+      decoration: BoxDecoration(
+        color: DesignTokens.primaryTint,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(top: DesignTokens.spacingSm, right: DesignTokens.spacingSm),
+            child: Icon(Icons.info_outline, size: 20, color: DesignTokens.primaryBlue),
+          ),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: DesignTokens.spacingSm),
+              child: Text(
+                mode == AppMode.usta ? l10n.appModeHintUsta : l10n.appModeHintSeller,
+                style: DesignTokens.body2,
+              ),
+            ),
+          ),
+          IconButton(
+            key: const Key('mode-hint-close'),
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+            icon: const Icon(Icons.close, size: 20),
+            onPressed: onClose,
+          ),
+        ],
+      ),
+    );
+  }
+}

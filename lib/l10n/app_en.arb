@@ -3189,7 +3189,13 @@
   "ustaPanelPortfolioEmpty": "Add photos of your work — customers choose by them",
   "ustaPanelProjects": "My projects",
   "ustaPanelRejectedFix": "Fix and resubmit",
-  "ustaPanelIntro": "This is now your master panel. Your projects are below; the full buyer app is under Profile → Buyer mode",
   "portfolioUploading": "Uploading…",
-  "portfolioUploaded": "Work added to the portfolio"
+  "portfolioUploaded": "Work added to the portfolio",
+  "appModeHintSeller": "You now have the seller menu. Switch to buyer mode in Profile or with the badge at the top",
+  "appModeHintUsta": "You now have the master menu. Switch to buyer mode in Profile or with the badge at the top",
+  "appModeBuyer": "Buyer",
+  "appModeSeller": "Seller",
+  "appModeUsta": "Master",
+  "appModeSheetTitle": "Choose a mode",
+  "appModeSwitcherTooltip": "Switch mode"
 }

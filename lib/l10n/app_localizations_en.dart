@@ -3647,12 +3647,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ustaPanelRejectedFix => 'Fix and resubmit';
 
   @override
-  String get ustaPanelIntro =>
-      'This is now your master panel. Your projects are below; the full buyer app is under Profile → Buyer mode';
-
-  @override
   String get portfolioUploading => 'Uploading…';
 
   @override
   String get portfolioUploaded => 'Work added to the portfolio';
+
+  @override
+  String get appModeHintSeller =>
+      'You now have the seller menu. Switch to buyer mode in Profile or with the badge at the top';
+
+  @override
+  String get appModeHintUsta =>
+      'You now have the master menu. Switch to buyer mode in Profile or with the badge at the top';
+
+  @override
+  String get appModeBuyer => 'Buyer';
+
+  @override
+  String get appModeSeller => 'Seller';
+
+  @override
+  String get appModeUsta => 'Master';
+
+  @override
+  String get appModeSheetTitle => 'Choose a mode';
+
+  @override
+  String get appModeSwitcherTooltip => 'Switch mode';
 }

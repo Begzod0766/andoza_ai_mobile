@@ -333,38 +333,6 @@ void main() {
     expect(find.text(l10n.ustaPanelRejectedFix), findsNothing);
   });
 
-  testWidgets('intro card: shown, dismissed, stays gone after re-pump', (
-    t,
-  ) async {
-    await _pumpApp(t);
-    expect(find.text(l10n.ustaPanelIntro), findsOneWidget);
-    await t.tap(
-      find.byTooltip(
-        MaterialLocalizations.of(t.element(find.byType(UstaPanelScreen)))
-            .closeButtonTooltip,
-      ),
-    );
-    await t.pumpAndSettle();
-    expect(find.text(l10n.ustaPanelIntro), findsNothing);
-    final prefs = await SharedPreferences.getInstance();
-    expect(prefs.getBool(ustaIntroSeenKey), isTrue);
-
-    // A fresh app on the same device storage: never visible, not even on the
-    // first frame, before the stored flag has been read.
-    await t.pumpWidget(const SizedBox());
-    await _pumpApp(t, resetPrefs: false, settle: false);
-    expect(find.text(l10n.ustaPanelIntro), findsNothing);
-    await t.pumpAndSettle();
-    expect(find.text(l10n.ustaPanelIntro), findsNothing);
-  });
-
-  testWidgets('intro card hidden when the flag is already stored', (t) async {
-    await _pumpApp(t, prefs: {ustaIntroSeenKey: true}, settle: false);
-    expect(find.text(l10n.ustaPanelIntro), findsNothing);
-    await t.pumpAndSettle();
-    expect(find.text(l10n.ustaPanelIntro), findsNothing);
-  });
-
   group('HomeRoute', () {
     testWidgets('usta mode → UstaPanelScreen', (t) async {
       await _pumpApp(t);

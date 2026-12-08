@@ -6700,12 +6700,6 @@ abstract class AppLocalizations {
   /// **'Tuzatib qayta yuborish'**
   String get ustaPanelRejectedFix;
 
-  /// Usta panel: one-time dismissible intro card
-  ///
-  /// In uz, this message translates to:
-  /// **'Endi bu sizning usta panelingiz. Loyihalaringiz pastda, to\'liq xaridor ilovasi — Profil → Xaridor rejimi'**
-  String get ustaPanelIntro;
-
   /// Snackbar while a portfolio photo uploads (shell + button / usta panel)
   ///
   /// In uz, this message translates to:
@@ -6717,6 +6711,48 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Ish portfolioga qo\'shildi'**
   String get portfolioUploaded;
+
+  /// Home, seller mode: one-time dismissible hint after the role-modes update; «tepadagi belgi» is the mode chip at the top
+  ///
+  /// In uz, this message translates to:
+  /// **'Endi sizda sotuvchi menyusi. Xaridor rejimiga Profil\'dan yoki tepadagi belgidan o\'tishingiz mumkin'**
+  String get appModeHintSeller;
+
+  /// Home, usta mode: one-time dismissible hint; «tepadagi belgi» is the mode chip at the top
+  ///
+  /// In uz, this message translates to:
+  /// **'Endi sizda usta menyusi. Xaridor rejimiga Profil\'dan yoki tepadagi belgidan o\'tishingiz mumkin'**
+  String get appModeHintUsta;
+
+  /// Home mode chip and mode sheet: the buyer mode (ordinary app)
+  ///
+  /// In uz, this message translates to:
+  /// **'Xaridor'**
+  String get appModeBuyer;
+
+  /// Home mode chip and mode sheet: the seller mode (shop owner menu)
+  ///
+  /// In uz, this message translates to:
+  /// **'Sotuvchi'**
+  String get appModeSeller;
+
+  /// Home mode chip and mode sheet: the usta mode (master panel)
+  ///
+  /// In uz, this message translates to:
+  /// **'Usta'**
+  String get appModeUsta;
+
+  /// Title of the bottom sheet opened from the Home mode chip
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejimni tanlang'**
+  String get appModeSheetTitle;
+
+  /// Screen-reader label / tooltip of the Home mode chip
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejimni almashtirish'**
+  String get appModeSwitcherTooltip;
 }
 
 class _AppLocalizationsDelegate
