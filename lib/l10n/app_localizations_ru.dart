@@ -450,6 +450,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopUnitKg => 'кг';
 
   @override
+  String get currencySom => 'сум';
+
+  @override
   String get shopSpecCoverage => 'Покрытие';
 
   @override
@@ -771,11 +774,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mastersSearchHint => 'Какой мастер нужен?';
 
   @override
-  String mastersRatingReviews(String rating, int count) {
-    return '$rating ($count отзывов)';
-  }
-
-  @override
   String mastersAreaDistance(String area, String distance) {
     return '$area · ~$distance км';
   }
@@ -785,9 +783,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mastersStatRating => 'рейтинг';
-
-  @override
-  String get mastersStatReviews => 'отзывов';
 
   @override
   String get mastersStatJobs => 'работ';
@@ -3623,6 +3618,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get navAddWorkSemantic => 'Добавить работу в портфолио';
+
+  @override
+  String get navAddWorkShort => 'Работа';
 
   @override
   String get ustaPanelStatNew => 'Новые';

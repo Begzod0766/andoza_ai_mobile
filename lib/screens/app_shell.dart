@@ -210,10 +210,12 @@ class _ShellNavBar extends ConsumerWidget {
               label: l10n.sellerHomeAdd,
               semanticLabel: l10n.navAddProduct,
             ),
+          // Short under the icon (RU «Добавить работу» was cut to
+          // «Добавить р…»); the full "add a work" is read out.
           PlusAction.addPortfolioWork => MagicNavItem(
               icon: Icons.add_a_photo_outlined,
               activeIcon: Icons.add_a_photo,
-              label: l10n.navAddWork,
+              label: l10n.navAddWorkShort,
               semanticLabel: l10n.navAddWorkSemantic,
             ),
         };

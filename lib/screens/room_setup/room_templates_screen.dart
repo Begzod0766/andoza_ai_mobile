@@ -264,7 +264,7 @@ class TemplateEstimateScreen extends ConsumerWidget {
                 ),
                 total.when(
                   data: (sum) => Text(
-                    formatSom(sum),
+                    formatSom(sum, l10n),
                     style: DesignTokens.heading2.copyWith(
                       color: DesignTokens.white,
                     ),
@@ -343,6 +343,7 @@ class _RoomRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
     final estimate = ref.watch(estimatePreviewProvider(roomId));
     return Card(
       elevation: 0,
@@ -361,7 +362,7 @@ class _RoomRow extends ConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             estimate.when(
-              data: (e) => Text(formatSom(e.totalUzs),
+              data: (e) => Text(formatSom(e.totalUzs, l10n),
                   style: DesignTokens.body2),
               loading: () => const Text('…'),
               error: (_, _) => const Text('—'),

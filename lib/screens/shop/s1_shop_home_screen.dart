@@ -424,7 +424,7 @@ class _ProductCard extends StatelessWidget {
             const SizedBox(height: DesignTokens.spacingXs),
             const Spacer(),
             Text(
-              '${formatSom(product.pricePerUnit)} / ${product.unit}',
+              formatPricePerUnit(l10n, product.pricePerUnit, product.unit),
               style: DesignTokens.subtitle2.copyWith(
                 color: DesignTokens.primaryBlue,
               ),

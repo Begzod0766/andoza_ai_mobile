@@ -41,7 +41,14 @@ class _U3MastersSearchScreenState extends ConsumerState<U3MastersSearchScreen> {
     super.dispose();
   }
 
-  void _setTrade(Trade? trade) => setState(() {
+  void _setTrade(Trade? trade) {
+    // A picked trade is a finished search: close the keyboard so it does
+    // not hide half the results (QA 2026-12-08 #7).
+    FocusManager.instance.primaryFocus?.unfocus();
+    _applyTrade(trade);
+  }
+
+  void _applyTrade(Trade? trade) => setState(() {
         _trade = trade;
         // A trade chip picked from the typed text replaces that text.
         if (trade != null && tradesMatching(_controller.text).contains(trade)) {
@@ -259,10 +266,10 @@ class _MasterCard extends StatelessWidget {
     final min = master.priceMin;
     final max = master.priceMax;
     if (min != null && max != null && max > min) {
-      return '${formatSom(min).replaceAll(" so'm", '')} – ${formatSom(max)}';
+      return '${formatAmount(min)} – ${formatSom(max, l10n)}';
     }
-    if (min != null) return l10n.mastersPriceFrom(formatSom(min));
-    if (max != null) return formatSom(max);
+    if (min != null) return l10n.mastersPriceFrom(formatSom(min, l10n));
+    if (max != null) return formatSom(max, l10n);
     return null;
   }
 

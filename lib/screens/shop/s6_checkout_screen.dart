@@ -293,12 +293,12 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
                     children: [
                       _Row(
                         label: l10n.shopMaterials,
-                        value: formatSom(materialsTotal),
+                        value: formatSom(materialsTotal, l10n),
                       ),
                       const SizedBox(height: DesignTokens.spacingXs),
                       _Row(
                         label: l10n.shopDelivery,
-                        value: formatSom(deliveryTotal),
+                        value: formatSom(deliveryTotal, l10n),
                       ),
                     ],
                   ),
@@ -322,7 +322,7 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
                     children: [
                       Text(l10n.shopAmountDue, style: DesignTokens.subtitle1),
                       Text(
-                        formatSom(grandTotal),
+                        formatSom(grandTotal, l10n),
                         style: DesignTokens.heading3.copyWith(
                           color: DesignTokens.primaryBlue,
                         ),

@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../config/design_tokens.dart';
 import '../../features/app_mode/mode_nav.dart';
 import '../../l10n/app_localizations.dart';
+import '../../utils/currency.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 
@@ -124,7 +125,7 @@ class _LeadTile extends ConsumerWidget {
           ),
           if (lead.totalUzs != null) ...[
             const SizedBox(height: DesignTokens.spacingXs),
-            Text(l10n.ustaLeadEstimate(_uzs(lead.totalUzs!), lead.linesCount), style: DesignTokens.body2),
+            Text(l10n.ustaLeadEstimate(formatSom(lead.totalUzs!, l10n), lead.linesCount), style: DesignTokens.body2),
           ],
           if ((lead.message ?? '').trim().isNotEmpty) ...[
             const SizedBox(height: DesignTokens.spacingXs),
@@ -160,12 +161,3 @@ class _LeadTile extends ConsumerWidget {
   }
 }
 
-String _uzs(int v) {
-  final s = v.toString();
-  final b = StringBuffer();
-  for (var i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) b.write(' ');
-    b.write(s[i]);
-  }
-  return "$b so'm";
-}

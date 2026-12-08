@@ -64,7 +64,7 @@ class FurnitureCard extends StatelessWidget {
                 ),
               const Spacer(),
               Text(
-                price == null ? l10n.shopFurnitureNoPrice : formatSom(price),
+                price == null ? l10n.shopFurnitureNoPrice : formatSom(price, l10n),
                 style: DesignTokens.subtitle2.copyWith(
                   color: DesignTokens.primaryBlue,
                 ),

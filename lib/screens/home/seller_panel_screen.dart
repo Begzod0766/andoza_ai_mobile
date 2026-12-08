@@ -343,7 +343,7 @@ class _OrderRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(formatSom(order.totalUzs), style: DesignTokens.subtitle2),
+                      Text(formatSom(order.totalUzs, l10n), style: DesignTokens.subtitle2),
                       Text(
                         '$date · ${l10n.sellerPanelOrderItems(order.lines.length)}',
                         style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),

@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/shop_model.dart';
 import '../../providers/orders_provider.dart';
 import '../../utils/currency.dart';
+import '../../utils/order_id.dart';
 import '../../widgets/common/error_view.dart';
 import '../../widgets/empty_state_pattern.dart';
 import '../../widgets/periodic_refresh.dart';
@@ -198,7 +199,7 @@ class _OrderCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '#${order.id.length > 8 ? order.id.substring(0, 8).toUpperCase() : order.id}',
+                    shortOrderId(order.id),
                     style: DesignTokens.subtitle2,
                   ),
                 ),
@@ -267,7 +268,7 @@ class _OrderCard extends StatelessWidget {
                   ),
                 const Spacer(),
                 Text(
-                  formatSom(order.total),
+                  formatSom(order.total, l10n),
                   style: DesignTokens.subtitle2.copyWith(
                     color: DesignTokens.primaryBlue,
                   ),

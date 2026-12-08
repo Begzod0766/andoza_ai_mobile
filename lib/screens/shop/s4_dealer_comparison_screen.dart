@@ -285,7 +285,7 @@ class _DealerCard extends StatelessWidget {
             runSpacing: DesignTokens.spacingSm,
             children: [
               Text(
-                '${formatSom(dealer.pricePerUnit)} / $unit',
+                formatPricePerUnit(l10n, dealer.pricePerUnit, unit),
                 style: DesignTokens.subtitle2.copyWith(
                   color: DesignTokens.primaryBlue,
                 ),

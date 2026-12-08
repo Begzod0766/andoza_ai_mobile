@@ -573,6 +573,8 @@
   "@shopUnitSet": {"description": "Selling unit: set (catalog value komplekt)."},
   "shopUnitKg": "kg",
   "@shopUnitKg": {"description": "Selling unit: kilogram (catalog value kg)."},
+  "currencySom": "so'm",
+  "@currencySom": {"description": "Currency word after a price (Uzbek som), e.g. \"345 210 so'm\"."},
   "shopSpecCoverage": "Qoplama",
   "@shopSpecCoverage": {
     "description": "S3 product detail: spec row label for coverage."
@@ -978,14 +980,6 @@
   "@mastersSearchHint": {
     "description": "U1 masters map: search field hint ('What kind of master do you need?')."
   },
-  "mastersRatingReviews": "{rating} ({count} sharh)",
-  "@mastersRatingReviews": {
-    "description": "U1/U2 master pin sheet: rating followed by review count.",
-    "placeholders": {
-      "rating": { "type": "String" },
-      "count": { "type": "int" }
-    }
-  },
   "mastersAreaDistance": "{area} · ~{distance} km",
   "@mastersAreaDistance": {
     "description": "Masters: approximate area name plus distance in km.",
@@ -1001,10 +995,6 @@
   "mastersStatRating": "reyting",
   "@mastersStatRating": {
     "description": "U4 master profile: stat card label for rating."
-  },
-  "mastersStatReviews": "sharh",
-  "@mastersStatReviews": {
-    "description": "U4 master profile: stat card label for reviews."
   },
   "mastersStatJobs": "ishlar",
   "@mastersStatJobs": {
@@ -3935,6 +3925,8 @@
   "@navAddWork": {"description": "Bottom bar \"+\" label in usta mode: add a portfolio work"},
   "navAddWorkSemantic": "Portfolioga ish qo'shish",
   "@navAddWorkSemantic": {"description": "Bottom bar \"+\" in usta mode, read out by screen readers"},
+  "navAddWorkShort": "Ish",
+  "@navAddWorkShort": {"description": "Bottom bar \"+\" label in usta mode, short enough to fit one slot (the full text is navAddWorkSemantic)"},
   "ustaPanelStatNew": "Yangi",
   "@ustaPanelStatNew": {"description": "Usta panel stat card: new (unseen) requests"},
   "ustaPanelStatTotal": "Jami so'rov",

@@ -512,6 +512,7 @@
   "shopUnitLitre": "л",
   "shopUnitSet": "компл.",
   "shopUnitKg": "кг",
+  "currencySom": "сум",
   "shopSpecCoverage": "Покрытие",
   "@shopSpecCoverage": {
     "description": "S3 product detail: spec row label for coverage."
@@ -776,18 +777,6 @@
   "@mastersSearchHint": {
     "description": "U1 masters map: search field hint ('What kind of master do you need?')."
   },
-  "mastersRatingReviews": "{rating} ({count} отзывов)",
-  "@mastersRatingReviews": {
-    "description": "U1/U2 master pin sheet: rating followed by review count.",
-    "placeholders": {
-      "rating": {
-        "type": "String"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "mastersAreaDistance": "{area} · ~{distance} км",
   "@mastersAreaDistance": {
     "description": "Masters: approximate area name plus distance in km.",
@@ -807,10 +796,6 @@
   "mastersStatRating": "рейтинг",
   "@mastersStatRating": {
     "description": "U4 master profile: stat card label for rating."
-  },
-  "mastersStatReviews": "отзывов",
-  "@mastersStatReviews": {
-    "description": "U4 master profile: stat card label for reviews."
   },
   "mastersStatJobs": "работ",
   "@mastersStatJobs": {
@@ -3180,6 +3165,7 @@
   "navInquiries": "Обращения",
   "navAddWork": "Добавить работу",
   "navAddWorkSemantic": "Добавить работу в портфолио",
+  "navAddWorkShort": "Работа",
   "ustaPanelStatNew": "Новые",
   "ustaPanelStatTotal": "Всего заявок",
   "ustaPanelStatPortfolio": "Портфолио",

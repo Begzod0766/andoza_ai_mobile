@@ -6,6 +6,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/shop_model.dart';
 import '../../providers/orders_provider.dart';
 import '../../utils/currency.dart';
+import '../../utils/order_id.dart';
 import '../../widgets/periodic_refresh.dart';
 
 /// S7: Buyurtma holati — vertical stepper (Qabul qilindi → Yig'ilmoqda →
@@ -42,14 +43,21 @@ class S7OrderConfirmationScreen extends ConsumerWidget {
       appBar: AppBar(
         backgroundColor: DesignTokens.backgroundLight,
         elevation: 0,
-        automaticallyImplyLeading: false,
+        // Reached from «Buyurtmalarim» or right after checkout: back goes
+        // where it came from, or to the shop when opened on its own.
+        leading: IconButton(
+          tooltip: l10n.actionBack,
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/shop/s1'),
+        ),
         title: Text(l10n.shopOrderStatusTitle, style: DesignTokens.heading3),
       ),
       body: ListView(
         padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
         children: [
           Text(
-            o.id,
+            shortOrderId(o.id),
             style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
           ),
           const SizedBox(height: DesignTokens.spacingLg),
@@ -134,7 +142,7 @@ class S7OrderConfirmationScreen extends ConsumerWidget {
             children: [
               Text(l10n.shopTotal, style: DesignTokens.subtitle1),
               Text(
-                formatSom(o.total),
+                formatSom(o.total, l10n),
                 style: DesignTokens.heading3.copyWith(
                   color: DesignTokens.primaryBlue,
                 ),
@@ -223,17 +231,18 @@ class _OrderItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Row(
       children: [
         Expanded(
           child: Text(
-            '${line.product.name} · ${formatQuantity(line.quantity)} '
-            '${line.product.unit}',
+            '${line.product.name} · '
+            '${formatQuantityWithUnit(l10n, line.quantity, line.product.unit)}',
             style: DesignTokens.body2,
           ),
         ),
         Text(
-          formatSom(line.lineTotal),
+          formatSom(line.lineTotal, l10n),
           style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
         ),
       ],

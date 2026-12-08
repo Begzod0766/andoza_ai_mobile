@@ -142,4 +142,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(_loads, greaterThan(before));
   });
+
+  // QA 2026-12-08 #7: after a «Ko'p qidiriladi» chip the keyboard stayed up
+  // and hid half the results.
+  testWidgets('tapping a popular-trade chip closes the keyboard', (tester) async {
+    await _pump(tester);
+    expect(tester.testTextInput.isVisible, isTrue, reason: 'search autofocuses');
+    await tester.tap(find.widgetWithText(ActionChip, '⚡ Elektrik'));
+    await tester.pumpAndSettle();
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(find.text('Aziz'), findsOneWidget);
+  });
 }

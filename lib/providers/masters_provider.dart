@@ -177,7 +177,9 @@ MockMaster _toMockMaster(Usta usta) {
       avatar: usta.avatarUrl,
       specialty: usta.category,
       rating: usta.rating,
-      reviewCount: usta.jobsCount,
+      // The directory sends no reviews count (only jobs_count): never show
+      // the jobs number as reviews (QA 2026-12-08 #5).
+      reviewCount: 0,
       latitude: usta.lat,
       longitude: usta.lng,
       distanceKm: null,

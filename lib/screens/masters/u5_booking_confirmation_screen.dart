@@ -161,7 +161,7 @@ class _U5BookingConfirmationScreenState
                         Text(
                           l10n.mastersProjectSummaryValue(
                             estimate.roomArea.toStringAsFixed(1),
-                            formatSom(estimate.totalPrice.round()),
+                            formatSom(estimate.totalPrice.round(), l10n),
                           ),
                           style: DesignTokens.body2.copyWith(
                             color: DesignTokens.textGray,

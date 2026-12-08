@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../utils/currency.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
@@ -135,17 +136,23 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
   }
 }
 
-/// The extended «Yangi mahsulot» / «Oboy qo'shish» button's height.
-const _fabHeight = 48.0;
+/// The extended «Yangi mahsulot» / «Oboy qo'shish» button's height
+/// (Material 3: 56, not the old 48).
+const _fabHeight = 56.0;
 
 /// The lists' padding: room at the bottom for the floating add button, so
 /// the last row's ✏️ and switch scroll clear of it (QA 2026-12-04, K15: the
-/// button sat over them even scrolled to the very end).
+/// button sat over them even scrolled to the very end; QA 2026-12-08 #1:
+/// the 8 px left over still read as covered). Button margin + button + a
+/// clear gap.
 EdgeInsets _listPadding(BuildContext context) => EdgeInsets.fromLTRB(
       DesignTokens.screenPaddingHorizontal,
       DesignTokens.screenPaddingHorizontal,
       DesignTokens.screenPaddingHorizontal,
-      _fabHeight + 16 * 2 + MediaQuery.paddingOf(context).bottom,
+      kFloatingActionButtonMargin +
+          _fabHeight +
+          DesignTokens.spacingLg +
+          MediaQuery.paddingOf(context).bottom,
     );
 
 /// "Nothing in this status" under a filter that matches none of the models.
@@ -308,7 +315,7 @@ class _WallpaperTile extends ConsumerWidget {
       ModerationStatus.pending => DesignTokens.accentOrange,
     };
     final details = [
-      if (wallpaper.priceUzs != null) _uzs(wallpaper.priceUzs!),
+      if (wallpaper.priceUzs != null) formatSom(wallpaper.priceUzs!, l10n),
       if (wallpaper.widthCm != null && wallpaper.totalLengthM != null)
         l10n.wallpaperSize(_num(wallpaper.widthCm!), _num(wallpaper.totalLengthM!)),
     ].join(' · ');
@@ -454,7 +461,7 @@ class _ProductTile extends ConsumerWidget {
                         maxLines: 1, overflow: TextOverflow.ellipsis, style: DesignTokens.subtitle2),
                     const SizedBox(height: 2),
                     Text(
-                      product.priceUzs == null ? l10n.shopProductNoPrice : _uzs(product.priceUzs!),
+                      product.priceUzs == null ? l10n.shopProductNoPrice : formatSom(product.priceUzs!, l10n),
                       style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
                     ),
                     const SizedBox(height: 4),
@@ -591,15 +598,6 @@ Future<void> _runProductAction(BuildContext context, WidgetRef ref, Future<void>
   }
 }
 
-String _uzs(int v) {
-  final s = v.toString();
-  final b = StringBuffer();
-  for (var i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) b.write(' ');
-    b.write(s[i]);
-  }
-  return "$b so'm";
-}
 
 bool _sameStyles(List<String> a, List<String> b) =>
     a.length == b.length && a.every(b.contains);

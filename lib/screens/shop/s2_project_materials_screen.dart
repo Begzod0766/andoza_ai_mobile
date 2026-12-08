@@ -178,7 +178,7 @@ class _S2ProjectMaterialsScreenState
                           ),
                         ),
                         Text(
-                          formatSom(selectedTotal),
+                          formatSom(selectedTotal, l10n),
                           style: DesignTokens.subtitle1,
                         ),
                       ],
@@ -305,6 +305,7 @@ class _MaterialRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Opacity(
       opacity: selected ? 1 : 0.45,
       child: Container(
@@ -379,7 +380,7 @@ class _MaterialRow extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${formatQuantity(item.quantity)} ${item.unit}',
+                    formatQuantityWithUnit(l10n, item.quantity, item.unit),
                     style: DesignTokens.caption.copyWith(
                       color: DesignTokens.textGray,
                     ),
@@ -389,7 +390,7 @@ class _MaterialRow extends StatelessWidget {
             ),
             if (product != null)
               Text(
-                formatSom(product!.pricePerUnit),
+                formatSom(product!.pricePerUnit, l10n),
                 style: DesignTokens.subtitle2.copyWith(
                   color: DesignTokens.primaryBlue,
                 ),

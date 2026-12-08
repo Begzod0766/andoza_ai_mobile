@@ -215,7 +215,7 @@ class _E1EstimationIntroScreenState
                         ),
                       ),
                       Text(
-                        formatSom(displayTotal.round()),
+                        formatSom(displayTotal.round(), l10n),
                         style: DesignTokens.heading1.copyWith(
                           color: DesignTokens.white,
                         ),
@@ -226,13 +226,13 @@ class _E1EstimationIntroScreenState
                           Expanded(
                             child: _TotalColumn(
                               label: l10n.shopMaterials,
-                              value: formatSom(materials.round()),
+                              value: formatSom(materials.round(), l10n),
                             ),
                           ),
                           Expanded(
                             child: _TotalColumn(
                               label: l10n.estimateLabor,
-                              value: formatSom(labor.round()),
+                              value: formatSom(labor.round(), l10n),
                             ),
                           ),
                         ],
@@ -265,7 +265,7 @@ class _E1EstimationIntroScreenState
                           child: Text(
                             l10n.estimateSavingsBanner(
                               savingsLabel,
-                              formatSom(savings.round()),
+                              formatSom(savings.round(), l10n),
                             ),
                             style: DesignTokens.body2.copyWith(
                               color: DesignTokens.successText,
@@ -462,7 +462,7 @@ class _StageRow extends StatelessWidget {
             Text(
               stage.isExcluded
                   ? l10n.estimateZeroSom
-                  : formatSom(stage.subtotal.round()),
+                  : formatSom(stage.subtotal.round(), l10n),
               style: DesignTokens.subtitle2.copyWith(
                 color: stage.isExcluded
                     ? DesignTokens.textMuted

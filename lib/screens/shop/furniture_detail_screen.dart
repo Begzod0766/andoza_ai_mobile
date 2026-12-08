@@ -102,7 +102,7 @@ class _FurnitureView extends StatelessWidget {
                 Text(item.nameUz, style: DesignTokens.heading3),
                 const SizedBox(height: DesignTokens.spacingXs),
                 Text(
-                  price == null ? l10n.shopFurnitureNoPrice : formatSom(price),
+                  price == null ? l10n.shopFurnitureNoPrice : formatSom(price, l10n),
                   style: DesignTokens.heading3.copyWith(
                     color: DesignTokens.primaryBlue,
                   ),
