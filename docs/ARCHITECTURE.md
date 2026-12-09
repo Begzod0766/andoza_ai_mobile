@@ -113,7 +113,12 @@ yo'q (`isTabRoot`). Profil'da mavjud boshqa rejimlarga o'tish tugmalari; almashg
 `/` ga o'tiladi. `sellerModeProvider` endi `appModeProvider == seller` dan olinadi.
 Bir nechta rejimli hisobda Uy (`home_route.dart`) tepasida rejim belgisi bor
 (`screens/home/mode_switcher.dart`: «Sotuvchi ▾» → root navigator'dagi sheet, tanlansa
-Profil tugmalari kabi `/` ga). Sotuvchi/usta rejimida bir marta eslatma kartasi chiqadi
+Profil tugmalari kabi `/` ga). Ikkala yo'l ham `switchAppMode`: rejim va `/` bitta
+kadrda, sheet esa yopilish animatsiyasi tugagach (`route.completed`) almashtiradi —
+butun Uy'ni animatsiya o'rtasida qayta qurish uni qotirardi. Biznes panel
+ma'lumotlari (`business_provider.dart`, `businessCacheTime` = 5 daqiqa) rejim
+almashganda o'chmaydi: qaytishda darhol ko'rinadi; `invalidate` (pull-to-refresh,
+tahrir, ilova oldinga chiqishi) va boshqa hisob bilan kirish baribir yangilaydi. Sotuvchi/usta rejimida bir marta eslatma kartasi chiqadi
 (`features/app_mode/mode_hint.dart`, bayroq `app_mode.hint_shown`); xaridor rejimida va
 oddiy foydalanuvchida chiqmaydi. Dizayn: `docs/superpowers/specs/2026-12-08-mode-hint-switcher-design.md`.
 

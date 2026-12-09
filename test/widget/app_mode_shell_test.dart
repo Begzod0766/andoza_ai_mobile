@@ -459,6 +459,27 @@ void main() {
       expect(find.descendant(of: sheet, matching: find.text(l10n.appModeBuyer)), findsOneWidget);
     });
 
+    testWidgets('the new Home is built after the sheet has closed, not during its exit animation',
+        (t) async {
+      final c = await _pumpApp(t, roles: both, prefs: {modeHintShownKey: true});
+      await t.tap(chip);
+      await t.pumpAndSettle();
+      await t.tap(find.descendant(
+          of: find.byType(ModeSwitcherSheet), matching: find.text(l10n.appModeBuyer)));
+      // Mid exit animation: the sheet is still sliding down over the old Home.
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 100));
+      expect(find.byType(ModeSwitcherSheet), findsOneWidget, reason: 'still animating out');
+      expect(c.read(appModeProvider), AppMode.seller,
+          reason: 'a whole-Home rebuild here drops the sheet animation frames');
+      expect(find.byType(SellerPanelScreen), findsOneWidget);
+
+      await t.pumpAndSettle();
+      expect(find.byType(ModeSwitcherSheet), findsNothing);
+      expect(c.read(appModeProvider), AppMode.buyer);
+      expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+    });
+
     testWidgets('sheet covers the nav bar (root navigator)', (t) async {
       await _pumpApp(t, roles: _shopOwner, prefs: {modeHintShownKey: true});
       await t.tap(chip);
