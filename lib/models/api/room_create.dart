@@ -34,6 +34,12 @@ abstract class WallElementCreate with _$WallElementCreate {
     required double height,
     @JsonKey(name: 'sill_height') @Default(0.0) double sillHeight,
     @Default(0.5) double position,
+    // Door details from the Android scanner. Sent only when known; the
+    // backend ignores them until the Studio stores them (see
+    // docs/superpowers/specs/2026-12-09-android-opening-stretch-design.md).
+    @JsonKey(name: 'door_kind', includeIfNull: false) String? doorKind,
+    @JsonKey(includeIfNull: false) String? hinge,
+    @JsonKey(includeIfNull: false) String? swing,
   }) = _WallElementCreate;
 
   factory WallElementCreate.fromJson(Map<String, dynamic> json) =>

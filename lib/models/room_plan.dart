@@ -29,12 +29,26 @@ class RoomOpening {
   /// Sill height in metres (distance from the floor to the opening's bottom).
   final double sillHeight;
 
+  /// Doors from the Android scanner: `opening` | `hinged` | `double_hinged` |
+  /// `sliding` | `double_sliding`; null when unknown (other capture flows).
+  final String? doorKind;
+
+  /// Which jamb the hinge is on — for a sliding door, the side it opens
+  /// toward — measured along the wall from its start corner: `start` | `end`.
+  final String? hinge;
+
+  /// `in` (into the room) | `out` | `both`; null when it doesn't swing or is unknown.
+  final String? swing;
+
   const RoomOpening({
     required this.type,
     required this.width,
     required this.height,
     this.position = 0.5,
     this.sillHeight = 0.0,
+    this.doorKind,
+    this.hinge,
+    this.swing,
   });
 }
 

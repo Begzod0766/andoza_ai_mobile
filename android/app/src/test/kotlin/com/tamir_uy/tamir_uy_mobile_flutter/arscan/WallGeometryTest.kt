@@ -75,4 +75,17 @@ class WallGeometryTest {
     @Test fun `a panel behind the camera is null`() {
         assertNull(g.panel(Vec3(-1f, 0f, 3f), Vec3(1f, 0f, 3f), 0f, 1f, 0f, 2f))
     }
+
+    @Test fun `a disc on a wall faces the camera as a circle`() {
+        // Wall 2 m ahead from x = -1 to 1, floor 1 m below the eye; disc at the wall's middle, eye height.
+        val disc = g.wallDisc(Vec3(-1f, -1f, -2f), Vec3(1f, -1f, -2f), t = 0.5f, h = 1f, radius = 0.2f, steps = 4)!!
+        assertEquals(4, disc.size)
+        // 0.2 m at 2 m with a 90° lens on 1000 px = 50 px from the centre.
+        assertEquals(550f, disc[0].first, 0.01f); assertEquals(500f, disc[0].second, 0.01f)
+        assertEquals(500f, disc[1].first, 0.01f); assertEquals(450f, disc[1].second, 0.01f)
+    }
+
+    @Test fun `a disc partly behind the camera is null`() {
+        assertNull(g.wallDisc(Vec3(-1f, -1f, 2f), Vec3(1f, -1f, 2f), 0.5f, 1f))
+    }
 }

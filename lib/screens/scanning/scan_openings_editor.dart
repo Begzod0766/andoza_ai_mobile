@@ -23,6 +23,23 @@ RoomPlan withWallOpenings(RoomPlan plan, int wall, List<RoomOpening> openings) =
       roomType: plan.roomType,
     );
 
+/// [edited] from the door/window sheet, keeping [was]'s door kind, hinge and
+/// swing (from the Android scanner) while it stays a door: the sheet edits
+/// sizes and position only.
+RoomOpening keepDoorDetails(RoomOpening was, RoomOpening edited) =>
+    edited.type == 'window' || was.type == 'window'
+        ? edited
+        : RoomOpening(
+            type: edited.type,
+            width: edited.width,
+            height: edited.height,
+            position: edited.position,
+            sillHeight: edited.sillHeight,
+            doorKind: was.doorKind,
+            hinge: was.hinge,
+            swing: was.swing,
+          );
+
 /// Scan review: the plan's doors and windows, each editable or removable in
 /// the door/window sheet, plus "+ Qo'shish" for ones the scan missed. Changes
 /// come back through [onChanged] as a new plan; nothing is saved here.
@@ -62,7 +79,7 @@ class ScanOpeningsEditor extends StatelessWidget {
         showSill: true,
         maxOffset: w.lengthM,
         onAdd: (type, width, height, offset, sill) {
-          final list = List.of(w.openings)..[index] = _fromSheet(wall, type, width, height, offset, sill);
+          final list = List.of(w.openings)..[index] = keepDoorDetails(o, _fromSheet(wall, type, width, height, offset, sill));
           onChanged(withWallOpenings(plan, wall, list));
           Navigator.of(sheet).pop();
         },

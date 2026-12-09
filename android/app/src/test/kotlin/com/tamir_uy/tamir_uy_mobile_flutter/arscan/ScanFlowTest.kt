@@ -122,52 +122,124 @@ class ScanFlowTest {
         addCorner(Vec3(4f, 0f, 0f)); addCorner(Vec3(4f, 0f, 3f)); addCorner(Vec3(0f, 0f, 3f)); closeRoom()
     }
 
+    // Eye 1.5 m up in the middle of the room.
+    private val eye = Vec3(2f, 1.5f, 1.5f)
+    private val towardWall0 = Vec3(0f, 0f, -1f)
+
+    /** A door on wall 0 from x = 1 m (t = 0.25) to x = 2 m, 2 m tall, aimed from [eye]. */
+    private fun markDoor(f: ScanFlow): OpeningFixResult? {
+        f.openingType = OpeningType.DOOR
+        assertTrue(f.placeOpeningStart(Vec3(1f, 0f, 0.1f), eye, towardWall0))
+        // Aim at (2, 2, 0): 1.5 m ahead, 0.5 m up, 0 m sideways.
+        f.stretchOpening(eye, Vec3(0f, 0.5f, -1.5f))
+        return f.fixOpening(eye)
+    }
+
     @Test fun `the finished room offers doors and windows`() {
         val f = done()
         assertEquals("arScanAddOpenings", f.ui(true, null, null).secondaryKey)
         assertTrue(f.startOpenings())
         assertEquals(ScanStep.OPENINGS, f.step)
         val ui = f.ui(true, Vec3(2f, 0f, 0.2f), null)
-        assertEquals("arScanOpeningsHint", ui.hintKey); assertEquals("arScanAddEdge", ui.mainKey); assertTrue(ui.mainEnabled)
+        assertEquals("arScanDoorStartHint", ui.hintKey); assertEquals("arScanPlacePoint", ui.mainKey); assertTrue(ui.mainEnabled)
         assertTrue(ui.typeChipsVisible); assertEquals("arScanOpeningsDone", ui.secondaryKey)
     }
 
-    @Test fun `off the walls the edge button waits`() {
+    @Test fun `a door's first point waits for the foot of a wall`() {
         val f = done().apply { startOpenings() }
         val ui = f.ui(true, Vec3(2f, 0f, 1.5f), null)
         assertEquals("arScanAimWallBase", ui.hintKey); assertFalse(ui.mainEnabled)
-        assertNull(f.addOpeningEdge(Vec3(2f, 0f, 1.5f)))
+        assertFalse(f.placeOpeningStart(Vec3(2f, 0f, 1.5f), eye, towardWall0))
     }
 
-    @Test fun `two edges on a wall make an opening of the chosen type`() {
+    @Test fun `a window's first point waits for a wall`() {
         val f = done().apply { startOpenings(); openingType = OpeningType.WINDOW }
-        assertEquals(OpeningAddResult.PENDING, f.addOpeningEdge(Vec3(1f, 0f, 0.1f)))
-        assertEquals(OpeningAddResult.ADDED, f.addOpeningEdge(Vec3(2f, 0f, 0.1f)))
-        assertEquals(CapturedOpening(OpeningType.WINDOW, 0, 0.25f, 0.5f), f.openings.openings.single())
-        assertTrue(f.finishOpenings()); assertEquals(ScanStep.DONE, f.step)
-        assertEquals(1, f.openings.openings.size)
+        val up = Vec3(0f, 1f, -0.2f)
+        assertNull(f.wallAim(eye, up))
+        assertEquals("arScanAimWall", f.ui(true, null, null, wallAim = null).hintKey)
+        val aim = f.wallAim(eye, towardWall0)!!
+        val ui = f.ui(true, null, null, wallAim = aim)
+        assertEquals("arScanWindowStartHint", ui.hintKey); assertTrue(ui.mainEnabled)
+        assertFalse(f.placeOpeningStart(null, eye, up))
+    }
+
+    @Test fun `a door stretches from the floor and asks for its type`() {
+        val f = done().apply { startOpenings() }
+        f.openingType = OpeningType.DOOR
+        f.placeOpeningStart(Vec3(1f, 0f, 0.1f), eye, towardWall0)
+        val stretching = f.ui(true, null, null)
+        assertEquals("arScanStretchHint", stretching.hintKey); assertEquals("arScanConfirm", stretching.mainKey)
+        assertFalse(stretching.typeChipsVisible)
+        f.stretchOpening(eye, Vec3(0f, 0.5f, -1.5f))
+        val d = f.openings.draft!!
+        assertEquals(0.25f, d.t0, 1e-5f); assertEquals(0.5f, d.t1, 1e-5f)
+        assertEquals(0f, d.bottom, 0f); assertEquals(2f, d.top, 1e-5f)
+        assertEquals(OpeningFixResult.NEEDS_DOOR_DETAILS, f.fixOpening(eye))
+        val choosing = f.ui(true, null, null)
+        assertEquals("arScanChooseDoorType", choosing.hintKey); assertNull(choosing.mainKey)
+        assertTrue(f.openings.commitDoor(DoorKind.HINGED, DoorOrientation.LEFT_IN))
+        val o = f.openings.openings.single()
+        // Seen from the middle of the room, wall 0's start (x = 0) is on the left.
+        assertEquals(true, o.hingeAtStart)
+    }
+
+    @Test fun `a window starts at the wall height it was aimed at`() {
+        val f = done().apply { startOpenings(); openingType = OpeningType.WINDOW }
+        // Aim at (1.5, 0.9, 0): the sill.
+        assertTrue(f.placeOpeningStart(null, eye, Vec3(-0.5f, -0.6f, -1.5f)))
+        // Then at (2.5, 2.3, 0).
+        f.stretchOpening(eye, Vec3(0.5f, 0.8f, -1.5f))
+        assertEquals(OpeningFixResult.ADDED, f.fixOpening(eye))
+        val o = f.openings.openings.single()
+        assertEquals(0, o.edge)
+        assertEquals(0.375f, o.t0, 1e-5f); assertEquals(0.625f, o.t1, 1e-5f)
+        assertEquals(0.9f, o.bottom, 1e-5f); assertEquals(2.3f, o.top, 1e-5f)
+    }
+
+    @Test fun `a stretch that leaves the wall keeps the last good corner`() {
+        val f = done().apply { startOpenings() }
+        f.openingType = OpeningType.DOOR
+        f.placeOpeningStart(Vec3(1f, 0f, 0.1f), eye, towardWall0)
+        f.stretchOpening(eye, Vec3(0f, 0.5f, -1.5f))
+        f.stretchOpening(eye, Vec3(0f, 0f, 1f)) // turned round: the ray misses wall 0
+        assertEquals(2f, f.openings.draft!!.top, 1e-5f)
+    }
+
+    @Test fun `changing the type drops a half-stretched opening`() {
+        val f = done().apply { startOpenings() }
+        f.openingType = OpeningType.DOOR
+        f.placeOpeningStart(Vec3(1f, 0f, 0.1f), eye, towardWall0)
+        f.openingType = OpeningType.WINDOW
+        assertNull(f.openings.draft)
     }
 
     @Test fun `undo walks back through openings before the room reopens`() {
         val f = done().apply { startOpenings() }
-        f.addOpeningEdge(Vec3(1f, 0f, 0.1f)); f.addOpeningEdge(Vec3(2f, 0f, 0.1f))
-        f.addOpeningEdge(Vec3(3f, 0f, 0.1f))
-        assertEquals(0, f.undo()); assertNull(f.openings.pending)          // the half-marked one
-        assertEquals(0, f.undo()); assertTrue(f.openings.openings.isEmpty()) // the opening
-        assertEquals(0, f.undo()); assertEquals(ScanStep.DONE, f.step)      // back to the room
-        assertEquals(1, f.undo()); assertEquals(ScanStep.WALLS, f.step)     // only now reopens
+        markDoor(f); f.openings.commitDoor(DoorKind.OPENING, null)
+        f.placeOpeningStart(Vec3(3f, 0f, 0.1f), eye, towardWall0)
+        assertEquals(0, f.undo()); assertNull(f.openings.draft)               // the half-stretched one
+        assertEquals(0, f.undo()); assertTrue(f.openings.openings.isEmpty())  // the opening
+        assertEquals(0, f.undo()); assertEquals(ScanStep.DONE, f.step)        // back to the room
+        assertEquals(1, f.undo()); assertEquals(ScanStep.WALLS, f.step)       // only now reopens
+    }
+
+    @Test fun `finishing drops a door still waiting for its type`() {
+        val f = done().apply { startOpenings() }
+        markDoor(f)
+        assertTrue(f.finishOpenings()); assertEquals(ScanStep.DONE, f.step)
+        assertNull(f.openings.awaiting); assertTrue(f.openings.openings.isEmpty())
     }
 
     @Test fun `in the finished room undo drops openings before reopening`() {
         val f = done().apply { startOpenings() }
-        f.addOpeningEdge(Vec3(1f, 0f, 0.1f)); f.addOpeningEdge(Vec3(2f, 0f, 0.1f)); finishOpenings(f)
+        markDoor(f); f.openings.commitDoor(DoorKind.OPENING, null); finishOpenings(f)
         assertEquals(0, f.undo()); assertEquals(ScanStep.DONE, f.step); assertTrue(f.openings.openings.isEmpty())
         assertEquals(1, f.undo()); assertEquals(ScanStep.WALLS, f.step)
     }
 
     @Test fun `lost corners drop the openings that hung on them`() {
         val f = done().apply { startOpenings() }
-        f.addOpeningEdge(Vec3(1f, 0f, 0.1f)); f.addOpeningEdge(Vec3(2f, 0f, 0.1f))
+        markDoor(f); f.openings.commitDoor(DoorKind.OPENING, null)
         f.cornersLost()
         assertEquals(ScanStep.WALLS, f.step); assertTrue(f.openings.openings.isEmpty())
     }

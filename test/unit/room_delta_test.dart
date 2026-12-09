@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tamir_uy_mobile_flutter/geometry/room_geometry.dart';
 import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
@@ -307,6 +309,53 @@ void main() {
       final body = roomPlanToPolygonRoomCreate(plan);
       final win = body.geometry.walls.firstWhere((w) => w.id == '0').elements.single;
       expect(win.height + win.sillHeight, lessThanOrEqualTo(2.5));
+    });
+  });
+
+  group('ARCore doors on the wire', () {
+    RoomPlan rect({RoomSource source = RoomSource.arcore, List<RoomOpening> wall0 = const []}) => RoomPlan(
+          corners: const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 3), Vec2(0, 3)],
+          walls: [
+            RoomWall(0, 1, 4.0, openings: wall0),
+            const RoomWall(1, 2, 3.0),
+            const RoomWall(2, 3, 4.0),
+            const RoomWall(3, 0, 3.0),
+          ],
+          ceilingHeightM: 2.7,
+          source: source,
+        );
+
+    test('a scanned door sends its kind, hinge and swing; a window sends none', () {
+      final body = roomPlanToPolygonRoomCreate(rect(wall0: const [
+        RoomOpening(type: 'door', width: 0.9, height: 2.05, position: 0.3,
+            doorKind: 'hinged', hinge: 'end', swing: 'out'),
+        RoomOpening(type: 'window', width: 1.2, height: 1.4, position: 0.7, sillHeight: 0.85),
+      ]));
+      // Through JSON text, as the request body goes out.
+      final json = jsonDecode(jsonEncode(body.toJson())) as Map<String, dynamic>;
+      final elements = ((json['geometry'] as Map)['walls'] as List).first['elements'] as List;
+      final door = Map<String, dynamic>.from(elements[0] as Map);
+      final window = Map<String, dynamic>.from(elements[1] as Map);
+      expect(door['type'], 'eshik');
+      expect([door['door_kind'], door['hinge'], door['swing']], ['hinged', 'end', 'out']);
+      expect(door['height'], 2.05);
+      expect(window.containsKey('door_kind'), isFalse);
+      expect(window.containsKey('hinge'), isFalse);
+      expect(window.containsKey('swing'), isFalse);
+      expect(window['sill_height'], 0.85);
+    });
+
+    test('an ARCore rectangle is persisted as a polygon so the measured sill and door details survive', () {
+      expect(persistsAsPolygon(rect()), isTrue);
+      // Other rectangles keep the legacy A-D body.
+      expect(persistsAsPolygon(rect(source: RoomSource.lidar)), isFalse);
+      expect(persistsAsPolygon(rect(source: RoomSource.sketch)), isFalse);
+    });
+
+    test('any non-rectangular plan is a polygon', () {
+      final tri = RoomPlan.fromCorners(const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 3)],
+          ceilingHeightM: 2.7, source: RoomSource.lidar);
+      expect(persistsAsPolygon(tri), isTrue);
     });
   });
 }

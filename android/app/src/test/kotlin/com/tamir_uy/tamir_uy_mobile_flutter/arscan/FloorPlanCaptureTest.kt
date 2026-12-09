@@ -189,8 +189,25 @@ class FloorPlanCaptureTest {
     @Test fun `the channel payload carries the openings`() {
         val c = FloorPlanCapture()
         c.addCorner(Vec3(0f, 0f, 0f)); c.addCorner(Vec3(4f, 0f, 0f)); c.addCorner(Vec3(4f, 0f, 3f))
-        val m = c.toResult(2.7f, true, 1, listOf(CapturedOpening(OpeningType.WINDOW, 2, 0.25f, 0.5f)))
-        assertEquals(listOf(mapOf("type" to "window", "edge" to 2, "t0" to 0.25, "t1" to 0.5)), m["openings"])
+        val m = c.toResult(
+            2.7f, true, 1,
+            listOf(
+                CapturedOpening(OpeningType.WINDOW, 2, 0.25f, 0.5f, 0.75f, 2.25f),
+                CapturedOpening(OpeningType.DOOR, 0, 0.5f, 0.75f, 0f, 2f, DoorKind.HINGED, hingeAtStart = false, swing = Swing.OUT),
+                CapturedOpening(OpeningType.DOOR, 1, 0.5f, 0.75f, 0f, 2f, DoorKind.OPENING),
+            ),
+        )
+        assertEquals(
+            listOf(
+                mapOf("type" to "window", "edge" to 2, "t0" to 0.25, "t1" to 0.5, "bottom" to 0.75, "top" to 2.25),
+                mapOf(
+                    "type" to "door", "edge" to 0, "t0" to 0.5, "t1" to 0.75, "bottom" to 0.0, "top" to 2.0,
+                    "doorKind" to "hinged", "hinge" to "end", "swing" to "out",
+                ),
+                mapOf("type" to "door", "edge" to 1, "t0" to 0.5, "t1" to 0.75, "bottom" to 0.0, "top" to 2.0, "doorKind" to "opening"),
+            ),
+            m["openings"],
+        )
         assertEquals(emptyList<Any>(), c.toResult(2.7f, true, 1)["openings"])
     }
 }

@@ -17,6 +17,9 @@ _WallElementCreate _$WallElementCreateFromJson(Map<String, dynamic> json) =>
       height: (json['height'] as num).toDouble(),
       sillHeight: (json['sill_height'] as num?)?.toDouble() ?? 0.0,
       position: (json['position'] as num?)?.toDouble() ?? 0.5,
+      doorKind: json['door_kind'] as String?,
+      hinge: json['hinge'] as String?,
+      swing: json['swing'] as String?,
     );
 
 Map<String, dynamic> _$WallElementCreateToJson(_WallElementCreate instance) =>
@@ -26,6 +29,9 @@ Map<String, dynamic> _$WallElementCreateToJson(_WallElementCreate instance) =>
       'height': instance.height,
       'sill_height': instance.sillHeight,
       'position': instance.position,
+      'door_kind': ?instance.doorKind,
+      'hinge': ?instance.hinge,
+      'swing': ?instance.swing,
     };
 
 const _$WallElementTypeEnumMap = {

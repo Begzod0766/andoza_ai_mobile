@@ -6088,18 +6088,6 @@ abstract class AppLocalizations {
   /// **'Yordamga yozish'**
   String get forgotPasswordContactSupport;
 
-  /// Android ARCore floor-plan scanner: hint on the doors-and-windows step
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik yoki derazaning chap va o\'ng cheti tagiga nishonni qo\'yib, «Chet qo\'shish»ni bosing'**
-  String get arScanOpeningsHint;
-
-  /// Android ARCore floor-plan scanner: main button on the doors-and-windows step: marks one edge of an opening
-  ///
-  /// In uz, this message translates to:
-  /// **'Chet qo\'shish'**
-  String get arScanAddEdge;
-
   /// Android ARCore floor-plan scanner: opening type toggle: door
   ///
   /// In uz, this message translates to:
@@ -6112,16 +6100,10 @@ abstract class AppLocalizations {
   /// **'Deraza'**
   String get arScanWindow;
 
-  /// Android ARCore floor-plan scanner: notice: the two edges were on different walls
-  ///
-  /// In uz, this message translates to:
-  /// **'Ikkala chet bitta devorda bo\'lsin'**
-  String get arScanOpeningOtherWall;
-
   /// Android ARCore floor-plan scanner: notice: the opening is narrower than 30 cm
   ///
   /// In uz, this message translates to:
-  /// **'Juda tor — chetlarni qayta belgilang'**
+  /// **'Juda tor — burchakni kengroq torting'**
   String get arScanOpeningTooNarrow;
 
   /// Android ARCore floor-plan scanner: notice: the opening overlaps another one
@@ -6130,10 +6112,10 @@ abstract class AppLocalizations {
   /// **'Bu joyda allaqachon eshik yoki deraza bor'**
   String get arScanOpeningOverlap;
 
-  /// Android ARCore floor-plan scanner: hint: the target is not near any wall of the outline
+  /// Android ARCore floor-plan scanner: hint: aiming a door's first point, the target is not near the foot of any wall
   ///
   /// In uz, this message translates to:
-  /// **'Nishonni devor tagiga olib boring'**
+  /// **'Nishonni eshik ostidagi polga, devor tagiga olib boring'**
   String get arScanAimWallBase;
 
   /// Android ARCore scanner: pill in the finished room that starts marking doors and windows
@@ -6147,6 +6129,156 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Tayyor'**
   String get arScanOpeningsDone;
+
+  /// Android ARCore floor-plan scanner: main button on the doors-and-windows step: places the first corner of a door or window
+  ///
+  /// In uz, this message translates to:
+  /// **'Nuqta qo\'yish'**
+  String get arScanPlacePoint;
+
+  /// Android ARCore floor-plan scanner: hint: a door's first point goes on the floor at the foot of the wall
+  ///
+  /// In uz, this message translates to:
+  /// **'Nishonni eshikning bir chetidagi polga, devor tagiga qo\'ying'**
+  String get arScanDoorStartHint;
+
+  /// Android ARCore floor-plan scanner: hint: a window's first point goes on the wall, at one of its corners
+  ///
+  /// In uz, this message translates to:
+  /// **'Nishonni derazaning bir burchagiga qo\'ying'**
+  String get arScanWindowStartHint;
+
+  /// Android ARCore floor-plan scanner: hint while the door/window rectangle stretches after the phone
+  ///
+  /// In uz, this message translates to:
+  /// **'Telefonni qarama-qarshi burchakka buring, so\'ng «Tasdiqlash»ni bosing'**
+  String get arScanStretchHint;
+
+  /// Android ARCore floor-plan scanner: hint: aiming a window's first point, the target is not on any wall
+  ///
+  /// In uz, this message translates to:
+  /// **'Nishonni devorga qarating'**
+  String get arScanAimWall;
+
+  /// Android ARCore floor-plan scanner: notice: the door is under 1 m or the window under 20 cm tall
+  ///
+  /// In uz, this message translates to:
+  /// **'Juda past — burchakni balandroq torting'**
+  String get arScanOpeningTooShort;
+
+  /// Android ARCore floor-plan scanner: hint while the door type list is up
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik turini tanlang'**
+  String get arScanChooseDoorType;
+
+  /// Android ARCore floor-plan scanner: title of the door type list
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik turi'**
+  String get arScanDoorTypeTitle;
+
+  /// Android ARCore floor-plan scanner: title of the door orientation list
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik qayerga ochiladi'**
+  String get arScanDoorOrientationTitle;
+
+  /// Android ARCore floor-plan scanner: door type: a doorway with no leaf
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshiksiz o\'tish joyi'**
+  String get arScanDoorKindOpening;
+
+  /// Android ARCore floor-plan scanner: door type: one hinged leaf
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir tabaqali'**
+  String get arScanDoorKindHinged;
+
+  /// Android ARCore floor-plan scanner: door type: two hinged leaves
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tabaqali'**
+  String get arScanDoorKindDoubleHinged;
+
+  /// Android ARCore floor-plan scanner: door type: one sliding leaf
+  ///
+  /// In uz, this message translates to:
+  /// **'Surma'**
+  String get arScanDoorKindSliding;
+
+  /// Android ARCore floor-plan scanner: door type: two sliding leaves
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tabaqali surma'**
+  String get arScanDoorKindDoubleSliding;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi chapda, xonaga ochiladi'**
+  String get arScanDoorLeftIn;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi o\'ngda, xonaga ochiladi'**
+  String get arScanDoorRightIn;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi chapda, tashqariga ochiladi'**
+  String get arScanDoorLeftOut;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi o\'ngda, tashqariga ochiladi'**
+  String get arScanDoorRightOut;
+
+  /// Android ARCore floor-plan scanner: door orientation: a swing door, hinge on the left, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi chapda, ikki tomonga'**
+  String get arScanDoorRotationLeft;
+
+  /// Android ARCore floor-plan scanner: door orientation: a swing door, hinge on the right, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi o\'ngda, ikki tomonga'**
+  String get arScanDoorRotationRight;
+
+  /// Android ARCore floor-plan scanner: double door orientation
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonaga ochiladi'**
+  String get arScanDoorInside;
+
+  /// Android ARCore floor-plan scanner: double door orientation
+  ///
+  /// In uz, this message translates to:
+  /// **'Tashqariga ochiladi'**
+  String get arScanDoorOutside;
+
+  /// Android ARCore floor-plan scanner: double door orientation
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tomonga ochiladi'**
+  String get arScanDoorBothWays;
+
+  /// Android ARCore floor-plan scanner: sliding door: the side it opens toward, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'Chapga suriladi'**
+  String get arScanDoorSlideLeft;
+
+  /// Android ARCore floor-plan scanner: sliding door: the side it opens toward, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'ngga suriladi'**
+  String get arScanDoorSlideRight;
 
   /// Subtitle of the new project sheet: how to enter the room
   ///

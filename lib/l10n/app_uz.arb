@@ -3602,14 +3602,6 @@
   "@forgotPasswordContactSupport": {
     "description": "Forgot-password sheet: button that opens the support contact (Telegram/email)."
   },
-  "arScanOpeningsHint": "Eshik yoki derazaning chap va o'ng cheti tagiga nishonni qo'yib, «Chet qo'shish»ni bosing",
-  "@arScanOpeningsHint": {
-    "description": "Android ARCore floor-plan scanner: hint on the doors-and-windows step"
-  },
-  "arScanAddEdge": "Chet qo'shish",
-  "@arScanAddEdge": {
-    "description": "Android ARCore floor-plan scanner: main button on the doors-and-windows step: marks one edge of an opening"
-  },
   "arScanDoor": "Eshik",
   "@arScanDoor": {
     "description": "Android ARCore floor-plan scanner: opening type toggle: door"
@@ -3618,11 +3610,7 @@
   "@arScanWindow": {
     "description": "Android ARCore floor-plan scanner: opening type toggle: window"
   },
-  "arScanOpeningOtherWall": "Ikkala chet bitta devorda bo'lsin",
-  "@arScanOpeningOtherWall": {
-    "description": "Android ARCore floor-plan scanner: notice: the two edges were on different walls"
-  },
-  "arScanOpeningTooNarrow": "Juda tor — chetlarni qayta belgilang",
+  "arScanOpeningTooNarrow": "Juda tor — burchakni kengroq torting",
   "@arScanOpeningTooNarrow": {
     "description": "Android ARCore floor-plan scanner: notice: the opening is narrower than 30 cm"
   },
@@ -3630,9 +3618,9 @@
   "@arScanOpeningOverlap": {
     "description": "Android ARCore floor-plan scanner: notice: the opening overlaps another one"
   },
-  "arScanAimWallBase": "Nishonni devor tagiga olib boring",
+  "arScanAimWallBase": "Nishonni eshik ostidagi polga, devor tagiga olib boring",
   "@arScanAimWallBase": {
-    "description": "Android ARCore floor-plan scanner: hint: the target is not near any wall of the outline"
+    "description": "Android ARCore floor-plan scanner: hint: aiming a door's first point, the target is not near the foot of any wall"
   },
   "arScanAddOpenings": "Eshik/deraza qo'shish",
   "@arScanAddOpenings": {
@@ -3641,6 +3629,106 @@
   "arScanOpeningsDone": "Tayyor",
   "@arScanOpeningsDone": {
     "description": "Android ARCore scanner: pill that ends marking doors and windows"
+  },
+  "arScanPlacePoint": "Nuqta qo'yish",
+  "@arScanPlacePoint": {
+    "description": "Android ARCore floor-plan scanner: main button on the doors-and-windows step: places the first corner of a door or window"
+  },
+  "arScanDoorStartHint": "Nishonni eshikning bir chetidagi polga, devor tagiga qo'ying",
+  "@arScanDoorStartHint": {
+    "description": "Android ARCore floor-plan scanner: hint: a door's first point goes on the floor at the foot of the wall"
+  },
+  "arScanWindowStartHint": "Nishonni derazaning bir burchagiga qo'ying",
+  "@arScanWindowStartHint": {
+    "description": "Android ARCore floor-plan scanner: hint: a window's first point goes on the wall, at one of its corners"
+  },
+  "arScanStretchHint": "Telefonni qarama-qarshi burchakka buring, so'ng «Tasdiqlash»ni bosing",
+  "@arScanStretchHint": {
+    "description": "Android ARCore floor-plan scanner: hint while the door/window rectangle stretches after the phone"
+  },
+  "arScanAimWall": "Nishonni devorga qarating",
+  "@arScanAimWall": {
+    "description": "Android ARCore floor-plan scanner: hint: aiming a window's first point, the target is not on any wall"
+  },
+  "arScanOpeningTooShort": "Juda past — burchakni balandroq torting",
+  "@arScanOpeningTooShort": {
+    "description": "Android ARCore floor-plan scanner: notice: the door is under 1 m or the window under 20 cm tall"
+  },
+  "arScanChooseDoorType": "Eshik turini tanlang",
+  "@arScanChooseDoorType": {
+    "description": "Android ARCore floor-plan scanner: hint while the door type list is up"
+  },
+  "arScanDoorTypeTitle": "Eshik turi",
+  "@arScanDoorTypeTitle": {
+    "description": "Android ARCore floor-plan scanner: title of the door type list"
+  },
+  "arScanDoorOrientationTitle": "Eshik qayerga ochiladi",
+  "@arScanDoorOrientationTitle": {
+    "description": "Android ARCore floor-plan scanner: title of the door orientation list"
+  },
+  "arScanDoorKindOpening": "Eshiksiz o'tish joyi",
+  "@arScanDoorKindOpening": {
+    "description": "Android ARCore floor-plan scanner: door type: a doorway with no leaf"
+  },
+  "arScanDoorKindHinged": "Bir tabaqali",
+  "@arScanDoorKindHinged": {
+    "description": "Android ARCore floor-plan scanner: door type: one hinged leaf"
+  },
+  "arScanDoorKindDoubleHinged": "Ikki tabaqali",
+  "@arScanDoorKindDoubleHinged": {
+    "description": "Android ARCore floor-plan scanner: door type: two hinged leaves"
+  },
+  "arScanDoorKindSliding": "Surma",
+  "@arScanDoorKindSliding": {
+    "description": "Android ARCore floor-plan scanner: door type: one sliding leaf"
+  },
+  "arScanDoorKindDoubleSliding": "Ikki tabaqali surma",
+  "@arScanDoorKindDoubleSliding": {
+    "description": "Android ARCore floor-plan scanner: door type: two sliding leaves"
+  },
+  "arScanDoorLeftIn": "Ilgagi chapda, xonaga ochiladi",
+  "@arScanDoorLeftIn": {
+    "description": "Android ARCore floor-plan scanner: door orientation, as seen from inside the room"
+  },
+  "arScanDoorRightIn": "Ilgagi o'ngda, xonaga ochiladi",
+  "@arScanDoorRightIn": {
+    "description": "Android ARCore floor-plan scanner: door orientation, as seen from inside the room"
+  },
+  "arScanDoorLeftOut": "Ilgagi chapda, tashqariga ochiladi",
+  "@arScanDoorLeftOut": {
+    "description": "Android ARCore floor-plan scanner: door orientation, as seen from inside the room"
+  },
+  "arScanDoorRightOut": "Ilgagi o'ngda, tashqariga ochiladi",
+  "@arScanDoorRightOut": {
+    "description": "Android ARCore floor-plan scanner: door orientation, as seen from inside the room"
+  },
+  "arScanDoorRotationLeft": "Ilgagi chapda, ikki tomonga",
+  "@arScanDoorRotationLeft": {
+    "description": "Android ARCore floor-plan scanner: door orientation: a swing door, hinge on the left, as seen from inside"
+  },
+  "arScanDoorRotationRight": "Ilgagi o'ngda, ikki tomonga",
+  "@arScanDoorRotationRight": {
+    "description": "Android ARCore floor-plan scanner: door orientation: a swing door, hinge on the right, as seen from inside"
+  },
+  "arScanDoorInside": "Xonaga ochiladi",
+  "@arScanDoorInside": {
+    "description": "Android ARCore floor-plan scanner: double door orientation"
+  },
+  "arScanDoorOutside": "Tashqariga ochiladi",
+  "@arScanDoorOutside": {
+    "description": "Android ARCore floor-plan scanner: double door orientation"
+  },
+  "arScanDoorBothWays": "Ikki tomonga ochiladi",
+  "@arScanDoorBothWays": {
+    "description": "Android ARCore floor-plan scanner: double door orientation"
+  },
+  "arScanDoorSlideLeft": "Chapga suriladi",
+  "@arScanDoorSlideLeft": {
+    "description": "Android ARCore floor-plan scanner: sliding door: the side it opens toward, as seen from inside"
+  },
+  "arScanDoorSlideRight": "O'ngga suriladi",
+  "@arScanDoorSlideRight": {
+    "description": "Android ARCore floor-plan scanner: sliding door: the side it opens toward, as seen from inside"
   },
   "newProjectTaskSubtitle": "Xonangizni qanday kiritamiz?",
   "@newProjectTaskSubtitle": {

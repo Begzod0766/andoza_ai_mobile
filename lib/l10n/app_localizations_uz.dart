@@ -3322,36 +3322,105 @@ class AppLocalizationsUz extends AppLocalizations {
   String get forgotPasswordContactSupport => 'Yordamga yozish';
 
   @override
-  String get arScanOpeningsHint =>
-      'Eshik yoki derazaning chap va o\'ng cheti tagiga nishonni qo\'yib, «Chet qo\'shish»ni bosing';
-
-  @override
-  String get arScanAddEdge => 'Chet qo\'shish';
-
-  @override
   String get arScanDoor => 'Eshik';
 
   @override
   String get arScanWindow => 'Deraza';
 
   @override
-  String get arScanOpeningOtherWall => 'Ikkala chet bitta devorda bo\'lsin';
-
-  @override
-  String get arScanOpeningTooNarrow => 'Juda tor — chetlarni qayta belgilang';
+  String get arScanOpeningTooNarrow => 'Juda tor — burchakni kengroq torting';
 
   @override
   String get arScanOpeningOverlap =>
       'Bu joyda allaqachon eshik yoki deraza bor';
 
   @override
-  String get arScanAimWallBase => 'Nishonni devor tagiga olib boring';
+  String get arScanAimWallBase =>
+      'Nishonni eshik ostidagi polga, devor tagiga olib boring';
 
   @override
   String get arScanAddOpenings => 'Eshik/deraza qo\'shish';
 
   @override
   String get arScanOpeningsDone => 'Tayyor';
+
+  @override
+  String get arScanPlacePoint => 'Nuqta qo\'yish';
+
+  @override
+  String get arScanDoorStartHint =>
+      'Nishonni eshikning bir chetidagi polga, devor tagiga qo\'ying';
+
+  @override
+  String get arScanWindowStartHint =>
+      'Nishonni derazaning bir burchagiga qo\'ying';
+
+  @override
+  String get arScanStretchHint =>
+      'Telefonni qarama-qarshi burchakka buring, so\'ng «Tasdiqlash»ni bosing';
+
+  @override
+  String get arScanAimWall => 'Nishonni devorga qarating';
+
+  @override
+  String get arScanOpeningTooShort => 'Juda past — burchakni balandroq torting';
+
+  @override
+  String get arScanChooseDoorType => 'Eshik turini tanlang';
+
+  @override
+  String get arScanDoorTypeTitle => 'Eshik turi';
+
+  @override
+  String get arScanDoorOrientationTitle => 'Eshik qayerga ochiladi';
+
+  @override
+  String get arScanDoorKindOpening => 'Eshiksiz o\'tish joyi';
+
+  @override
+  String get arScanDoorKindHinged => 'Bir tabaqali';
+
+  @override
+  String get arScanDoorKindDoubleHinged => 'Ikki tabaqali';
+
+  @override
+  String get arScanDoorKindSliding => 'Surma';
+
+  @override
+  String get arScanDoorKindDoubleSliding => 'Ikki tabaqali surma';
+
+  @override
+  String get arScanDoorLeftIn => 'Ilgagi chapda, xonaga ochiladi';
+
+  @override
+  String get arScanDoorRightIn => 'Ilgagi o\'ngda, xonaga ochiladi';
+
+  @override
+  String get arScanDoorLeftOut => 'Ilgagi chapda, tashqariga ochiladi';
+
+  @override
+  String get arScanDoorRightOut => 'Ilgagi o\'ngda, tashqariga ochiladi';
+
+  @override
+  String get arScanDoorRotationLeft => 'Ilgagi chapda, ikki tomonga';
+
+  @override
+  String get arScanDoorRotationRight => 'Ilgagi o\'ngda, ikki tomonga';
+
+  @override
+  String get arScanDoorInside => 'Xonaga ochiladi';
+
+  @override
+  String get arScanDoorOutside => 'Tashqariga ochiladi';
+
+  @override
+  String get arScanDoorBothWays => 'Ikki tomonga ochiladi';
+
+  @override
+  String get arScanDoorSlideLeft => 'Chapga suriladi';
+
+  @override
+  String get arScanDoorSlideRight => 'O\'ngga suriladi';
 
   @override
   String get newProjectTaskSubtitle => 'Xonangizni qanday kiritamiz?';

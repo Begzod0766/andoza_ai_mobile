@@ -31,16 +31,30 @@ class ScanFlow(val capture: FloorPlanCapture = FloorPlanCapture()) {
     var heightMeasured = false
         private set
 
-    /** Doors and windows, marked after the room is closed (edge + fractions). */
+    /** Doors and windows, marked after the room is closed (edge + fractions + heights). */
     val openings = OpeningCapture()
+
+    /** Eshik / Deraza; switching drops a half-stretched opening (its first point meant the other kind). */
     @Volatile var openingType = OpeningType.DOOR
+        set(value) {
+            if (value != field && openings.draft != null) openings.undo()
+            field = value
+        }
 
     /** The closed outline the openings' edge indices refer to. */
     fun loop(): List<Vec3> = openings.loop(capture.corners, capture.isClosed)
 
-    /** Where the aim lands on a wall while marking openings; null off the walls. */
+    /** Where the floor aim lands at a wall's foot while marking a door; null off the walls. */
     fun edgeAt(reticle: Vec3?): EdgeHit? =
         if (step == ScanStep.OPENINGS && reticle != null) openings.snap(reticle, loop()) else null
+
+    /** Where the camera ray meets a wall while aiming a window's first point; null off the walls. */
+    fun wallAim(origin: Vec3, dir: Vec3): WallHit? {
+        val floorY = capture.floorY ?: return null
+        val h = height ?: return null
+        if (step != ScanStep.OPENINGS) return null
+        return WallRay.firstWall(origin, dir, loop(), floorY, h)
+    }
 
     fun startOpenings(): Boolean {
         if (step != ScanStep.DONE) return false
@@ -51,15 +65,40 @@ class ScanFlow(val capture: FloorPlanCapture = FloorPlanCapture()) {
     /** Back to the finished room, keeping the openings (a half-marked one is dropped). */
     fun finishOpenings(): Boolean {
         if (step != ScanStep.OPENINGS) return false
-        if (openings.pending != null) openings.undo()
+        if (openings.awaiting != null || openings.draft != null) openings.undo()
         step = ScanStep.DONE
         return true
     }
 
-    /** One edge of a door/window under the aim; null when it isn't on a wall. */
-    fun addOpeningEdge(reticle: Vec3): OpeningAddResult? {
-        val hit = edgeAt(reticle) ?: return null
-        return openings.addEdge(hit, openingType, loop())
+    /**
+     * The first point: a door's where the floor aim [reticle] meets a wall's
+     * foot, a window's where the camera ray meets a wall. False when it isn't on a wall.
+     */
+    fun placeOpeningStart(reticle: Vec3?, origin: Vec3, dir: Vec3): Boolean {
+        if (step != ScanStep.OPENINGS) return false
+        return when (openingType) {
+            OpeningType.DOOR -> edgeAt(reticle)?.let { openings.start(OpeningType.DOOR, it.edge, it.t, 0f) } ?: false
+            OpeningType.WINDOW -> wallAim(origin, dir)?.let { openings.start(OpeningType.WINDOW, it.edge, it.t, it.h) } ?: false
+        }
+    }
+
+    /** Every frame while stretching: the live corner follows the ray on the first point's wall. */
+    fun stretchOpening(origin: Vec3, dir: Vec3) {
+        val d = openings.draft ?: return
+        val floorY = capture.floorY ?: return
+        val h = height ?: return
+        val loop = loop()
+        if (d.edge !in loop.indices) return
+        val hit = WallRay.onPlane(origin, dir, loop[d.edge], loop[(d.edge + 1) % loop.size], floorY) ?: return
+        openings.stretch(hit.t, hit.h, h)
+    }
+
+    /** Fix the stretched rectangle; [viewer] (the camera) tells the user's left from right. */
+    fun fixOpening(viewer: Vec3): OpeningFixResult? {
+        val d = openings.draft ?: return null
+        val loop = loop()
+        if (d.edge !in loop.indices) return null
+        return openings.fix(loop, WallRay.startIsLeft(viewer, loop[d.edge], loop[(d.edge + 1) % loop.size]))
     }
 
     /**
@@ -142,7 +181,7 @@ class ScanFlow(val capture: FloorPlanCapture = FloorPlanCapture()) {
         }
     }
 
-    fun ui(tracking: Boolean, reticle: Vec3?, liveHeight: Float?): FlowUi {
+    fun ui(tracking: Boolean, reticle: Vec3?, liveHeight: Float?, wallAim: WallHit? = null): FlowUi {
         val ok = tracking && reticle != null
         val ui = when (step) {
             ScanStep.FIND_FLOOR -> FlowUi("arScanFindFloor", null, false, false, false, false)
@@ -156,15 +195,30 @@ class ScanFlow(val capture: FloorPlanCapture = FloorPlanCapture()) {
                 "arScanAddCorner", ok, true, tracking && capture.corners.size >= 3, false,
             )
             ScanStep.DONE -> FlowUi("arScanDoneHint", "arScanCreatePlan", true, true, false, false, secondaryKey = "arScanAddOpenings")
-            ScanStep.OPENINGS -> {
-                val onWall = edgeAt(reticle) != null
-                FlowUi(
-                    if (onWall) "arScanOpeningsHint" else "arScanAimWallBase",
-                    "arScanAddEdge", tracking && onWall, true, false, false,
-                    secondaryKey = "arScanOpeningsDone", typeChipsVisible = true,
-                )
-            }
+            ScanStep.OPENINGS -> openingsUi(tracking, reticle, wallAim)
         }
         return if (!tracking && step != ScanStep.DONE && step != ScanStep.OPENINGS) ui.copy(hintKey = "arScanTrackingLost") else ui
+    }
+
+    private fun openingsUi(tracking: Boolean, reticle: Vec3?, wallAim: WallHit?): FlowUi = when {
+        openings.awaiting != null -> FlowUi("arScanChooseDoorType", null, false, true, false, false)
+        openings.draft != null -> FlowUi(
+            "arScanStretchHint", "arScanConfirm", tracking, true, false, false,
+            secondaryKey = "arScanOpeningsDone",
+        )
+        else -> {
+            val door = openingType == OpeningType.DOOR
+            val onWall = if (door) edgeAt(reticle) != null else wallAim != null
+            val hint = when {
+                door && onWall -> "arScanDoorStartHint"
+                door -> "arScanAimWallBase"
+                onWall -> "arScanWindowStartHint"
+                else -> "arScanAimWall"
+            }
+            FlowUi(
+                hint, "arScanPlacePoint", tracking && onWall, true, false, false,
+                secondaryKey = "arScanOpeningsDone", typeChipsVisible = true,
+            )
+        }
     }
 }

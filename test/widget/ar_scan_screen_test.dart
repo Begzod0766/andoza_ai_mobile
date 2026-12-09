@@ -96,11 +96,24 @@ void main() {
     final s = fake.lastStrings!;
     for (final e in {
       'arScanAddOpenings': l10n.arScanAddOpenings, 'arScanOpeningsDone': l10n.arScanOpeningsDone,
-      'arScanOpeningsHint': l10n.arScanOpeningsHint, 'arScanAddEdge': l10n.arScanAddEdge,
       'arScanDoor': l10n.arScanDoor, 'arScanWindow': l10n.arScanWindow,
-      'arScanOpeningOtherWall': l10n.arScanOpeningOtherWall,
-      'arScanOpeningTooNarrow': l10n.arScanOpeningTooNarrow,
-      'arScanOpeningOverlap': l10n.arScanOpeningOverlap, 'arScanAimWallBase': l10n.arScanAimWallBase,
+      'arScanPlacePoint': l10n.arScanPlacePoint, 'arScanStretchHint': l10n.arScanStretchHint,
+      'arScanDoorStartHint': l10n.arScanDoorStartHint, 'arScanWindowStartHint': l10n.arScanWindowStartHint,
+      'arScanAimWall': l10n.arScanAimWall, 'arScanAimWallBase': l10n.arScanAimWallBase,
+      'arScanOpeningTooNarrow': l10n.arScanOpeningTooNarrow, 'arScanOpeningTooShort': l10n.arScanOpeningTooShort,
+      'arScanOpeningOverlap': l10n.arScanOpeningOverlap,
+      'arScanChooseDoorType': l10n.arScanChooseDoorType, 'arScanDoorTypeTitle': l10n.arScanDoorTypeTitle,
+      'arScanDoorOrientationTitle': l10n.arScanDoorOrientationTitle,
+      'arScanDoorKindOpening': l10n.arScanDoorKindOpening, 'arScanDoorKindHinged': l10n.arScanDoorKindHinged,
+      'arScanDoorKindDoubleHinged': l10n.arScanDoorKindDoubleHinged,
+      'arScanDoorKindSliding': l10n.arScanDoorKindSliding,
+      'arScanDoorKindDoubleSliding': l10n.arScanDoorKindDoubleSliding,
+      'arScanDoorLeftIn': l10n.arScanDoorLeftIn, 'arScanDoorRightIn': l10n.arScanDoorRightIn,
+      'arScanDoorLeftOut': l10n.arScanDoorLeftOut, 'arScanDoorRightOut': l10n.arScanDoorRightOut,
+      'arScanDoorRotationLeft': l10n.arScanDoorRotationLeft, 'arScanDoorRotationRight': l10n.arScanDoorRotationRight,
+      'arScanDoorInside': l10n.arScanDoorInside, 'arScanDoorOutside': l10n.arScanDoorOutside,
+      'arScanDoorBothWays': l10n.arScanDoorBothWays,
+      'arScanDoorSlideLeft': l10n.arScanDoorSlideLeft, 'arScanDoorSlideRight': l10n.arScanDoorSlideRight,
     }.entries) {
       expect(s[e.key], e.value, reason: e.key);
       expect(e.value, isNotEmpty, reason: e.key);
