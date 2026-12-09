@@ -44,21 +44,28 @@ paints new texture, which the anti-goals forbid. This avoids a ~60 MB dependency
 
 ### Mobile (andoza_ai_mobile)
 
-1. **Camera** button → `cunning_document_scanner` (ML Kit Document Scanner on Android,
-   VisionKit on iOS): auto edge detection, corner adjust, perspective warp, one page.
-   If the scanner is unavailable or throws (no Play services, iOS simulator), fall back to
-   `image_picker` camera + the manual corner screen below.
-2. **Gallery** button → `image_picker` → **corner crop screen**: the photo with four
-   draggable handles (start 6 % in from each edge), «Tayyor» warps it with
-   `copyRectify` from the pure-Dart `image` package (in an isolate), output long side
-   ≤ 2048 px, JPEG.
+1. **Camera** button → `cunning_document_scanner` 3.1 (`ScannerSource.camera`; ML Kit
+   Document Scanner on Android, VisionKit on iOS): auto edge detection, corner adjust,
+   perspective warp, one page.
+2. **Gallery** button → the same plugin with `ScannerSource.gallery`: system photo
+   picker, then the plugin's own 4-corner cropper and warp (both platforms; without Play
+   services Android falls back to the plugin's built-in cropper).
+   - Settings: Android `AndroidScannerMode.base` (crop only: no grayscale/enhance
+     filters, no ML "clean" brush, which can paint over the pattern); iOS JPEG at
+     quality 0.9, filter `original`, filter bar hidden.
+   - The plugin's cropper has no Uzbek strings; it follows the phone language
+     (Russian/English). Accepted: building our own cropper costs more than it gives.
+   - If the plugin throws (e.g. iOS simulator, no camera), fall back to `image_picker`
+     as today (no crop), so the seller is never stuck.
+   - No resizing on the phone: the server caps the cleaned image at 2048 px, and the
+     15 MB upload limit covers a full-size scan.
 3. The flat photo is sent to `POST /seller/wallpapers/clean`. While it runs: a progress
    line «Rasm tozalanmoqda…». On success the preview shows a two-choice toggle
    **Tozalangan | Asl** (default Tozalangan). On failure: Asl only, with a one-line note
    «Tozalab bo'lmadi — asl rasm ishlatiladi». Saving is never blocked.
 4. Save uploads the chosen image as `file` (as now) and, when the cleaned one is chosen,
    the flat original as `original`. Same in edit mode while the photo can be replaced.
-5. Seams for tests: scanner, picker, rectifier and cleaner are injectable.
+5. Seams for tests: scanner, picker and cleaner are injectable.
 
 ### Backend (andoza_ai)
 
@@ -98,5 +105,7 @@ Exact thresholds (tuned on synthetic tests), copy wording in ru/en, handle styli
 
 - numpy + Pillow instead of OpenCV; highlight compression instead of inpainting.
 - Warp on the phone, not on the server, so "Asl" is already straightened.
+- The plugin's cropper for gallery photos instead of a hand-built one (not in Uzbek).
+- Android scanner in `base` mode, so ML Kit cannot recolour or erase parts of the pattern.
 - Cleanup endpoint is stateless; only the saved choice and its original are stored.
 - Cleaned is the default choice when cleanup succeeds.

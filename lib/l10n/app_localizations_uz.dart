@@ -2284,6 +2284,22 @@ class AppLocalizationsUz extends AppLocalizations {
       'Oboyning naqshi aniq ko\'rinadigan, tekis rasm. Bu rasm Studio\'da devorga yopishtiriladi.';
 
   @override
+  String get wallpaperCleaning => 'Rasm tozalanmoqda…';
+
+  @override
+  String get wallpaperCleaned => 'Tozalangan';
+
+  @override
+  String get wallpaperOriginal => 'Asl';
+
+  @override
+  String get wallpaperCleanedHint =>
+      'Yorug\'lik tekislandi, yaltirash kamaydi, chetlari devorda ulanadi. Naqsh o\'zgarmaydi.';
+
+  @override
+  String get wallpaperCleanFailed => 'Tozalab bo\'lmadi — asl rasm ishlatiladi';
+
+  @override
   String get wallpaperSavedPending =>
       'Admin tasdiqlagach Studio\'da ko\'rinadi.';
 

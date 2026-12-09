@@ -2282,6 +2282,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'A flat photo where the wallpaper pattern is clearly visible. It is applied to the wall in the Studio.';
 
   @override
+  String get wallpaperCleaning => 'Cleaning up the photo…';
+
+  @override
+  String get wallpaperCleaned => 'Cleaned';
+
+  @override
+  String get wallpaperOriginal => 'Original';
+
+  @override
+  String get wallpaperCleanedHint =>
+      'Light evened out, glare reduced, edges meet on the wall. The pattern is unchanged.';
+
+  @override
+  String get wallpaperCleanFailed =>
+      'Couldn\'t clean it up — the original will be used';
+
+  @override
   String get wallpaperSavedPending =>
       'It will appear in the Studio once an admin approves it.';
 

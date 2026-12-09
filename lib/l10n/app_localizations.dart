@@ -4204,6 +4204,36 @@ abstract class AppLocalizations {
   /// **'Oboyning naqshi aniq ko\'rinadigan, tekis rasm. Bu rasm Studio\'da devorga yopishtiriladi.'**
   String get wallpaperPhotoHint;
 
+  /// Progress line while the server evens out the wallpaper photo's light and edges
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm tozalanmoqda…'**
+  String get wallpaperCleaning;
+
+  /// Choice: the cleaned wallpaper photo (even light, less glare, edges that meet)
+  ///
+  /// In uz, this message translates to:
+  /// **'Tozalangan'**
+  String get wallpaperCleaned;
+
+  /// Choice: the wallpaper photo as taken (only straightened)
+  ///
+  /// In uz, this message translates to:
+  /// **'Asl'**
+  String get wallpaperOriginal;
+
+  /// Explains what the cleaned wallpaper photo changes
+  ///
+  /// In uz, this message translates to:
+  /// **'Yorug\'lik tekislandi, yaltirash kamaydi, chetlari devorda ulanadi. Naqsh o\'zgarmaydi.'**
+  String get wallpaperCleanedHint;
+
+  /// Shown when the photo cleanup failed; saving still works with the original
+  ///
+  /// In uz, this message translates to:
+  /// **'Tozalab bo\'lmadi — asl rasm ishlatiladi'**
+  String get wallpaperCleanFailed;
+
   /// Snackbar after a wallpaper is created (it starts pending)
   ///
   /// In uz, this message translates to:

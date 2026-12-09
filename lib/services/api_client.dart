@@ -573,6 +573,30 @@ class ApiClient {
     }
   }
 
+  /// Posts one file as multipart and returns the binary answer (e.g. a cleaned
+  /// image). Auth is attached by the interceptor like any other request.
+  Future<List<int>> postFileForBytes(
+    String path, {
+    required String field,
+    required List<int> bytes,
+    required String filename,
+    required String contentType,
+  }) async {
+    try {
+      final formData = FormData.fromMap({
+        field: MultipartFile.fromBytes(bytes, filename: filename, contentType: DioMediaType.parse(contentType)),
+      });
+      final response = await _dio.post<List<int>>(
+        path,
+        data: formData,
+        options: Options(contentType: 'multipart/form-data', responseType: ResponseType.bytes),
+      );
+      return response.data ?? const <int>[];
+    } on DioException catch (e) {
+      throw _handleDioError(e);
+    }
+  }
+
   /// Opens a Server-Sent Events stream (used by the AI builder). Yields one
   /// [SseEvent] per server event until the response completes or the
   /// subscription is cancelled. The auth token is attached via the interceptor
