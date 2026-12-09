@@ -13,6 +13,7 @@ import '../../providers/estimate_provider.dart';
 import '../../providers/locale_provider.dart';
 import '../../providers/orders_provider.dart';
 import '../home/home_empty_screen.dart';
+import '../home/mode_switcher.dart';
 import '../../widgets/registration_required_sheet.dart';
 import 'delete_account_dialog.dart';
 import '../settings/language_picker_sheet.dart';
@@ -172,10 +173,7 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
                 AppMode.seller => l10n.sellerModeToSellerHint,
                 AppMode.usta => l10n.ustaModeToUstaHint,
               },
-              onTap: () async {
-                await ref.read(appModePreferenceProvider.notifier).set(m);
-                if (context.mounted) context.go('/');
-              },
+              onTap: () => switchAppMode(context, ref, m),
             ),
           // The web mebel workshop; on the web too a phone reaches it only
           // from the profile.
