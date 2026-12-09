@@ -14,6 +14,30 @@
       },
       "oauth_client": [
         {
+          "client_id": "632412937266-dl2golqq5neh2414p7l3ovpk76svq7uj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "andozaai.com",
+            "certificate_hash": "63748887bcf76028742d17eba1dee1e71ef6efcb"
+          }
+        },
+        {
+          "client_id": "632412937266-fklpvla8asq3av0p28sinfgi8ikgm4n7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "andozaai.com",
+            "certificate_hash": "2e78cd7ec788f1bfd1aa1d5dae03a61f5ce6635a"
+          }
+        },
+        {
+          "client_id": "632412937266-rr23j1qbft3per7nfipap4jqmv1i57gf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "andozaai.com",
+            "certificate_hash": "ff821977aa9affe314a0cfafad1013912c5d8472"
+          }
+        },
+        {
           "client_id": "632412937266-ruq48osgghaa4jn0fk8vjd7mr270ccb0.apps.googleusercontent.com",
           "client_type": 3
         }

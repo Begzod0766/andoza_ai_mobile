@@ -58,6 +58,20 @@ yo'q. Shuning uchun haqiqiy qurilmada server manzili **HTTPS** bo'lishi kerak.
 Android'da `andozaai://` deep link'lari yoqilgan. Impeller o'chirilgan:
 emulyatorlarda u ilovani yiqitardi.
 
+**Android Google Sign-In va imzo kalitlari.** Credential Manager ilova imzosining
+SHA-1'ini Google Cloud (`andoza-ai`) dagi Android OAuth client'lar bilan solishtiradi;
+mos client bo'lmasa `DEVELOPER_ERROR` (10) bo'ladi. Play App Signing yoqilgan, shuning
+uchun har bir kalitga alohida Android client (paket `andozaai.com`) kerak:
+
+| Client | SHA-1 | Qachon ishlatiladi |
+|---|---|---|
+| Android Play signing | `63:74:88:87:…:EF:CB` | Play'dan o'rnatilgan ilova (joriy kalit) |
+| Android Play signing (old) | `2E:78:CD:7E:…:63:5A` | Play, kalit almashtirilishidan oldingi kalit |
+| Android upload | `FF:82:19:77:…:84:72` | lokal yasalgan release APK/AAB |
+
+Play'da kalit yana almashtirilsa, yangi SHA-1 uchun client qo'shing (Play Console →
+App integrity → App signing) va Firebase'dagi barmoq izlarini yangilang.
+
 **iOS Share Extension** (`ios/ShareExtension`, "Share → Andoza AI"):
 - Ilova ichidagi ikkinchi target. Bundle id: `uz.andozaai.app.ShareExtension`, team va avtomatik imzolash Runner bilan bir xil.
 - Versiyani `Generated.xcconfig` dan oladi, shuning uchun u har doim ilova versiyasiga teng bo'ladi.
