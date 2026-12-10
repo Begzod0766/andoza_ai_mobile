@@ -2876,6 +2876,10 @@
   "@scanCoachKeepGoing": {
     "description": "LiDAR scanner coaching: fallback for an instruction the app does not know."
   },
+  "scanFinishHint": "Devorlar rangini ham olyapmiz",
+  "@scanFinishHint": {
+    "description": "LiDAR scanner: one short line under the top bar saying the app also takes wall photos to detect each wall's current colour or finish."
+  },
   "errorNoInternet": "Internet aloqasi yo'q. Ulanishni tekshiring.",
   "@errorNoInternet": {
     "description": "Error message: the device has no network connection"

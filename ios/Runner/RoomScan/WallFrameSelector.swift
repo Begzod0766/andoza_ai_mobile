@@ -1,0 +1,201 @@
+import Foundation
+import simd
+
+/// A wall as RoomPlan sees it during the scan (`CapturedRoom.Surface` of the
+/// live room): its id, its 4×4 transform (local x along the wall, y up, z the
+/// normal, origin at the centre) and its size.
+struct LiveWall {
+  let id: UUID
+  let transform: simd_float4x4
+  let width: Float
+  let height: Float
+}
+
+/// One camera sample: when, where the camera was (ARKit camera transform; the
+/// lens looks along its local -Z) and whether tracking was normal.
+struct FrameSample {
+  let time: TimeInterval
+  let camera: simd_float4x4
+  let trackingNormal: Bool
+}
+
+/// Where the camera's centre ray meets a wall.
+struct WallHit: Equatable {
+  let wallId: UUID
+  /// Metres from the camera to the hit point along the ray.
+  let distance: Float
+  /// |cos| of the angle between the ray and the wall normal: 1 = square on.
+  let facing: Float
+  /// How far the hit is from the wall's centre: 0 = centre, 1 = its edge
+  /// (the larger of the horizontal and vertical fractions).
+  let offCentre: Float
+  let point: SIMD3<Float>
+}
+
+/// Pure geometry for the wall photos: no ARKit, so it is unit tested
+/// (`RunnerTests/WallFrameSelectorTests.swift`).
+enum WallFrameGeometry {
+  /// The nearest wall that the ray through the camera centre hits inside its
+  /// rectangle (with [margin] metres of slack), or nil.
+  static func centreHit(camera: simd_float4x4, walls: [LiveWall], margin: Float = 0) -> WallHit? {
+    let origin = SIMD3<Float>(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
+    let forward = -SIMD3<Float>(camera.columns.2.x, camera.columns.2.y, camera.columns.2.z)
+    let dir = simd_normalize(forward)
+    var best: WallHit?
+    for wall in walls where wall.width > 0 && wall.height > 0 {
+      let t = wall.transform
+      let centre = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+      let axisX = simd_normalize(SIMD3<Float>(t.columns.0.x, t.columns.0.y, t.columns.0.z))
+      let axisY = simd_normalize(SIMD3<Float>(t.columns.1.x, t.columns.1.y, t.columns.1.z))
+      let normal = simd_normalize(SIMD3<Float>(t.columns.2.x, t.columns.2.y, t.columns.2.z))
+      let denom = simd_dot(dir, normal)
+      if abs(denom) < 1e-4 { continue }  // ray parallel to the wall
+      let dist = simd_dot(centre - origin, normal) / denom
+      if dist <= 0 { continue }  // behind the camera
+      let point = origin + dir * dist
+      let local = point - centre
+      let lx = abs(simd_dot(local, axisX))
+      let ly = abs(simd_dot(local, axisY))
+      let halfW = wall.width / 2
+      let halfH = wall.height / 2
+      if lx > halfW + margin || ly > halfH + margin { continue }
+      if let b = best, b.distance <= dist { continue }
+      best = WallHit(
+        wallId: wall.id,
+        distance: dist,
+        facing: abs(denom),
+        offCentre: max(lx / halfW, ly / halfH),
+        point: point)
+    }
+    return best
+  }
+
+  /// Rotation angle (radians) between two camera orientations.
+  static func rotationAngle(_ a: simd_float4x4, _ b: simd_float4x4) -> Float {
+    let ra = simd_quatf(a)
+    let rb = simd_quatf(b)
+    let rel = rb * ra.inverse
+    return 2 * acos(min(1, abs(rel.real)))
+  }
+}
+
+/// Picks the best 1–2 photos of each wall while the room is scanned.
+///
+/// A photo is good when the wall is in the middle of the picture, the camera
+/// roughly faces it, it is 1–4 m away and the phone is not moving fast (motion
+/// between two samples stands in for blur). Per wall it keeps the two best,
+/// and the second must show another part of the wall than the first.
+///
+/// Not thread safe: call it from one queue (the scanners use the main queue).
+final class WallFrameSelector {
+  struct Config {
+    var minDistance: Float = 1.0
+    var maxDistance: Float = 4.0
+    /// cos(35°): the camera at most 35° off square to the wall.
+    var minFacing: Float = 0.82
+    /// The hit within the middle 80 % of the wall.
+    var maxOffCentre: Float = 0.8
+    /// Faster than this between two samples blurs the picture.
+    var maxAngularSpeed: Float = 0.6  // rad/s
+    var maxLinearSpeed: Float = 0.5  // m/s
+    /// Samples further apart than this cannot judge the motion.
+    var maxSampleGap: TimeInterval = 1.5
+    var perWall = 2
+    /// Two photos of one wall must look at points at least this far apart.
+    var minSeparation: Float = 0.6
+  }
+
+  enum Decision: Equatable {
+    case skip
+    /// Keep this sample as photo [frameId] of [wallId]; the photos in
+    /// [evicted] lost their place and their files can go.
+    case keep(frameId: UUID, wallId: UUID, evicted: [UUID])
+  }
+
+  struct Kept: Equatable {
+    let frameId: UUID
+    let wallId: UUID
+    let score: Float
+    let point: SIMD3<Float>
+  }
+
+  let config: Config
+  private var previous: FrameSample?
+  private(set) var kept: [UUID: [Kept]] = [:]
+
+  init(config: Config = Config()) {
+    self.config = config
+  }
+
+  var keptFrameIds: [UUID] { kept.values.flatMap { $0.map(\.frameId) } }
+
+  /// Quality in 0…1 of a sample that passed every check: facing the wall,
+  /// centred, about 2 m away, steady.
+  func score(hit: WallHit, angularSpeed: Float) -> Float {
+    let facing = (hit.facing - config.minFacing) / (1 - config.minFacing)
+    let centred = 1 - hit.offCentre
+    let distance = max(0, 1 - abs(hit.distance - 2.0) / 2.0)
+    let steady = max(0, 1 - angularSpeed / config.maxAngularSpeed)
+    return 0.4 * facing + 0.3 * centred + 0.2 * distance + 0.1 * steady
+  }
+
+  /// Judges one sample against the walls seen so far.
+  func offer(_ sample: FrameSample, walls: [LiveWall], frameId: UUID = UUID()) -> Decision {
+    let prev = previous
+    previous = sample
+    guard sample.trackingNormal, let prev = prev else { return .skip }
+    let dt = sample.time - prev.time
+    guard dt > 0, dt <= config.maxSampleGap else { return .skip }
+    let angular = WallFrameGeometry.rotationAngle(prev.camera, sample.camera) / Float(dt)
+    let moved = simd_distance(
+      SIMD3<Float>(prev.camera.columns.3.x, prev.camera.columns.3.y, prev.camera.columns.3.z),
+      SIMD3<Float>(sample.camera.columns.3.x, sample.camera.columns.3.y, sample.camera.columns.3.z))
+    let linear = moved / Float(dt)
+    guard angular <= config.maxAngularSpeed, linear <= config.maxLinearSpeed else { return .skip }
+
+    guard let hit = WallFrameGeometry.centreHit(camera: sample.camera, walls: walls),
+      hit.distance >= config.minDistance, hit.distance <= config.maxDistance,
+      hit.facing >= config.minFacing, hit.offCentre <= config.maxOffCentre
+    else { return .skip }
+
+    let candidate = Kept(
+      frameId: frameId, wallId: hit.wallId,
+      score: score(hit: hit, angularSpeed: angular), point: hit.point)
+    var list = kept[hit.wallId] ?? []
+
+    // A photo of the same spot competes with that photo only.
+    if let near = list.firstIndex(where: { simd_distance($0.point, hit.point) < config.minSeparation }) {
+      guard candidate.score > list[near].score else { return .skip }
+      let evicted = list[near].frameId
+      list[near] = candidate
+      kept[hit.wallId] = list
+      return .keep(frameId: frameId, wallId: hit.wallId, evicted: [evicted])
+    }
+    if list.count < config.perWall {
+      list.append(candidate)
+      kept[hit.wallId] = list
+      return .keep(frameId: frameId, wallId: hit.wallId, evicted: [])
+    }
+    guard let worst = list.indices.min(by: { list[$0].score < list[$1].score }),
+      candidate.score > list[worst].score
+    else { return .skip }
+    let evicted = list[worst].frameId
+    list[worst] = candidate
+    kept[hit.wallId] = list
+    return .keep(frameId: frameId, wallId: hit.wallId, evicted: [evicted])
+  }
+
+  /// Forgets a kept photo (its picture could not be saved).
+  func remove(frameId: UUID) {
+    for (wall, list) in kept {
+      let rest = list.filter { $0.frameId != frameId }
+      if rest.count != list.count { kept[wall] = rest.isEmpty ? nil : rest }
+    }
+  }
+
+  /// Starts over for the next room.
+  func reset() {
+    kept = [:]
+    previous = nil
+  }
+}

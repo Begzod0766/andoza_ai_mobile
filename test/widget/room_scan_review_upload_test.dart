@@ -72,6 +72,18 @@ class _FailingScanService implements RoomScanService {
   @override
   Future<Map<String, dynamic>> uploadThumbnail(String roomId, Uint8List png) async =>
       throw const RoomScanException('upload_failed', 'HTTP 500');
+
+  int framesSent = 0;
+  int framesDiscarded = 0;
+
+  @override
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async {
+    framesSent++;
+    return false;
+  }
+
+  @override
+  Future<void> discardWallFrames(ScanResult scan) async => framesDiscarded++;
 }
 
 RoomScanReviewArgs _args() {
@@ -95,6 +107,7 @@ void main() {
   testWidgets(
     'a failed artifact upload still opens the studio but warns the user',
     (tester) async {
+      final service = _FailingScanService();
       final router = GoRouter(
         initialLocation: '/review',
         routes: [
@@ -115,7 +128,7 @@ void main() {
         ProviderScope(
           overrides: [
             roomPersistenceProvider.overrideWith((r) => _FakePersistence(r)),
-            roomScanServiceProvider.overrideWithValue(_FailingScanService()),
+            roomScanServiceProvider.overrideWithValue(service),
           ],
           child: MaterialApp.router(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -146,6 +159,9 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining(errorGeneric), findsOneWidget);
+      // The room scan was not stored: its wall photos are dropped, not sent.
+      expect(service.framesSent, 0);
+      expect(service.framesDiscarded, 1);
     },
   );
 

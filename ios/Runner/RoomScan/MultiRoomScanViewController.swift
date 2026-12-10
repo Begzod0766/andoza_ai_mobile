@@ -24,6 +24,7 @@ struct RoomScanLabels {
   var lowTexture = "Bu yuza silliq/bir xil — kamerani boshqa tomonga burang"
   var good = "Zo'r ketyapti — xonani shu tezlikda aylanib chiqing"
   var keepGoing = "Skanerlashda davom eting"
+  var finishHint = "Devorlar rangini ham olyapmiz"
 
   init(_ args: Any?) {
     guard let map = (args as? [String: Any])?["labels"] as? [String: Any] else { return }
@@ -43,6 +44,7 @@ struct RoomScanLabels {
     take("lowTexture", &lowTexture)
     take("good", &good)
     take("keepGoing", &keepGoing)
+    take("finishHint", &finishHint)
   }
 
   #if canImport(RoomPlan)
@@ -81,6 +83,9 @@ final class MultiRoomScanViewController: UIViewController {
   private let captureConfig = RoomCaptureSession.Configuration()
 
   private var rooms: [CapturedRoom] = []
+  /// Wall photos of each room in [rooms], same order.
+  private var roomFrames: [[[String: Any]]] = []
+  private var frameRecorder: WallFrameRecorder!
   /// A room is being captured (between run and "Keyingi xona"/"Tugatish").
   private var capturing = false
   /// A finished room is being processed (until captureView(didPresent:)).
@@ -91,6 +96,7 @@ final class MultiRoomScanViewController: UIViewController {
   private var merging = false
 
   private let hintLabel = UILabel()
+  private let finishHintLabel = UILabel()
   private let counterLabel = UILabel()
   private let nextButton = UIButton(type: .system)
   private let finishButton = UIButton(type: .system)
@@ -114,6 +120,7 @@ final class MultiRoomScanViewController: UIViewController {
     roomCaptureView.delegate = self
     roomCaptureView.captureSession.delegate = self
     view.addSubview(roomCaptureView)
+    frameRecorder = WallFrameRecorder(arSession: arSession)
     setUpChrome()
     NotificationCenter.default.addObserver(
       self, selector: #selector(appDidEnterBackground),
@@ -176,6 +183,13 @@ final class MultiRoomScanViewController: UIViewController {
     hintLabel.layer.masksToBounds = true
     view.addSubview(hintLabel)
 
+    finishHintLabel.translatesAutoresizingMaskIntoConstraints = false
+    finishHintLabel.textColor = UIColor.white.withAlphaComponent(0.9)
+    finishHintLabel.font = .systemFont(ofSize: 13, weight: .medium)
+    finishHintLabel.textAlignment = .center
+    finishHintLabel.text = labels.finishHint
+    view.addSubview(finishHintLabel)
+
     let guide = view.safeAreaLayoutGuide
     NSLayoutConstraint.activate([
       topBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -196,6 +210,10 @@ final class MultiRoomScanViewController: UIViewController {
       nextButton.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
       nextButton.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -20),
       nextButton.heightAnchor.constraint(equalToConstant: 44),
+
+      finishHintLabel.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 16),
+      finishHintLabel.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
+      finishHintLabel.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 8),
     ])
   }
 
@@ -211,6 +229,7 @@ final class MultiRoomScanViewController: UIViewController {
     guard !didFinish, !finishing else { return }
     capturing = true
     roomCaptureView.captureSession.run(configuration: captureConfig)
+    frameRecorder.start()
     updateCounter()
     os_log("room %d started", log: Self.log, type: .info, rooms.count + 1)
   }
@@ -221,6 +240,7 @@ final class MultiRoomScanViewController: UIViewController {
     guard capturing, !finishing else { return }
     capturing = false
     processing = true
+    frameRecorder.stop()
     updateCounter()
     roomCaptureView.captureSession.stop(pauseARSession: false)
   }
@@ -232,6 +252,7 @@ final class MultiRoomScanViewController: UIViewController {
     if capturing {
       capturing = false
       processing = true
+      frameRecorder.stop()
       // The last room's result arrives in captureView(didPresent:), then merge.
       roomCaptureView.captureSession.stop()
     } else if processing {
@@ -245,6 +266,7 @@ final class MultiRoomScanViewController: UIViewController {
 
   @objc private func cancelTapped() {
     roomCaptureView.captureSession.stop()
+    discardFrames()
     finish(.cancelled)
   }
 
@@ -253,7 +275,10 @@ final class MultiRoomScanViewController: UIViewController {
     guard !didFinish else { return }
     finishing = true
     roomCaptureView.captureSession.stop()
+    // The room cut off mid-scan is dropped, and so are its photos.
+    frameRecorder.discardAll()
     if rooms.isEmpty {
+      discardFrames()
       finish(.cancelled)
     } else {
       merge(partial: true)
@@ -262,7 +287,13 @@ final class MultiRoomScanViewController: UIViewController {
 
   private func roomFinished(_ room: CapturedRoom?) {
     processing = false
-    if let room = room { rooms.append(room) }
+    if let room = room {
+      rooms.append(room)
+      roomFrames.append(frameRecorder.takeFrames())
+    } else {
+      // A room that failed to process has no walls to match its photos to.
+      WallFrameRecorder.delete(frames: frameRecorder.takeFrames())
+    }
     if finishing {
       if rooms.isEmpty { finish(.cancelled) } else { merge(partial: false) }
     } else {
@@ -281,6 +312,7 @@ final class MultiRoomScanViewController: UIViewController {
     }
     merging = true
     let captured = rooms
+    let frames = roomFrames
     Task { @MainActor in
       var final = captured
       do {
@@ -297,7 +329,9 @@ final class MultiRoomScanViewController: UIViewController {
                log: Self.log, type: .error, error.localizedDescription)
       }
       do {
-        let payload = try final.map { room -> [String: Any] in
+        // StructureBuilder keeps the rooms' order and the session's world
+        // frame, so each room's photos still belong to the same index.
+        let payload = try final.enumerated().map { i, room -> [String: Any] in
           let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("roomscan-\(UUID().uuidString).usdz")
           try room.export(to: url, exportOptions: .parametric)
@@ -306,13 +340,22 @@ final class MultiRoomScanViewController: UIViewController {
             throw NSError(domain: "roomscan", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "CapturedRoom JSON kodlashda xato"])
           }
-          return ["json": json, "usdzPath": url.path]
+          return ["json": json, "usdzPath": url.path,
+                  "frames": i < frames.count ? frames[i] : []]
         }
         finish(.success(["rooms": payload, "version": "roomplan-1", "partial": partial]))
       } catch {
+        frames.forEach { WallFrameRecorder.delete(frames: $0) }
         finish(.failed(error.localizedDescription))
       }
     }
+  }
+
+  /// Cancelled: none of the photos is sent.
+  private func discardFrames() {
+    frameRecorder.discardAll()
+    roomFrames.forEach { WallFrameRecorder.delete(frames: $0) }
+    roomFrames = []
   }
 
   private func finish(_ outcome: RoomScanOutcome) {
@@ -357,5 +400,9 @@ extension MultiRoomScanViewController: RoomCaptureSessionDelegate {
     DispatchQueue.main.async { [weak self] in
       self?.hintLabel.text = text
     }
+  }
+
+  func captureSession(_ session: RoomCaptureSession, didUpdate room: CapturedRoom) {
+    frameRecorder.update(room: room)
   }
 }

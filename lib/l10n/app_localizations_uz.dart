@@ -2776,6 +2776,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get scanCoachKeepGoing => 'Skanerlashda davom eting';
 
   @override
+  String get scanFinishHint => 'Devorlar rangini ham olyapmiz';
+
+  @override
   String get errorNoInternet => 'Internet aloqasi yo\'q. Ulanishni tekshiring.';
 
   @override

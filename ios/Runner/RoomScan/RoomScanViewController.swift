@@ -26,6 +26,9 @@ final class RoomScanViewController: UIViewController {
   private var didStop = false
 
   private let hintLabel = UILabel()
+  private let finishHintLabel = UILabel()
+  /// Wall photos for the backend's existing-finish analysis.
+  private var frameRecorder: WallFrameRecorder?
 
   init(labels: RoomScanLabels, completion: @escaping (RoomScanOutcome) -> Void) {
     self.labels = labels
@@ -60,6 +63,7 @@ final class RoomScanViewController: UIViewController {
     roomCaptureView.delegate = self
     roomCaptureView.captureSession.delegate = self
     view.addSubview(roomCaptureView)
+    frameRecorder = WallFrameRecorder(arSession: roomCaptureView.captureSession.arSession)
   }
 
   private func setUpChrome() {
@@ -98,6 +102,14 @@ final class RoomScanViewController: UIViewController {
     hintLabel.layer.masksToBounds = true
     view.addSubview(hintLabel)
 
+    // One short line: the wall colours are picked up too.
+    finishHintLabel.translatesAutoresizingMaskIntoConstraints = false
+    finishHintLabel.textColor = UIColor.white.withAlphaComponent(0.9)
+    finishHintLabel.font = .systemFont(ofSize: 13, weight: .medium)
+    finishHintLabel.textAlignment = .center
+    finishHintLabel.text = labels.finishHint
+    view.addSubview(finishHintLabel)
+
     let guide = view.safeAreaLayoutGuide
     NSLayoutConstraint.activate([
       topBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -114,6 +126,10 @@ final class RoomScanViewController: UIViewController {
       hintLabel.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -24),
       hintLabel.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -24),
       hintLabel.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+
+      finishHintLabel.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 16),
+      finishHintLabel.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
+      finishHintLabel.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 8),
     ])
   }
 
@@ -121,12 +137,14 @@ final class RoomScanViewController: UIViewController {
 
   private func startSession() {
     roomCaptureView.captureSession.run(configuration: captureConfig)
+    frameRecorder?.start()
     os_log("capture session started", log: Self.log, type: .info)
   }
 
   private func stopSession() {
     guard !didStop else { return }
     didStop = true
+    frameRecorder?.stop()
     roomCaptureView.captureSession.stop()
     os_log("capture session stopped", log: Self.log, type: .info)
   }
@@ -134,6 +152,7 @@ final class RoomScanViewController: UIViewController {
   @objc private func cancelTapped() {
     os_log("cancel tapped", log: Self.log, type: .info)
     stopSession()
+    frameRecorder?.discardAll()
     finish(.cancelled)
   }
 
@@ -148,6 +167,7 @@ final class RoomScanViewController: UIViewController {
     guard !didFinish else { return }
     os_log("app backgrounded mid-scan — cancelling", log: Self.log, type: .error)
     stopSession()
+    frameRecorder?.discardAll()
     finish(.cancelled)
   }
 
@@ -189,6 +209,7 @@ extension RoomScanViewController: RoomCaptureViewDelegate {
   func captureView(didPresent processedResult: CapturedRoom, error: Error?) {
     if let error = error {
       os_log("didPresent error: %{public}@", log: Self.log, type: .error, error.localizedDescription)
+      frameRecorder?.discardAll()
       finish(.failed(error.localizedDescription))
       return
     }
@@ -204,6 +225,8 @@ extension RoomScanViewController: RoomCaptureViewDelegate {
         "json": jsonString,
         "usdzPath": usdzURL.path,
         "version": "roomplan-1",
+        // Wall photos + camera poses; Dart matches them to the walls above.
+        "frames": frameRecorder?.takeFrames() ?? [],
       ]))
     } catch {
       os_log("export/encode failed: %{public}@", log: Self.log, type: .error, error.localizedDescription)
@@ -222,6 +245,10 @@ extension RoomScanViewController: RoomCaptureSessionDelegate {
     DispatchQueue.main.async { [weak self] in
       self?.hintLabel.text = text
     }
+  }
+
+  func captureSession(_ session: RoomCaptureSession, didUpdate room: CapturedRoom) {
+    frameRecorder?.update(room: room)
   }
 
   func captureSession(_ session: RoomCaptureSession, didStartWith configuration: RoomCaptureSession.Configuration) {

@@ -9,6 +9,7 @@ void main() {
     expect(labels.keys, unorderedEquals([
       'nextRoom', 'finish', 'cancel', 'done', 'roomN', 'start', 'moveCloser',
       'moveAway', 'slowDown', 'turnOnLight', 'lowTexture', 'good', 'keepGoing',
+      'finishHint',
     ]));
     expect(labels['good'], 'Going well — keep walking around the room at this pace');
     expect(labels['roomN'], contains('{n}'));

@@ -1,0 +1,145 @@
+import 'dart:math' as math;
+
+import 'models/captured_room.dart';
+
+/// A wall photo taken during the LiDAR scan: the JPEG on disk and the camera
+/// pose it was taken from (ARKit camera transform, 16 floats column-major;
+/// the lens looks along the camera's local -Z).
+class ScanFrame {
+  final String path;
+  final List<double> camera;
+
+  const ScanFrame({required this.path, required this.camera});
+
+  /// `{path, camera: [16 numbers]}` from the native side; null when malformed.
+  static ScanFrame? fromMap(Object? raw) {
+    if (raw is! Map) return null;
+    final path = raw['path'];
+    final camera = raw['camera'];
+    if (path is! String || path.isEmpty || camera is! List || camera.length != 16) {
+      return null;
+    }
+    final values = <double>[];
+    for (final v in camera) {
+      if (v is! num) return null;
+      values.add(v.toDouble());
+    }
+    return ScanFrame(path: path, camera: values);
+  }
+}
+
+/// How strict the ray-to-wall match is. A frame that does not pass is dropped
+/// rather than sent with a guessed wall.
+class WallMatchRules {
+  /// Slack around the wall's rectangle: the final (post-processed) walls can
+  /// sit a few centimetres off the live ones the photo was chosen against.
+  final double margin;
+  final double minDistance;
+  final double maxDistance;
+
+  /// |cos| of the ray to the wall normal: 0.5 = at most 60° off square.
+  final double minFacing;
+
+  /// When the next wall along the ray is this close behind the first, the hit
+  /// is near a corner and the photo could show either: dropped.
+  final double ambiguityGap;
+
+  const WallMatchRules({
+    this.margin = 0.15,
+    this.minDistance = 0.5,
+    this.maxDistance = 5.0,
+    this.minFacing = 0.5,
+    this.ambiguityGap = 0.25,
+  });
+}
+
+/// The index, in [walls], of the wall hit by the ray through the centre of
+/// the camera at [camera] (16 floats column-major), or null when no wall is
+/// hit reliably.
+///
+/// [walls] must be the room's walls exactly as uploaded with `POST
+/// /room-scan` and parsed by [parseCapturedRoom], which, like the backend,
+/// skips a wall without `dimensions`; so the index is the one the backend's
+/// `raw.captured.walls` uses.
+int? wallIndexForCamera(
+  List<ScanSurface> walls,
+  List<double> camera, {
+  WallMatchRules rules = const WallMatchRules(),
+}) {
+  if (camera.length != 16) return null;
+  final origin = _V(camera[12], camera[13], camera[14]);
+  final dir = _V(-camera[8], -camera[9], -camera[10]).normalized();
+  if (dir == null) return null;
+
+  final hits = <({int index, double distance, double facing})>[];
+  for (var i = 0; i < walls.length; i++) {
+    final w = walls[i];
+    final m = w.transform.m;
+    final halfW = w.dimensions.x / 2;
+    final halfH = w.dimensions.y / 2;
+    if (m.length != 16 || halfW <= 0 || halfH <= 0) continue;
+    final axisX = _V(m[0], m[1], m[2]).normalized();
+    final axisY = _V(m[4], m[5], m[6]).normalized();
+    final normal = _V(m[8], m[9], m[10]).normalized();
+    if (axisX == null || axisY == null || normal == null) continue;
+    final centre = _V(m[12], m[13], m[14]);
+    final denom = dir.dot(normal);
+    if (denom.abs() < 1e-4) continue;
+    final t = (centre - origin).dot(normal) / denom;
+    if (t <= 0) continue;
+    final local = origin + dir * t - centre;
+    if (local.dot(axisX).abs() > halfW + rules.margin) continue;
+    if (local.dot(axisY).abs() > halfH + rules.margin) continue;
+    hits.add((index: i, distance: t, facing: denom.abs()));
+  }
+  if (hits.isEmpty) return null;
+  hits.sort((a, b) => a.distance.compareTo(b.distance));
+  final first = hits.first;
+  if (first.distance < rules.minDistance || first.distance > rules.maxDistance) {
+    return null;
+  }
+  if (first.facing < rules.minFacing) return null;
+  if (hits.length > 1 && hits[1].distance - first.distance < rules.ambiguityGap) {
+    return null;
+  }
+  return first.index;
+}
+
+/// The frames that hit a wall, with that wall's index, within the backend's
+/// limits: at most [perWall] per wall and [maxTotal] in all (first come,
+/// first kept). The rest are left out (their files are deleted by the caller).
+List<({ScanFrame frame, int wallIndex})> matchFramesToWalls(
+  List<ScanSurface> walls,
+  List<ScanFrame> frames, {
+  int perWall = 2,
+  int maxTotal = 24,
+  WallMatchRules rules = const WallMatchRules(),
+}) {
+  final out = <({ScanFrame frame, int wallIndex})>[];
+  final counts = <int, int>{};
+  for (final f in frames) {
+    if (out.length >= maxTotal) break;
+    final index = wallIndexForCamera(walls, f.camera, rules: rules);
+    if (index == null) continue;
+    final n = counts[index] ?? 0;
+    if (n >= perWall) continue;
+    counts[index] = n + 1;
+    out.add((frame: f, wallIndex: index));
+  }
+  return out;
+}
+
+class _V {
+  final double x, y, z;
+  const _V(this.x, this.y, this.z);
+
+  _V operator +(_V o) => _V(x + o.x, y + o.y, z + o.z);
+  _V operator -(_V o) => _V(x - o.x, y - o.y, z - o.z);
+  _V operator *(double s) => _V(x * s, y * s, z * s);
+  double dot(_V o) => x * o.x + y * o.y + z * o.z;
+
+  _V? normalized() {
+    final l = math.sqrt(dot(this));
+    return l < 1e-9 ? null : _V(x / l, y / l, z / l);
+  }
+}

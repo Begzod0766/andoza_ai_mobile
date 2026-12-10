@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -122,11 +123,15 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
     String? uploadError;
     String? thumbnailError;
     for (var i = 0; i < ids.length; i++) {
+      final scan = widget.args.scans[i];
       try {
-        await svc.upload(ids[i], widget.args.scans[i], scanGroup: group);
+        await svc.upload(ids[i], scan, scanGroup: group);
+        // Each room's photos are matched to that room's own walls.
+        unawaited(svc.uploadWallFrames(ids[i], scan));
       } catch (e) {
         _logger.w('flat room ${ids[i]} scan upload failed: $e');
         uploadError ??= mapErrorToMessage(e);
+        unawaited(svc.discardWallFrames(scan));
       }
       try {
         final plan = _drafts[i].plan;
@@ -136,6 +141,10 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
         _logger.w('flat room ${ids[i]} thumbnail failed: $e');
         thumbnailError ??= mapErrorToMessage(e);
       }
+    }
+    // Rooms that were not created keep no photos.
+    for (var i = ids.length; i < widget.args.scans.length; i++) {
+      unawaited(svc.discardWallFrames(widget.args.scans[i]));
     }
     // The whole flat, not one room on its own (no `focus`).
     router.pushReplacement('/studio/${ids.first}');

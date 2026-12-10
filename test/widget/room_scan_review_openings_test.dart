@@ -45,6 +45,10 @@ class _QuietScanService implements RoomScanService {
   Future<Map<String, dynamic>> upload(String roomId, ScanResult scan, {String? scanGroup}) async => {};
   @override
   Future<Map<String, dynamic>> uploadThumbnail(String roomId, Uint8List png) async => {};
+  @override
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async => false;
+  @override
+  Future<void> discardWallFrames(ScanResult scan) async {}
 }
 
 RoomPlan _plan() {
