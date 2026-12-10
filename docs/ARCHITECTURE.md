@@ -92,7 +92,7 @@ menyuda o'yiq bilan; boshqa element tanlansa doira 300 ms da siljiydi.
 "+" oynasi (`room_setup/new_project_sheet_layer.dart`) body ichida, menyu ustida
 to'liq balandlikda ochiladi; holati `newProjectSheetOpenProvider`
 (`features/new_project/`), yagona kirish — `showNewProjectSheet(context)`
-(shell tashqarisidan — masalan `/setup/summary` — chaqirilsa, o'sha mazmun
+(shell tashqarisidan — masalan `/wizard` — chaqirilsa, o'sha mazmun
 modal oyna bo'lib ochiladi va «Orqaga» o'sha ekranga qaytaradi). Tugallanmagan skaner
 bo'lsa, menyu uni davom ettirishni taklif qiladi.
 
@@ -136,9 +136,9 @@ xona yangi loyihaga tushadi. Har yo'l «Smetani ko'rish» bilan tugaydi.
 |---|---|---|
 | Kirish | `/splash`, `/login`, `/signup` (mehmon uchun, root navigator) | Standart holatda login va parol bilan kirish va ro'yxatdan o'tish. SMS kod bilan kirish `SMS_LOGIN_ENABLED=true` bilan yoqiladi. |
 | Uy va loyihalar | `/`, `/profile/e5`, `/profile/e11` | Loyihalar ro'yxati, saqlangan dizaynlar |
-| Xonani kiritish | `/setup/quick`, `/setup/templates`, `/setup/template-estimate`, `/wizard`, `/setup/draw`, `/setup/dimensions`, `/setup/wall-measurements`, `/setup/summary` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
-| Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/photo` | LiDAR skaner (iPhone Pro), natijani ko'rish, foto rejimi |
-| 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. `/design/*`, `/interior/*`, `/electrical/*` — studiyaga yo'naltiradigan eski yo'llar. |
+| Xonani kiritish | `/setup/quick`, `/setup/templates`, `/setup/template-estimate`, `/wizard`, `/setup/draw` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
+| Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/roomplan/review-flat`, `/scanning/arcore` | LiDAR skaner (iPhone Pro), Android'da ARCore, natijani ko'rish. LiDAR yo'q iPhone'da varaq faqat «Xonamni o'zim chizaman» (`/setup/quick`) va «O'zingiz chizing» (`/setup/draw`) ni taklif qiladi — o'lcham o'ylab topilmaydi |
+| 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. Eski native `/design/*`, `/interior/*`, `/electrical/*` ekranlari o'chirilgan. |
 | Smeta | `/estimation/e1`, `/e2`, `/e3` | Jami, bosqichlar bo'yicha, sifat darajalari |
 | Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish, buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
 | Buyurtmalar | `/profile/e6`, `/history` | Buyurtmalar tarixi |

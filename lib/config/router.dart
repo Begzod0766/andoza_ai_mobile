@@ -14,30 +14,13 @@ import '../screens/room_setup/draw_room_screen.dart';
 import '../screens/studio/studio_webview_screen.dart';
 import '../screens/splash/splash_screen.dart';
 import '../screens/home/home_route.dart';
-import '../screens/room_setup/dimensions_entry_screen.dart';
 import '../screens/room_setup/quick_room_screen.dart';
 import '../screens/room_setup/room_templates_screen.dart';
-import '../screens/room_setup/wall_measurements_screen.dart';
-import '../screens/room_setup/room_summary_screen.dart';
 import '../screens/share/share_pin_screen.dart';
 import '../screens/scanning/ar_scan_screen.dart';
-import '../screens/scanning/photo_scanning_screen.dart';
 import '../screens/scanning/room_scan_screen.dart';
 import '../screens/scanning/flat_scan_review_page.dart';
 import '../screens/scanning/room_scan_review_page.dart';
-import '../screens/design/b1_room_intro_screen.dart';
-import '../screens/design/b2_room_entry_screen.dart';
-import '../screens/design/b3_decoration_rail_screen.dart';
-import '../screens/interior/c1_paint_wallpaper_screen.dart';
-import '../screens/interior/c4_floor_selection_screen.dart';
-import '../screens/interior/c5_furniture_placement_screen.dart';
-import '../screens/interior/c7_walkthrough_screen.dart';
-import '../screens/interior/c8_topdown_plan_screen.dart';
-import '../screens/interior/c9_decoration_complete_screen.dart';
-import '../screens/electrical/d1_electrical_intro_screen.dart';
-import '../screens/electrical/d8_electrical_summary_screen.dart';
-import '../screens/electrical/d9_cost_estimate_screen.dart';
-import '../screens/electrical/d10_final_confirmation_screen.dart';
 import '../models/api/api.dart' show Furniture;
 import '../models/business_profile.dart' show ShopWallpaper;
 import '../models/estimate_model.dart';
@@ -191,70 +174,6 @@ final routerProvider = Provider<GoRouter>((ref) {
               child: const E4ProfileSettingsScreen(),
             ),
           ),
-          // Batch B Routes (Room state & entering the 3D room) — B1 kept
-          // (matches spec), B1-alt/B2/B3 are genuinely missing and get
-          // built fresh in Step 5. B2-B4 route paths retired here since
-          // design/b2-b4_*.dart don't correspond to real spec screens
-          // (see plans/screen-mapping.md) — they remain as unrouted
-          // reference files for Step 9's in-3D rail screens to consult.
-          GoRoute(
-            path: '/design/b1',
-            builder: (context, state) => const B1RoomIntroScreen(),
-          ),
-          GoRoute(
-            path: '/design/b2',
-            builder: (context, state) => const B2RoomEntryScreen(),
-          ),
-          GoRoute(
-            path: '/design/b3',
-            builder: (context, state) => const B3DecorationRailScreen(),
-          ),
-          // Batch C Routes (decoration inside the 3D room) — C1-C3, C5-C6
-          // are each one continuous interactive screen (see
-          // c1_paint_wallpaper_screen.dart's doc comment for why).
-          GoRoute(
-            path: '/interior/c1',
-            builder: (context, state) => const C1PaintWallpaperScreen(),
-          ),
-          GoRoute(
-            path: '/interior/c4',
-            builder: (context, state) => const C4FloorSelectionScreen(),
-          ),
-          GoRoute(
-            path: '/interior/c5',
-            builder: (context, state) => const C5FurniturePlacementScreen(),
-          ),
-          GoRoute(
-            path: '/interior/c7',
-            builder: (context, state) => const C7WalkthroughScreen(),
-          ),
-          GoRoute(
-            path: '/interior/c8',
-            builder: (context, state) => const C8TopdownPlanScreen(),
-          ),
-          GoRoute(
-            path: '/interior/c9',
-            builder: (context, state) => const C9DecorationCompleteScreen(),
-          ),
-          // Electrical System Routes — D1-D7 consolidated into one
-          // continuous drag-to-place screen (see
-          // d1_electrical_intro_screen.dart's doc comment for why).
-          GoRoute(
-            path: '/electrical/d1',
-            builder: (context, state) => const D1ElectricalIntroScreen(),
-          ),
-          GoRoute(
-            path: '/electrical/d8',
-            builder: (context, state) => const D8ElectricalSummaryScreen(),
-          ),
-          GoRoute(
-            path: '/electrical/d9',
-            builder: (context, state) => const D9CostEstimateScreen(),
-          ),
-          GoRoute(
-            path: '/electrical/d10',
-            builder: (context, state) => const D10FinalConfirmationScreen(),
-          ),
           // Estimation Routes (E1-E3)
           GoRoute(
             path: '/estimation/e1',
@@ -386,24 +305,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       // Checkout, master booking and room setup are flows: outside the shell
       // so the bottom bar can't abandon them halfway.
       GoRoute(
-        path: '/setup/dimensions',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const DimensionsEntryScreen(),
-      ),
-      GoRoute(
-        path: '/setup/wall-measurements',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const WallMeasurementsScreen(),
-      ),
-      // A8 (Eshik/Deraza qo'shish) has no standalone route — it's only
-      // ever shown as a modal sheet with a real onAdd callback, from A7
-      // (wall_measurements_screen.dart's _showAddOpeningSheet).
-      GoRoute(
-        path: '/setup/summary',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const RoomSummaryScreen(),
-      ),
-      GoRoute(
         path: '/shop/s6',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const S6CheckoutScreen(),
@@ -437,11 +338,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       // Scanners are full screen (camera / native capture): outside the shell
       // so the bottom bar does not show through them.
-      GoRoute(
-        path: '/scanning/photo',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const PhotoScanningScreen(),
-      ),
       // RoomPlan (LiDAR) capture — the parametric flow behind the "LiDAR
       // skaner" entry. Probes support, presents the native scanner, and
       // reviews the converted room.

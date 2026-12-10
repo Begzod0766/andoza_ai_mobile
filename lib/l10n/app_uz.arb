@@ -85,22 +85,6 @@
     "description": "Login screen: snackbar shown when the user submits with an empty email or password."
   },
 
-  "b1Question": "Xonangiz hozir qaysi holatda?",
-  "@b1Question": {
-    "description": "B1 room-condition step: the single question asking the room's current baseline surface condition."
-  },
-  "b1DontKnowDifference": "Farqini bilmayapsizmi? →",
-  "@b1DontKnowDifference": {
-    "description": "B1 room-condition step: link opening the floor/ceiling help sheet for users unsure of the difference."
-  },
-  "b1FloorCeilingDifferent": "Pol yoki shift boshqacha bo'lsa →",
-  "@b1FloorCeilingDifferent": {
-    "description": "B1 room-condition step: link to override floor/ceiling condition when they differ from the walls."
-  },
-  "b1EnterRoom": "Xonaga kirish",
-  "@b1EnterRoom": {
-    "description": "B1 room-condition step: primary button that saves the condition and enters the room designer."
-  },
 
   "brandName": "AndozaAI",
   "@brandName": {
@@ -1286,143 +1270,8 @@
     "description": "E8 tutorial: button to try the app directly ('I'll try it myself')."
   },
 
-  "commonBackTo3d": "3D'ga qaytish",
-  "@commonBackTo3d": {
-    "description": "Secondary button returning to the 3D view (C9 decoration-complete and D10 final-confirmation)."
-  },
 
-  "designSurfaceFloorHeading": "Pol",
-  "@designSurfaceFloorHeading": {
-    "description": "B1-alt surface sheet: heading above the floor condition options."
-  },
-  "designSurfaceCeilingHeading": "Shift",
-  "@designSurfaceCeilingHeading": {
-    "description": "B1-alt surface sheet: heading above the ceiling condition options."
-  },
-  "designFloorRaw": "Xom beton",
-  "@designFloorRaw": {
-    "description": "B1-alt surface sheet: floor option for raw concrete."
-  },
-  "designFloorPlastered": "Styajka",
-  "@designFloorPlastered": {
-    "description": "B1-alt surface sheet: floor option for screed (styajka)."
-  },
-  "designFloorPuttied": "Qoplama bor",
-  "@designFloorPuttied": {
-    "description": "B1-alt surface sheet: floor option meaning a covering already exists."
-  },
-  "designCeilingRaw": "Xom",
-  "@designCeilingRaw": {
-    "description": "B1-alt surface sheet: ceiling option for raw/bare."
-  },
-  "designCeilingPlastered": "Suvoq",
-  "@designCeilingPlastered": {
-    "description": "B1-alt surface sheet: ceiling option for plastered (suvoq)."
-  },
-  "designCeilingPuttied": "Tayyor",
-  "@designCeilingPuttied": {
-    "description": "B1-alt surface sheet: ceiling option for finished/ready."
-  },
-  "designRoomEntryIntro": "Xonangiz shu holatda — {condition}. Endi bosqichma-bosqich bezaymiz.",
-  "@designRoomEntryIntro": {
-    "description": "B2 room entry: intro card stating the room's current baseline condition and that decoration proceeds step by step.",
-    "placeholders": {
-      "condition": { "type": "String" }
-    }
-  },
-  "designConditionRaw": "korobka holatida",
-  "@designConditionRaw": {
-    "description": "B2 room entry: wall condition label for the raw/bare-shell state, used inside designRoomEntryIntro."
-  },
-  "designConditionPlastered": "suvoq qilingan",
-  "@designConditionPlastered": {
-    "description": "B2 room entry: wall condition label for the plastered state, used inside designRoomEntryIntro."
-  },
-  "designConditionPuttied": "shpaklovka qilingan",
-  "@designConditionPuttied": {
-    "description": "B2 room entry: wall condition label for the puttied state, used inside designRoomEntryIntro."
-  },
-  "designToastShpaklovkaAdded": "✓ Shpaklovka qo'shildi",
-  "@designToastShpaklovkaAdded": {
-    "description": "B3 decoration rail: success toast after applying a paint/putty swatch to the wall."
-  },
-  "designStageBoyoqOboi": "Bo'yoq/Oboi bosqichi",
-  "@designStageBoyoqOboi": {
-    "description": "B3 decoration rail: stage-progress label for the paint/wallpaper stage."
-  },
-  "designRailTabBoyoq": "Bo'yoq",
-  "@designRailTabBoyoq": {
-    "description": "B3 decoration rail: rail tab label for paint swatches."
-  },
-  "designDragHint": "Materialni barmog'ingiz bilan devorga sudrang",
-  "@designDragHint": {
-    "description": "B3 decoration rail: one-time onboarding hint to drag a material onto the wall with your finger."
-  },
-  "designNextStage": "Keyingi bosqich →",
-  "@designNextStage": {
-    "description": "Decoration flow: primary button advancing to the next renovation stage (B3, C4, C5)."
-  },
 
-  "interiorToastFloorApplied": "✓ Polga qo'llanildi",
-  "@interiorToastFloorApplied": {
-    "description": "C4 floor selection: success toast after applying a floor material."
-  },
-  "interiorStagePol": "Pol bosqichi",
-  "@interiorStagePol": {
-    "description": "C4 floor selection: stage-progress label for the flooring stage."
-  },
-  "interiorRailTabKafel": "Kafel",
-  "@interiorRailTabKafel": {
-    "description": "C4 floor selection: rail tab label for tile (kafel) floors."
-  },
-  "interiorRailTabLaminat": "Laminat",
-  "@interiorRailTabLaminat": {
-    "description": "C4 floor selection: rail tab label for laminate floors."
-  },
-  "interiorRailTabParket": "Parket",
-  "@interiorRailTabParket": {
-    "description": "C4 floor selection: rail tab label for parquet floors."
-  },
-  "interiorRailTabBeton": "Beton",
-  "@interiorRailTabBeton": {
-    "description": "C4 floor selection: rail tab label for concrete (beton) floors."
-  },
-  "interiorStageMebel": "Mebel bosqichi",
-  "@interiorStageMebel": {
-    "description": "C5 furniture placement: stage label for the furniture stage."
-  },
-  "interiorRailTabMehmonxona": "Mehmonxona",
-  "@interiorRailTabMehmonxona": {
-    "description": "C5 furniture placement: room rail tab for the living room."
-  },
-  "interiorRailTabOshxona": "Oshxona",
-  "@interiorRailTabOshxona": {
-    "description": "C5 furniture placement: room rail tab for the kitchen."
-  },
-  "interiorRailTabYotoqxona": "Yotoqxona",
-  "@interiorRailTabYotoqxona": {
-    "description": "C5 furniture placement: room rail tab for the bedroom."
-  },
-  "interiorRailTabVanna": "Vanna",
-  "@interiorRailTabVanna": {
-    "description": "C5 furniture placement: room rail tab for the bathroom."
-  },
-  "interiorWalkthroughHint": "Polda yurish mumkin — barmoq bilan suring",
-  "@interiorWalkthroughHint": {
-    "description": "C7 walkthrough: hint pill explaining you can walk on the floor by dragging with a finger."
-  },
-  "interiorGoToPlan": "Rejaga o'tish →",
-  "@interiorGoToPlan": {
-    "description": "C7 walkthrough: button switching to the top-down plan view."
-  },
-  "interiorDecorationComplete": "Bezash yakunlandi",
-  "@interiorDecorationComplete": {
-    "description": "C9 decoration complete: success title ('Decoration finished')."
-  },
-  "interiorGoToElectrical": "Elektrga o'tish →",
-  "@interiorGoToElectrical": {
-    "description": "C9 decoration complete: primary button moving on to the electrical stage."
-  },
   "interiorWallpaperAdded": "✓ Oboy kutubxonaga qo'shildi",
   "@interiorWallpaperAdded": {
     "description": "Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library."
@@ -1451,46 +1300,6 @@
     "description": "Wallpaper library sheet: empty-state message inviting the user to upload the first wallpaper."
   },
 
-  "electricalWireRouting": "Sim yo'nalishi",
-  "@electricalWireRouting": {
-    "description": "D8 electrical summary: app bar title ('Wire routing')."
-  },
-  "electricalView2d": "2D reja",
-  "@electricalView2d": {
-    "description": "D8 electrical summary: view-toggle chip for the 2D plan."
-  },
-  "electricalView3d": "3D",
-  "@electricalView3d": {
-    "description": "D8 electrical summary: view-toggle chip for the 3D view."
-  },
-  "electricalViewBoth": "Ikkalasi",
-  "@electricalViewBoth": {
-    "description": "D8 electrical summary: view-toggle chip showing both 2D and 3D ('Both')."
-  },
-  "electricalRecomputeRoute": "Trassani qayta hisoblash",
-  "@electricalRecomputeRoute": {
-    "description": "D8 electrical summary: button to recompute the wire routing."
-  },
-  "electricalNext": "Keyingi →",
-  "@electricalNext": {
-    "description": "D8 electrical summary: primary button advancing to the electrical result (D9)."
-  },
-  "electricalResult": "Elektr natijasi",
-  "@electricalResult": {
-    "description": "D9 electrical result: app bar title ('Electrical result')."
-  },
-  "electricalFinish": "Yakunlash →",
-  "@electricalFinish": {
-    "description": "D9 electrical result: primary button finishing the electrical flow (to D10)."
-  },
-  "electricalProjectReady": "Loyihangiz tayyor",
-  "@electricalProjectReady": {
-    "description": "D10 final confirmation: success title ('Your project is ready')."
-  },
-  "electricalViewEstimate": "Smetani ko'rish →",
-  "@electricalViewEstimate": {
-    "description": "D10 final confirmation: primary button opening the cost estimate (E1)."
-  },
 
   "estimateTitlePrefix": "Remont smetasi",
   "@estimateTitlePrefix": {
@@ -1714,10 +1523,6 @@
     "description": "Studio WebView: default app-bar title when no room-specific title is given."
   },
 
-  "actionAdd": "Qo'shish",
-  "@actionAdd": {
-    "description": "Generic 'Add' button label used in the add-room dialog."
-  },
   "actionPrev": "Ortga",
   "@actionPrev": {
     "description": "Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation."
@@ -1743,138 +1548,9 @@
     "description": "Label for the wall-length value/slider on the wall-measurement and 3D wizard steps."
   },
 
-  "furnitureDelete": "O'chirish",
-  "@furnitureDelete": {
-    "description": "Furniture edit card: button that removes the furniture item."
-  },
-  "furnitureRotate": "Aylantirish",
-  "@furnitureRotate": {
-    "description": "Furniture edit card: button that rotates the furniture item 90 degrees."
-  },
 
-  "electricalTotalsTitle": "Elektr hisoblandi",
-  "@electricalTotalsTitle": {
-    "description": "Electrical totals card heading ('Electrical computed')."
-  },
-  "electricalTotalsWireLabel": "jami sim",
-  "@electricalTotalsWireLabel": {
-    "description": "Electrical totals card stat label: total wire length."
-  },
-  "electricalTotalsDeviceLabel": "ta qurilma",
-  "@electricalTotalsDeviceLabel": {
-    "description": "Electrical totals card stat label: device count."
-  },
-  "electricalTotalsSocketWires": "Rozetka simlari {meters} m",
-  "@electricalTotalsSocketWires": {
-    "description": "Electrical totals chip: socket wire length in metres.",
-    "placeholders": {
-      "meters": { "type": "String" }
-    }
-  },
-  "electricalTotalsSwitchWires": "Kalit simlari {meters} m",
-  "@electricalTotalsSwitchWires": {
-    "description": "Electrical totals chip: switch wire length in metres.",
-    "placeholders": {
-      "meters": { "type": "String" }
-    }
-  },
-  "electricalTotalsSwitchLightSummary": "{switches} kalit · {lights} yoritish",
-  "@electricalTotalsSwitchLightSummary": {
-    "description": "Electrical totals chip summarising switch and light counts.",
-    "placeholders": {
-      "switches": { "type": "int" },
-      "lights": { "type": "int" }
-    }
-  },
-  "electricalTotalsColDevice": "Qurilma",
-  "@electricalTotalsColDevice": {
-    "description": "Electrical totals table column header: device."
-  },
-  "electricalTotalsColWall": "Devor",
-  "@electricalTotalsColWall": {
-    "description": "Electrical totals table column header: wall."
-  },
-  "electricalTotalsColHeight": "Balandlik",
-  "@electricalTotalsColHeight": {
-    "description": "Electrical totals table column header: height."
-  },
 
-  "dimensionsTitle": "Xona o'lchamlari",
-  "@dimensionsTitle": {
-    "description": "Dimensions-entry screen app bar title ('Room dimensions')."
-  },
-  "dimensionsTabManual": "Qo'lda kiritish",
-  "@dimensionsTabManual": {
-    "description": "Dimensions-entry segmented tab: manual entry."
-  },
-  "dimensionsTabUpload": "Plan yuklash",
-  "@dimensionsTabUpload": {
-    "description": "Dimensions-entry segmented tab: floorplan upload."
-  },
-  "dimensionsTotalSummary": "Jami: {count} xona · {area} m²",
-  "@dimensionsTotalSummary": {
-    "description": "Dimensions-entry footer summarising total rooms and area.",
-    "placeholders": {
-      "count": { "type": "int" },
-      "area": { "type": "String" }
-    }
-  },
-  "dimensionsNextMeasure": "Keyingi: devorlarni o'lchash",
-  "@dimensionsNextMeasure": {
-    "description": "Dimensions-entry primary CTA in manual mode ('Next: measure walls')."
-  },
-  "dimensionsConvert3d": "3D ga aylantirish",
-  "@dimensionsConvert3d": {
-    "description": "Dimensions-entry primary CTA in upload mode ('Convert to 3D')."
-  },
-  "dimensionsAddRoom": "+ Xona qo'shish",
-  "@dimensionsAddRoom": {
-    "description": "Dimensions-entry add-room tile label."
-  },
-  "dimensionsRoomDefaultName": "Xona {number}",
-  "@dimensionsRoomDefaultName": {
-    "description": "Default pre-filled name for a newly added room in the dimensions dialog.",
-    "placeholders": {
-      "number": { "type": "int" }
-    }
-  },
-  "dimensionsRoomNameLabel": "Xona nomi",
-  "@dimensionsRoomNameLabel": {
-    "description": "Add-room dialog: room name field label."
-  },
-  "dimensionsLengthLabel": "Uzunlik (m)",
-  "@dimensionsLengthLabel": {
-    "description": "Add-room dialog: length field label."
-  },
-  "dimensionsWidthLabel": "Kenglik (m)",
-  "@dimensionsWidthLabel": {
-    "description": "Add-room dialog: width field label."
-  },
-  "dimensionsHeightLabel": "Balandlik (m)",
-  "@dimensionsHeightLabel": {
-    "description": "Add-room dialog: height field label."
-  },
-  "dimensionsUploadTitle": "Floorplan rasmini yuklang",
-  "@dimensionsUploadTitle": {
-    "description": "Floorplan upload tab: upload area heading."
-  },
-  "dimensionsUploadHint": "PNG yoki JPG · maksimal 10 MB\nYoki bu yerga sudrab tashlang",
-  "@dimensionsUploadHint": {
-    "description": "Floorplan upload tab: file-format and drag hint."
-  },
-  "dimensionsChooseFile": "Fayl tanlash",
-  "@dimensionsChooseFile": {
-    "description": "Floorplan upload tab: choose-file button."
-  },
-  "dimensionsUploadNote": "Aniq natija uchun o'lchamlar ko'rsatilgan plan yuklang",
-  "@dimensionsUploadNote": {
-    "description": "Floorplan upload tab: note advising a dimensioned plan for accuracy."
-  },
 
-  "openingAddTitle": "Eshik/Deraza qo'shish",
-  "@openingAddTitle": {
-    "description": "Door/window sheet title and the wall-measurement add-opening button ('Add door/window')."
-  },
   "openingAddSpaced": "Eshik / Deraza qo'shish",
   "@openingAddSpaced": {
     "description": "Add door/window button label on the 3D wizard wall step (spaced variant)."
@@ -1932,14 +1608,6 @@
   "@newProjectLidarCaption": {
     "description": "New-project card: LiDAR scanner caption (3-5 words, read by screen readers too)."
   },
-  "newProjectPhotoTitle": "360° Foto skan",
-  "@newProjectPhotoTitle": {
-    "description": "New-project entry and unsupported-LiDAR fallback: 360° photo scan title."
-  },
-  "newProjectPhotoDesc": "Xonani 360° rasmga oling — ilova nuqtalarni o'zi belgilaydi",
-  "@newProjectPhotoDesc": {
-    "description": "New-project entry: 360° photo scan description."
-  },
   "newProjectDrawTitle": "O'zingiz chizing",
   "@newProjectDrawTitle": {
     "description": "New-project entry and unsupported-LiDAR fallback: draw-it-yourself title."
@@ -1949,40 +1617,12 @@
     "description": "New-project card: draw-it-yourself caption (3-5 words, read by screen readers too)."
   },
 
-  "summarySavedTitle": "O'lchamlar saqlandi!",
-  "@summarySavedTitle": {
-    "description": "Room summary / wizard summary celebratory heading ('Dimensions saved!')."
-  },
-  "summaryStatFloor": "pol",
-  "@summaryStatFloor": {
-    "description": "Room summary stat card label: floor area."
-  },
-  "summaryStatWallNet": "devor (netto)",
-  "@summaryStatWallNet": {
-    "description": "Room summary stat card label: net wall area."
-  },
-  "summaryStatPerimeter": "perimetr",
-  "@summaryStatPerimeter": {
-    "description": "Room summary stat card label: perimeter."
-  },
-  "summaryStatOpenings": "eshik/deraza",
-  "@summaryStatOpenings": {
-    "description": "Room summary stat card label: openings (doors/windows)."
-  },
   "summaryOpeningsCount": "{count} ta",
   "@summaryOpeningsCount": {
     "description": "Room summary / wizard openings count value (e.g. '3 ta').",
     "placeholders": {
       "count": { "type": "int" }
     }
-  },
-  "summaryOpeningsNote": "Eshik/derazalar avtomatik ayirilgan (netto)",
-  "@summaryOpeningsNote": {
-    "description": "Room summary note explaining openings are auto-subtracted (net)."
-  },
-  "summaryAddRoom": "+ Yangi xona qo'shish",
-  "@summaryAddRoom": {
-    "description": "Room summary: secondary action to add another room."
   },
   "roomSetupDefaultProjectName": "Mehmonxona ta'miri",
   "@roomSetupDefaultProjectName": {
@@ -2075,17 +1715,6 @@
     "description": "3D wizard summary secondary CTA ('Start decorating')."
   },
 
-  "measureOpenings": "Eshik / derazalar",
-  "@measureOpenings": {
-    "description": "Wall-measurement screen: openings list section label."
-  },
-  "measureFromLeft": "Chapdan {offset} m",
-  "@measureFromLeft": {
-    "description": "Wall-measurement opening row: offset from the wall's left edge.",
-    "placeholders": {
-      "offset": { "type": "String" }
-    }
-  },
 
   "lidarScanning": "Skanerlanyapti...",
   "@lidarScanning": {
@@ -2108,22 +1737,6 @@
     "description": "LiDAR scanning found-stat label: window."
   },
 
-  "photoPointsCount": "{captured}/{total} nuqta",
-  "@photoPointsCount": {
-    "description": "360° photo scan: captured / total points counter.",
-    "placeholders": {
-      "captured": { "type": "int" },
-      "total": { "type": "int" }
-    }
-  },
-  "photoTurnHint": "Telefonni keyingi nuqtaga burang",
-  "@photoTurnHint": {
-    "description": "360° photo scan hint: 'Turn the phone to the next point'."
-  },
-  "photoCapture": "Suratga olish",
-  "@photoCapture": {
-    "description": "360° photo scan: capture button ('Take photo')."
-  },
 
   "scanReviewTitle": "Skan natijasi",
   "@scanReviewTitle": {
