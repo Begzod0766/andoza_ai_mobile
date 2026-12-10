@@ -668,17 +668,17 @@
   "@shopCheckout": {
     "description": "S5 cart: primary button proceeding to checkout ('Place order')."
   },
-  "shopCheckoutTitle": "To'lov",
+  "shopCheckoutTitle": "Buyurtmani rasmiylashtirish",
   "@shopCheckoutTitle": {
-    "description": "S6 checkout: app bar title ('Payment')."
+    "description": "S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app."
   },
   "shopDeliveryAddress": "Yetkazish manzili",
   "@shopDeliveryAddress": {
     "description": "S6 checkout: section title above the delivery-address fields."
   },
-  "shopAddressHint": "Manzil",
+  "shopAddressHint": "Shahar, tuman, ko'cha, uy",
   "@shopAddressHint": {
-    "description": "S6 checkout: hint text in the address field."
+    "description": "S6 checkout: hint text in the empty delivery-address field (what to type)."
   },
   "shopPhoneHint": "Telefon raqami",
   "@shopPhoneHint": {
@@ -686,19 +686,23 @@
   },
   "shopPaymentMethod": "To'lov usuli",
   "@shopPaymentMethod": {
-    "description": "S6 checkout: section title above the payment-method tiles."
+    "description": "S6 checkout: section title above the payment-method card."
+  },
+  "shopPaymentCashTitle": "Naqd / kelishuv",
+  "@shopPaymentCashTitle": {
+    "description": "S6 checkout: the only payment method until Payme/Click are integrated — cash or an agreement with the seller."
+  },
+  "shopPaymentCashHint": "Ilovada pul yechilmaydi. Sotuvchi siz bilan bog'lanib, to'lovni kelishadi: yetkazishda naqd yoki o'zaro kelishuv bo'yicha.",
+  "@shopPaymentCashHint": {
+    "description": "S6 checkout: line under the cash payment method — the app charges nothing; the seller calls to agree on payment."
+  },
+  "shopPlaceOrder": "Buyurtma berish",
+  "@shopPlaceOrder": {
+    "description": "S6 checkout: primary button that sends the order to the seller ('Place order'). Not 'Pay': no payment happens in the app."
   },
   "shopOrderSummary": "Buyurtma xulosasi",
   "@shopOrderSummary": {
     "description": "S6 checkout: section title above the order summary."
-  },
-  "shopAmountDue": "To'lanadi",
-  "@shopAmountDue": {
-    "description": "S6 checkout: label for the total amount due in the sticky footer."
-  },
-  "shopPay": "To'lash",
-  "@shopPay": {
-    "description": "S6 checkout: primary button that places the order ('Pay')."
   },
   "shopOrderSaveError": "Buyurtmani serverga saqlashda xatolik: {error}",
   "@shopOrderSaveError": {

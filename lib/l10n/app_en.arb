@@ -616,15 +616,15 @@
   "@shopCheckout": {
     "description": "S5 cart: primary button proceeding to checkout ('Place order')."
   },
-  "shopCheckoutTitle": "Payment",
+  "shopCheckoutTitle": "Checkout",
   "@shopCheckoutTitle": {
-    "description": "S6 checkout: app bar title ('Payment')."
+    "description": "S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app."
   },
   "shopDeliveryAddress": "Delivery address",
   "@shopDeliveryAddress": {
     "description": "S6 checkout: section title above the delivery-address fields."
   },
-  "shopAddressHint": "Address",
+  "shopAddressHint": "City, district, street, building",
   "@shopAddressHint": {
     "description": "S6 checkout: hint text in the address field."
   },
@@ -636,17 +636,12 @@
   "@shopPaymentMethod": {
     "description": "S6 checkout: section title above the payment-method tiles."
   },
+  "shopPaymentCashTitle": "Cash / by agreement",
+  "shopPaymentCashHint": "Nothing is charged in the app. The seller will contact you to agree on payment: cash on delivery or as agreed.",
+  "shopPlaceOrder": "Place order",
   "shopOrderSummary": "Order summary",
   "@shopOrderSummary": {
     "description": "S6 checkout: section title above the order summary."
-  },
-  "shopAmountDue": "Amount due",
-  "@shopAmountDue": {
-    "description": "S6 checkout: label for the total amount due in the sticky footer."
-  },
-  "shopPay": "Pay",
-  "@shopPay": {
-    "description": "S6 checkout: primary button that places the order ('Pay')."
   },
   "shopOrderSaveError": "Error saving order to server: {error}",
   "@shopOrderSaveError": {
