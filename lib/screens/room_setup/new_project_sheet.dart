@@ -16,7 +16,7 @@ import '../../widgets/new_project/new_project_animations.dart';
 ///
 /// Inside the shell the sheet lives in `AppShell`'s body above the menu
 /// (`NewProjectSheetLayer`) and the menu's circle moves to "+". A caller
-/// outside it (a root-navigator screen such as `/setup/summary` or
+/// outside it (a root-navigator screen such as `/wizard` or
 /// `/onboarding/e8`) gets the same content as a modal over itself, so closing
 /// it — or Back from the flow a card opens — returns there.
 void showNewProjectSheet(BuildContext context) {

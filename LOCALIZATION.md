@@ -81,10 +81,9 @@ screen prefix (`login*`, `b1*`, …) for screen-specific strings.
 
 ## State of the migration
 
-64 of the 69 files under `lib/screens/` read their strings from `AppLocalizations`.
-The five that do not need none: `studio/studio_redirect_view.dart` and the
-`c1`, `c8`, `d1` screens only redirect to the web Studio, and
-`settings/language_picker_sheet.dart` names each language in that language.
+Every screen under `lib/screens/` reads its strings from `AppLocalizations`,
+except `settings/language_picker_sheet.dart`, which names each language in that
+language.
 A new screen uses `final l10n = AppLocalizations.of(context)!;` at the top of
 `build` from the start; strings in callbacks call `AppLocalizations.of(context)!.<key>`
 there. `static const` strings cannot call `.of(context)` and have to be resolved

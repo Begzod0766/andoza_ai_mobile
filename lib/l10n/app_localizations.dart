@@ -220,30 +220,6 @@ abstract class AppLocalizations {
   /// **'Barcha maydonlarni to\'ldiring'**
   String get loginEmptyFields;
 
-  /// B1 room-condition step: the single question asking the room's current baseline surface condition.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonangiz hozir qaysi holatda?'**
-  String get b1Question;
-
-  /// B1 room-condition step: link opening the floor/ceiling help sheet for users unsure of the difference.
-  ///
-  /// In uz, this message translates to:
-  /// **'Farqini bilmayapsizmi? →'**
-  String get b1DontKnowDifference;
-
-  /// B1 room-condition step: link to override floor/ceiling condition when they differ from the walls.
-  ///
-  /// In uz, this message translates to:
-  /// **'Pol yoki shift boshqacha bo\'lsa →'**
-  String get b1FloorCeilingDifferent;
-
-  /// B1 room-condition step: primary button that saves the condition and enters the room designer.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonaga kirish'**
-  String get b1EnterRoom;
-
   /// Brand wordmark (no space). Shown on the splash screen and the Home status pill.
   ///
   /// In uz, this message translates to:
@@ -1918,204 +1894,6 @@ abstract class AppLocalizations {
   /// **'O\'zim sinab ko\'raman'**
   String get onboardingDemoTryMyself;
 
-  /// Secondary button returning to the 3D view (C9 decoration-complete and D10 final-confirmation).
-  ///
-  /// In uz, this message translates to:
-  /// **'3D\'ga qaytish'**
-  String get commonBackTo3d;
-
-  /// B1-alt surface sheet: heading above the floor condition options.
-  ///
-  /// In uz, this message translates to:
-  /// **'Pol'**
-  String get designSurfaceFloorHeading;
-
-  /// B1-alt surface sheet: heading above the ceiling condition options.
-  ///
-  /// In uz, this message translates to:
-  /// **'Shift'**
-  String get designSurfaceCeilingHeading;
-
-  /// B1-alt surface sheet: floor option for raw concrete.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xom beton'**
-  String get designFloorRaw;
-
-  /// B1-alt surface sheet: floor option for screed (styajka).
-  ///
-  /// In uz, this message translates to:
-  /// **'Styajka'**
-  String get designFloorPlastered;
-
-  /// B1-alt surface sheet: floor option meaning a covering already exists.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qoplama bor'**
-  String get designFloorPuttied;
-
-  /// B1-alt surface sheet: ceiling option for raw/bare.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xom'**
-  String get designCeilingRaw;
-
-  /// B1-alt surface sheet: ceiling option for plastered (suvoq).
-  ///
-  /// In uz, this message translates to:
-  /// **'Suvoq'**
-  String get designCeilingPlastered;
-
-  /// B1-alt surface sheet: ceiling option for finished/ready.
-  ///
-  /// In uz, this message translates to:
-  /// **'Tayyor'**
-  String get designCeilingPuttied;
-
-  /// B2 room entry: intro card stating the room's current baseline condition and that decoration proceeds step by step.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonangiz shu holatda — {condition}. Endi bosqichma-bosqich bezaymiz.'**
-  String designRoomEntryIntro(String condition);
-
-  /// B2 room entry: wall condition label for the raw/bare-shell state, used inside designRoomEntryIntro.
-  ///
-  /// In uz, this message translates to:
-  /// **'korobka holatida'**
-  String get designConditionRaw;
-
-  /// B2 room entry: wall condition label for the plastered state, used inside designRoomEntryIntro.
-  ///
-  /// In uz, this message translates to:
-  /// **'suvoq qilingan'**
-  String get designConditionPlastered;
-
-  /// B2 room entry: wall condition label for the puttied state, used inside designRoomEntryIntro.
-  ///
-  /// In uz, this message translates to:
-  /// **'shpaklovka qilingan'**
-  String get designConditionPuttied;
-
-  /// B3 decoration rail: success toast after applying a paint/putty swatch to the wall.
-  ///
-  /// In uz, this message translates to:
-  /// **'✓ Shpaklovka qo\'shildi'**
-  String get designToastShpaklovkaAdded;
-
-  /// B3 decoration rail: stage-progress label for the paint/wallpaper stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bo\'yoq/Oboi bosqichi'**
-  String get designStageBoyoqOboi;
-
-  /// B3 decoration rail: rail tab label for paint swatches.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bo\'yoq'**
-  String get designRailTabBoyoq;
-
-  /// B3 decoration rail: one-time onboarding hint to drag a material onto the wall with your finger.
-  ///
-  /// In uz, this message translates to:
-  /// **'Materialni barmog\'ingiz bilan devorga sudrang'**
-  String get designDragHint;
-
-  /// Decoration flow: primary button advancing to the next renovation stage (B3, C4, C5).
-  ///
-  /// In uz, this message translates to:
-  /// **'Keyingi bosqich →'**
-  String get designNextStage;
-
-  /// C4 floor selection: success toast after applying a floor material.
-  ///
-  /// In uz, this message translates to:
-  /// **'✓ Polga qo\'llanildi'**
-  String get interiorToastFloorApplied;
-
-  /// C4 floor selection: stage-progress label for the flooring stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Pol bosqichi'**
-  String get interiorStagePol;
-
-  /// C4 floor selection: rail tab label for tile (kafel) floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kafel'**
-  String get interiorRailTabKafel;
-
-  /// C4 floor selection: rail tab label for laminate floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Laminat'**
-  String get interiorRailTabLaminat;
-
-  /// C4 floor selection: rail tab label for parquet floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Parket'**
-  String get interiorRailTabParket;
-
-  /// C4 floor selection: rail tab label for concrete (beton) floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Beton'**
-  String get interiorRailTabBeton;
-
-  /// C5 furniture placement: stage label for the furniture stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Mebel bosqichi'**
-  String get interiorStageMebel;
-
-  /// C5 furniture placement: room rail tab for the living room.
-  ///
-  /// In uz, this message translates to:
-  /// **'Mehmonxona'**
-  String get interiorRailTabMehmonxona;
-
-  /// C5 furniture placement: room rail tab for the kitchen.
-  ///
-  /// In uz, this message translates to:
-  /// **'Oshxona'**
-  String get interiorRailTabOshxona;
-
-  /// C5 furniture placement: room rail tab for the bedroom.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yotoqxona'**
-  String get interiorRailTabYotoqxona;
-
-  /// C5 furniture placement: room rail tab for the bathroom.
-  ///
-  /// In uz, this message translates to:
-  /// **'Vanna'**
-  String get interiorRailTabVanna;
-
-  /// C7 walkthrough: hint pill explaining you can walk on the floor by dragging with a finger.
-  ///
-  /// In uz, this message translates to:
-  /// **'Polda yurish mumkin — barmoq bilan suring'**
-  String get interiorWalkthroughHint;
-
-  /// C7 walkthrough: button switching to the top-down plan view.
-  ///
-  /// In uz, this message translates to:
-  /// **'Rejaga o\'tish →'**
-  String get interiorGoToPlan;
-
-  /// C9 decoration complete: success title ('Decoration finished').
-  ///
-  /// In uz, this message translates to:
-  /// **'Bezash yakunlandi'**
-  String get interiorDecorationComplete;
-
-  /// C9 decoration complete: primary button moving on to the electrical stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Elektrga o\'tish →'**
-  String get interiorGoToElectrical;
-
   /// Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library.
   ///
   /// In uz, this message translates to:
@@ -2151,66 +1929,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Hali oboy yo\'q — birinchi bo\'lib rasm yuklang'**
   String get interiorNoWallpapers;
-
-  /// D8 electrical summary: app bar title ('Wire routing').
-  ///
-  /// In uz, this message translates to:
-  /// **'Sim yo\'nalishi'**
-  String get electricalWireRouting;
-
-  /// D8 electrical summary: view-toggle chip for the 2D plan.
-  ///
-  /// In uz, this message translates to:
-  /// **'2D reja'**
-  String get electricalView2d;
-
-  /// D8 electrical summary: view-toggle chip for the 3D view.
-  ///
-  /// In uz, this message translates to:
-  /// **'3D'**
-  String get electricalView3d;
-
-  /// D8 electrical summary: view-toggle chip showing both 2D and 3D ('Both').
-  ///
-  /// In uz, this message translates to:
-  /// **'Ikkalasi'**
-  String get electricalViewBoth;
-
-  /// D8 electrical summary: button to recompute the wire routing.
-  ///
-  /// In uz, this message translates to:
-  /// **'Trassani qayta hisoblash'**
-  String get electricalRecomputeRoute;
-
-  /// D8 electrical summary: primary button advancing to the electrical result (D9).
-  ///
-  /// In uz, this message translates to:
-  /// **'Keyingi →'**
-  String get electricalNext;
-
-  /// D9 electrical result: app bar title ('Electrical result').
-  ///
-  /// In uz, this message translates to:
-  /// **'Elektr natijasi'**
-  String get electricalResult;
-
-  /// D9 electrical result: primary button finishing the electrical flow (to D10).
-  ///
-  /// In uz, this message translates to:
-  /// **'Yakunlash →'**
-  String get electricalFinish;
-
-  /// D10 final confirmation: success title ('Your project is ready').
-  ///
-  /// In uz, this message translates to:
-  /// **'Loyihangiz tayyor'**
-  String get electricalProjectReady;
-
-  /// D10 final confirmation: primary button opening the cost estimate (E1).
-  ///
-  /// In uz, this message translates to:
-  /// **'Smetani ko\'rish →'**
-  String get electricalViewEstimate;
 
   /// E1 estimation: app bar title prefix, followed by the room name and dimensions ('Renovation estimate').
   ///
@@ -2488,12 +2206,6 @@ abstract class AppLocalizations {
   /// **'3D Studio'**
   String get studioWebViewTitle;
 
-  /// Generic 'Add' button label used in the add-room dialog.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qo\'shish'**
-  String get actionAdd;
-
   /// Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation.
   ///
   /// In uz, this message translates to:
@@ -2529,174 +2241,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Uzunlik'**
   String get measureLength;
-
-  /// Furniture edit card: button that removes the furniture item.
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'chirish'**
-  String get furnitureDelete;
-
-  /// Furniture edit card: button that rotates the furniture item 90 degrees.
-  ///
-  /// In uz, this message translates to:
-  /// **'Aylantirish'**
-  String get furnitureRotate;
-
-  /// Electrical totals card heading ('Electrical computed').
-  ///
-  /// In uz, this message translates to:
-  /// **'Elektr hisoblandi'**
-  String get electricalTotalsTitle;
-
-  /// Electrical totals card stat label: total wire length.
-  ///
-  /// In uz, this message translates to:
-  /// **'jami sim'**
-  String get electricalTotalsWireLabel;
-
-  /// Electrical totals card stat label: device count.
-  ///
-  /// In uz, this message translates to:
-  /// **'ta qurilma'**
-  String get electricalTotalsDeviceLabel;
-
-  /// Electrical totals chip: socket wire length in metres.
-  ///
-  /// In uz, this message translates to:
-  /// **'Rozetka simlari {meters} m'**
-  String electricalTotalsSocketWires(String meters);
-
-  /// Electrical totals chip: switch wire length in metres.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kalit simlari {meters} m'**
-  String electricalTotalsSwitchWires(String meters);
-
-  /// Electrical totals chip summarising switch and light counts.
-  ///
-  /// In uz, this message translates to:
-  /// **'{switches} kalit · {lights} yoritish'**
-  String electricalTotalsSwitchLightSummary(int switches, int lights);
-
-  /// Electrical totals table column header: device.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qurilma'**
-  String get electricalTotalsColDevice;
-
-  /// Electrical totals table column header: wall.
-  ///
-  /// In uz, this message translates to:
-  /// **'Devor'**
-  String get electricalTotalsColWall;
-
-  /// Electrical totals table column header: height.
-  ///
-  /// In uz, this message translates to:
-  /// **'Balandlik'**
-  String get electricalTotalsColHeight;
-
-  /// Dimensions-entry screen app bar title ('Room dimensions').
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona o\'lchamlari'**
-  String get dimensionsTitle;
-
-  /// Dimensions-entry segmented tab: manual entry.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qo\'lda kiritish'**
-  String get dimensionsTabManual;
-
-  /// Dimensions-entry segmented tab: floorplan upload.
-  ///
-  /// In uz, this message translates to:
-  /// **'Plan yuklash'**
-  String get dimensionsTabUpload;
-
-  /// Dimensions-entry footer summarising total rooms and area.
-  ///
-  /// In uz, this message translates to:
-  /// **'Jami: {count} xona · {area} m²'**
-  String dimensionsTotalSummary(int count, String area);
-
-  /// Dimensions-entry primary CTA in manual mode ('Next: measure walls').
-  ///
-  /// In uz, this message translates to:
-  /// **'Keyingi: devorlarni o\'lchash'**
-  String get dimensionsNextMeasure;
-
-  /// Dimensions-entry primary CTA in upload mode ('Convert to 3D').
-  ///
-  /// In uz, this message translates to:
-  /// **'3D ga aylantirish'**
-  String get dimensionsConvert3d;
-
-  /// Dimensions-entry add-room tile label.
-  ///
-  /// In uz, this message translates to:
-  /// **'+ Xona qo\'shish'**
-  String get dimensionsAddRoom;
-
-  /// Default pre-filled name for a newly added room in the dimensions dialog.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona {number}'**
-  String dimensionsRoomDefaultName(int number);
-
-  /// Add-room dialog: room name field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona nomi'**
-  String get dimensionsRoomNameLabel;
-
-  /// Add-room dialog: length field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Uzunlik (m)'**
-  String get dimensionsLengthLabel;
-
-  /// Add-room dialog: width field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kenglik (m)'**
-  String get dimensionsWidthLabel;
-
-  /// Add-room dialog: height field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Balandlik (m)'**
-  String get dimensionsHeightLabel;
-
-  /// Floorplan upload tab: upload area heading.
-  ///
-  /// In uz, this message translates to:
-  /// **'Floorplan rasmini yuklang'**
-  String get dimensionsUploadTitle;
-
-  /// Floorplan upload tab: file-format and drag hint.
-  ///
-  /// In uz, this message translates to:
-  /// **'PNG yoki JPG · maksimal 10 MB\nYoki bu yerga sudrab tashlang'**
-  String get dimensionsUploadHint;
-
-  /// Floorplan upload tab: choose-file button.
-  ///
-  /// In uz, this message translates to:
-  /// **'Fayl tanlash'**
-  String get dimensionsChooseFile;
-
-  /// Floorplan upload tab: note advising a dimensioned plan for accuracy.
-  ///
-  /// In uz, this message translates to:
-  /// **'Aniq natija uchun o\'lchamlar ko\'rsatilgan plan yuklang'**
-  String get dimensionsUploadNote;
-
-  /// Door/window sheet title and the wall-measurement add-opening button ('Add door/window').
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik/Deraza qo\'shish'**
-  String get openingAddTitle;
 
   /// Add door/window button label on the 3D wizard wall step (spaced variant).
   ///
@@ -2782,18 +2326,6 @@ abstract class AppLocalizations {
   /// **'Xonani LiDAR bilan skanerlang'**
   String get newProjectLidarCaption;
 
-  /// New-project entry and unsupported-LiDAR fallback: 360° photo scan title.
-  ///
-  /// In uz, this message translates to:
-  /// **'360° Foto skan'**
-  String get newProjectPhotoTitle;
-
-  /// New-project entry: 360° photo scan description.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonani 360° rasmga oling — ilova nuqtalarni o\'zi belgilaydi'**
-  String get newProjectPhotoDesc;
-
   /// New-project entry and unsupported-LiDAR fallback: draw-it-yourself title.
   ///
   /// In uz, this message translates to:
@@ -2806,53 +2338,11 @@ abstract class AppLocalizations {
   /// **'Xonani barmoq bilan chizing'**
   String get newProjectDrawCaption;
 
-  /// Room summary / wizard summary celebratory heading ('Dimensions saved!').
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'lchamlar saqlandi!'**
-  String get summarySavedTitle;
-
-  /// Room summary stat card label: floor area.
-  ///
-  /// In uz, this message translates to:
-  /// **'pol'**
-  String get summaryStatFloor;
-
-  /// Room summary stat card label: net wall area.
-  ///
-  /// In uz, this message translates to:
-  /// **'devor (netto)'**
-  String get summaryStatWallNet;
-
-  /// Room summary stat card label: perimeter.
-  ///
-  /// In uz, this message translates to:
-  /// **'perimetr'**
-  String get summaryStatPerimeter;
-
-  /// Room summary stat card label: openings (doors/windows).
-  ///
-  /// In uz, this message translates to:
-  /// **'eshik/deraza'**
-  String get summaryStatOpenings;
-
   /// Room summary / wizard openings count value (e.g. '3 ta').
   ///
   /// In uz, this message translates to:
   /// **'{count} ta'**
   String summaryOpeningsCount(int count);
-
-  /// Room summary note explaining openings are auto-subtracted (net).
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik/derazalar avtomatik ayirilgan (netto)'**
-  String get summaryOpeningsNote;
-
-  /// Room summary: secondary action to add another room.
-  ///
-  /// In uz, this message translates to:
-  /// **'+ Yangi xona qo\'shish'**
-  String get summaryAddRoom;
 
   /// Default name given to a newly measured room/project, used until the user renames it.
   ///
@@ -2986,18 +2476,6 @@ abstract class AppLocalizations {
   /// **'Bezashni boshlash'**
   String get wizardStartDesign;
 
-  /// Wall-measurement screen: openings list section label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik / derazalar'**
-  String get measureOpenings;
-
-  /// Wall-measurement opening row: offset from the wall's left edge.
-  ///
-  /// In uz, this message translates to:
-  /// **'Chapdan {offset} m'**
-  String measureFromLeft(String offset);
-
   /// LiDAR scanning screen: 'Scanning...' status.
   ///
   /// In uz, this message translates to:
@@ -3027,24 +2505,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'deraza'**
   String get lidarLabelWindow;
-
-  /// 360° photo scan: captured / total points counter.
-  ///
-  /// In uz, this message translates to:
-  /// **'{captured}/{total} nuqta'**
-  String photoPointsCount(int captured, int total);
-
-  /// 360° photo scan hint: 'Turn the phone to the next point'.
-  ///
-  /// In uz, this message translates to:
-  /// **'Telefonni keyingi nuqtaga burang'**
-  String get photoTurnHint;
-
-  /// 360° photo scan: capture button ('Take photo').
-  ///
-  /// In uz, this message translates to:
-  /// **'Suratga olish'**
-  String get photoCapture;
 
   /// Room-scan review page app bar title ('Scan result').
   ///

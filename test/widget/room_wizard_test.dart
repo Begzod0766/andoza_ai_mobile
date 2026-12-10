@@ -19,10 +19,6 @@ GoRouter _router() => GoRouter(
           path: '/estimation/e1',
           builder: (_, _) => const Scaffold(body: Text('E1')),
         ),
-        GoRoute(
-          path: '/design/b1',
-          builder: (_, _) => const Scaffold(body: Text('B1')),
-        ),
       ],
     );
 
