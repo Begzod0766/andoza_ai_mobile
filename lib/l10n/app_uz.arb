@@ -1828,6 +1828,14 @@
   "@scanReviewSaveFailed": {
     "description": "Room-scan review: snackbar when the room could not be saved."
   },
+  "scanReviewSaveRejected": "Server xonani qabul qilmadi. Skan telefonda saqlandi — qayta urinib ko'ring.",
+  "@scanReviewSaveRejected": {
+    "description": "Room-scan review: snackbar when the server refused the scanned room (HTTP 400/422). The scan stays on the phone for a retry."
+  },
+  "scanReviewSaveServerError": "Xonani saqlashda xatolik yuz berdi. Skan telefonda saqlandi — birozdan so'ng qayta urinib ko'ring.",
+  "@scanReviewSaveServerError": {
+    "description": "Room-scan review: snackbar when saving the scanned room failed on the server (5xx or unexpected). The scan stays on the phone for a retry."
+  },
   "scanReviewUploadFailed": "Skan fayllari yuklanmadi: {error} Xona saqlandi, keyinroq qayta skanerlashingiz mumkin.",
   "@scanReviewUploadFailed": {
     "description": "Room-scan review: snackbar shown in the studio when the scan artifact (mesh/USDZ) upload failed; the room itself was still created.",

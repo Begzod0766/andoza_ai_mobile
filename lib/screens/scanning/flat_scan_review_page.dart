@@ -9,6 +9,8 @@ import '../../config/design_tokens.dart';
 import '../../features/room_scan/pending_scan_store.dart';
 import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
+import '../../features/room_scan/scan_save_error.dart';
+import '../../providers/room_persistence_provider.dart';
 import '../../geometry/room_geometry.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/flat_scan_handoff.dart';
@@ -89,15 +91,23 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
         _names![i].text.trim().isEmpty ? l10n.scanRoomN(i + 1) : _names![i].text.trim(),
     ];
     List<String> ids;
+    Object? saveError;
     try {
       ids = await handoffScannedFlat(ref, _drafts,
           names: names, ceilings: [for (final d in _drafts) d.plan.ceilingHeightM]);
     } on FlatHandoffException catch (e) {
       _logger.e('flat handoff stopped', error: e.cause);
       ids = e.createdIds;
+      // When the first room was not saved the real cause sits in the
+      // persistence provider, not in the StateError the handoff threw.
+      saveError = e.cause is StateError
+          ? ref.read(roomPersistenceProvider).error
+          : e.cause;
     }
     if (ids.isEmpty) {
-      messenger.showSnackBar(SnackBar(content: Text(l10n.scanReviewSaveFailed)));
+      messenger.showSnackBar(
+        SnackBar(content: Text(scanSaveFailedMessage(l10n, saveError))),
+      );
       if (mounted) setState(() => _busy = false);
       return;
     }

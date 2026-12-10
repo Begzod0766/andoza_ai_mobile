@@ -380,4 +380,114 @@ void main() {
       expect(draft.plan.isValid, isFalse);
     });
   });
+  // 2026-12-10: a real scan (App Store 1.0.7) could not be saved — the backend
+  // refused the whole room (422) when an opening reached above the ceiling.
+  // The ceiling is the MEDIAN wall height, so a pass-through RoomPlan reports a
+  // few cm taller than that, or a window high on the wall, did not fit.
+  group('RoomScanConverter — every opening fits under the ceiling', () {
+    const floorY = -1.6;
+
+    void expectFits(RoomScanDraft d) {
+      for (final o in _openingsOf(d)) {
+        expect(
+          o.height + o.sillHeight,
+          lessThanOrEqualTo(d.plan.ceilingHeightM + 1e-9),
+          reason:
+              '${o.type} ${o.height}+${o.sillHeight} > ${d.plan.ceilingHeightM}',
+        );
+        expect(o.height, greaterThanOrEqualTo(0.3));
+      }
+    }
+
+    test(
+      'a pass-through taller than the median wall is cut to the ceiling',
+      () {
+        final room = _roomWithFloor(floorY: floorY, wallHeight: 2.5);
+        final scan = CapturedRoom(
+          walls: room.walls,
+          openings: <ScanSurface>[
+            _opening(
+              cx: 0.5,
+              cz: -1.5,
+              width: 1.2,
+              yMin: floorY,
+              yMax: floorY + 2.62,
+            ),
+          ],
+        );
+        final d = RoomScanConverter.toRoomDraft(scan);
+        expect(d.plan.ceilingHeightM, closeTo(2.5, 1e-9));
+        final o = _openingsOf(d).single;
+        expect(o.height, closeTo(2.5, 1e-9));
+        expect(o.sillHeight, 0.0);
+        expectFits(d);
+      },
+    );
+
+    test('a door taller than the median wall is cut to the ceiling', () {
+      final d = RoomScanConverter.toRoomDraft(
+        _roomWithFloor(
+          floorY: floorY,
+          wallHeight: 2.4,
+          doors: <ScanSurface>[
+            _opening(
+              cx: -0.8,
+              cz: -1.5,
+              width: 0.9,
+              yMin: floorY,
+              yMax: floorY + 2.45,
+            ),
+          ],
+        ),
+      );
+      expectFits(d);
+    });
+
+    test(
+      'a window high on the wall keeps the minimum opening under the ceiling',
+      () {
+        // Sill 2.3 m, 0.6 m tall, ceiling 2.5 m: top at 2.9 m.
+        final d = RoomScanConverter.toRoomDraft(
+          _roomWithFloor(
+            floorY: floorY,
+            wallHeight: 2.5,
+            windows: <ScanSurface>[
+              _opening(
+                cx: 0.5,
+                cz: 1.5,
+                width: 1.0,
+                yMin: floorY + 2.3,
+                yMax: floorY + 2.9,
+              ),
+            ],
+          ),
+        );
+        final w = _openingsOf(d).single;
+        expect(w.height, closeTo(0.3, 1e-9));
+        expect(w.sillHeight, closeTo(2.2, 1e-9));
+        expectFits(d);
+      },
+    );
+
+    test('an opening that already fits is untouched', () {
+      final d = RoomScanConverter.toRoomDraft(
+        _roomWithFloor(
+          floorY: floorY,
+          wallHeight: 2.7,
+          windows: <ScanSurface>[
+            _opening(
+              cx: 0.5,
+              cz: 1.5,
+              width: 1.2,
+              yMin: floorY + 0.9,
+              yMax: floorY + 2.3,
+            ),
+          ],
+        ),
+      );
+      final w = _openingsOf(d).single;
+      expect(w.height, closeTo(1.4, 1e-9));
+      expect(w.sillHeight, closeTo(0.9, 1e-9));
+    });
+  });
 }

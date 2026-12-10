@@ -1422,6 +1422,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось сохранить комнату. Проверьте интернет.';
 
   @override
+  String get scanReviewSaveRejected =>
+      'Сервер не принял комнату. Скан сохранён на телефоне — попробуйте ещё раз.';
+
+  @override
+  String get scanReviewSaveServerError =>
+      'Ошибка при сохранении комнаты. Скан сохранён на телефоне — попробуйте ещё раз чуть позже.';
+
+  @override
   String scanReviewUploadFailed(String error) {
     return 'Файлы скана не загружены: $error Комната сохранена, вы можете пересканировать позже.';
   }
