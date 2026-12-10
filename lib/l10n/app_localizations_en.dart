@@ -1331,6 +1331,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studioLoginRequired => 'Log in to open the studio.';
 
   @override
+  String get studioLoading => 'Loading the Studio…';
+
+  @override
   String studioLoadFailed(String error) {
     return 'Studio failed to load: $error';
   }

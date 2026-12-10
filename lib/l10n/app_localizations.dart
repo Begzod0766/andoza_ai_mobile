@@ -2470,6 +2470,12 @@ abstract class AppLocalizations {
   /// **'Studio ochish uchun tizimga kiring.'**
   String get studioLoginRequired;
 
+  /// Studio WebView: line under the spinner while the studio page loads, before its first paint ('Loading the Studio…').
+  ///
+  /// In uz, this message translates to:
+  /// **'Studio yuklanmoqda…'**
+  String get studioLoading;
+
   /// Studio WebView: error shown when the studio page fails to load.
   ///
   /// In uz, this message translates to:

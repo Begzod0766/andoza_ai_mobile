@@ -30,6 +30,8 @@ class MainActivity : FlutterActivity() {
         // through onActivityResult below.
         arScan = ArScanChannel(this).also { it.setup(flutterEngine) }
         share.setup(flutterEngine)
+        // Document-start scripts for the Studio WebView (andoza/studio_webview).
+        StudioWebViewScriptChannel().setup(flutterEngine)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

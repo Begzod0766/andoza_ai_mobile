@@ -72,6 +72,8 @@ dependencies:
   webview_flutter: ^4.10.0
   # Android file chooser for the Studio's image uploads (AndroidWebViewController).
   webview_flutter_android: ^4.13.0
+  # The native WKWebView id, to add the Studio's document-start auth script.
+  webview_flutter_wkwebview: ^3.26.0
 
   # Image picking for wallpaper uploads to the shared library
   image_picker: ^1.1.2
