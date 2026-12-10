@@ -67,12 +67,24 @@ void main() {
         'delta_total_uzs': 0,
         'delta_savings_uzs': 0,
         'completed_stages': [
-          {'stage': 'xom', 'label_uz': 'Qora qurilish (korobka)', 'already_done': true},
+          {
+            'stage': 'xom',
+            'label_uz': 'Qora qurilish (korobka)',
+            'already_done': true,
+          },
         ],
         'remaining_stages': [
           {'stage': 'suvoq', 'label_uz': 'Suvoq', 'already_done': false},
-          {'stage': 'shpaklovka', 'label_uz': 'Shpaklovka / Grunt', 'already_done': false},
-          {'stage': 'tayyor', 'label_uz': 'Pardoz (tayyor)', 'already_done': false},
+          {
+            'stage': 'shpaklovka',
+            'label_uz': 'Shpaklovka / Grunt',
+            'already_done': false,
+          },
+          {
+            'stage': 'tayyor',
+            'label_uz': 'Pardoz (tayyor)',
+            'already_done': false,
+          },
         ],
       });
 
@@ -92,7 +104,11 @@ void main() {
         id: 'r1',
         name: 'Mehmonxona',
         createdAt: DateTime(2026, 1, 1),
-        dimensions: const client.RoomDimensions(width: 4.5, height: 2.8, length: 3.6),
+        dimensions: const client.RoomDimensions(
+          width: 4.5,
+          height: 2.8,
+          length: 3.6,
+        ),
         walls: [
           const client.Wall(
             id: 'wA',
@@ -186,7 +202,11 @@ void main() {
         id: 'r3',
         name: 'Kichik',
         createdAt: DateTime(2026, 1, 1),
-        dimensions: const client.RoomDimensions(width: 3, height: 2.5, length: 4),
+        dimensions: const client.RoomDimensions(
+          width: 3,
+          height: 2.5,
+          length: 4,
+        ),
         walls: const [
           client.Wall(
             id: 'wA',
@@ -241,18 +261,28 @@ void main() {
           Vec2(2, 4),
         ],
         walls: const [
-          RoomWall(0, 1, 4.0, openings: [
-            RoomOpening(type: 'door', width: 0.9, height: 2.1, position: 0.5),
-          ]),
-          RoomWall(1, 2, 2.0, openings: [
-            RoomOpening(
-              type: 'window',
-              width: 1.2,
-              height: 1.4,
-              position: 0.5,
-              sillHeight: 0.9,
-            ),
-          ]),
+          RoomWall(
+            0,
+            1,
+            4.0,
+            openings: [
+              RoomOpening(type: 'door', width: 0.9, height: 2.1, position: 0.5),
+            ],
+          ),
+          RoomWall(
+            1,
+            2,
+            2.0,
+            openings: [
+              RoomOpening(
+                type: 'window',
+                width: 1.2,
+                height: 1.4,
+                position: 0.5,
+                sillHeight: 0.9,
+              ),
+            ],
+          ),
           RoomWall(2, 3, 2.0),
           RoomWall(3, 4, 2.0),
           RoomWall(4, 0, 4.0),
@@ -282,21 +312,22 @@ void main() {
 
     test('clamps a polygon opening height under the ceiling too', () {
       final plan = RoomPlan(
-        corners: const [
-          Vec2(0, 0),
-          Vec2(4, 0),
-          Vec2(4, 3),
-        ],
+        corners: const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 3)],
         walls: const [
-          RoomWall(0, 1, 4.0, openings: [
-            RoomOpening(
-              type: 'window',
-              width: 1.4,
-              height: 2.4, // too tall for a 2.5m ceiling with a 0.9 sill
-              position: 0.5,
-              sillHeight: 0.9,
-            ),
-          ]),
+          RoomWall(
+            0,
+            1,
+            4.0,
+            openings: [
+              RoomOpening(
+                type: 'window',
+                width: 1.4,
+                height: 2.4, // too tall for a 2.5m ceiling with a 0.9 sill
+                position: 0.5,
+                sillHeight: 0.9,
+              ),
+            ],
+          ),
           RoomWall(1, 2, 3.0),
           RoomWall(2, 0, 3.0),
         ],
@@ -305,8 +336,58 @@ void main() {
       );
 
       final body = roomPlanToPolygonRoomCreate(plan);
-      final win = body.geometry.walls.firstWhere((w) => w.id == '0').elements.single;
+      final win = body.geometry.walls
+          .firstWhere((w) => w.id == '0')
+          .elements
+          .single;
       expect(win.height + win.sillHeight, lessThanOrEqualTo(2.5));
     });
+
+    test('a short jog wall keeps the length its vertices give (prod room '
+        '9fda9652: walls of 0.25 m were sent as 0.51 m)', () {
+      // A room with a 0.25 m and a 0.26 m jog, as the Android AR scan gives.
+      final plan = RoomPlan.fromCorners(
+        const [
+          Vec2(0, 0),
+          Vec2(4, 0),
+          Vec2(4, 3),
+          Vec2(2.5, 3),
+          Vec2(2.5, 3.25),
+          Vec2(2.24, 3.25),
+          Vec2(2.24, 3),
+          Vec2(0, 3),
+        ],
+        ceilingHeightM: 2.7,
+        source: RoomSource.arcore,
+      );
+
+      final body = roomPlanToPolygonRoomCreate(plan);
+      final vs = body.geometry.vertices!;
+      for (var i = 0; i < body.geometry.walls.length; i++) {
+        final a = vs[i];
+        final b = vs[(i + 1) % vs.length];
+        final fromVertices = Vec2(a[0], a[1]).distanceTo(Vec2(b[0], b[1]));
+        expect(
+          body.geometry.walls[i].length,
+          closeTo(fromVertices, 1e-9),
+          reason: 'wall $i',
+        );
+      }
+      expect(body.geometry.walls[3].length, closeTo(0.25, 1e-9));
+      expect(body.geometry.walls[4].length, closeTo(0.26, 1e-9));
+    });
+
+    test(
+      'a wall shorter than the backend allows (> 0.05 m) is raised to it',
+      () {
+        final plan = RoomPlan.fromCorners(
+          const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 0.02), Vec2(0, 3)],
+          ceilingHeightM: 2.7,
+          source: RoomSource.arcore,
+        );
+        final body = roomPlanToPolygonRoomCreate(plan);
+        expect(body.geometry.walls[1].length, greaterThan(0.05));
+      },
+    );
   });
 }

@@ -8,6 +8,15 @@ import '../models/room_plan.dart';
 double _clamp(double v, double lo, double hi) =>
     v < lo ? lo : (v > hi ? hi : v);
 
+/// Shortest wall length sent in a room's geometry. The backend's outline
+/// `Wall.length` must be > 0.05 m (a polygon can have a short jog), so this is
+/// only a guard against slivers. It used to be 0.51 (the old 0.5 m minimum),
+/// which sent a 0.25 m jog as 0.51 m while its vertices kept 0.25 m.
+const double kMinWallLengthM = 0.06;
+
+/// Longest wall length the backend accepts (`lt=25.0`).
+const double kMaxWallLengthM = 24.9;
+
 /// Fits a wall's openings onto the wall, the way the backend's
 /// `fit_openings` does: the backend refuses the WHOLE room (422,
 /// `compute_metrics`) when one wall's openings cover more than
@@ -85,7 +94,11 @@ RoomCreate roomToRoomCreate(client.Room room) {
   final walls = <WallCreate>[
     for (final wall in room.walls)
       () {
-        final length = _clamp(wall.measurements.length, 0.51, 24.9);
+        final length = _clamp(
+          wall.measurements.length,
+          kMinWallLengthM,
+          kMaxWallLengthM,
+        );
         return WallCreate(
           id: _wallLetter(wall.type),
           length: length,
@@ -144,7 +157,11 @@ RoomCreate roomPlanToPolygonRoomCreate(RoomPlan plan, {String name = 'Xona'}) {
   final walls = <WallCreate>[
     for (var i = 0; i < plan.walls.length; i++)
       () {
-        final length = _clamp(plan.walls[i].lengthM, 0.51, 24.9);
+        final length = _clamp(
+          plan.walls[i].lengthM,
+          kMinWallLengthM,
+          kMaxWallLengthM,
+        );
         return WallCreate(
           id: '$i',
           length: length,
