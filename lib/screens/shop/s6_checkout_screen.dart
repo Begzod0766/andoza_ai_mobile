@@ -22,32 +22,15 @@ final _uuidRe = RegExp(
   r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
 );
 
-enum _PaymentMethod { payme, click, uzum, cash }
+/// The only payment method until Payme/Click are integrated (UX audit
+/// 2026-12-10, F2/D2): the buyer settles with the shop — cash on delivery or
+/// as agreed. The server's `cash` value; `card` must not be sent while no card
+/// payment exists.
+const _paymentMethodWire = 'cash';
 
-extension on _PaymentMethod {
-  /// What the server stores: it knows only cash on delivery or a card payment.
-  String get wire => this == _PaymentMethod.cash ? 'cash' : 'card';
-
-  String get label => switch (this) {
-    _PaymentMethod.payme => 'Payme',
-    _PaymentMethod.click => 'Click',
-    _PaymentMethod.uzum => 'Uzum Bank',
-    _PaymentMethod.cash => 'Naqd (yetkazishda)',
-  };
-
-  IconData get icon => switch (this) {
-    _PaymentMethod.payme => Icons.account_balance_wallet_outlined,
-    _PaymentMethod.click => Icons.touch_app_outlined,
-    _PaymentMethod.uzum => Icons.credit_card_outlined,
-    _PaymentMethod.cash => Icons.payments_outlined,
-  };
-}
-
-/// S6: To'lov — delivery address, phone, in-app payment method tiles
-/// (Payme/Click/Uzum/Naqd — never an external redirect), order summary,
-/// sticky "To'lash" total. No card numbers or payment credentials are
-/// collected here — method selection only, per the mock-payment scope of
-/// this rebuild pass.
+/// S6: placing an order — delivery address, phone, how payment works (cash /
+/// agreement with the shop; nothing is charged in the app), order summary and
+/// a sticky "Buyurtma berish" total.
 class S6CheckoutScreen extends ConsumerStatefulWidget {
   const S6CheckoutScreen({super.key});
 
@@ -56,11 +39,9 @@ class S6CheckoutScreen extends ConsumerStatefulWidget {
 }
 
 class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
-  final _addressController = TextEditingController(
-    text: 'Toshkent sh., Chilonzor tumani',
-  );
+  // Empty: a prefilled district was sent unnoticed (UX audit F3).
+  final _addressController = TextEditingController();
   final _phoneController = TextEditingController();
-  _PaymentMethod _method = _PaymentMethod.payme;
 
   /// Set when the phone was refused, cleared as soon as it is edited.
   bool _phoneInvalid = false;
@@ -133,7 +114,6 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
     setState(() => _isPlacing = true);
     final repo = ref.read(ordersRepositoryProvider);
     final address = _addressController.text.trim();
-    final method = _method.wire;
 
     final byDealer = <String, List<CartLine>>{};
     for (final line in lines) {
@@ -151,7 +131,7 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
           dealerName: dealer.name,
           deliveryAddress: address.isEmpty ? null : address,
           phone: phone,
-          paymentMethod: method,
+          paymentMethod: _paymentMethodWire,
           lines: [
             for (final line in dealerLines)
               OrderLineCreate(
@@ -231,23 +211,12 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
               children: [
                 Text(l10n.shopDeliveryAddress, style: DesignTokens.subtitle2),
                 const SizedBox(height: DesignTokens.spacingSm),
-                Container(
-                  height: 100,
-                  decoration: BoxDecoration(
-                    color: DesignTokens.borderGrayAlt,
-                    borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                  ),
-                  child: const Center(
-                    child: Icon(
-                      Icons.map_outlined,
-                      color: DesignTokens.textMuted,
-                      size: DesignTokens.iconXl,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: DesignTokens.spacingSm),
+                // No map: it had no pin or picker and only looked like one.
                 TextField(
+                  key: const ValueKey('checkout-address'),
                   controller: _addressController,
+                  keyboardType: TextInputType.streetAddress,
+                  textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(hintText: l10n.shopAddressHint),
                 ),
                 const SizedBox(height: DesignTokens.spacingSm),
@@ -263,22 +232,7 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
                 const SizedBox(height: DesignTokens.spacingLg),
                 Text(l10n.shopPaymentMethod, style: DesignTokens.subtitle2),
                 const SizedBox(height: DesignTokens.spacingSm),
-                GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: DesignTokens.spacingSm,
-                  crossAxisSpacing: DesignTokens.spacingSm,
-                  childAspectRatio: 2.4,
-                  children: [
-                    for (final method in _PaymentMethod.values)
-                      _PaymentTile(
-                        method: method,
-                        selected: _method == method,
-                        onTap: () => setState(() => _method = method),
-                      ),
-                  ],
-                ),
+                const _CashPaymentCard(),
                 const SizedBox(height: DesignTokens.spacingLg),
                 Text(l10n.shopOrderSummary, style: DesignTokens.subtitle2),
                 const SizedBox(height: DesignTokens.spacingSm),
@@ -320,7 +274,7 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(l10n.shopAmountDue, style: DesignTokens.subtitle1),
+                      Text(l10n.shopTotal, style: DesignTokens.subtitle1),
                       Text(
                         formatSom(grandTotal, l10n),
                         style: DesignTokens.heading3.copyWith(
@@ -348,7 +302,7 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
                                 color: DesignTokens.white,
                               ),
                             )
-                          : Text(l10n.shopPay),
+                          : Text(l10n.shopPlaceOrder),
                     ),
                   ),
                 ],
@@ -361,63 +315,47 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
   }
 }
 
-class _PaymentTile extends StatelessWidget {
-  const _PaymentTile({
-    required this.method,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final _PaymentMethod method;
-  final bool selected;
-  final VoidCallback onTap;
+/// The one payment method, shown as information rather than a choice.
+class _CashPaymentCard extends StatelessWidget {
+  const _CashPaymentCard();
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacingSm),
-        decoration: BoxDecoration(
-          color: selected
-              ? DesignTokens.primaryBlue.withValues(alpha: 0.08)
-              : DesignTokens.white,
-          borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-          border: Border.all(
-            color: selected
-                ? DesignTokens.primaryBlue
-                : DesignTokens.borderGray,
-            width: selected ? 2 : 1,
-          ),
-        ),
-        child: Row(
-          children: [
-            Icon(
-              method.icon,
-              color: selected
-                  ? DesignTokens.primaryBlue
-                  : DesignTokens.textGray,
-            ),
-            const SizedBox(width: DesignTokens.spacingSm),
-            Expanded(
-              child: Text(
-                method.label,
-                style: DesignTokens.caption.copyWith(
-                  color: selected
-                      ? DesignTokens.primaryBlue
-                      : DesignTokens.textDark,
-                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
-                ),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-          ],
-        ),
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      padding: const EdgeInsets.all(DesignTokens.spacingMd),
+      decoration: BoxDecoration(
+        color: DesignTokens.primaryBlue.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+        border: Border.all(color: DesignTokens.primaryBlue),
       ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.payments_outlined, color: DesignTokens.primaryBlue),
+          const SizedBox(width: DesignTokens.spacingSm),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.shopPaymentCashTitle,
+                  style: DesignTokens.body2.copyWith(
+                    color: DesignTokens.primaryBlue,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: DesignTokens.spacingXs),
+                Text(
+                  l10n.shopPaymentCashHint,
+                  style: DesignTokens.caption.copyWith(
+                    color: DesignTokens.textGray,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

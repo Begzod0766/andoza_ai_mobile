@@ -13,6 +13,8 @@ import '../../features/room_scan/models/captured_room.dart';
 import '../../features/room_scan/pending_scan_store.dart';
 import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
+import '../../features/room_scan/scan_save_error.dart';
+import '../../providers/room_persistence_provider.dart';
 import '../../geometry/room_geometry.dart';
 import '../../models/room_plan.dart';
 import '../../services/room_plan_handoff.dart';
@@ -78,8 +80,16 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
     try {
       final roomId = await handoffRoomPlan(ref, plan);
       if (roomId == null) {
+        // The persistence provider keeps the save's error; say what it was
+        // (a refused room is not "check your internet"). The scan stays in
+        // PendingScanStore and on this screen for another try.
         messenger.showSnackBar(
-          SnackBar(content: Text(l10n.scanReviewSaveFailed)),
+          SnackBar(
+            content: Text(scanSaveFailedMessage(
+              l10n,
+              ref.read(roomPersistenceProvider).error,
+            )),
+          ),
         );
         if (mounted) setState(() => _busy = false);
         return;

@@ -103,8 +103,8 @@ class RoomPlan {
   /// line up with [toLegacyRoom]'s A–D mapping — wall index 0 = A, 1 = B, 2 = C,
   /// 3 = D — with A/C running [length] and B/D running [width]. This is the
   /// single rectangle-producing entry point shared by every capture flow whose
-  /// output is a box (the 3D wizard, LiDAR, photo, wall-measurements summary and
-  /// the manual dimensions entry), so they all agree on the same geometry.
+  /// output is a box (the 3D wizard, quick room, LiDAR), so they all agree on
+  /// the same geometry.
   ///
   /// [wallOpenings], when given, must be 4 lists of openings for walls A, B, C,
   /// D respectively.

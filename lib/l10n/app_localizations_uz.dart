@@ -70,18 +70,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get loginEmptyFields => 'Barcha maydonlarni to\'ldiring';
 
   @override
-  String get b1Question => 'Xonangiz hozir qaysi holatda?';
-
-  @override
-  String get b1DontKnowDifference => 'Farqini bilmayapsizmi? →';
-
-  @override
-  String get b1FloorCeilingDifferent => 'Pol yoki shift boshqacha bo\'lsa →';
-
-  @override
-  String get b1EnterRoom => 'Xonaga kirish';
-
-  @override
   String get brandName => 'AndozaAI';
 
   @override
@@ -523,13 +511,13 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopCheckout => 'Buyurtmani rasmiylashtirish';
 
   @override
-  String get shopCheckoutTitle => 'To\'lov';
+  String get shopCheckoutTitle => 'Rasmiylashtirish';
 
   @override
   String get shopDeliveryAddress => 'Yetkazish manzili';
 
   @override
-  String get shopAddressHint => 'Manzil';
+  String get shopAddressHint => 'Shahar, tuman, ko\'cha, uy';
 
   @override
   String get shopPhoneHint => 'Telefon raqami';
@@ -538,13 +526,17 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopPaymentMethod => 'To\'lov usuli';
 
   @override
+  String get shopPaymentCashTitle => 'Naqd / kelishuv';
+
+  @override
+  String get shopPaymentCashHint =>
+      'Ilovada pul yechilmaydi. Sotuvchi siz bilan bog\'lanib, to\'lovni kelishadi: yetkazishda naqd yoki o\'zaro kelishuv bo\'yicha.';
+
+  @override
+  String get shopPlaceOrder => 'Buyurtma berish';
+
+  @override
   String get shopOrderSummary => 'Buyurtma xulosasi';
-
-  @override
-  String get shopAmountDue => 'To\'lanadi';
-
-  @override
-  String get shopPay => 'To\'lash';
 
   @override
   String shopOrderSaveError(String error) {
@@ -1014,108 +1006,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get onboardingDemoTryMyself => 'O\'zim sinab ko\'raman';
 
   @override
-  String get commonBackTo3d => '3D\'ga qaytish';
-
-  @override
-  String get designSurfaceFloorHeading => 'Pol';
-
-  @override
-  String get designSurfaceCeilingHeading => 'Shift';
-
-  @override
-  String get designFloorRaw => 'Xom beton';
-
-  @override
-  String get designFloorPlastered => 'Styajka';
-
-  @override
-  String get designFloorPuttied => 'Qoplama bor';
-
-  @override
-  String get designCeilingRaw => 'Xom';
-
-  @override
-  String get designCeilingPlastered => 'Suvoq';
-
-  @override
-  String get designCeilingPuttied => 'Tayyor';
-
-  @override
-  String designRoomEntryIntro(String condition) {
-    return 'Xonangiz shu holatda — $condition. Endi bosqichma-bosqich bezaymiz.';
-  }
-
-  @override
-  String get designConditionRaw => 'korobka holatida';
-
-  @override
-  String get designConditionPlastered => 'suvoq qilingan';
-
-  @override
-  String get designConditionPuttied => 'shpaklovka qilingan';
-
-  @override
-  String get designToastShpaklovkaAdded => '✓ Shpaklovka qo\'shildi';
-
-  @override
-  String get designStageBoyoqOboi => 'Bo\'yoq/Oboi bosqichi';
-
-  @override
-  String get designRailTabBoyoq => 'Bo\'yoq';
-
-  @override
-  String get designDragHint => 'Materialni barmog\'ingiz bilan devorga sudrang';
-
-  @override
-  String get designNextStage => 'Keyingi bosqich →';
-
-  @override
-  String get interiorToastFloorApplied => '✓ Polga qo\'llanildi';
-
-  @override
-  String get interiorStagePol => 'Pol bosqichi';
-
-  @override
-  String get interiorRailTabKafel => 'Kafel';
-
-  @override
-  String get interiorRailTabLaminat => 'Laminat';
-
-  @override
-  String get interiorRailTabParket => 'Parket';
-
-  @override
-  String get interiorRailTabBeton => 'Beton';
-
-  @override
-  String get interiorStageMebel => 'Mebel bosqichi';
-
-  @override
-  String get interiorRailTabMehmonxona => 'Mehmonxona';
-
-  @override
-  String get interiorRailTabOshxona => 'Oshxona';
-
-  @override
-  String get interiorRailTabYotoqxona => 'Yotoqxona';
-
-  @override
-  String get interiorRailTabVanna => 'Vanna';
-
-  @override
-  String get interiorWalkthroughHint =>
-      'Polda yurish mumkin — barmoq bilan suring';
-
-  @override
-  String get interiorGoToPlan => 'Rejaga o\'tish →';
-
-  @override
-  String get interiorDecorationComplete => 'Bezash yakunlandi';
-
-  @override
-  String get interiorGoToElectrical => 'Elektrga o\'tish →';
-
-  @override
   String get interiorWallpaperAdded => '✓ Oboy kutubxonaga qo\'shildi';
 
   @override
@@ -1135,36 +1025,6 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get interiorNoWallpapers =>
       'Hali oboy yo\'q — birinchi bo\'lib rasm yuklang';
-
-  @override
-  String get electricalWireRouting => 'Sim yo\'nalishi';
-
-  @override
-  String get electricalView2d => '2D reja';
-
-  @override
-  String get electricalView3d => '3D';
-
-  @override
-  String get electricalViewBoth => 'Ikkalasi';
-
-  @override
-  String get electricalRecomputeRoute => 'Trassani qayta hisoblash';
-
-  @override
-  String get electricalNext => 'Keyingi →';
-
-  @override
-  String get electricalResult => 'Elektr natijasi';
-
-  @override
-  String get electricalFinish => 'Yakunlash →';
-
-  @override
-  String get electricalProjectReady => 'Loyihangiz tayyor';
-
-  @override
-  String get electricalViewEstimate => 'Smetani ko\'rish →';
 
   @override
   String get estimateTitlePrefix => 'Remont smetasi';
@@ -1323,15 +1183,15 @@ class AppLocalizationsUz extends AppLocalizations {
   String get studioLoginRequired => 'Studio ochish uchun tizimga kiring.';
 
   @override
+  String get studioLoading => 'Studio yuklanmoqda…';
+
+  @override
   String studioLoadFailed(String error) {
     return 'Studio yuklanmadi: $error';
   }
 
   @override
   String get studioWebViewTitle => '3D Studio';
-
-  @override
-  String get actionAdd => 'Qo\'shish';
 
   @override
   String get actionPrev => 'Ortga';
@@ -1350,102 +1210,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get measureLength => 'Uzunlik';
-
-  @override
-  String get furnitureDelete => 'O\'chirish';
-
-  @override
-  String get furnitureRotate => 'Aylantirish';
-
-  @override
-  String get electricalTotalsTitle => 'Elektr hisoblandi';
-
-  @override
-  String get electricalTotalsWireLabel => 'jami sim';
-
-  @override
-  String get electricalTotalsDeviceLabel => 'ta qurilma';
-
-  @override
-  String electricalTotalsSocketWires(String meters) {
-    return 'Rozetka simlari $meters m';
-  }
-
-  @override
-  String electricalTotalsSwitchWires(String meters) {
-    return 'Kalit simlari $meters m';
-  }
-
-  @override
-  String electricalTotalsSwitchLightSummary(int switches, int lights) {
-    return '$switches kalit · $lights yoritish';
-  }
-
-  @override
-  String get electricalTotalsColDevice => 'Qurilma';
-
-  @override
-  String get electricalTotalsColWall => 'Devor';
-
-  @override
-  String get electricalTotalsColHeight => 'Balandlik';
-
-  @override
-  String get dimensionsTitle => 'Xona o\'lchamlari';
-
-  @override
-  String get dimensionsTabManual => 'Qo\'lda kiritish';
-
-  @override
-  String get dimensionsTabUpload => 'Plan yuklash';
-
-  @override
-  String dimensionsTotalSummary(int count, String area) {
-    return 'Jami: $count xona · $area m²';
-  }
-
-  @override
-  String get dimensionsNextMeasure => 'Keyingi: devorlarni o\'lchash';
-
-  @override
-  String get dimensionsConvert3d => '3D ga aylantirish';
-
-  @override
-  String get dimensionsAddRoom => '+ Xona qo\'shish';
-
-  @override
-  String dimensionsRoomDefaultName(int number) {
-    return 'Xona $number';
-  }
-
-  @override
-  String get dimensionsRoomNameLabel => 'Xona nomi';
-
-  @override
-  String get dimensionsLengthLabel => 'Uzunlik (m)';
-
-  @override
-  String get dimensionsWidthLabel => 'Kenglik (m)';
-
-  @override
-  String get dimensionsHeightLabel => 'Balandlik (m)';
-
-  @override
-  String get dimensionsUploadTitle => 'Floorplan rasmini yuklang';
-
-  @override
-  String get dimensionsUploadHint =>
-      'PNG yoki JPG · maksimal 10 MB\nYoki bu yerga sudrab tashlang';
-
-  @override
-  String get dimensionsChooseFile => 'Fayl tanlash';
-
-  @override
-  String get dimensionsUploadNote =>
-      'Aniq natija uchun o\'lchamlar ko\'rsatilgan plan yuklang';
-
-  @override
-  String get openingAddTitle => 'Eshik/Deraza qo\'shish';
 
   @override
   String get openingAddSpaced => 'Eshik / Deraza qo\'shish';
@@ -1490,44 +1254,15 @@ class AppLocalizationsUz extends AppLocalizations {
   String get newProjectLidarCaption => 'Xonani LiDAR bilan skanerlang';
 
   @override
-  String get newProjectPhotoTitle => '360° Foto skan';
-
-  @override
-  String get newProjectPhotoDesc =>
-      'Xonani 360° rasmga oling — ilova nuqtalarni o\'zi belgilaydi';
-
-  @override
   String get newProjectDrawTitle => 'O\'zingiz chizing';
 
   @override
   String get newProjectDrawCaption => 'Xonani barmoq bilan chizing';
 
   @override
-  String get summarySavedTitle => 'O\'lchamlar saqlandi!';
-
-  @override
-  String get summaryStatFloor => 'pol';
-
-  @override
-  String get summaryStatWallNet => 'devor (netto)';
-
-  @override
-  String get summaryStatPerimeter => 'perimetr';
-
-  @override
-  String get summaryStatOpenings => 'eshik/deraza';
-
-  @override
   String summaryOpeningsCount(int count) {
     return '$count ta';
   }
-
-  @override
-  String get summaryOpeningsNote =>
-      'Eshik/derazalar avtomatik ayirilgan (netto)';
-
-  @override
-  String get summaryAddRoom => '+ Yangi xona qo\'shish';
 
   @override
   String get roomSetupDefaultProjectName => 'Mehmonxona ta\'miri';
@@ -1601,14 +1336,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get wizardStartDesign => 'Bezashni boshlash';
 
   @override
-  String get measureOpenings => 'Eshik / derazalar';
-
-  @override
-  String measureFromLeft(String offset) {
-    return 'Chapdan $offset m';
-  }
-
-  @override
   String get lidarScanning => 'Skanerlanyapti...';
 
   @override
@@ -1622,17 +1349,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get lidarLabelWindow => 'deraza';
-
-  @override
-  String photoPointsCount(int captured, int total) {
-    return '$captured/$total nuqta';
-  }
-
-  @override
-  String get photoTurnHint => 'Telefonni keyingi nuqtaga burang';
-
-  @override
-  String get photoCapture => 'Suratga olish';
 
   @override
   String get scanReviewTitle => 'Skan natijasi';
@@ -1699,6 +1415,14 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get scanReviewSaveFailed =>
       'Xonani saqlab bo\'lmadi. Internetni tekshiring.';
+
+  @override
+  String get scanReviewSaveRejected =>
+      'Server xonani qabul qilmadi. Skan telefonda saqlandi — qayta urinib ko\'ring.';
+
+  @override
+  String get scanReviewSaveServerError =>
+      'Xonani saqlashda xatolik yuz berdi. Skan telefonda saqlandi — birozdan so\'ng qayta urinib ko\'ring.';
 
   @override
   String scanReviewUploadFailed(String error) {

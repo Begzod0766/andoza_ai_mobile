@@ -62,6 +62,7 @@ ProjectItem _apartmentToProject(Apartment a) {
         ? null
         : rooms.fold<int>(0, (s, r) => s + (r.furnitureLayout?.length ?? 0)),
     roomIds: [for (final r in rooms) r.id],
+    roomVersions: {for (final r in rooms) r.id: r.updatedAt.microsecondsSinceEpoch},
     renovationStageNumber: a.renovationStage,
     // The card's stage list follows the room it resumes (rooms.first): a
     // bathroom or a kitchen has the Studio's 10 stages, any other room 8.

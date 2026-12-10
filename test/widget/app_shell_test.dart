@@ -54,7 +54,7 @@ GoRouter _testRouter({String initial = '/'}) => _router = GoRouter(
       parentNavigatorKey: _rootKey,
       builder: (_, _) => const Text('QUICK'),
     ),
-    // A root-navigator screen, like /setup/summary or /onboarding/e8.
+    // A root-navigator screen, like /wizard or /onboarding/e8.
     GoRoute(
       path: '/outside',
       builder: (context, _) => Scaffold(

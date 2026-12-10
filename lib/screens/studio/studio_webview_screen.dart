@@ -20,7 +20,9 @@ import 'external_link.dart';
 import 'projects_refresh_on_leave.dart';
 import 'studio_auth_gate.dart';
 import 'studio_back_button.dart';
+import 'studio_direct_load.dart';
 import 'studio_freshness.dart';
+import 'studio_loading_overlay.dart';
 import 'studio_session.dart';
 import 'studio_tour_bridge.dart';
 import 'webview_download.dart';
@@ -102,6 +104,13 @@ String studioRoomPath(
     path: '/studio/$roomId',
     queryParameters: query.isEmpty ? null : query,
   ).toString();
+}
+
+/// The room a Studio [path] opens (`/studio/{roomId}…`), or null for any
+/// other page (`/wizard`).
+String? studioRoomIdOf(String path) {
+  final segments = Uri.parse(path).pathSegments;
+  return segments.length >= 2 && segments.first == 'studio' ? segments[1] : null;
 }
 
 /// The stage the studio opens a brand-new room at, as the web wizard does
@@ -223,6 +232,8 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // The start mark for load timing (route push → this → `loaded`).
+    if (kDebugMode) debugPrint('StudioWebView: route ${studioLogUrl(widget.path)}');
     _init();
   }
 
@@ -360,8 +371,9 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
             if (kDebugMode) {
               debugPrint('StudioWebView: loaded ${studioLogUrl(url)}');
             }
-            // On the first load of the origin, seed the auth flag then navigate
-            // to the studio route (now past the RequireAuth guard).
+            // Opened via the bootstrap page (no document-start script): on its
+            // load, seed the auth flag then navigate to the studio route (now
+            // past the RequireAuth guard).
             if (!_seeded) {
               _seeded = true;
               // The field is assigned before any page load fires this callback.
@@ -524,9 +536,19 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
     AuthAuthenticated auth,
     WebViewController controller,
   ) async {
-    await seedStudioCookies(auth, ref.read(secureStorageProvider));
-    // First load: a static page on the origin so localStorage is writable.
-    await controller.loadRequest(studioBootstrapUri(AppConfig.studioBaseUrl));
+    // The studio URL straight away when the auth flag can go in as a
+    // document-start script; else a static page on the origin first, so the
+    // flag is written on its pageFinished (see studio_direct_load.dart).
+    final first = await prepareStudioFirstLoad(
+      webViewId: studioWebViewId(controller),
+      user: auth.user,
+      seedCookies: () => seedStudioCookies(auth, ref.read(secureStorageProvider)),
+      targetUrl: _targetUrl,
+      baseUrl: AppConfig.studioBaseUrl,
+    );
+    if (!mounted || controller != _controller) return;
+    if (first != studioBootstrapUri(AppConfig.studioBaseUrl)) _seeded = true;
+    await controller.loadRequest(first);
   }
 
   /// Whether [url] is a page *outside* the 3D Studio, i.e. the web app has
@@ -615,7 +637,7 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
   @override
   Widget build(BuildContext context) {
     // Rooms added here must show on the project cards once the user is back.
-    return ProjectsRefreshOnLeave(child: PopScope(
+    return ProjectsRefreshOnLeave(roomId: studioRoomIdOf(widget.path), child: PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) _onBackPressed();
@@ -634,8 +656,10 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
                   children: [
                     if (_error == null && _controller != null)
                       EagerWebView(controller: _controller!),
+                    // Opaque until the studio page paints: nothing the WebView
+                    // draws before it (a blank or bootstrap page) shows.
                     if (_loading && _error == null)
-                      const Center(child: CircularProgressIndicator()),
+                      const Positioned.fill(child: StudioLoadingOverlay()),
                     if (_error != null)
                       ErrorView(
                         message: _error!,
@@ -666,7 +690,8 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
             // reads as part of the page.
             Container(
               height: MediaQuery.paddingOf(context).bottom,
-              color: _bottomColor,
+              // White under the loading cover, not a dark strip below it.
+              color: _loading && _error == null ? DesignTokens.white : _bottomColor,
             ),
           ],
         ),

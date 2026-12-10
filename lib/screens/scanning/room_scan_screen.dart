@@ -17,8 +17,9 @@ import 'room_scan_review_page.dart';
 /// scanner → convert → hand off to [RoomScanReviewPage]. Reached from the
 /// "LiDAR skaner" entry in the "Yangi loyiha" sheet (route `/scanning/roomplan`).
 ///
-/// On an unsupported device (Android, non-Pro iPhone, iOS < 16) it explains the
-/// requirement and offers the Photo / Draw fallbacks, then leaves.
+/// On an unsupported device (non-Pro iPhone, iOS < 16) it explains the
+/// requirement and offers the quick-room form or drawing the room instead —
+/// both ask the user for real sizes; nothing is guessed. Android goes to ARCore.
 class RoomScanScreen extends ConsumerStatefulWidget {
   const RoomScanScreen({super.key});
 
@@ -30,6 +31,13 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
   static final Logger _logger = Logger();
   bool _busy = true;
   String? _error;
+
+  /// The scanner has really started (not just the support probe), so
+  /// "Xona skanerlanmoqda…" is true.
+  bool _scanning = false;
+
+  /// No LiDAR: the fallback sheet is up, nothing is being scanned.
+  bool _unsupported = false;
 
   @override
   void initState() {
@@ -48,11 +56,15 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
     if (!mounted) return;
     _logger.i('roomscan support: ${support.supported} (${support.reason})');
     if (!support.supported) {
+      setState(() {
+        _busy = false;
+        _unsupported = true;
+      });
       final choice = await _showUnsupportedSheet();
       if (!mounted) return;
       switch (choice) {
-        case 'photo':
-          context.pushReplacement('/scanning/photo');
+        case 'quick':
+          context.pushReplacement('/setup/quick');
         case 'draw':
           context.pushReplacement('/setup/draw');
         default:
@@ -82,6 +94,7 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
     final l10n = AppLocalizations.of(context)!;
     setState(() {
       _busy = true;
+      _scanning = true;
       _error = null;
     });
     try {
@@ -170,6 +183,7 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
   Future<void> _scan(RoomScanService svc) async {
     setState(() {
       _busy = true;
+      _scanning = true;
       _error = null;
     });
     try {
@@ -258,9 +272,9 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
-                onPressed: () => Navigator.of(sheetCtx).pop('photo'),
-                icon: const Icon(Icons.camera_alt_outlined),
-                label: Text(l10n.newProjectPhotoTitle),
+                onPressed: () => Navigator.of(sheetCtx).pop('quick'),
+                icon: const Icon(Icons.straighten),
+                label: Text(l10n.newProjectSelfTitle),
               ),
             ),
             const SizedBox(height: DesignTokens.spacingSm),
@@ -309,9 +323,14 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (_busy) const CircularProgressIndicator(),
-                  const SizedBox(height: DesignTokens.spacingMd),
-                  Text(l10n.scanInProgress,
-                      style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                  if (_unsupported)
+                    Text(l10n.scanLidarUnavailableTitle,
+                        style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                  if (_scanning) ...[
+                    const SizedBox(height: DesignTokens.spacingMd),
+                    Text(l10n.scanInProgress,
+                        style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                  ],
                 ],
               ),
       ),

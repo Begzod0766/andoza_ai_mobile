@@ -74,6 +74,8 @@ class _FakeOrders implements OrdersRepository {
   int calls = 0;
   List<OrderLineCreate> lastLines = const [];
   String? lastPhone;
+  String? lastPaymentMethod;
+  String? lastAddress;
 
   @override
   Future<ServerOrder> createOrder({
@@ -86,6 +88,8 @@ class _FakeOrders implements OrdersRepository {
     calls++;
     lastLines = lines;
     lastPhone = phone;
+    lastPaymentMethod = paymentMethod;
+    lastAddress = deliveryAddress;
     if (fail) {
       throw ApiException(
         message: 'Bad request: x',
@@ -225,7 +229,7 @@ void main() {
       tester.element(find.byType(S6CheckoutScreen)),
     );
     await _enterPhone(tester);
-    await tester.tap(find.text("To'lash"));
+    await tester.tap(find.text("Buyurtma berish"));
     await tester.pumpAndSettle();
 
     expect(orders.calls, 1);
@@ -245,7 +249,7 @@ void main() {
         cartProvider.overrideWith((ref) => _cart('mock-paint-1')),
       ], const S6CheckoutScreen()),
     );
-    await tester.tap(find.text("To'lash"));
+    await tester.tap(find.text("Buyurtma berish"));
     await tester.pumpAndSettle();
 
     expect(orders.calls, 0);
@@ -266,7 +270,7 @@ void main() {
       ], const S6CheckoutScreen()),
     );
     await _enterPhone(tester);
-    await tester.tap(find.text("To'lash"));
+    await tester.tap(find.text("Buyurtma berish"));
     await tester.pumpAndSettle();
 
     expect(orders.lastLines, hasLength(1));
@@ -285,11 +289,76 @@ void main() {
       ], const S6CheckoutScreen()),
     );
     await _enterPhone(tester, '12');
-    await tester.tap(find.text("To'lash"));
+    await tester.tap(find.text("Buyurtma berish"));
     await tester.pumpAndSettle();
 
     expect(orders.calls, 0);
     expect(find.textContaining("Telefon raqami noto'g'ri"), findsOneWidget);
+  });
+
+  // UX audit 2026-12-10, F2/D2 + F3: no fake payment and no prefilled address.
+  group('checkout without payments', () {
+    Future<_FakeOrders> pumpCheckout(WidgetTester tester) async {
+      final orders = _FakeOrders(fail: true);
+      await tester.pumpWidget(
+        _app([
+          ordersRepositoryProvider.overrideWithValue(orders),
+          cartProvider.overrideWith((ref) => _cart(_uuid)),
+        ], const S6CheckoutScreen()),
+      );
+      await tester.pumpAndSettle();
+      return orders;
+    }
+
+    testWidgets('only cash / agreement is offered', (tester) async {
+      await pumpCheckout(tester);
+      expect(find.text('Naqd / kelishuv'), findsOneWidget);
+      expect(find.textContaining('Ilovada pul yechilmaydi'), findsOneWidget);
+      for (final gone in ['Payme', 'Click', 'Uzum Bank', 'Naqd (yetkazishda)']) {
+        expect(find.text(gone), findsNothing, reason: gone);
+      }
+    });
+
+    testWidgets('the button says «Buyurtma berish», never «To\'lash»', (tester) async {
+      await pumpCheckout(tester);
+      expect(find.widgetWithText(ElevatedButton, 'Buyurtma berish'), findsOneWidget);
+      expect(find.text("To'lash"), findsNothing);
+      expect(find.text("To'lanadi"), findsNothing);
+      expect(find.text("To'lov"), findsNothing);
+    });
+
+    testWidgets('the address starts empty, with a hint, and no fake map', (tester) async {
+      await pumpCheckout(tester);
+      final field = tester.widget<TextField>(
+        find.byKey(const ValueKey('checkout-address')),
+      );
+      expect(field.controller!.text, isEmpty);
+      expect(field.decoration!.hintText, "Shahar, tuman, ko'cha, uy");
+      expect(find.textContaining('Chilonzor'), findsNothing);
+      expect(find.byIcon(Icons.map_outlined), findsNothing);
+    });
+
+    testWidgets('the order is sent as cash, with no address when none typed', (tester) async {
+      final orders = await pumpCheckout(tester);
+      await _enterPhone(tester);
+      await tester.tap(find.text('Buyurtma berish'));
+      await tester.pumpAndSettle();
+      expect(orders.calls, 1);
+      expect(orders.lastPaymentMethod, 'cash');
+      expect(orders.lastAddress, isNull);
+    });
+
+    testWidgets('a typed address is sent as typed', (tester) async {
+      final orders = await pumpCheckout(tester);
+      await tester.enterText(
+        find.byKey(const ValueKey('checkout-address')),
+        '  Samarqand sh., Registon 5 ',
+      );
+      await _enterPhone(tester);
+      await tester.tap(find.text('Buyurtma berish'));
+      await tester.pumpAndSettle();
+      expect(orders.lastAddress, 'Samarqand sh., Registon 5');
+    });
   });
 }
 

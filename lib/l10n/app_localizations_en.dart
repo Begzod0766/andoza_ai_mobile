@@ -70,18 +70,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginEmptyFields => 'Please fill in all fields';
 
   @override
-  String get b1Question => 'What condition is your room in right now?';
-
-  @override
-  String get b1DontKnowDifference => 'Not sure of the difference? →';
-
-  @override
-  String get b1FloorCeilingDifferent => 'If the floor or ceiling differs →';
-
-  @override
-  String get b1EnterRoom => 'Enter room';
-
-  @override
   String get brandName => 'AndozaAI';
 
   @override
@@ -528,13 +516,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopCheckout => 'Place order';
 
   @override
-  String get shopCheckoutTitle => 'Payment';
+  String get shopCheckoutTitle => 'Checkout';
 
   @override
   String get shopDeliveryAddress => 'Delivery address';
 
   @override
-  String get shopAddressHint => 'Address';
+  String get shopAddressHint => 'City, district, street, building';
 
   @override
   String get shopPhoneHint => 'Phone number';
@@ -543,13 +531,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopPaymentMethod => 'Payment method';
 
   @override
+  String get shopPaymentCashTitle => 'Cash / by agreement';
+
+  @override
+  String get shopPaymentCashHint =>
+      'Nothing is charged in the app. The seller will contact you to agree on payment: cash on delivery or as agreed.';
+
+  @override
+  String get shopPlaceOrder => 'Place order';
+
+  @override
   String get shopOrderSummary => 'Order summary';
-
-  @override
-  String get shopAmountDue => 'Amount due';
-
-  @override
-  String get shopPay => 'Pay';
 
   @override
   String shopOrderSaveError(String error) {
@@ -1021,109 +1013,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingDemoTryMyself => 'I\'ll try it myself';
 
   @override
-  String get commonBackTo3d => 'Back to 3D';
-
-  @override
-  String get designSurfaceFloorHeading => 'Floor';
-
-  @override
-  String get designSurfaceCeilingHeading => 'Ceiling';
-
-  @override
-  String get designFloorRaw => 'Raw concrete';
-
-  @override
-  String get designFloorPlastered => 'Screed';
-
-  @override
-  String get designFloorPuttied => 'Covering exists';
-
-  @override
-  String get designCeilingRaw => 'Raw';
-
-  @override
-  String get designCeilingPlastered => 'Plastered';
-
-  @override
-  String get designCeilingPuttied => 'Finished';
-
-  @override
-  String designRoomEntryIntro(String condition) {
-    return 'Your room is in this condition — $condition. Now let\'s decorate it step by step.';
-  }
-
-  @override
-  String get designConditionRaw => 'in shell condition';
-
-  @override
-  String get designConditionPlastered => 'plastered';
-
-  @override
-  String get designConditionPuttied => 'puttied';
-
-  @override
-  String get designToastShpaklovkaAdded => '✓ Putty added';
-
-  @override
-  String get designStageBoyoqOboi => 'Paint/wallpaper stage';
-
-  @override
-  String get designRailTabBoyoq => 'Paint';
-
-  @override
-  String get designDragHint =>
-      'Drag the material onto the wall with your finger';
-
-  @override
-  String get designNextStage => 'Next stage →';
-
-  @override
-  String get interiorToastFloorApplied => '✓ Applied to floor';
-
-  @override
-  String get interiorStagePol => 'Flooring stage';
-
-  @override
-  String get interiorRailTabKafel => 'Tile';
-
-  @override
-  String get interiorRailTabLaminat => 'Laminate';
-
-  @override
-  String get interiorRailTabParket => 'Parquet';
-
-  @override
-  String get interiorRailTabBeton => 'Concrete';
-
-  @override
-  String get interiorStageMebel => 'Furniture stage';
-
-  @override
-  String get interiorRailTabMehmonxona => 'Living room';
-
-  @override
-  String get interiorRailTabOshxona => 'Kitchen';
-
-  @override
-  String get interiorRailTabYotoqxona => 'Bedroom';
-
-  @override
-  String get interiorRailTabVanna => 'Bathroom';
-
-  @override
-  String get interiorWalkthroughHint =>
-      'You can walk on the floor — drag with your finger';
-
-  @override
-  String get interiorGoToPlan => 'Go to plan →';
-
-  @override
-  String get interiorDecorationComplete => 'Decoration finished';
-
-  @override
-  String get interiorGoToElectrical => 'Go to electrical →';
-
-  @override
   String get interiorWallpaperAdded => '✓ Wallpaper added to library';
 
   @override
@@ -1143,36 +1032,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get interiorNoWallpapers =>
       'No wallpaper yet — upload the first image';
-
-  @override
-  String get electricalWireRouting => 'Wire routing';
-
-  @override
-  String get electricalView2d => '2D plan';
-
-  @override
-  String get electricalView3d => '3D';
-
-  @override
-  String get electricalViewBoth => 'Both';
-
-  @override
-  String get electricalRecomputeRoute => 'Recompute route';
-
-  @override
-  String get electricalNext => 'Next →';
-
-  @override
-  String get electricalResult => 'Electrical result';
-
-  @override
-  String get electricalFinish => 'Finish →';
-
-  @override
-  String get electricalProjectReady => 'Your project is ready';
-
-  @override
-  String get electricalViewEstimate => 'View estimate →';
 
   @override
   String get estimateTitlePrefix => 'Renovation estimate';
@@ -1331,15 +1190,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get studioLoginRequired => 'Log in to open the studio.';
 
   @override
+  String get studioLoading => 'Loading the Studio…';
+
+  @override
   String studioLoadFailed(String error) {
     return 'Studio failed to load: $error';
   }
 
   @override
   String get studioWebViewTitle => '3D Studio';
-
-  @override
-  String get actionAdd => 'Add';
 
   @override
   String get actionPrev => 'Previous';
@@ -1358,102 +1217,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get measureLength => 'Length';
-
-  @override
-  String get furnitureDelete => 'Delete';
-
-  @override
-  String get furnitureRotate => 'Rotate';
-
-  @override
-  String get electricalTotalsTitle => 'Electrical calculated';
-
-  @override
-  String get electricalTotalsWireLabel => 'total wire';
-
-  @override
-  String get electricalTotalsDeviceLabel => 'devices';
-
-  @override
-  String electricalTotalsSocketWires(String meters) {
-    return 'Socket wires $meters m';
-  }
-
-  @override
-  String electricalTotalsSwitchWires(String meters) {
-    return 'Switch wires $meters m';
-  }
-
-  @override
-  String electricalTotalsSwitchLightSummary(int switches, int lights) {
-    return '$switches switches · $lights lights';
-  }
-
-  @override
-  String get electricalTotalsColDevice => 'Device';
-
-  @override
-  String get electricalTotalsColWall => 'Wall';
-
-  @override
-  String get electricalTotalsColHeight => 'Height';
-
-  @override
-  String get dimensionsTitle => 'Room dimensions';
-
-  @override
-  String get dimensionsTabManual => 'Manual entry';
-
-  @override
-  String get dimensionsTabUpload => 'Upload plan';
-
-  @override
-  String dimensionsTotalSummary(int count, String area) {
-    return 'Total: $count rooms · $area m²';
-  }
-
-  @override
-  String get dimensionsNextMeasure => 'Next: measure walls';
-
-  @override
-  String get dimensionsConvert3d => 'Convert to 3D';
-
-  @override
-  String get dimensionsAddRoom => '+ Add room';
-
-  @override
-  String dimensionsRoomDefaultName(int number) {
-    return 'Room $number';
-  }
-
-  @override
-  String get dimensionsRoomNameLabel => 'Room name';
-
-  @override
-  String get dimensionsLengthLabel => 'Length (m)';
-
-  @override
-  String get dimensionsWidthLabel => 'Width (m)';
-
-  @override
-  String get dimensionsHeightLabel => 'Height (m)';
-
-  @override
-  String get dimensionsUploadTitle => 'Upload a floorplan image';
-
-  @override
-  String get dimensionsUploadHint =>
-      'PNG or JPG · max 10 MB\nOr drag and drop here';
-
-  @override
-  String get dimensionsChooseFile => 'Choose file';
-
-  @override
-  String get dimensionsUploadNote =>
-      'For accurate results, upload a plan with dimensions shown';
-
-  @override
-  String get openingAddTitle => 'Add door/window';
 
   @override
   String get openingAddSpaced => 'Add Door / Window';
@@ -1498,44 +1261,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newProjectLidarCaption => 'Scan the room with LiDAR';
 
   @override
-  String get newProjectPhotoTitle => '360° Photo scan';
-
-  @override
-  String get newProjectPhotoDesc =>
-      'Take a 360° photo of the room — the app detects the points automatically';
-
-  @override
   String get newProjectDrawTitle => 'Draw it yourself';
 
   @override
   String get newProjectDrawCaption => 'Draw the room with a finger';
 
   @override
-  String get summarySavedTitle => 'Dimensions saved!';
-
-  @override
-  String get summaryStatFloor => 'floor';
-
-  @override
-  String get summaryStatWallNet => 'wall (net)';
-
-  @override
-  String get summaryStatPerimeter => 'perimeter';
-
-  @override
-  String get summaryStatOpenings => 'door/window';
-
-  @override
   String summaryOpeningsCount(int count) {
     return '$count';
   }
-
-  @override
-  String get summaryOpeningsNote =>
-      'Doors/windows automatically subtracted (net)';
-
-  @override
-  String get summaryAddRoom => '+ Add new room';
 
   @override
   String get roomSetupDefaultProjectName => 'Living room renovation';
@@ -1609,14 +1343,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStartDesign => 'Start decorating';
 
   @override
-  String get measureOpenings => 'Doors / windows';
-
-  @override
-  String measureFromLeft(String offset) {
-    return '$offset m from left';
-  }
-
-  @override
   String get lidarScanning => 'Scanning...';
 
   @override
@@ -1630,17 +1356,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lidarLabelWindow => 'window';
-
-  @override
-  String photoPointsCount(int captured, int total) {
-    return '$captured/$total points';
-  }
-
-  @override
-  String get photoTurnHint => 'Turn your phone to the next point';
-
-  @override
-  String get photoCapture => 'Capture';
 
   @override
   String get scanReviewTitle => 'Scan result';
@@ -1706,6 +1421,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanReviewSaveFailed =>
       'Couldn\'t save the room. Check your internet connection.';
+
+  @override
+  String get scanReviewSaveRejected =>
+      'The server did not accept the room. The scan is kept on your phone — please try again.';
+
+  @override
+  String get scanReviewSaveServerError =>
+      'Something went wrong saving the room. The scan is kept on your phone — try again in a moment.';
 
   @override
   String scanReviewUploadFailed(String error) {

@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tamir_uy_mobile_flutter/models/room_model.dart';
-import 'package:tamir_uy_mobile_flutter/screens/room_setup/wall_measurements_screen.dart';
+import 'package:tamir_uy_mobile_flutter/screens/room_setup/wall_elevation.dart';
 
 // Room-types QA 2026-12-03 (K10): the wizard drew a window from the floor to
 // the ceiling; the Studio puts it 0.9 m up. Openings take their own height.

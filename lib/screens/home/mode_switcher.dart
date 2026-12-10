@@ -19,11 +19,16 @@ String modeName(AppLocalizations l10n, AppMode m) => switch (m) {
       AppMode.usta => l10n.appModeUsta,
     };
 
-/// Switches to [m] like the Profil tiles: remember it and go to Home.
-Future<void> switchAppMode(BuildContext context, WidgetRef ref, AppMode m) async {
-  await ref.read(modeHintProvider.notifier).dismiss();
-  await ref.read(appModePreferenceProvider.notifier).set(m);
-  if (context.mounted) context.go('/');
+/// Switches to [m] (the chip and the Profil tiles): the new mode and the
+/// move to Home land in the same frame, so the bottom menu and Home are
+/// rebuilt once; the device flags are written after that, off the way.
+Future<void> switchAppMode(BuildContext context, WidgetRef ref, AppMode m) {
+  final saved = Future.wait([
+    ref.read(modeHintProvider.notifier).dismiss(),
+    ref.read(appModePreferenceProvider.notifier).set(m),
+  ]);
+  context.go('/');
+  return saved;
 }
 
 /// «Sotuvchi ▾»: the current mode at the top of Home, for accounts with more
@@ -74,15 +79,24 @@ class ModeSwitcherChip extends ConsumerWidget {
   }
 
   Future<void> _open(BuildContext context, WidgetRef ref) async {
-    final picked = await showModalBottomSheet<AppMode>(
-      context: context,
-      // Above the shell's bottom bar, so it cannot swallow the sheet's taps.
-      useRootNavigator: true,
-      showDragHandle: true,
+    // Above the shell's bottom bar, so it cannot swallow the sheet's taps.
+    final navigator = Navigator.of(context, rootNavigator: true);
+    // showModalBottomSheet, but keeping the route: its `completed` future is
+    // what tells when the sheet has finished sliding away.
+    final route = ModalBottomSheetRoute<AppMode>(
       builder: (_) => ModeSwitcherSheet(modes: modes, current: ref.read(appModeProvider)),
+      capturedThemes: InheritedTheme.capture(from: context, to: navigator.context),
+      barrierLabel: MaterialLocalizations.of(context).scrimLabel,
+      showDragHandle: true,
+      isScrollControlled: false,
     );
-    if (picked == null || !context.mounted) return;
-    if (picked == ref.read(appModeProvider)) return;
+    final picked = await navigator.push(route);
+    if (picked == null || picked == ref.read(appModeProvider)) return;
+    // The pop only starts the sheet's exit animation. Swapping the whole Home
+    // and bottom menu during it took the frames of that animation, so the
+    // sheet froze half-way (mode-switch jank, 2026-12-09): switch after it.
+    await route.completed;
+    if (!context.mounted) return;
     await switchAppMode(context, ref, picked);
   }
 }

@@ -35,6 +35,8 @@ Future<void> _open(WidgetTester tester, _FakeScan fake) async {
   final router = GoRouter(initialLocation: '/', routes: [
     GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('home'))),
     GoRoute(path: '/scan', builder: (_, _) => const RoomScanScreen()),
+    GoRoute(path: '/setup/quick', builder: (_, _) => const Scaffold(body: Text('quick room'))),
+    GoRoute(path: '/setup/draw', builder: (_, _) => const Scaffold(body: Text('draw room'))),
   ]);
   await tester.pumpWidget(ProviderScope(
     overrides: [roomScanServiceProvider.overrideWithValue(fake)],
@@ -94,5 +96,38 @@ void main() {
     expect(fake.flatLabels, containsPair('cancel', 'Bekor qilish'));
     expect(fake.flatLabels, containsPair('roomN', '{n}-xona'));
     expect(fake.flatLabels, containsPair('good', "Zo'r ketyapti — xonani shu tezlikda aylanib chiqing"));
+  });
+
+  // UX audit 2026-12-10, F1/D1: no LiDAR → no fake «360° Foto skan». The sheet
+  // offers only ways that ask the user for real sizes.
+  group('no LiDAR', () {
+    testIos('sheet offers quick room and draw, never the photo scan', (tester) async {
+      final fake = _FakeScan(const ScanSupport(false, 'no_lidar'));
+      await _open(tester, fake);
+      expect(find.text('LiDAR mavjud emas'), findsWidgets);
+      expect(find.text("Xonamni o'zim chizaman"), findsOneWidget);
+      expect(find.text("O'zingiz chizing"), findsOneWidget);
+      expect(find.textContaining('360°'), findsNothing);
+      expect(find.textContaining('Foto'), findsNothing);
+      // Nothing is being scanned behind the sheet.
+      expect(find.text('Xona skanerlanmoqda…'), findsNothing);
+      expect(fake.scans, 0);
+    });
+
+    testIos('quick room opens the size form', (tester) async {
+      await _open(tester, _FakeScan(const ScanSupport(false, 'no_lidar')));
+      await tester.tap(find.text("Xonamni o'zim chizaman"));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('quick room'), findsOneWidget);
+    });
+
+    testIos('draw opens the drawing screen', (tester) async {
+      await _open(tester, _FakeScan(const ScanSupport(false, 'no_lidar')));
+      await tester.tap(find.text("O'zingiz chizing"));
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('draw room'), findsOneWidget);
+    });
   });
 }

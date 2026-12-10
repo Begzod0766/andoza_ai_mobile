@@ -226,9 +226,10 @@ class TemplateEstimateScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    final total = ref.watch(
-      projectEstimateTotalProvider(projectEstimateKey(args.roomIds)),
-    );
+    // The same live previews the room rows below show (one request a room).
+    final total = sumEstimates([
+      for (final id in args.roomIds) ref.watch(estimatePreviewProvider(id)),
+    ]);
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
       appBar: AppBar(

@@ -111,6 +111,9 @@ configurations.all {
 dependencies {
     // Google ARCore — plane detection / hit tests for the floor-plan scanner (arscan/).
     implementation("com.google.ar:core:1.56.0")
+    // WebViewCompat.addDocumentStartJavaScript for the Studio's auth seed
+    // (StudioWebViewScriptChannel.kt); the same version webview_flutter_android uses.
+    implementation("androidx.webkit:webkit:1.15.0")
     testImplementation("junit:junit:4.13.2")
     // Renders the AR door picker's views on the JVM (taps + screenshots), no device.
     testImplementation("org.robolectric:robolectric:4.14.1")

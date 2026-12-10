@@ -12,6 +12,7 @@ import '../../widgets/common/error_view.dart';
 import '../studio/eager_web_view.dart';
 import '../studio/external_link.dart';
 import '../studio/studio_auth_gate.dart';
+import '../studio/studio_direct_load.dart';
 import '../studio/studio_session.dart';
 import '../studio/studio_webview_screen.dart' show studioPageUrl;
 import 'mebel_bridge.dart';
@@ -132,9 +133,18 @@ class _MebelWebViewScreenState extends ConsumerState<MebelWebViewScreen> {
   }
 
   Future<void> _bootstrap(AuthAuthenticated auth, WebViewController controller) async {
-    await seedStudioCookies(auth, ref.read(secureStorageProvider));
-    // A static page on the origin first, so localStorage is writable for the seed.
-    await controller.loadRequest(studioBootstrapUri(AppConfig.studioBaseUrl));
+    // The page straight away when the auth flag can go in as a document-start
+    // script; else a static page on the origin first (studio_direct_load.dart).
+    final first = await prepareStudioFirstLoad(
+      webViewId: studioWebViewId(controller),
+      user: auth.user,
+      seedCookies: () => seedStudioCookies(auth, ref.read(secureStorageProvider)),
+      targetUrl: _targetUrl,
+      baseUrl: AppConfig.studioBaseUrl,
+    );
+    if (!mounted || controller != _controller) return;
+    if (first != studioBootstrapUri(AppConfig.studioBaseUrl)) _seeded = true;
+    await controller.loadRequest(first);
   }
 
   Future<void> _onAuthGate(String message) async {

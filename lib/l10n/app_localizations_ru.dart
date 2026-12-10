@@ -70,18 +70,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loginEmptyFields => 'Пожалуйста, заполните все поля';
 
   @override
-  String get b1Question => 'В каком состоянии сейчас ваша комната?';
-
-  @override
-  String get b1DontKnowDifference => 'Не знаете разницу? →';
-
-  @override
-  String get b1FloorCeilingDifferent => 'Если пол или потолок отличаются →';
-
-  @override
-  String get b1EnterRoom => 'Войти в комнату';
-
-  @override
   String get brandName => 'AndozaAI';
 
   @override
@@ -521,13 +509,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopCheckout => 'Оформить заказ';
 
   @override
-  String get shopCheckoutTitle => 'Оплата';
+  String get shopCheckoutTitle => 'Оформление заказа';
 
   @override
   String get shopDeliveryAddress => 'Адрес доставки';
 
   @override
-  String get shopAddressHint => 'Адрес';
+  String get shopAddressHint => 'Город, район, улица, дом';
 
   @override
   String get shopPhoneHint => 'Номер телефона';
@@ -536,13 +524,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopPaymentMethod => 'Способ оплаты';
 
   @override
+  String get shopPaymentCashTitle => 'Наличные / по договорённости';
+
+  @override
+  String get shopPaymentCashHint =>
+      'В приложении деньги не списываются. Продавец свяжется с вами и договорится об оплате: наличными при доставке или по договорённости.';
+
+  @override
+  String get shopPlaceOrder => 'Оформить заказ';
+
+  @override
   String get shopOrderSummary => 'Сводка заказа';
-
-  @override
-  String get shopAmountDue => 'К оплате';
-
-  @override
-  String get shopPay => 'Оплатить';
 
   @override
   String shopOrderSaveError(String error) {
@@ -1021,108 +1013,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboardingDemoTryMyself => 'Попробую сам';
 
   @override
-  String get commonBackTo3d => 'Вернуться в 3D';
-
-  @override
-  String get designSurfaceFloorHeading => 'Пол';
-
-  @override
-  String get designSurfaceCeilingHeading => 'Потолок';
-
-  @override
-  String get designFloorRaw => 'Черновой бетон';
-
-  @override
-  String get designFloorPlastered => 'Стяжка';
-
-  @override
-  String get designFloorPuttied => 'Есть покрытие';
-
-  @override
-  String get designCeilingRaw => 'Черновой';
-
-  @override
-  String get designCeilingPlastered => 'Штукатурка';
-
-  @override
-  String get designCeilingPuttied => 'Готово';
-
-  @override
-  String designRoomEntryIntro(String condition) {
-    return 'Ваша комната в таком состоянии — $condition. Теперь оформим её поэтапно.';
-  }
-
-  @override
-  String get designConditionRaw => 'в состоянии коробки';
-
-  @override
-  String get designConditionPlastered => 'оштукатурена';
-
-  @override
-  String get designConditionPuttied => 'прошпаклёвана';
-
-  @override
-  String get designToastShpaklovkaAdded => '✓ Шпаклёвка добавлена';
-
-  @override
-  String get designStageBoyoqOboi => 'Этап краски/обоев';
-
-  @override
-  String get designRailTabBoyoq => 'Краска';
-
-  @override
-  String get designDragHint => 'Перетащите материал пальцем на стену';
-
-  @override
-  String get designNextStage => 'Следующий этап →';
-
-  @override
-  String get interiorToastFloorApplied => '✓ Применено к полу';
-
-  @override
-  String get interiorStagePol => 'Этап пола';
-
-  @override
-  String get interiorRailTabKafel => 'Плитка';
-
-  @override
-  String get interiorRailTabLaminat => 'Ламинат';
-
-  @override
-  String get interiorRailTabParket => 'Паркет';
-
-  @override
-  String get interiorRailTabBeton => 'Бетон';
-
-  @override
-  String get interiorStageMebel => 'Этап мебели';
-
-  @override
-  String get interiorRailTabMehmonxona => 'Гостиная';
-
-  @override
-  String get interiorRailTabOshxona => 'Кухня';
-
-  @override
-  String get interiorRailTabYotoqxona => 'Спальня';
-
-  @override
-  String get interiorRailTabVanna => 'Ванная';
-
-  @override
-  String get interiorWalkthroughHint =>
-      'Можно ходить по полу — проведите пальцем';
-
-  @override
-  String get interiorGoToPlan => 'Перейти к плану →';
-
-  @override
-  String get interiorDecorationComplete => 'Оформление завершено';
-
-  @override
-  String get interiorGoToElectrical => 'Перейти к электрике →';
-
-  @override
   String get interiorWallpaperAdded => '✓ Обои добавлены в библиотеку';
 
   @override
@@ -1142,36 +1032,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get interiorNoWallpapers =>
       'Обоев пока нет — загрузите первое изображение';
-
-  @override
-  String get electricalWireRouting => 'Прокладка проводки';
-
-  @override
-  String get electricalView2d => '2D план';
-
-  @override
-  String get electricalView3d => '3D';
-
-  @override
-  String get electricalViewBoth => 'Оба';
-
-  @override
-  String get electricalRecomputeRoute => 'Пересчитать трассу';
-
-  @override
-  String get electricalNext => 'Далее →';
-
-  @override
-  String get electricalResult => 'Результат электрики';
-
-  @override
-  String get electricalFinish => 'Завершить →';
-
-  @override
-  String get electricalProjectReady => 'Ваш проект готов';
-
-  @override
-  String get electricalViewEstimate => 'Смотреть смету →';
 
   @override
   String get estimateTitlePrefix => 'Смета ремонта';
@@ -1329,15 +1189,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studioLoginRequired => 'Войдите в систему, чтобы открыть студию.';
 
   @override
+  String get studioLoading => 'Студия загружается…';
+
+  @override
   String studioLoadFailed(String error) {
     return 'Студия не загрузилась: $error';
   }
 
   @override
   String get studioWebViewTitle => '3D Студия';
-
-  @override
-  String get actionAdd => 'Добавить';
 
   @override
   String get actionPrev => 'Назад';
@@ -1356,102 +1216,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get measureLength => 'Длина';
-
-  @override
-  String get furnitureDelete => 'Удалить';
-
-  @override
-  String get furnitureRotate => 'Повернуть';
-
-  @override
-  String get electricalTotalsTitle => 'Электрика рассчитана';
-
-  @override
-  String get electricalTotalsWireLabel => 'всего провода';
-
-  @override
-  String get electricalTotalsDeviceLabel => 'устройств';
-
-  @override
-  String electricalTotalsSocketWires(String meters) {
-    return 'Провода розеток $meters м';
-  }
-
-  @override
-  String electricalTotalsSwitchWires(String meters) {
-    return 'Провода выключателей $meters м';
-  }
-
-  @override
-  String electricalTotalsSwitchLightSummary(int switches, int lights) {
-    return '$switches выключателей · $lights светильников';
-  }
-
-  @override
-  String get electricalTotalsColDevice => 'Устройство';
-
-  @override
-  String get electricalTotalsColWall => 'Стена';
-
-  @override
-  String get electricalTotalsColHeight => 'Высота';
-
-  @override
-  String get dimensionsTitle => 'Размеры комнаты';
-
-  @override
-  String get dimensionsTabManual => 'Ввести вручную';
-
-  @override
-  String get dimensionsTabUpload => 'Загрузить план';
-
-  @override
-  String dimensionsTotalSummary(int count, String area) {
-    return 'Всего: $count комн. · $area м²';
-  }
-
-  @override
-  String get dimensionsNextMeasure => 'Далее: замер стен';
-
-  @override
-  String get dimensionsConvert3d => 'Преобразовать в 3D';
-
-  @override
-  String get dimensionsAddRoom => '+ Добавить комнату';
-
-  @override
-  String dimensionsRoomDefaultName(int number) {
-    return 'Комната $number';
-  }
-
-  @override
-  String get dimensionsRoomNameLabel => 'Название комнаты';
-
-  @override
-  String get dimensionsLengthLabel => 'Длина (м)';
-
-  @override
-  String get dimensionsWidthLabel => 'Ширина (м)';
-
-  @override
-  String get dimensionsHeightLabel => 'Высота (м)';
-
-  @override
-  String get dimensionsUploadTitle => 'Загрузите изображение плана';
-
-  @override
-  String get dimensionsUploadHint =>
-      'PNG или JPG · максимум 10 МБ\nИли перетащите сюда';
-
-  @override
-  String get dimensionsChooseFile => 'Выбрать файл';
-
-  @override
-  String get dimensionsUploadNote =>
-      'Для точного результата загрузите план с указанными размерами';
-
-  @override
-  String get openingAddTitle => 'Добавить дверь/окно';
 
   @override
   String get openingAddSpaced => 'Дверь / Окно добавить';
@@ -1496,43 +1260,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get newProjectLidarCaption => 'Отсканируйте комнату с LiDAR';
 
   @override
-  String get newProjectPhotoTitle => '360° Фотоскан';
-
-  @override
-  String get newProjectPhotoDesc =>
-      'Сфотографируйте комнату на 360° — приложение само определит точки';
-
-  @override
   String get newProjectDrawTitle => 'Нарисуйте сами';
 
   @override
   String get newProjectDrawCaption => 'Нарисуйте комнату пальцем';
 
   @override
-  String get summarySavedTitle => 'Размеры сохранены!';
-
-  @override
-  String get summaryStatFloor => 'пол';
-
-  @override
-  String get summaryStatWallNet => 'стена (нетто)';
-
-  @override
-  String get summaryStatPerimeter => 'периметр';
-
-  @override
-  String get summaryStatOpenings => 'дверь/окно';
-
-  @override
   String summaryOpeningsCount(int count) {
     return '$count шт.';
   }
-
-  @override
-  String get summaryOpeningsNote => 'Двери/окна автоматически вычтены (нетто)';
-
-  @override
-  String get summaryAddRoom => '+ Добавить новую комнату';
 
   @override
   String get roomSetupDefaultProjectName => 'Ремонт гостиной';
@@ -1606,14 +1342,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wizardStartDesign => 'Начать оформление';
 
   @override
-  String get measureOpenings => 'Двери / окна';
-
-  @override
-  String measureFromLeft(String offset) {
-    return 'Слева $offset м';
-  }
-
-  @override
   String get lidarScanning => 'Сканирование...';
 
   @override
@@ -1627,17 +1355,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lidarLabelWindow => 'окно';
-
-  @override
-  String photoPointsCount(int captured, int total) {
-    return '$captured/$total точка';
-  }
-
-  @override
-  String get photoTurnHint => 'Поверните телефон к следующей точке';
-
-  @override
-  String get photoCapture => 'Сфотографировать';
 
   @override
   String get scanReviewTitle => 'Результат сканирования';
@@ -1703,6 +1420,14 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get scanReviewSaveFailed =>
       'Не удалось сохранить комнату. Проверьте интернет.';
+
+  @override
+  String get scanReviewSaveRejected =>
+      'Сервер не принял комнату. Скан сохранён на телефоне — попробуйте ещё раз.';
+
+  @override
+  String get scanReviewSaveServerError =>
+      'Ошибка при сохранении комнаты. Скан сохранён на телефоне — попробуйте ещё раз чуть позже.';
 
   @override
   String scanReviewUploadFailed(String error) {

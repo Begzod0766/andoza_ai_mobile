@@ -92,7 +92,7 @@ menyuda o'yiq bilan; boshqa element tanlansa doira 300 ms da siljiydi.
 "+" oynasi (`room_setup/new_project_sheet_layer.dart`) body ichida, menyu ustida
 to'liq balandlikda ochiladi; holati `newProjectSheetOpenProvider`
 (`features/new_project/`), yagona kirish — `showNewProjectSheet(context)`
-(shell tashqarisidan — masalan `/setup/summary` — chaqirilsa, o'sha mazmun
+(shell tashqarisidan — masalan `/wizard` — chaqirilsa, o'sha mazmun
 modal oyna bo'lib ochiladi va «Orqaga» o'sha ekranga qaytaradi). Tugallanmagan skaner
 bo'lsa, menyu uni davom ettirishni taklif qiladi.
 
@@ -113,7 +113,12 @@ yo'q (`isTabRoot`). Profil'da mavjud boshqa rejimlarga o'tish tugmalari; almashg
 `/` ga o'tiladi. `sellerModeProvider` endi `appModeProvider == seller` dan olinadi.
 Bir nechta rejimli hisobda Uy (`home_route.dart`) tepasida rejim belgisi bor
 (`screens/home/mode_switcher.dart`: «Sotuvchi ▾» → root navigator'dagi sheet, tanlansa
-Profil tugmalari kabi `/` ga). Sotuvchi/usta rejimida bir marta eslatma kartasi chiqadi
+Profil tugmalari kabi `/` ga). Ikkala yo'l ham `switchAppMode`: rejim va `/` bitta
+kadrda, sheet esa yopilish animatsiyasi tugagach (`route.completed`) almashtiradi —
+butun Uy'ni animatsiya o'rtasida qayta qurish uni qotirardi. Biznes panel
+ma'lumotlari (`business_provider.dart`, `businessCacheTime` = 5 daqiqa) rejim
+almashganda o'chmaydi: qaytishda darhol ko'rinadi; `invalidate` (pull-to-refresh,
+tahrir, ilova oldinga chiqishi) va boshqa hisob bilan kirish baribir yangilaydi. Sotuvchi/usta rejimida bir marta eslatma kartasi chiqadi
 (`features/app_mode/mode_hint.dart`, bayroq `app_mode.hint_shown`); xaridor rejimida va
 oddiy foydalanuvchida chiqmaydi. Dizayn: `docs/superpowers/specs/2026-12-08-mode-hint-switcher-design.md`.
 
@@ -131,11 +136,11 @@ xona yangi loyihaga tushadi. Har yo'l «Smetani ko'rish» bilan tugaydi.
 |---|---|---|
 | Kirish | `/splash`, `/login`, `/signup` (mehmon uchun, root navigator) | Standart holatda login va parol bilan kirish va ro'yxatdan o'tish. SMS kod bilan kirish `SMS_LOGIN_ENABLED=true` bilan yoqiladi. |
 | Uy va loyihalar | `/`, `/profile/e5`, `/profile/e11` | Loyihalar ro'yxati, saqlangan dizaynlar |
-| Xonani kiritish | `/setup/quick`, `/setup/templates`, `/setup/template-estimate`, `/wizard`, `/setup/draw`, `/setup/dimensions`, `/setup/wall-measurements`, `/setup/summary` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
-| Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/photo` | LiDAR skaner (iPhone Pro), natijani ko'rish, foto rejimi |
-| 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. `/design/*`, `/interior/*`, `/electrical/*` — studiyaga yo'naltiradigan eski yo'llar. |
+| Xonani kiritish | `/setup/quick`, `/setup/templates`, `/setup/template-estimate`, `/wizard`, `/setup/draw` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
+| Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/roomplan/review-flat`, `/scanning/arcore` | LiDAR skaner (iPhone Pro), Android'da ARCore, natijani ko'rish. LiDAR yo'q iPhone'da varaq faqat «Xonamni o'zim chizaman» (`/setup/quick`) va «O'zingiz chizing» (`/setup/draw`) ni taklif qiladi — o'lcham o'ylab topilmaydi |
+| 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. Eski native `/design/*`, `/interior/*`, `/electrical/*` ekranlari o'chirilgan. |
 | Smeta | `/estimation/e1`, `/e2`, `/e3` | Jami, bosqichlar bo'yicha, sifat darajalari |
-| Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish, buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
+| Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish (ilovada to'lov yo'q: Payme/Click ulanmaguncha yagona usul «Naqd / kelishuv», `payment_method: "cash"`, tugma «Buyurtma berish», manzil bo'sh boshlanadi), buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
 | Buyurtmalar | `/profile/e6`, `/history` | Buyurtmalar tarixi |
 | Ustalar | `/masters/u1`, `/u3`, `/u4`, `/u5` | Xarita, qidiruv ro'yxati (ism, kasb 3 tilda, tuman; «Xaritada» natijalarni xaritaga qaytaradi), profil, ustaga smeta yuborish |
 | Profil | `/profile`, `/profile/settings`, `/onboarding/e7`, `/onboarding/e8` | Til, versiya, maxfiylik, hisobni o'chirish |
@@ -158,9 +163,21 @@ tilda ochiladi va uni akkauntga saqlaydi.
    qilganda server HttpOnly cookie qo'yadi (prod `ENVIRONMENT=development` —
    `Secure`siz), WebKit esa ilovaning cookie'si bilan uni almashtirmaydi; eski
    refresh token o'lsa Studio `/login` ga tushardi (QA 2026-12-03, J2).
-2. Studiya origin'ining ildizi ochiladi va JS bilan `localStorage['uy-tamir-auth']`
-   to'ldiriladi (frontend login holatini shu yerdan o'qiydi).
-3. Keyin kerakli studiya sahifasiga o'tiladi.
+2. `localStorage['uy-tamir-auth']` (frontend login holatini shu yerdan o'qiydi)
+   document-start skript bilan yoziladi: `andoza/studio_webview` kanali
+   (iOS `AppDelegate.swift` → `WKUserScript`, Android
+   `StudioWebViewScriptChannel.kt` → `WebViewCompat.addDocumentStartJavaScript`)
+   skriptni WebView'ga sahifa skriptlaridan oldin qo'yadi. Skript faqat studiya
+   host'ida va bitta WebView tab'ida bir marta yozadi (`sessionStorage` belgisi),
+   token'siz. Cookie'lar bilan bir vaqtda qo'yiladi
+   (`screens/studio/studio_direct_load.dart`).
+3. Studiya sahifasi to'g'ridan-to'g'ri ochiladi — bitta navigatsiya. Skript
+   qo'yilmasa (eski Android WebView, kanal yo'q), avvalgidek statik
+   `/favicon.svg` ochiladi, uning `onPageFinished`ida flag JS bilan yoziladi,
+   keyin studiya sahifasiga o'tiladi.
+4. Uy ekrani ilova ishga tushgach bir marta yashirin WebView'da `/favicon.svg`
+   ni yuklab, darhol tashlaydi (`studio_prewarm.dart`): WebKit jarayonlari,
+   cookie store, DNS va TLS birinchi xona ochilishidan oldin tayyor bo'ladi.
 
 **Qoidalar:**
 - Boshqa domenlarga o'tish bloklanadi.
