@@ -523,7 +523,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopCheckout => 'Buyurtmani rasmiylashtirish';
 
   @override
-  String get shopCheckoutTitle => 'Buyurtmani rasmiylashtirish';
+  String get shopCheckoutTitle => 'Rasmiylashtirish';
 
   @override
   String get shopDeliveryAddress => 'Yetkazish manzili';

@@ -1045,7 +1045,7 @@ abstract class AppLocalizations {
   /// S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app.
   ///
   /// In uz, this message translates to:
-  /// **'Buyurtmani rasmiylashtirish'**
+  /// **'Rasmiylashtirish'**
   String get shopCheckoutTitle;
 
   /// S6 checkout: section title above the delivery-address fields.

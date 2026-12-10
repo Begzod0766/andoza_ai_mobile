@@ -668,7 +668,7 @@
   "@shopCheckout": {
     "description": "S5 cart: primary button proceeding to checkout ('Place order')."
   },
-  "shopCheckoutTitle": "Buyurtmani rasmiylashtirish",
+  "shopCheckoutTitle": "Rasmiylashtirish",
   "@shopCheckoutTitle": {
     "description": "S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app."
   },
