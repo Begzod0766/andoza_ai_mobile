@@ -8,13 +8,22 @@ import '../models/room_plan.dart';
 double _clamp(double v, double lo, double hi) =>
     v < lo ? lo : (v > hi ? hi : v);
 
+/// Shortest wall length sent in a room's geometry. The backend's outline
+/// `Wall.length` must be > 0.05 m (a polygon can have a short jog), so this is
+/// only a guard against slivers. It used to be 0.51 (the old 0.5 m minimum),
+/// which sent a 0.25 m jog as 0.51 m while its vertices kept 0.25 m.
+const double kMinWallLengthM = 0.06;
+
+/// Longest wall length the backend accepts (`lt=25.0`).
+const double kMaxWallLengthM = 24.9;
+
 String _wallLetter(client.WallType type) => switch (type) {
-      client.WallType.wallA => 'A',
-      client.WallType.wallB => 'B',
-      client.WallType.wallC => 'C',
-      client.WallType.wallD => 'D',
-      client.WallType.unknown => 'A',
-    };
+  client.WallType.wallA => 'A',
+  client.WallType.wallB => 'B',
+  client.WallType.wallC => 'C',
+  client.WallType.wallD => 'D',
+  client.WallType.unknown => 'A',
+};
 
 /// Converts the app's captured [client.Room] into the backend [RoomCreate]
 /// request body.
@@ -46,7 +55,11 @@ RoomCreate roomToRoomCreate(client.Room room) {
     for (final wall in room.walls)
       WallCreate(
         id: _wallLetter(wall.type),
-        length: _clamp(wall.measurements.length, 0.51, 24.9),
+        length: _clamp(
+          wall.measurements.length,
+          kMinWallLengthM,
+          kMaxWallLengthM,
+        ),
         elements: [
           for (final door in room.doors.where((d) => d.wallId == wall.id))
             WallElementCreate(
@@ -96,7 +109,7 @@ RoomCreate roomPlanToPolygonRoomCreate(RoomPlan plan, {String name = 'Xona'}) {
     for (var i = 0; i < plan.walls.length; i++)
       WallCreate(
         id: '$i',
-        length: _clamp(plan.walls[i].lengthM, 0.51, 24.9),
+        length: _clamp(plan.walls[i].lengthM, kMinWallLengthM, kMaxWallLengthM),
         elements: [
           for (final opening in plan.walls[i].openings)
             () {
