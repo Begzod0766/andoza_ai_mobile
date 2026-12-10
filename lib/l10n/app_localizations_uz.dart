@@ -511,13 +511,13 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopCheckout => 'Buyurtmani rasmiylashtirish';
 
   @override
-  String get shopCheckoutTitle => 'To\'lov';
+  String get shopCheckoutTitle => 'Rasmiylashtirish';
 
   @override
   String get shopDeliveryAddress => 'Yetkazish manzili';
 
   @override
-  String get shopAddressHint => 'Manzil';
+  String get shopAddressHint => 'Shahar, tuman, ko\'cha, uy';
 
   @override
   String get shopPhoneHint => 'Telefon raqami';
@@ -526,13 +526,17 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopPaymentMethod => 'To\'lov usuli';
 
   @override
+  String get shopPaymentCashTitle => 'Naqd / kelishuv';
+
+  @override
+  String get shopPaymentCashHint =>
+      'Ilovada pul yechilmaydi. Sotuvchi siz bilan bog\'lanib, to\'lovni kelishadi: yetkazishda naqd yoki o\'zaro kelishuv bo\'yicha.';
+
+  @override
+  String get shopPlaceOrder => 'Buyurtma berish';
+
+  @override
   String get shopOrderSummary => 'Buyurtma xulosasi';
-
-  @override
-  String get shopAmountDue => 'To\'lanadi';
-
-  @override
-  String get shopPay => 'To\'lash';
 
   @override
   String shopOrderSaveError(String error) {

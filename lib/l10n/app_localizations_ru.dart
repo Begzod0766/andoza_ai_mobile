@@ -509,13 +509,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopCheckout => 'Оформить заказ';
 
   @override
-  String get shopCheckoutTitle => 'Оплата';
+  String get shopCheckoutTitle => 'Оформление заказа';
 
   @override
   String get shopDeliveryAddress => 'Адрес доставки';
 
   @override
-  String get shopAddressHint => 'Адрес';
+  String get shopAddressHint => 'Город, район, улица, дом';
 
   @override
   String get shopPhoneHint => 'Номер телефона';
@@ -524,13 +524,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopPaymentMethod => 'Способ оплаты';
 
   @override
+  String get shopPaymentCashTitle => 'Наличные / по договорённости';
+
+  @override
+  String get shopPaymentCashHint =>
+      'В приложении деньги не списываются. Продавец свяжется с вами и договорится об оплате: наличными при доставке или по договорённости.';
+
+  @override
+  String get shopPlaceOrder => 'Оформить заказ';
+
+  @override
   String get shopOrderSummary => 'Сводка заказа';
-
-  @override
-  String get shopAmountDue => 'К оплате';
-
-  @override
-  String get shopPay => 'Оплатить';
 
   @override
   String shopOrderSaveError(String error) {

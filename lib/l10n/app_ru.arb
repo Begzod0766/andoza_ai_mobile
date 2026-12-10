@@ -600,15 +600,15 @@
   "@shopCheckout": {
     "description": "S5 cart: primary button proceeding to checkout ('Place order')."
   },
-  "shopCheckoutTitle": "Оплата",
+  "shopCheckoutTitle": "Оформление заказа",
   "@shopCheckoutTitle": {
-    "description": "S6 checkout: app bar title ('Payment')."
+    "description": "S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app."
   },
   "shopDeliveryAddress": "Адрес доставки",
   "@shopDeliveryAddress": {
     "description": "S6 checkout: section title above the delivery-address fields."
   },
-  "shopAddressHint": "Адрес",
+  "shopAddressHint": "Город, район, улица, дом",
   "@shopAddressHint": {
     "description": "S6 checkout: hint text in the address field."
   },
@@ -620,17 +620,12 @@
   "@shopPaymentMethod": {
     "description": "S6 checkout: section title above the payment-method tiles."
   },
+  "shopPaymentCashTitle": "Наличные / по договорённости",
+  "shopPaymentCashHint": "В приложении деньги не списываются. Продавец свяжется с вами и договорится об оплате: наличными при доставке или по договорённости.",
+  "shopPlaceOrder": "Оформить заказ",
   "shopOrderSummary": "Сводка заказа",
   "@shopOrderSummary": {
     "description": "S6 checkout: section title above the order summary."
-  },
-  "shopAmountDue": "К оплате",
-  "@shopAmountDue": {
-    "description": "S6 checkout: label for the total amount due in the sticky footer."
-  },
-  "shopPay": "Оплатить",
-  "@shopPay": {
-    "description": "S6 checkout: primary button that places the order ('Pay')."
   },
   "shopOrderSaveError": "Ошибка сохранения заказа на сервере: {error}",
   "@shopOrderSaveError": {

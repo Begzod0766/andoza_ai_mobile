@@ -1018,10 +1018,10 @@ abstract class AppLocalizations {
   /// **'Buyurtmani rasmiylashtirish'**
   String get shopCheckout;
 
-  /// S6 checkout: app bar title ('Payment').
+  /// S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app.
   ///
   /// In uz, this message translates to:
-  /// **'To\'lov'**
+  /// **'Rasmiylashtirish'**
   String get shopCheckoutTitle;
 
   /// S6 checkout: section title above the delivery-address fields.
@@ -1030,10 +1030,10 @@ abstract class AppLocalizations {
   /// **'Yetkazish manzili'**
   String get shopDeliveryAddress;
 
-  /// S6 checkout: hint text in the address field.
+  /// S6 checkout: hint text in the empty delivery-address field (what to type).
   ///
   /// In uz, this message translates to:
-  /// **'Manzil'**
+  /// **'Shahar, tuman, ko\'cha, uy'**
   String get shopAddressHint;
 
   /// S6 checkout: hint text in the phone-number field.
@@ -1042,29 +1042,35 @@ abstract class AppLocalizations {
   /// **'Telefon raqami'**
   String get shopPhoneHint;
 
-  /// S6 checkout: section title above the payment-method tiles.
+  /// S6 checkout: section title above the payment-method card.
   ///
   /// In uz, this message translates to:
   /// **'To\'lov usuli'**
   String get shopPaymentMethod;
+
+  /// S6 checkout: the only payment method until Payme/Click are integrated — cash or an agreement with the seller.
+  ///
+  /// In uz, this message translates to:
+  /// **'Naqd / kelishuv'**
+  String get shopPaymentCashTitle;
+
+  /// S6 checkout: line under the cash payment method — the app charges nothing; the seller calls to agree on payment.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilovada pul yechilmaydi. Sotuvchi siz bilan bog\'lanib, to\'lovni kelishadi: yetkazishda naqd yoki o\'zaro kelishuv bo\'yicha.'**
+  String get shopPaymentCashHint;
+
+  /// S6 checkout: primary button that sends the order to the seller ('Place order'). Not 'Pay': no payment happens in the app.
+  ///
+  /// In uz, this message translates to:
+  /// **'Buyurtma berish'**
+  String get shopPlaceOrder;
 
   /// S6 checkout: section title above the order summary.
   ///
   /// In uz, this message translates to:
   /// **'Buyurtma xulosasi'**
   String get shopOrderSummary;
-
-  /// S6 checkout: label for the total amount due in the sticky footer.
-  ///
-  /// In uz, this message translates to:
-  /// **'To\'lanadi'**
-  String get shopAmountDue;
-
-  /// S6 checkout: primary button that places the order ('Pay').
-  ///
-  /// In uz, this message translates to:
-  /// **'To\'lash'**
-  String get shopPay;
 
   /// S6 checkout: snackbar shown when persisting the placed order to the server fails.
   ///

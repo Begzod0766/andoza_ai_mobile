@@ -516,13 +516,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopCheckout => 'Place order';
 
   @override
-  String get shopCheckoutTitle => 'Payment';
+  String get shopCheckoutTitle => 'Checkout';
 
   @override
   String get shopDeliveryAddress => 'Delivery address';
 
   @override
-  String get shopAddressHint => 'Address';
+  String get shopAddressHint => 'City, district, street, building';
 
   @override
   String get shopPhoneHint => 'Phone number';
@@ -531,13 +531,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopPaymentMethod => 'Payment method';
 
   @override
+  String get shopPaymentCashTitle => 'Cash / by agreement';
+
+  @override
+  String get shopPaymentCashHint =>
+      'Nothing is charged in the app. The seller will contact you to agree on payment: cash on delivery or as agreed.';
+
+  @override
+  String get shopPlaceOrder => 'Place order';
+
+  @override
   String get shopOrderSummary => 'Order summary';
-
-  @override
-  String get shopAmountDue => 'Amount due';
-
-  @override
-  String get shopPay => 'Pay';
 
   @override
   String shopOrderSaveError(String error) {
