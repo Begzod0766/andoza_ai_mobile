@@ -22,6 +22,8 @@ import 'package:tamir_uy_mobile_flutter/models/user_model.dart';
 import 'package:tamir_uy_mobile_flutter/providers/apartment_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/auth_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
+import 'package:tamir_uy_mobile_flutter/providers/estimate_api_provider.dart';
+import 'package:tamir_uy_mobile_flutter/repositories/estimate_repository.dart';
 import 'package:tamir_uy_mobile_flutter/providers/orders_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/auth_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/app_shell.dart';
@@ -95,6 +97,27 @@ class _Auth extends AuthNotifier {
   _Auth(super.repo) {
     state = const AuthAuthenticated(user: User(id: 'u1', username: 'ali'), token: 'u');
   }
+}
+
+/// Counts estimate previews; every room costs 12.5 mln.
+class _CountingEstimates implements EstimateRepository {
+  var calls = 0;
+
+  @override
+  Future<Estimate> preview(String roomId) async {
+    calls++;
+    return Estimate(
+      id: 'e-$roomId',
+      roomId: roomId,
+      totalUzs: 12500000,
+      totalMin: 12500000,
+      totalMax: 12500000,
+      createdAt: DateTime(2026),
+    );
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
 late AppLocalizations l10n;
@@ -478,6 +501,34 @@ void main() {
       expect(find.byType(ModeSwitcherSheet), findsNothing);
       expect(c.read(appModeProvider), AppMode.buyer);
       expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+    });
+
+    // Prod 2026-12: estimate/preview was the most-called request — every
+    // switch back to Xaridor priced every card's rooms again.
+    testWidgets('switching modes twice sends no extra estimate preview', (t) async {
+      final estimates = _CountingEstimates();
+      await _pumpApp(t, roles: _shopOwner, prefs: {modeHintShownKey: true}, extra: [
+        estimateRepositoryProvider.overrideWithValue(estimates),
+      ]);
+      Future<void> pick(String label) async {
+        await t.tap(chip);
+        await t.pumpAndSettle();
+        await t.tap(find.descendant(of: find.byType(ModeSwitcherSheet), matching: find.text(label)));
+        await t.pumpAndSettle();
+      }
+
+      await pick(l10n.appModeBuyer);
+      expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+      expect(estimates.calls, 1, reason: 'the one room, priced once');
+
+      for (var i = 0; i < 2; i++) {
+        await pick(l10n.appModeSeller);
+        expect(find.byType(SellerPanelScreen), findsOneWidget);
+        await pick(l10n.appModeBuyer);
+        expect(find.byType(HomeWithProjectsScreen), findsOneWidget);
+      }
+      expect(estimates.calls, 1, reason: 'mode switches reuse the cached smeta');
+      expect(find.text(l10n.homeEstimateMln('12.5')), findsOneWidget);
     });
 
     testWidgets('sheet covers the nav bar (root navigator)', (t) async {

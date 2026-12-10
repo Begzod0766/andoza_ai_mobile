@@ -106,6 +106,13 @@ String studioRoomPath(
   ).toString();
 }
 
+/// The room a Studio [path] opens (`/studio/{roomId}…`), or null for any
+/// other page (`/wizard`).
+String? studioRoomIdOf(String path) {
+  final segments = Uri.parse(path).pathSegments;
+  return segments.length >= 2 && segments.first == 'studio' ? segments[1] : null;
+}
+
 /// The stage the studio opens a brand-new room at, as the web wizard does
 /// (andoza_ai `newRoomStudioPath`): a bathroom or a kitchen at Quvurlar, the
 /// pipes laid before the plaster; every other room at Suvoq. Without it the
@@ -630,7 +637,7 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
   @override
   Widget build(BuildContext context) {
     // Rooms added here must show on the project cards once the user is back.
-    return ProjectsRefreshOnLeave(child: PopScope(
+    return ProjectsRefreshOnLeave(roomId: studioRoomIdOf(widget.path), child: PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop) _onBackPressed();
