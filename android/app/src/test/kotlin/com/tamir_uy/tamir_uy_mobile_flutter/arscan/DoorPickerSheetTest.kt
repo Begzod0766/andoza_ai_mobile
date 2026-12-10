@@ -20,7 +20,7 @@ import java.io.File
 
 /**
  * The AR door picker's views, rendered on the JVM: taps, card sizes, copy from
- * the real `app_uz.arb`, and PNG screenshots in `build/door-picker-screenshots/`.
+ * the real `app_uz.arb`, and PNG screenshots in the repo's ignored `build/door-picker-screenshots/`.
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -58,7 +58,7 @@ class DoorPickerSheetTest {
         val c = Canvas(bmp)
         c.drawColor(Color.rgb(60, 60, 60)) // the dimmed camera behind the sheet
         view.draw(c)
-        val dir = File("build/door-picker-screenshots").apply { mkdirs() }
+        val dir = File("../../build/door-picker-screenshots").apply { mkdirs() }
         File(dir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 

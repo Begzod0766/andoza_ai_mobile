@@ -250,7 +250,7 @@ Canvas bilan chiziladi, bo'yalgan tomon — xona; matnlar Flutter'dan `arScan*` 
 bilan keladi); ilgak tomoni kamera joyidan devorning boshi/oxiriga aylantiriladi.
 Kotlin testlari (`android/app/src/test`, Robolectric) CI'da ishlamaydi:
 `cd android && ./gradlew :app:testDebugUnitTest`; picker skrinshotlari
-`android/app/build/door-picker-screenshots/` ga tushadi. ↶ avval eshik/derazalarni, keyin xonani qaytaradi.
+`build/door-picker-screenshots/` ga tushadi. ↶ avval eshik/derazalarni, keyin xonani qaytaradi.
 Nishon cheksiz pol tekisligiga tushadi (`FloorRay`), shuning uchun devor yonida va
 mebel ortida ham ishlaydi. Mantiq ARCore'siz bo'laklarda va JVM testlari bilan:
 `ScanFlow` (qadamlar), `FloorPlanCapture` (burchaklar, balandlik, yakun), `FloorRay`,
