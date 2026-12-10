@@ -1417,6 +1417,14 @@ class AppLocalizationsUz extends AppLocalizations {
       'Xonani saqlab bo\'lmadi. Internetni tekshiring.';
 
   @override
+  String get scanReviewSaveRejected =>
+      'Server xonani qabul qilmadi. Skan telefonda saqlandi — qayta urinib ko\'ring.';
+
+  @override
+  String get scanReviewSaveServerError =>
+      'Xonani saqlashda xatolik yuz berdi. Skan telefonda saqlandi — birozdan so\'ng qayta urinib ko\'ring.';
+
+  @override
   String scanReviewUploadFailed(String error) {
     return 'Skan fayllari yuklanmadi: $error Xona saqlandi, keyinroq qayta skanerlashingiz mumkin.';
   }
