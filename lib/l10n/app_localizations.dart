@@ -2614,6 +2614,18 @@ abstract class AppLocalizations {
   /// **'Xonani saqlab bo\'lmadi. Internetni tekshiring.'**
   String get scanReviewSaveFailed;
 
+  /// Room-scan review: snackbar when the server refused the scanned room (HTTP 400/422). The scan stays on the phone for a retry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Server xonani qabul qilmadi. Skan telefonda saqlandi — qayta urinib ko\'ring.'**
+  String get scanReviewSaveRejected;
+
+  /// Room-scan review: snackbar when saving the scanned room failed on the server (5xx or unexpected). The scan stays on the phone for a retry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonani saqlashda xatolik yuz berdi. Skan telefonda saqlandi — birozdan so\'ng qayta urinib ko\'ring.'**
+  String get scanReviewSaveServerError;
+
   /// Room-scan review: snackbar shown in the studio when the scan artifact (mesh/USDZ) upload failed; the room itself was still created.
   ///
   /// In uz, this message translates to:

@@ -1640,6 +1640,8 @@
   "@scanReviewSaveFailed": {
     "description": "Room-scan review: snackbar when the room could not be saved."
   },
+  "scanReviewSaveRejected": "The server did not accept the room. The scan is kept on your phone — please try again.",
+  "scanReviewSaveServerError": "Something went wrong saving the room. The scan is kept on your phone — try again in a moment.",
   "scanReviewUploadFailed": "Scan files failed to upload: {error} The room was saved; you can rescan later.",
   "@scanReviewUploadFailed": {
     "description": "Room-scan review: snackbar shown in the studio when the scan artifact (mesh/USDZ) upload failed; the room itself was still created.",

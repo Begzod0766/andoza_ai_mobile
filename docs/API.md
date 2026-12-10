@@ -88,6 +88,15 @@ tekshiradi, shunda forma nima noto'g'ri ekanini aytadi:
   migratsiya 1786000056), `lat`/`lng` faqat juft va O'zbekiston qutisi ichida
   (lat 37–45.8, lng 55.8–73.3). PATCH'da ikkalasi `null` — pinni olib tashlash.
   Arizada ilova manzilni majburiy qiladi; server uni ixtiyoriy qoldiradi.
+- **Xona eshik/derazalari** (`POST /apartments/{id}/rooms`): `height + sill_height`
+  shiftdan (`ceiling_h`) oshmasin, bitta devordagi teshiklar maydoni devor
+  maydonidan (`length × ceiling_h`) katta bo'lmasin. Yaratishda (va
+  `/room-scan`da) server endi xonani rad etmaydi, teshikni moslaydi
+  (andoza_ai `fit_openings`); `PATCH` esa qat'iy qoladi. Ilova baribir o'zi
+  moslab yuboradi: `RoomScanConverter.fitOpeningUnderCeiling` va
+  `room_geometry_mapper.dart` (`_fitToWall`). Saqlash xatosi
+  `scanSaveFailedMessage` bilan sababiga qarab ko'rsatiladi; skan
+  `PendingScanStore`da qoladi.
 
 422 javobidagi `detail` ikki xil bo'ladi. Pydantic ro'yxati (`[{loc, msg, type}]`)
 inglizcha, shuning uchun foydalanuvchiga umumiy xabar ko'rsatiladi. Oddiy satr

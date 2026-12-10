@@ -1423,6 +1423,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t save the room. Check your internet connection.';
 
   @override
+  String get scanReviewSaveRejected =>
+      'The server did not accept the room. The scan is kept on your phone — please try again.';
+
+  @override
+  String get scanReviewSaveServerError =>
+      'Something went wrong saving the room. The scan is kept on your phone — try again in a moment.';
+
+  @override
   String scanReviewUploadFailed(String error) {
     return 'Scan files failed to upload: $error The room was saved; you can rescan later.';
   }

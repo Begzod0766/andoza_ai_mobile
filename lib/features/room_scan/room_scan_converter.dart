@@ -149,15 +149,23 @@ class RoomScanConverter {
         final centre = _worldToPlane(s.transform) - origin;
         final hit = _nearestWall(corners, centre);
         if (hit == null) return;
-        final height = s.dimensions.y.clamp(0.3, 3.5);
-        openingsPerWall[hit.wallIndex].add(RoomOpening(
-          type: type,
-          width: s.dimensions.x.clamp(0.3, 5.0),
-          height: height,
-          position: hit.position.clamp(0.0, 1.0),
-          sillHeight:
-              type == 'window' ? _windowSill(s, height, floorY) : 0.0,
-        ));
+        final measured = s.dimensions.y.clamp(0.3, 3.5);
+        // The sill comes from the measured height (the surface's centre minus
+        // half of it); only then is the opening fitted under the ceiling.
+        final fitted = fitOpeningUnderCeiling(
+          height: measured,
+          sill: type == 'window' ? _windowSill(s, measured, floorY) : 0.0,
+          ceiling: ceiling,
+        );
+        openingsPerWall[hit.wallIndex].add(
+          RoomOpening(
+            type: type,
+            width: s.dimensions.x.clamp(0.3, 5.0),
+            height: fitted.height,
+            position: hit.position.clamp(0.0, 1.0),
+            sillHeight: fitted.sill,
+          ),
+        );
       }
 
       for (final d in room.doors) {
@@ -396,6 +404,32 @@ class RoomScanConverter {
     // A hair below the floor plane is measurement noise, not bad data.
     return math.max(0.0, sill);
   }
+
+  /// Fits an opening under [ceiling]: a top above the ceiling is cut to it,
+  /// and a sill that leaves less than the 0.3 m minimum opening is lowered so
+  /// the minimum still fits. An opening that already fits is returned as is.
+  ///
+  /// The ceiling is the MEDIAN wall height, so a pass-through or door RoomPlan
+  /// measured a few cm taller, or a window high on the wall, used to reach
+  /// above it — and the backend refused the whole room (422) for that one
+  /// opening (prod, 2026-12-10). Same rule as the backend's `fit_openings`.
+  static ({double height, double sill}) fitOpeningUnderCeiling({
+    required double height,
+    required double sill,
+    required double ceiling,
+  }) {
+    if (height + sill <= ceiling) return (height: height, sill: sill);
+    final s = sill > ceiling - _minOpeningM
+        ? math.max(0.0, ceiling - _minOpeningM)
+        : sill;
+    return (
+      height: math.max(_minOpeningM, math.min(height, ceiling - s)),
+      sill: s,
+    );
+  }
+
+  /// RoomOpening's (and the backend's) smallest width / height.
+  static const double _minOpeningM = 0.3;
 
   // ── misc ─────────────────────────────────────────────────────────────────
 
