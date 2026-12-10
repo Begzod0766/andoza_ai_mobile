@@ -3044,35 +3044,107 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPasswordContactSupport => 'Contact support';
 
   @override
-  String get arScanOpeningsHint =>
-      'Put the target under the left and right edge of a door or window and tap “Add edge”';
-
-  @override
-  String get arScanAddEdge => 'Add edge';
-
-  @override
   String get arScanDoor => 'Door';
 
   @override
   String get arScanWindow => 'Window';
 
   @override
-  String get arScanOpeningOtherWall => 'Both edges must be on the same wall';
-
-  @override
-  String get arScanOpeningTooNarrow => 'Too narrow — mark the edges again';
+  String get arScanOpeningTooNarrow => 'Too narrow — stretch it wider';
 
   @override
   String get arScanOpeningOverlap => 'There is already a door or window here';
 
   @override
-  String get arScanAimWallBase => 'Move the target to the bottom of a wall';
+  String get arScanAimWallBase =>
+      'Move the target to the floor by the wall, under the door';
 
   @override
   String get arScanAddOpenings => 'Add doors and windows';
 
   @override
   String get arScanOpeningsDone => 'Done';
+
+  @override
+  String get arScanPlacePoint => 'Place point';
+
+  @override
+  String get arScanDoorStartHint =>
+      'Put the target on the floor at one edge of the door, right by the wall';
+
+  @override
+  String get arScanWindowStartHint =>
+      'Put the target on one corner of the window';
+
+  @override
+  String get arScanStretchHint =>
+      'Turn the phone to the opposite corner, then tap “Confirm”';
+
+  @override
+  String get arScanAimWall => 'Aim the target at a wall';
+
+  @override
+  String get arScanOpeningTooShort => 'Too low — stretch it higher';
+
+  @override
+  String get arScanChooseDoorType => 'Choose the door type';
+
+  @override
+  String get arScanDoorTypeTitle => 'Door type';
+
+  @override
+  String get arScanDoorOrientationTitle => 'Which way the door opens';
+
+  @override
+  String get arScanDoorPictureHint => 'Top view: the shaded side is the room';
+
+  @override
+  String get arScanDoorKindOpening => 'Opening (no door)';
+
+  @override
+  String get arScanDoorKindHinged => 'Hinged';
+
+  @override
+  String get arScanDoorKindDoubleHinged => 'Double hinged';
+
+  @override
+  String get arScanDoorKindSliding => 'Sliding';
+
+  @override
+  String get arScanDoorKindDoubleSliding => 'Double sliding';
+
+  @override
+  String get arScanDoorLeftIn => 'Hinge left, opens into the room';
+
+  @override
+  String get arScanDoorRightIn => 'Hinge right, opens into the room';
+
+  @override
+  String get arScanDoorLeftOut => 'Hinge left, opens out';
+
+  @override
+  String get arScanDoorRightOut => 'Hinge right, opens out';
+
+  @override
+  String get arScanDoorRotationLeft => 'Hinge left, swings both ways';
+
+  @override
+  String get arScanDoorRotationRight => 'Hinge right, swings both ways';
+
+  @override
+  String get arScanDoorInside => 'Opens into the room';
+
+  @override
+  String get arScanDoorOutside => 'Opens out';
+
+  @override
+  String get arScanDoorBothWays => 'Swings both ways';
+
+  @override
+  String get arScanDoorSlideLeft => 'Slides to the left';
+
+  @override
+  String get arScanDoorSlideRight => 'Slides to the right';
 
   @override
   String get newProjectTaskSubtitle => 'How shall we add your room?';

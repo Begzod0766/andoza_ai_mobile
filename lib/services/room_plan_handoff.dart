@@ -42,7 +42,8 @@ Future<String?> handoffRoomPlan(WidgetRef ref, RoomPlan plan) async {
 
   // Rectangles → legacy A–D bounding body; real polygons → true vertices + N
   // non-ABCD walls so the studio renders the actual shape.
-  final override = plan.isAxisAlignedRect
+  // An ARCore scan always goes as a polygon (see [persistsAsPolygon]).
+  final override = !persistsAsPolygon(plan)
       ? null
       : roomPlanToPolygonRoomCreate(
           plan,

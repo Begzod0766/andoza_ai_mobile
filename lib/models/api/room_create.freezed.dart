@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$WallElementCreate {
 
-@JsonKey(unknownEnumValue: WallElementType.unknown) WallElementType get type; double get width; double get height;@JsonKey(name: 'sill_height') double get sillHeight; double get position;
+@JsonKey(unknownEnumValue: WallElementType.unknown) WallElementType get type; double get width; double get height;@JsonKey(name: 'sill_height') double get sillHeight; double get position;@JsonKey(name: 'door_kind', includeIfNull: false) String? get doorKind;@JsonKey(includeIfNull: false) String? get hinge;@JsonKey(includeIfNull: false) String? get swing;
 /// Create a copy of WallElementCreate
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $WallElementCreateCopyWith<WallElementCreate> get copyWith => _$WallElementCreat
 @override
 bool operator ==(Object other) {
   final _this = this as WallElementCreate;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WallElementCreate&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.sillHeight, _this.sillHeight) || other.sillHeight == _this.sillHeight)&&(identical(other.position, _this.position) || other.position == _this.position));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WallElementCreate&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.sillHeight, _this.sillHeight) || other.sillHeight == _this.sillHeight)&&(identical(other.position, _this.position) || other.position == _this.position)&&(identical(other.doorKind, _this.doorKind) || other.doorKind == _this.doorKind)&&(identical(other.hinge, _this.hinge) || other.hinge == _this.hinge)&&(identical(other.swing, _this.swing) || other.swing == _this.swing));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as WallElementCreate;
-  return Object.hash(runtimeType,_this.type,_this.width,_this.height,_this.sillHeight,_this.position);
+  return Object.hash(runtimeType,_this.type,_this.width,_this.height,_this.sillHeight,_this.position,_this.doorKind,_this.hinge,_this.swing);
 }
 
 @override
 String toString() {
   final _this = this as WallElementCreate;
-  return 'WallElementCreate(type: ${_this.type}, width: ${_this.width}, height: ${_this.height}, sillHeight: ${_this.sillHeight}, position: ${_this.position})';
+  return 'WallElementCreate(type: ${_this.type}, width: ${_this.width}, height: ${_this.height}, sillHeight: ${_this.sillHeight}, position: ${_this.position}, doorKind: ${_this.doorKind}, hinge: ${_this.hinge}, swing: ${_this.swing})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $WallElementCreateCopyWith<$Res>  {
   factory $WallElementCreateCopyWith(WallElementCreate value, $Res Function(WallElementCreate) _then) = _$WallElementCreateCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(unknownEnumValue: WallElementType.unknown) WallElementType type, double width, double height,@JsonKey(name: 'sill_height') double sillHeight, double position
+@JsonKey(unknownEnumValue: WallElementType.unknown) WallElementType type, double width, double height,@JsonKey(name: 'sill_height') double sillHeight, double position,@JsonKey(name: 'door_kind', includeIfNull: false) String? doorKind,@JsonKey(includeIfNull: false) String? hinge,@JsonKey(includeIfNull: false) String? swing
 });
 
 
@@ -71,14 +71,17 @@ class _$WallElementCreateCopyWithImpl<$Res>
 
 /// Create a copy of WallElementCreate
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? width = null,Object? height = null,Object? sillHeight = null,Object? position = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? width = null,Object? height = null,Object? sillHeight = null,Object? position = null,Object? doorKind = freezed,Object? hinge = freezed,Object? swing = freezed,}) {
   return _then(WallElementCreate(
 type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as WallElementType,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
 as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
 as double,sillHeight: null == sillHeight ? _self.sillHeight : sillHeight // ignore: cast_nullable_to_non_nullable
 as double,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
-as double,
+as double,doorKind: freezed == doorKind ? _self.doorKind : doorKind // ignore: cast_nullable_to_non_nullable
+as String?,hinge: freezed == hinge ? _self.hinge : hinge // ignore: cast_nullable_to_non_nullable
+as String?,swing: freezed == swing ? _self.swing : swing // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -163,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: WallElementType.unknown)  WallElementType type,  double width,  double height, @JsonKey(name: 'sill_height')  double sillHeight,  double position)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: WallElementType.unknown)  WallElementType type,  double width,  double height, @JsonKey(name: 'sill_height')  double sillHeight,  double position, @JsonKey(name: 'door_kind', includeIfNull: false)  String? doorKind, @JsonKey(includeIfNull: false)  String? hinge, @JsonKey(includeIfNull: false)  String? swing)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _WallElementCreate() when $default != null:
-return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.position);case _:
+return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.position,_that.doorKind,_that.hinge,_that.swing);case _:
   return orElse();
 
 }
@@ -184,10 +187,10 @@ return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.posit
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: WallElementType.unknown)  WallElementType type,  double width,  double height, @JsonKey(name: 'sill_height')  double sillHeight,  double position)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(unknownEnumValue: WallElementType.unknown)  WallElementType type,  double width,  double height, @JsonKey(name: 'sill_height')  double sillHeight,  double position, @JsonKey(name: 'door_kind', includeIfNull: false)  String? doorKind, @JsonKey(includeIfNull: false)  String? hinge, @JsonKey(includeIfNull: false)  String? swing)  $default,) {final _that = this;
 switch (_that) {
 case _WallElementCreate():
-return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.position);case _:
+return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.position,_that.doorKind,_that.hinge,_that.swing);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -204,10 +207,10 @@ return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.posit
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(unknownEnumValue: WallElementType.unknown)  WallElementType type,  double width,  double height, @JsonKey(name: 'sill_height')  double sillHeight,  double position)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(unknownEnumValue: WallElementType.unknown)  WallElementType type,  double width,  double height, @JsonKey(name: 'sill_height')  double sillHeight,  double position, @JsonKey(name: 'door_kind', includeIfNull: false)  String? doorKind, @JsonKey(includeIfNull: false)  String? hinge, @JsonKey(includeIfNull: false)  String? swing)?  $default,) {final _that = this;
 switch (_that) {
 case _WallElementCreate() when $default != null:
-return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.position);case _:
+return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.position,_that.doorKind,_that.hinge,_that.swing);case _:
   return null;
 
 }
@@ -219,7 +222,7 @@ return $default(_that.type,_that.width,_that.height,_that.sillHeight,_that.posit
 @JsonSerializable()
 
 class _WallElementCreate implements WallElementCreate {
-  const _WallElementCreate({@JsonKey(unknownEnumValue: WallElementType.unknown) required this.type, required this.width, required this.height, @JsonKey(name: 'sill_height') this.sillHeight = 0.0, this.position = 0.5});
+  const _WallElementCreate({@JsonKey(unknownEnumValue: WallElementType.unknown) required this.type, required this.width, required this.height, @JsonKey(name: 'sill_height') this.sillHeight = 0.0, this.position = 0.5, @JsonKey(name: 'door_kind', includeIfNull: false) this.doorKind, @JsonKey(includeIfNull: false) this.hinge, @JsonKey(includeIfNull: false) this.swing});
   factory _WallElementCreate.fromJson(Map<String, dynamic> json) => _$WallElementCreateFromJson(json);
 
 @override@JsonKey(unknownEnumValue: WallElementType.unknown) final  WallElementType type;
@@ -227,6 +230,9 @@ class _WallElementCreate implements WallElementCreate {
 @override final  double height;
 @override@JsonKey(name: 'sill_height') final  double sillHeight;
 @override@JsonKey() final  double position;
+@override@JsonKey(name: 'door_kind', includeIfNull: false) final  String? doorKind;
+@override@JsonKey(includeIfNull: false) final  String? hinge;
+@override@JsonKey(includeIfNull: false) final  String? swing;
 
 /// Create a copy of WallElementCreate
 /// with the given fields replaced by the non-null parameter values.
@@ -241,18 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WallElementCreate&&(identical(other.type, type) || other.type == type)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.sillHeight, sillHeight) || other.sillHeight == sillHeight)&&(identical(other.position, position) || other.position == position));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WallElementCreate&&(identical(other.type, type) || other.type == type)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.sillHeight, sillHeight) || other.sillHeight == sillHeight)&&(identical(other.position, position) || other.position == position)&&(identical(other.doorKind, doorKind) || other.doorKind == doorKind)&&(identical(other.hinge, hinge) || other.hinge == hinge)&&(identical(other.swing, swing) || other.swing == swing));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,type,width,height,sillHeight,position);
+    return Object.hash(runtimeType,type,width,height,sillHeight,position,doorKind,hinge,swing);
 }
 
 @override
 String toString() {
-    return 'WallElementCreate(type: $type, width: $width, height: $height, sillHeight: $sillHeight, position: $position)';
+    return 'WallElementCreate(type: $type, width: $width, height: $height, sillHeight: $sillHeight, position: $position, doorKind: $doorKind, hinge: $hinge, swing: $swing)';
 }
 
 
@@ -263,7 +269,7 @@ abstract mixin class _$WallElementCreateCopyWith<$Res> implements $WallElementCr
   factory _$WallElementCreateCopyWith(_WallElementCreate value, $Res Function(_WallElementCreate) _then) = __$WallElementCreateCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(unknownEnumValue: WallElementType.unknown) WallElementType type, double width, double height,@JsonKey(name: 'sill_height') double sillHeight, double position
+@JsonKey(unknownEnumValue: WallElementType.unknown) WallElementType type, double width, double height,@JsonKey(name: 'sill_height') double sillHeight, double position,@JsonKey(name: 'door_kind', includeIfNull: false) String? doorKind,@JsonKey(includeIfNull: false) String? hinge,@JsonKey(includeIfNull: false) String? swing
 });
 
 
@@ -280,14 +286,17 @@ class __$WallElementCreateCopyWithImpl<$Res>
 
 /// Create a copy of WallElementCreate
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? type = null,Object? width = null,Object? height = null,Object? sillHeight = null,Object? position = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? type = null,Object? width = null,Object? height = null,Object? sillHeight = null,Object? position = null,Object? doorKind = freezed,Object? hinge = freezed,Object? swing = freezed,}) {
   return _then(_WallElementCreate(
 type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as WallElementType,width: null == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
 as double,height: null == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
 as double,sillHeight: null == sillHeight ? _self.sillHeight : sillHeight // ignore: cast_nullable_to_non_nullable
 as double,position: null == position ? _self.position : position // ignore: cast_nullable_to_non_nullable
-as double,
+as double,doorKind: freezed == doorKind ? _self.doorKind : doorKind // ignore: cast_nullable_to_non_nullable
+as String?,hinge: freezed == hinge ? _self.hinge : hinge // ignore: cast_nullable_to_non_nullable
+as String?,swing: freezed == swing ? _self.swing : swing // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

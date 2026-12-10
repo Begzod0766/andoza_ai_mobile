@@ -3,6 +3,7 @@ package com.tamir_uy.tamir_uy_mobile_flutter.arscan
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
@@ -24,6 +25,8 @@ data class OverlayState(
     val onboarding: Boolean = false,
     /** Doors and windows on the walls: (outline, isWindow). */
     val openings: List<Pair<List<Px>, Boolean>> = emptyList(),
+    /** The door/window being stretched on its wall. */
+    val liveOpening: List<Px>? = null,
 )
 
 /**
@@ -44,6 +47,11 @@ class ArOverlayView(context: Context) : View(context) {
     private val faintRing = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(110, 255, 255, 255); strokeWidth = dp(2f); style = Paint.Style.STROKE }
     private val doorFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(120, 34, 197, 94); style = Paint.Style.FILL }
     private val windowFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(120, 59, 130, 246); style = Paint.Style.FILL }
+    private val liveOpeningFill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.argb(70, 255, 255, 255); style = Paint.Style.FILL }
+    private val liveOpeningEdge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = Color.WHITE; strokeWidth = dp(2.5f); style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND
+        pathEffect = DashPathEffect(floatArrayOf(dp(10f), dp(6f)), 0f)
+    }
     private val chipBg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
     private val chipText = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.rgb(64, 56, 160); textSize = dp(13f); textAlign = Paint.Align.CENTER; isFakeBoldText = true }
     private val guide = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE; strokeWidth = dp(2.5f); style = Paint.Style.STROKE; strokeJoin = Paint.Join.ROUND }
@@ -59,6 +67,12 @@ class ArOverlayView(context: Context) : View(context) {
             val path = polygon(outline)
             canvas.drawPath(path, if (isWindow) windowFill else doorFill)
             canvas.drawPath(path, edge)
+        }
+        s.liveOpening?.let {
+            val path = polygon(it)
+            canvas.drawPath(path, liveOpeningFill)
+            canvas.drawPath(path, liveOpeningEdge)
+            for (p in it) canvas.drawCircle(p.first, p.second, dp(5f), reticleSnapFill)
         }
         s.heightAxis?.let { canvas.drawLine(it.a.first, it.a.second, it.b.first, it.b.second, edge) }
 

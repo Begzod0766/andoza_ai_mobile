@@ -269,17 +269,30 @@ kanali (`arscan/ArScanChannel.kt` → `ArScanActivity`) ishlaydi. Qadamlar: pol 
 devor bilan pol tutashgan joyga bazaviy nuqta → balandlik yuqoriga tortiladi (yoki
 2.5–3.0 m chiplaridan biri) → burchaklar qo'shiladi, har birida yarim shaffof 3D devor
 o'sadi → "Xonani yopish" yoki birinchi burchakka yaqinlashish → perimetr, maydon, hajm →
-ixtiyoriy "Eshik/deraza qo'shish": Eshik/Deraza tanlanadi, nishon eng yaqin devor tagiga
-yopishadi (≤ 30 sm), chap va o'ng chet "Chet qo'shish" bilan belgilanadi (`OpeningCapture`),
-devorda rangli panel chiqadi; ↶ avval eshik/derazalarni, keyin xonani qaytaradi.
+ixtiyoriy "Eshik/deraza qo'shish" (nuqta qo'yib cho'zish, `OpeningCapture`): eshikning
+birinchi nuqtasi polda, devor tagida (nishon ≤ 30 sm ichida devorga yopishadi), derazaniki
+devorda (kamera nuri devor tekisligiga, `WallRay`); so'ng qarama-qarshi burchak telefon
+ortidan devor tekisligida cho'ziladi, eni/bo'yi sm'da ko'rinadi, "Tasdiqlash" o'lchamni
+qotiradi. Eshikdan keyin tur (o'tish joyi / bir tabaqali / ikki tabaqali / surma / ikki
+tabaqali surma) va ochilish tomoni so'raladi — pastdan chiqadigan rasmli kartochkalar
+(`DoorPickerSheet`; rasm ustidan ko'rinish, `DoorPicture` geometriyasi `DoorPictureView`da
+Canvas bilan chiziladi, bo'yalgan tomon — xona; matnlar Flutter'dan `arScan*` kalitlari
+bilan keladi); ilgak tomoni kamera joyidan devorning boshi/oxiriga aylantiriladi.
+Kotlin testlari (`android/app/src/test`, Robolectric) CI'da ishlamaydi:
+`cd android && ./gradlew :app:testDebugUnitTest`; picker skrinshotlari
+`build/door-picker-screenshots/` ga tushadi. ↶ avval eshik/derazalarni, keyin xonani qaytaradi.
 Nishon cheksiz pol tekisligiga tushadi (`FloorRay`), shuning uchun devor yonida va
 mebel ortida ham ishlaydi. Mantiq ARCore'siz bo'laklarda va JVM testlari bilan:
 `ScanFlow` (qadamlar), `FloorPlanCapture` (burchaklar, balandlik, yakun), `FloorRay`,
-`WallGeometry` (proyeksiya va near-plane kesish); `ArOverlayView` faqat chizadi.
-Natija (`corners`, `height`, `openings: [{type, edge, t0, t1}]`, …)
+`WallGeometry` (proyeksiya va near-plane kesish), `WallRay`; `ArOverlayView` faqat chizadi.
+Natija (`corners`, `height`, `openings: [{type, edge, t0, t1, bottom, top, doorKind?,
+hinge?, swing?}]`, …)
 `features/ar_scan/arcore_plan.dart` da tozalanadi (eshik/derazalar to'g'rilangan devorga
-joylanadi) va odatdagi review sahifasiga boradi, u yerda ularni tahrirlash mumkin
-(`ScanOpeningsEditor`). ARCore yo'q qurilmada foto rejimi yoki xonani
+joylanadi, o'lchangan tokcha va balandlik saqlanadi) va odatdagi review sahifasiga
+boradi, u yerda ularni tahrirlash mumkin (`ScanOpeningsEditor`). ARCore xonasi
+to'rtburchak bo'lsa ham polygon sifatida saqlanadi (`persistsAsPolygon`), eshik tafsilotlari
+`door_kind`/`hinge`/`swing` bo'lib ketadi (backend hozircha e'tiborsiz qoldiradi; spec:
+`docs/superpowers/specs/2026-12-09-android-opening-stretch-design.md`). ARCore yo'q qurilmada foto rejimi yoki xonani
 chizish taklif qilinadi.
 
 **Eski kod:** `com.tamir_uy/lidar` kanali (`LidarMethodChannel.swift`, Android

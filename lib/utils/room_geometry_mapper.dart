@@ -136,6 +136,15 @@ RoomCreate roomToRoomCreate(client.Room room) {
   );
 }
 
+/// Whether [plan] is persisted through [roomPlanToPolygonRoomCreate] rather
+/// than the legacy A–D body. Real polygons always are. So is an ARCore scan
+/// even when it squared to a rectangle: the legacy body has no sill (every
+/// window gets 0.9 m), no door details, and [RoomPlan.toLegacyRoom] gives
+/// walls 0–3 fixed lengths (A/C the bounding length, B/D the width) whatever
+/// the scan's wall order was.
+bool persistsAsPolygon(RoomPlan plan) =>
+    !plan.isAxisAlignedRect || plan.source == RoomSource.arcore;
+
 /// Converts a real (non-rectangular) [RoomPlan] polygon into a [RoomCreate] that
 /// preserves the actual shape: it carries the ordered polygon [RoomGeometryCreate.vertices]
 /// (metres, `[[x, y], …]`) plus one wall per edge with **non-ABCD ids**
@@ -186,6 +195,11 @@ RoomCreate roomPlanToPolygonRoomCreate(RoomPlan plan, {String name = 'Xona'}) {
                     height: openingHeight(opening.height, sill),
                     sillHeight: sill,
                     position: _clamp(opening.position, 0.0, 1.0),
+                    doorKind: opening.type == 'window'
+                        ? null
+                        : opening.doorKind,
+                    hinge: opening.type == 'window' ? null : opening.hinge,
+                    swing: opening.type == 'window' ? null : opening.swing,
                   );
                 }(),
             ],

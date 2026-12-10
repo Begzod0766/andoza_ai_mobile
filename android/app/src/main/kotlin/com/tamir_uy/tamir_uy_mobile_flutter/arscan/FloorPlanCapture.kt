@@ -164,8 +164,17 @@ class FloorPlanCapture(val snapDistanceM: Float = 0.20f) {
         "trackingLossCount" to trackingLossCount,
         "durationSec" to durationSec,
         // Edge i is corner i → i+1 of the outline without its closing point.
+        // bottom/top: metres above the floor. hinge: "start"/"end" of the edge
+        // (for a sliding door, the side it opens toward); door fields only when known.
         "openings" to openings.map {
-            mapOf("type" to it.type.wire, "edge" to it.edge, "t0" to it.t0.toDouble(), "t1" to it.t1.toDouble())
+            buildMap<String, Any> {
+                put("type", it.type.wire); put("edge", it.edge)
+                put("t0", it.t0.toDouble()); put("t1", it.t1.toDouble())
+                put("bottom", it.bottom.toDouble()); put("top", it.top.toDouble())
+                it.doorKind?.let { k -> put("doorKind", k.wire) }
+                it.hingeAtStart?.let { h -> put("hinge", if (h) "start" else "end") }
+                it.swing?.let { w -> put("swing", w.wire) }
+            }
         },
     )
 

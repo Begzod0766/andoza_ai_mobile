@@ -122,4 +122,22 @@ class WallGeometry(
         }
         return if (pts.any { it == null }) null else pts.map { it!! }
     }
+
+    /** A circle of [radius] standing on wall [a]→[b] at fraction [t], [h] above the floor; `null` unless all of it is in view. */
+    fun wallDisc(a: Vec3, b: Vec3, t: Float, h: Float, radius: Float = 0.12f, steps: Int = 32): List<Px>? {
+        val len = hypot(b.x - a.x, b.z - a.z)
+        if (len < 1e-6f) return null
+        val ux = (b.x - a.x) / len
+        val uz = (b.z - a.z) / len
+        val cx = a.x + (b.x - a.x) * t
+        val cy = a.y + h
+        val cz = a.z + (b.z - a.z) * t
+        val pts = (0 until steps).map { i ->
+            val ang = 2.0 * PI * i / steps
+            val c = cos(ang).toFloat() * radius
+            val s = sin(ang).toFloat() * radius
+            point(Vec3(cx + ux * c, cy + s, cz + uz * c))
+        }
+        return if (pts.any { it == null }) null else pts.map { it!! }
+    }
 }

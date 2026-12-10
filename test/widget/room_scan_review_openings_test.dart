@@ -112,6 +112,17 @@ void main() {
     expect([for (final x in q.walls) x.lengthM], [for (final x in p.walls) x.lengthM]);
   });
 
+  test('editing a scanned door keeps its kind, hinge and swing unless it becomes a window', () {
+    const was = RoomOpening(type: 'door', width: 0.9, height: 2.05, position: 0.3,
+        doorKind: 'sliding', hinge: 'end');
+    const asDoor = RoomOpening(type: 'door', width: 0.8, height: 2.0, position: 0.3);
+    final kept = keepDoorDetails(was, asDoor);
+    expect([kept.width, kept.height, kept.doorKind, kept.hinge, kept.swing], [0.8, 2.0, 'sliding', 'end', null]);
+    const asWindow = RoomOpening(type: 'window', width: 0.8, height: 1.2, position: 0.3, sillHeight: 0.9);
+    final window = keepDoorDetails(was, asWindow);
+    expect([window.type, window.doorKind, window.hinge, window.sillHeight], ['window', null, null, 0.9]);
+  });
+
   testWidgets('lists openings with their wall and size', (tester) async {
     await _pump(tester);
     await tester.scrollUntilVisible(_row, 200, scrollable: find.byType(Scrollable).first);

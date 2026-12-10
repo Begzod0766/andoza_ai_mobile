@@ -292,5 +292,65 @@ void main() {
       expect(only(p, 0).height, closeTo(1.95, 0.001));
       expect(only(p, 1).height, closeTo(1.05, 0.001));
     });
+
+    test('fromMap reads the measured heights and the door details', () {
+      final raw = ArScanRaw.fromMap({
+        'corners': rect,
+        'height': 2.7,
+        'openings': [
+          {'type': 'window', 'edge': 2, 't0': 0.25, 't1': 0.5, 'bottom': 0.85, 'top': 2.25},
+          {
+            'type': 'door', 'edge': 0, 't0': 0.5, 't1': 0.75, 'bottom': 0.0, 'top': 2.05,
+            'doorKind': 'hinged', 'hinge': 'end', 'swing': 'out',
+          },
+        ],
+      });
+      final w = raw.openings[0];
+      expect([w.bottom, w.top, w.doorKind, w.hinge, w.swing], [0.85, 2.25, null, null, null]);
+      final d = raw.openings[1];
+      expect([d.bottom, d.top, d.doorKind, d.hinge, d.swing], [0.0, 2.05, 'hinged', 'end', 'out']);
+    });
+
+    test('fromMap drops door details it does not know', () {
+      final raw = ArScanRaw.fromMap({
+        'corners': rect,
+        'height': 2.7,
+        'openings': [
+          {'type': 'door', 'edge': 0, 't0': 0.5, 't1': 0.75, 'doorKind': 'revolving', 'hinge': 'top', 'swing': 'up'},
+        ],
+      });
+      final d = raw.openings.single;
+      expect([d.doorKind, d.hinge, d.swing], [null, null, null]);
+    });
+
+    test('a window keeps its measured sill and height', () {
+      final p = _ok(buildArcorePlan(_raw(rect, openings: const [
+        ArRawOpening('window', 1, 0.2, 0.6, bottom: 0.85, top: 2.25),
+      ])));
+      final o = only(p, 1);
+      expect(o.sillHeight, closeTo(0.85, 1e-9));
+      expect(o.height, closeTo(1.4, 1e-9));
+      expect(o.width, closeTo(1.2, 0.005));
+    });
+
+    test('a door keeps its measured height, kind, hinge and swing', () {
+      final p = _ok(buildArcorePlan(_raw(rect, openings: const [
+        ArRawOpening('door', 0, 0.25, 0.475,
+            bottom: 0, top: 2.07, doorKind: 'hinged', hinge: 'start', swing: 'in'),
+      ])));
+      final o = only(p, 0);
+      expect(o.height, closeTo(2.07, 1e-9));
+      expect(o.sillHeight, 0.0);
+      expect(o.width, closeTo(0.9, 0.005));
+      expect([o.doorKind, o.hinge, o.swing], ['hinged', 'start', 'in']);
+    });
+
+    test('a measured opening is kept under the ceiling', () {
+      final p = _ok(buildArcorePlan(_raw(rect, height: 2.4, openings: const [
+        ArRawOpening('window', 1, 0.2, 0.6, bottom: 1.0, top: 2.6),
+      ])));
+      final o = only(p, 1);
+      expect(o.sillHeight + o.height, lessThanOrEqualTo(2.4 + 1e-9));
+    });
   });
 }

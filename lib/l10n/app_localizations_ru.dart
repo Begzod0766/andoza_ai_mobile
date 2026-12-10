@@ -3051,35 +3051,106 @@ class AppLocalizationsRu extends AppLocalizations {
   String get forgotPasswordContactSupport => 'Написать в поддержку';
 
   @override
-  String get arScanOpeningsHint =>
-      'Наведите прицел под левый и правый край двери или окна и нажмите «Добавить край»';
-
-  @override
-  String get arScanAddEdge => 'Добавить край';
-
-  @override
   String get arScanDoor => 'Дверь';
 
   @override
   String get arScanWindow => 'Окно';
 
   @override
-  String get arScanOpeningOtherWall => 'Оба края должны быть на одной стене';
-
-  @override
-  String get arScanOpeningTooNarrow => 'Слишком узко — отметьте края заново';
+  String get arScanOpeningTooNarrow => 'Слишком узко — растяните шире';
 
   @override
   String get arScanOpeningOverlap => 'Здесь уже есть дверь или окно';
 
   @override
-  String get arScanAimWallBase => 'Наведите прицел на низ стены';
+  String get arScanAimWallBase => 'Наведите прицел на пол у стены, под дверью';
 
   @override
   String get arScanAddOpenings => 'Добавить двери и окна';
 
   @override
   String get arScanOpeningsDone => 'Готово';
+
+  @override
+  String get arScanPlacePoint => 'Поставить точку';
+
+  @override
+  String get arScanDoorStartHint =>
+      'Наведите прицел на пол у одного края двери, вплотную к стене';
+
+  @override
+  String get arScanWindowStartHint => 'Наведите прицел на один угол окна';
+
+  @override
+  String get arScanStretchHint =>
+      'Поверните телефон к противоположному углу и нажмите «Подтвердить»';
+
+  @override
+  String get arScanAimWall => 'Наведите прицел на стену';
+
+  @override
+  String get arScanOpeningTooShort => 'Слишком низко — растяните выше';
+
+  @override
+  String get arScanChooseDoorType => 'Выберите тип двери';
+
+  @override
+  String get arScanDoorTypeTitle => 'Тип двери';
+
+  @override
+  String get arScanDoorOrientationTitle => 'Куда открывается дверь';
+
+  @override
+  String get arScanDoorPictureHint =>
+      'Вид сверху: закрашенная сторона — комната';
+
+  @override
+  String get arScanDoorKindOpening => 'Проём без двери';
+
+  @override
+  String get arScanDoorKindHinged => 'Распашная';
+
+  @override
+  String get arScanDoorKindDoubleHinged => 'Двустворчатая';
+
+  @override
+  String get arScanDoorKindSliding => 'Раздвижная';
+
+  @override
+  String get arScanDoorKindDoubleSliding => 'Двойная раздвижная';
+
+  @override
+  String get arScanDoorLeftIn => 'Петли слева, внутрь комнаты';
+
+  @override
+  String get arScanDoorRightIn => 'Петли справа, внутрь комнаты';
+
+  @override
+  String get arScanDoorLeftOut => 'Петли слева, наружу';
+
+  @override
+  String get arScanDoorRightOut => 'Петли справа, наружу';
+
+  @override
+  String get arScanDoorRotationLeft => 'Петли слева, в обе стороны';
+
+  @override
+  String get arScanDoorRotationRight => 'Петли справа, в обе стороны';
+
+  @override
+  String get arScanDoorInside => 'Внутрь комнаты';
+
+  @override
+  String get arScanDoorOutside => 'Наружу';
+
+  @override
+  String get arScanDoorBothWays => 'В обе стороны';
+
+  @override
+  String get arScanDoorSlideLeft => 'Сдвигается влево';
+
+  @override
+  String get arScanDoorSlideRight => 'Сдвигается вправо';
 
   @override
   String get newProjectTaskSubtitle => 'Как добавим вашу комнату?';

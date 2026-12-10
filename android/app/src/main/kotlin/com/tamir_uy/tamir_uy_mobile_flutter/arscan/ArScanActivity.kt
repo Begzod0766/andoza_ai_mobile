@@ -54,11 +54,6 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
         private const val CAMERA_REQUEST = 4202
         private const val FLOOR_HINT_AFTER_MS = 20_000L
         private const val NOTICE_MS = 2_500L
-        // Defaults the plan gives openings too (arcore_plan.dart), so the 3D preview matches.
-        private const val DOOR_HEIGHT_M = 2.0f
-        private const val WINDOW_HEIGHT_M = 1.5f
-        private const val WINDOW_SILL_M = 0.9f
-        private const val CEILING_GAP_M = 0.10f
         private val PRESET_HEIGHTS = floatArrayOf(2.5f, 2.7f, 2.8f, 3.0f)
         private const val TAG = "ArScan"
     }
@@ -91,14 +86,37 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
         "arScanUnitM" to "m",
         "arScanAddOpenings" to "Eshik/deraza qo'shish",
         "arScanOpeningsDone" to "Tayyor",
-        "arScanOpeningsHint" to "Eshik yoki derazaning chap va o'ng cheti tagiga nishonni qo'yib, «Chet qo'shish»ni bosing",
-        "arScanAddEdge" to "Chet qo'shish",
         "arScanDoor" to "Eshik",
         "arScanWindow" to "Deraza",
-        "arScanOpeningOtherWall" to "Ikkala chet bitta devorda bo'lsin",
-        "arScanOpeningTooNarrow" to "Juda tor — chetlarni qayta belgilang",
+        "arScanPlacePoint" to "Nuqta qo'yish",
+        "arScanDoorStartHint" to "Nishonni eshikning bir chetidagi polga, devor tagiga qo'ying",
+        "arScanWindowStartHint" to "Nishonni derazaning bir burchagiga qo'ying",
+        "arScanStretchHint" to "Telefonni qarama-qarshi burchakka buring, so'ng «Tasdiqlash»ni bosing",
+        "arScanAimWallBase" to "Nishonni eshik ostidagi polga, devor tagiga olib boring",
+        "arScanAimWall" to "Nishonni devorga qarating",
+        "arScanOpeningTooNarrow" to "Juda tor — burchakni kengroq torting",
+        "arScanOpeningTooShort" to "Juda past — burchakni balandroq torting",
         "arScanOpeningOverlap" to "Bu joyda allaqachon eshik yoki deraza bor",
-        "arScanAimWallBase" to "Nishonni devor tagiga olib boring",
+        "arScanChooseDoorType" to "Eshik turini tanlang",
+        "arScanDoorTypeTitle" to "Eshik turi",
+        "arScanDoorOrientationTitle" to "Eshik qayerga ochiladi",
+        "arScanDoorPictureHint" to "Ustidan ko'rinish: bo'yalgan tomon — xona",
+        "arScanDoorKindOpening" to "Eshiksiz o'tish joyi",
+        "arScanDoorKindHinged" to "Bir tabaqali",
+        "arScanDoorKindDoubleHinged" to "Ikki tabaqali",
+        "arScanDoorKindSliding" to "Surma",
+        "arScanDoorKindDoubleSliding" to "Ikki tabaqali surma",
+        "arScanDoorLeftIn" to "Ilgagi chapda, xonaga ochiladi",
+        "arScanDoorRightIn" to "Ilgagi o'ngda, xonaga ochiladi",
+        "arScanDoorLeftOut" to "Ilgagi chapda, tashqariga ochiladi",
+        "arScanDoorRightOut" to "Ilgagi o'ngda, tashqariga ochiladi",
+        "arScanDoorRotationLeft" to "Ilgagi chapda, ikki tomonga",
+        "arScanDoorRotationRight" to "Ilgagi o'ngda, ikki tomonga",
+        "arScanDoorInside" to "Xonaga ochiladi",
+        "arScanDoorOutside" to "Tashqariga ochiladi",
+        "arScanDoorBothWays" to "Ikki tomonga ochiladi",
+        "arScanDoorSlideLeft" to "Chapga suriladi",
+        "arScanDoorSlideRight" to "O'ngga suriladi",
     )
     private lateinit var strings: Map<String, String>
     private fun s(key: String) = strings[key] ?: fallback[key] ?: key
@@ -115,6 +133,13 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
     private val flow = ScanFlow()
     private val anchors = mutableListOf<Anchor>()
     private var reticle: Vec3? = null
+    // The camera's centre ray this frame (world), for the wall aim and the stretch.
+    private var camOrigin: Vec3? = null
+    private var camDir: Vec3? = null
+    // Where the ray meets a wall while aiming a window's first point.
+    private var wallAim: WallHit? = null
+    // UI thread: the door type/orientation lists are up.
+    private var doorDialogOpen = false
     // The lowest tracked upward plane until the base point fixes the floor.
     private var floorCandidateY: Float? = null
     @Volatile private var liveHeight: Float? = null
@@ -155,7 +180,7 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
             onMain = ::onMain
             onCloseRoom = ::onCloseRoom
             onChip = ::onChip
-            onOpeningType = { type -> flow.openingType = type }
+            onOpeningType = { type -> onGl { flow.openingType = type } }
         }
         root.addView(surface, FrameLayout.LayoutParams(-1, -1))
         root.addView(overlay, FrameLayout.LayoutParams(-1, -1))
@@ -218,14 +243,25 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
             }
             ScanStep.DONE -> flow.height?.let { finishWith(it, flow.heightMeasured) }
             ScanStep.OPENINGS -> {
-                val aim = reticle ?: return
-                val notice = when (flow.addOpeningEdge(aim)) {
+                if (!tracking) return
+                val origin = camOrigin ?: return
+                val dir = camDir ?: return
+                if (flow.openings.awaiting != null) return
+                if (flow.openings.draft == null) {
+                    if (flow.placeOpeningStart(reticle, origin, dir)) haptic(HapticFeedbackConstants.VIRTUAL_KEY)
+                    return
+                }
+                val notice = when (flow.fixOpening(origin)) {
                     null -> return
-                    OpeningAddResult.PENDING -> { haptic(HapticFeedbackConstants.VIRTUAL_KEY); null }
-                    OpeningAddResult.ADDED -> { haptic(HapticFeedbackConstants.LONG_PRESS); null }
-                    OpeningAddResult.REJECTED_OTHER_WALL -> "arScanOpeningOtherWall"
-                    OpeningAddResult.REJECTED_TOO_NARROW -> "arScanOpeningTooNarrow"
-                    OpeningAddResult.REJECTED_OVERLAP -> "arScanOpeningOverlap"
+                    OpeningFixResult.ADDED -> { haptic(HapticFeedbackConstants.LONG_PRESS); null }
+                    OpeningFixResult.NEEDS_DOOR_DETAILS -> {
+                        haptic(HapticFeedbackConstants.LONG_PRESS)
+                        runOnUiThread(::showDoorKinds)
+                        null
+                    }
+                    OpeningFixResult.REJECTED_TOO_NARROW -> "arScanOpeningTooNarrow"
+                    OpeningFixResult.REJECTED_TOO_SHORT -> "arScanOpeningTooShort"
+                    OpeningFixResult.REJECTED_OVERLAP -> "arScanOpeningOverlap"
                 }
                 if (notice != null) {
                     openingNotice = notice
@@ -233,6 +269,44 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
                 }
             }
         }
+    }
+
+    // ── door type and orientation (UI thread) ─────────────────────────────
+    /** The door type picture cards; back drops the door just fixed. */
+    private fun showDoorKinds() {
+        if (finished || doorDialogOpen) return
+        doorDialogOpen = true
+        val kinds = DoorKind.values()
+        DoorPickerSheet.show(
+            this, s("arScanDoorTypeTitle"), s("arScanDoorPictureHint"), DoorPickerSheet.kindCards(::s),
+            onPick = { which ->
+                doorDialogOpen = false
+                val kind = kinds[which]
+                if (kind.orientations.isEmpty()) onGl { flow.openings.commitDoor(kind, null) } else showDoorOrientations(kind)
+            },
+            onCancel = {
+                doorDialogOpen = false
+                onGl { flow.openings.cancelDoor() }
+            },
+        )
+    }
+
+    /** The orientation picture cards for [kind]; back returns to the type cards. */
+    private fun showDoorOrientations(kind: DoorKind) {
+        if (finished) return
+        doorDialogOpen = true
+        val options = kind.orientations
+        DoorPickerSheet.show(
+            this, s("arScanDoorOrientationTitle"), s("arScanDoorPictureHint"), DoorPickerSheet.orientationCards(kind, ::s),
+            onPick = { which ->
+                doorDialogOpen = false
+                onGl { flow.openings.commitDoor(kind, options[which]) }
+            },
+            onCancel = {
+                doorDialogOpen = false
+                showDoorKinds()
+            },
+        )
     }
 
     /** The pill under the hint: "Xonani yopish", or opening/ending doors and windows. */
@@ -451,6 +525,23 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
                 FloorRay.pick(planeHit, rayHit, floorY)
             }
 
+            // The camera's centre ray (it looks down -Z).
+            if (tracking) {
+                val p = camera.pose
+                val z = p.zAxis
+                camOrigin = Vec3(p.tx(), p.ty(), p.tz())
+                camDir = Vec3(-z[0], -z[1], -z[2])
+            } else {
+                camOrigin = null; camDir = null
+            }
+            val origin = camOrigin
+            val dir = camDir
+            // Doors and windows: the window's wall aim, and the stretching corner.
+            wallAim = if (origin != null && dir != null && flow.openingType == OpeningType.WINDOW && flow.openings.draft == null) {
+                flow.wallAim(origin, dir)
+            } else null
+            if (origin != null && dir != null) flow.stretchOpening(origin, dir)
+
             // Ceiling height along the base point's vertical axis.
             liveHeight = if (flow.step == ScanStep.HEIGHT && tracking) {
                 val p = camera.pose
@@ -461,7 +552,7 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
             val view = FloatArray(16).also { camera.getViewMatrix(it, 0) }
             val proj = FloatArray(16).also { camera.getProjectionMatrix(it, 0, 0.05f, 100f) }
             val state = overlayState(WallGeometry(view, proj, viewportW, viewportH))
-            val ui = flow.ui(tracking, reticle, liveHeight)
+            val ui = flow.ui(tracking, reticle, liveHeight, wallAim)
             val hintKey = when {
                 flow.step == ScanStep.FIND_FLOOR && tracking &&
                     SystemClock.elapsedRealtime() - startedAt > FLOOR_HINT_AFTER_MS -> "arScanFloorHint"
@@ -516,31 +607,53 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
             geo.point(Vec3(base.x, base.y + shownHeight, base.z))?.let { it to "H = ${ArOverlayView.cm(shownHeight, cm)}" }
         } else null
 
-        // Doors and windows on their walls, at the heights the plan will give them.
+        // Doors and windows on their walls, at their measured heights.
         val openingShapes = ArrayList<Pair<List<Px>, Boolean>>()
         val loop = flow.loop()
         if (h != null && (step == ScanStep.DONE || step == ScanStep.OPENINGS) && loop.size >= 3) {
             for (o in flow.openings.openings) {
+                if (o.edge !in loop.indices) continue
                 val a = loop[o.edge]; val b = loop[(o.edge + 1) % loop.size]
-                val window = o.type == OpeningType.WINDOW
-                val bottom = if (window) WINDOW_SILL_M else 0f
-                val top = minOf(bottom + if (window) WINDOW_HEIGHT_M else DOOR_HEIGHT_M, h - CEILING_GAP_M)
-                geo.panel(a, b, o.t0, o.t1, bottom, top)?.let { openingShapes.add(it to window) }
+                geo.panel(a, b, o.t0, o.t1, o.bottom, minOf(o.top, h))?.let { openingShapes.add(it to (o.type == OpeningType.WINDOW)) }
             }
         }
-        // While marking openings the aim slides along the nearest wall's foot.
-        val edge = flow.edgeAt(aim)
+        // The rectangle being stretched (or waiting for its door type), with its sizes.
+        val draft = flow.openings.draft ?: flow.openings.awaiting?.first
+        var liveOpening: List<Px>? = null
+        if (step == ScanStep.OPENINGS && draft != null && draft.edge in loop.indices) {
+            val a = loop[draft.edge]; val b = loop[(draft.edge + 1) % loop.size]
+            fun at(t: Float, y: Float) = Vec3(a.x + (b.x - a.x) * t, a.y + y, a.z + (b.z - a.z) * t)
+            liveOpening = geo.panel(a, b, draft.t0, draft.t1, draft.bottom, maxOf(draft.top, draft.bottom + 0.01f))
+            val width = flow.openings.widthM(draft, loop)
+            if (width > 0.01f) {
+                geo.point(at((draft.t0 + draft.t1) / 2, draft.bottom))?.let { labels.add(it to ArOverlayView.cm(width, cm)) }
+            }
+            if (draft.top - draft.bottom > 0.01f) {
+                geo.point(at(draft.tB, (draft.bottom + draft.top) / 2))?.let {
+                    labels.add(it to ArOverlayView.cm(draft.top - draft.bottom, cm))
+                }
+            }
+        }
+        val aimingDoor = step == ScanStep.OPENINGS && draft == null && flow.openingType == OpeningType.DOOR
+        val aimingWindow = step == ScanStep.OPENINGS && draft == null && flow.openingType == OpeningType.WINDOW
+        // A door's first point slides along the nearest wall's foot.
+        val edge = if (aimingDoor) flow.edgeAt(aim) else null
         val shownAim = edge?.let { Vec3(it.x, aim!!.y, it.z) } ?: aim
+        val windowAim = wallAim
+        val wallReticle = if (aimingWindow && windowAim != null && loop.size >= 3) {
+            geo.wallDisc(loop[windowAim.edge], loop[(windowAim.edge + 1) % loop.size], windowAim.t, windowAim.h)
+        } else null
 
-        val showReticle = step == ScanStep.BASE || step == ScanStep.WALLS || step == ScanStep.OPENINGS
+        val showReticle = step == ScanStep.BASE || step == ScanStep.WALLS || aimingDoor
         return OverlayState(
             walls = walls,
             liveWall = liveWall,
             heightAxis = heightAxis,
             heightLabel = heightLabel,
-            reticle = if (showReticle && shownAim != null) geo.floorEllipse(shownAim) else null,
-            reticleSnapping = (step == ScanStep.WALLS && aim != null && flow.capture.wouldSnap(aim)) || edge != null,
+            reticle = wallReticle ?: if (showReticle && shownAim != null) geo.floorEllipse(shownAim) else null,
+            reticleSnapping = (step == ScanStep.WALLS && aim != null && flow.capture.wouldSnap(aim)) || edge != null || wallReticle != null,
             openings = openingShapes,
+            liveOpening = liveOpening,
             labels = labels,
             onboarding = step == ScanStep.FIND_FLOOR,
         )
