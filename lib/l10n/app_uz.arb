@@ -1698,6 +1698,10 @@
   "@studioLoginRequired": {
     "description": "Studio WebView: error shown when opening the studio while unauthenticated ('Log in to open the studio')."
   },
+  "studioLoading": "Studio yuklanmoqda…",
+  "@studioLoading": {
+    "description": "Studio WebView: line under the spinner while the studio page loads, before its first paint ('Loading the Studio…')."
+  },
   "studioLoadFailed": "Studio yuklanmadi: {error}",
   "@studioLoadFailed": {
     "description": "Studio WebView: error shown when the studio page fails to load.",

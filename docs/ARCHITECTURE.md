@@ -163,9 +163,21 @@ tilda ochiladi va uni akkauntga saqlaydi.
    qilganda server HttpOnly cookie qo'yadi (prod `ENVIRONMENT=development` —
    `Secure`siz), WebKit esa ilovaning cookie'si bilan uni almashtirmaydi; eski
    refresh token o'lsa Studio `/login` ga tushardi (QA 2026-12-03, J2).
-2. Studiya origin'ining ildizi ochiladi va JS bilan `localStorage['uy-tamir-auth']`
-   to'ldiriladi (frontend login holatini shu yerdan o'qiydi).
-3. Keyin kerakli studiya sahifasiga o'tiladi.
+2. `localStorage['uy-tamir-auth']` (frontend login holatini shu yerdan o'qiydi)
+   document-start skript bilan yoziladi: `andoza/studio_webview` kanali
+   (iOS `AppDelegate.swift` → `WKUserScript`, Android
+   `StudioWebViewScriptChannel.kt` → `WebViewCompat.addDocumentStartJavaScript`)
+   skriptni WebView'ga sahifa skriptlaridan oldin qo'yadi. Skript faqat studiya
+   host'ida va bitta WebView tab'ida bir marta yozadi (`sessionStorage` belgisi),
+   token'siz. Cookie'lar bilan bir vaqtda qo'yiladi
+   (`screens/studio/studio_direct_load.dart`).
+3. Studiya sahifasi to'g'ridan-to'g'ri ochiladi — bitta navigatsiya. Skript
+   qo'yilmasa (eski Android WebView, kanal yo'q), avvalgidek statik
+   `/favicon.svg` ochiladi, uning `onPageFinished`ida flag JS bilan yoziladi,
+   keyin studiya sahifasiga o'tiladi.
+4. Uy ekrani ilova ishga tushgach bir marta yashirin WebView'da `/favicon.svg`
+   ni yuklab, darhol tashlaydi (`studio_prewarm.dart`): WebKit jarayonlari,
+   cookie store, DNS va TLS birinchi xona ochilishidan oldin tayyor bo'ladi.
 
 **Qoidalar:**
 - Boshqa domenlarga o'tish bloklanadi.

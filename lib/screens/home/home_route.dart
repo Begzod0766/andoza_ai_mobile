@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../config/design_tokens.dart';
 import '../../features/app_mode/app_mode.dart';
 import '../../features/app_mode/mode_hint.dart';
+import '../../providers/auth_provider.dart';
 import '../../providers/business_provider.dart';
+import '../studio/studio_prewarm.dart';
 import 'home_with_projects_screen.dart';
 import 'mode_switcher.dart';
 import 'seller_panel_screen.dart';
@@ -23,6 +25,10 @@ class HomeRoute extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Rooms open into the Studio WebView from here: warm it up once.
+    if (!StudioPrewarm.started && ref.read(authStateProvider) is AuthAuthenticated) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => StudioPrewarm.run());
+    }
     final mode = ref.watch(appModeProvider);
     final screen = switch (mode) {
       AppMode.seller => const SellerPanelScreen(),

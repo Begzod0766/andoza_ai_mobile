@@ -1329,6 +1329,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studioLoginRequired => 'Войдите в систему, чтобы открыть студию.';
 
   @override
+  String get studioLoading => 'Студия загружается…';
+
+  @override
   String studioLoadFailed(String error) {
     return 'Студия не загрузилась: $error';
   }

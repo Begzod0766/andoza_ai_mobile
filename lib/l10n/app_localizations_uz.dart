@@ -1323,6 +1323,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get studioLoginRequired => 'Studio ochish uchun tizimga kiring.';
 
   @override
+  String get studioLoading => 'Studio yuklanmoqda…';
+
+  @override
   String studioLoadFailed(String error) {
     return 'Studio yuklanmadi: $error';
   }

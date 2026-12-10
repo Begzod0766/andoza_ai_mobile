@@ -1530,6 +1530,7 @@
   "@studioLoginRequired": {
     "description": "Studio WebView: error shown when opening the studio while unauthenticated ('Log in to open the studio')."
   },
+  "studioLoading": "Студия загружается…",
   "studioLoadFailed": "Студия не загрузилась: {error}",
   "@studioLoadFailed": {
     "description": "Studio WebView: error shown when the studio page fails to load.",
