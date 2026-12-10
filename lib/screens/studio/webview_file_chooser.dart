@@ -7,6 +7,11 @@ import 'package:image_picker/image_picker.dart';
 /// photo) did nothing there. iOS's WKWebView brings its own picker and needs
 /// none of this.
 ///
+/// The user always picks the source: the camera (one photo) or the gallery
+/// (several photos when the input is `multiple`, as the Studio's 3–6 room
+/// photos are). A `capture` input used to go straight to the camera, one
+/// shot, with no way to the gallery.
+///
 /// Only images are offered: every file input in the Studio takes an image. A
 /// picked image is re-encoded as JPEG and scaled down by `image_picker`, which
 /// keeps it under the API's 10 MB limit and in a format it accepts. Returns
@@ -20,8 +25,8 @@ Future<List<String>> answerFileSelector({
   required Future<List<XFile>> Function(ImageSource source, bool multiple) pick,
 }) async {
   if (!acceptsImages(acceptTypes)) return const [];
-  // `capture` on the input asks for the camera straight away.
-  final source = capture ? ImageSource.camera : await chooseSource();
+  // `capture` asks for the camera, but the gallery stays one tap away.
+  final source = await chooseSource();
   if (source == null) return const [];
   final files = await pick(source, multiple && source == ImageSource.gallery);
   return [for (final f in files) Uri.file(f.path).toString()];

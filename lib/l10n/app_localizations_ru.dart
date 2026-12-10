@@ -3052,6 +3052,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanCoachKeepGoing => 'Продолжайте сканирование';
 
   @override
+  String get scanFinishHint => 'Заодно определяем цвет стен';
+
+  @override
   String get errorNoInternet =>
       'Нет подключения к интернету. Проверьте соединение.';
 

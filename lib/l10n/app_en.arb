@@ -2864,6 +2864,7 @@
   "scanCoachLowTexture": "This surface is too plain — point the camera elsewhere",
   "scanCoachGood": "Going well — keep walking around the room at this pace",
   "scanCoachKeepGoing": "Keep scanning",
+  "scanFinishHint": "We're picking up the wall colours too",
   "errorNoInternet": "No internet connection. Check your connection.",
   "errorTimeout": "The server didn't respond. Try again.",
   "errorValidation": "Some of the details are invalid. Check them and try again.",

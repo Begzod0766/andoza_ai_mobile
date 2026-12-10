@@ -5614,6 +5614,12 @@ abstract class AppLocalizations {
   /// **'Skanerlashda davom eting'**
   String get scanCoachKeepGoing;
 
+  /// LiDAR scanner: one short line under the top bar saying the app also takes wall photos to detect each wall's current colour or finish.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devorlar rangini ham olyapmiz'**
+  String get scanFinishHint;
+
   /// Error message: the device has no network connection
   ///
   /// In uz, this message translates to:

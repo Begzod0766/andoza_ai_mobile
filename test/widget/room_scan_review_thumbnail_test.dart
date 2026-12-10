@@ -75,6 +75,10 @@ class _ThumbnailFailingScanService implements RoomScanService {
     lastPng = png;
     throw const RoomScanException('upload_failed', 'HTTP 500');
   }
+  @override
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async => false;
+  @override
+  Future<void> discardWallFrames(ScanResult scan) async {}
 }
 
 void main() {

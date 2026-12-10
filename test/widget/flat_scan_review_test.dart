@@ -68,6 +68,19 @@ class _RecordingScan implements RoomScanService {
     return {};
   }
 
+  /// Room id → the scan whose wall photos were sent for it.
+  final frames = <String, ScanResult>{};
+  final discarded = <ScanResult>[];
+
+  @override
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async {
+    frames[roomId] = scan;
+    return true;
+  }
+
+  @override
+  Future<void> discardWallFrames(ScanResult scan) async => discarded.add(scan);
+
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -135,6 +148,9 @@ void main() {
     expect(scan.groups['r1'], isNotNull);
     expect(scan.groups['r1'], scan.groups['r2']);
     expect(repo.names, {'r1': '1-xona', 'r2': '2-xona'});
+    // Each room's wall photos go after its scan, against its own walls.
+    expect(scan.frames.keys, ['r1', 'r2']);
+    expect(scan.discarded, isEmpty);
   });
 
   testWidgets('flat review shows the partial and dropped notices', (tester) async {
@@ -150,7 +166,7 @@ void main() {
     final args = FlatScanReviewArgs(
         drafts: [box(4, 3), box(3, 3, ox: 4.1), box(3, 3, ox: 7.2)],
         scans: const [_scan, _scan, _scan]);
-    await _pump(tester, args, repo: _FakeRepo(failCreate: true));
+    final (scan, _) = await _pump(tester, args, repo: _FakeRepo(failCreate: true));
     await tester.runAsync(() async {
       await tester.tap(find.text('Studiyada ochish'));
       await Future<void>.delayed(const Duration(milliseconds: 500));
@@ -159,5 +175,8 @@ void main() {
     expect(find.text('studio r1'), findsOneWidget);
     expect(find.text('3 ta xonadan 1 tasi saqlandi — qolganlarini qayta skanerlang'),
         findsOneWidget);
+    // The photos of the two rooms that were not created are deleted.
+    expect(scan.frames.keys, ['r1']);
+    expect(scan.discarded, hasLength(2));
   });
 }

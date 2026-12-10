@@ -1,0 +1,180 @@
+import ARKit
+import CoreImage
+import UIKit
+import os.log
+
+#if canImport(RoomPlan)
+import RoomPlan
+#endif
+
+/// Takes the wall photos during a RoomPlan scan, for the backend's "existing
+/// finish" analysis (`POST /rooms/{id}/room-scan/frames`).
+///
+/// RoomPlan owns the ARSession's delegate, so this polls `currentFrame` a few
+/// times a second. [WallFrameSelector] decides which samples to keep; a kept
+/// one is saved at once as a JPEG of at most 1280 px in
+/// `tmp/roomscan-frames/`, and its pixel buffer is let go. The camera pose
+/// goes with each photo: Dart casts the ray against the final room to find the
+/// wall's index in the uploaded list.
+///
+/// Frames come back from [takeFrames] as `[{path, camera: [16 floats,
+/// column-major]}]`. Dart deletes the files after the upload.
+@available(iOS 16.0, *)
+final class WallFrameRecorder {
+  private static let log = OSLog(subsystem: "uz.andoza.roomscan", category: "wallframes")
+  static let maxSide: CGFloat = 1280
+  static let maxBytes = 3 * 1024 * 1024
+
+  private let arSession: ARSession
+  private let selector = WallFrameSelector()
+  private var walls: [LiveWall] = []
+  private var timer: Timer?
+  /// One picture is saved at a time; while it is, samples are skipped so no
+  /// more than one camera buffer is held back from ARKit.
+  private var encoding = false
+
+  /// Saved photos, touched only on [ioQueue].
+  private var saved: [UUID: (path: String, camera: [Float])] = [:]
+  private let ioQueue = DispatchQueue(label: "uz.andoza.roomscan.wallframes")
+  private let ciContext = CIContext(options: [.cacheIntermediates: false])
+
+  static var directory: URL {
+    FileManager.default.temporaryDirectory.appendingPathComponent("roomscan-frames", isDirectory: true)
+  }
+
+  init(arSession: ARSession) {
+    self.arSession = arSession
+    // Photos of an earlier scan that never reached the upload.
+    try? FileManager.default.removeItem(at: Self.directory)
+    try? FileManager.default.createDirectory(at: Self.directory, withIntermediateDirectories: true)
+  }
+
+  deinit {
+    timer?.invalidate()
+  }
+
+  func start() {
+    guard timer == nil else { return }
+    let t = Timer(timeInterval: 0.35, repeats: true) { [weak self] _ in self?.tick() }
+    RunLoop.main.add(t, forMode: .common)
+    timer = t
+  }
+
+  func stop() {
+    timer?.invalidate()
+    timer = nil
+  }
+
+  #if canImport(RoomPlan)
+  /// The walls of the live room (`RoomCaptureSessionDelegate didUpdate`).
+  func update(room: CapturedRoom) {
+    let live = room.walls.map {
+      LiveWall(id: $0.identifier, transform: $0.transform,
+               width: $0.dimensions.x, height: $0.dimensions.y)
+    }
+    DispatchQueue.main.async { [weak self] in self?.walls = live }
+  }
+  #endif
+
+  private func tick() {
+    guard !encoding, !walls.isEmpty, let frame = arSession.currentFrame else { return }
+    var normal = false
+    if case .normal = frame.camera.trackingState { normal = true }
+    let sample = FrameSample(time: frame.timestamp, camera: frame.camera.transform, trackingNormal: normal)
+    guard case let .keep(frameId, _, evicted) = selector.offer(sample, walls: walls) else { return }
+    if !evicted.isEmpty { deleteSaved(evicted) }
+
+    encoding = true
+    let pixelBuffer = frame.capturedImage
+    let camera = Self.flatten(frame.camera.transform)
+    ioQueue.async { [weak self] in
+      guard let self = self else { return }
+      let path = self.save(pixelBuffer, id: frameId)
+      if let path = path { self.saved[frameId] = (path, camera) }
+      DispatchQueue.main.async {
+        self.encoding = false
+        if path == nil { self.selector.remove(frameId: frameId) }
+      }
+    }
+  }
+
+  /// The camera picture (landscape sensor image) turned upright for a phone
+  /// held in portrait, scaled to ≤ 1280 px and written as JPEG.
+  private func save(_ buffer: CVPixelBuffer, id: UUID) -> String? {
+    var image = CIImage(cvPixelBuffer: buffer).oriented(.right)
+    let longest = max(image.extent.width, image.extent.height)
+    if longest > Self.maxSide {
+      let s = Self.maxSide / longest
+      image = image.transformed(by: CGAffineTransform(scaleX: s, y: s))
+    }
+    let space = CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB()
+    for quality in [0.8, 0.6] as [CGFloat] {
+      let key = CIImageRepresentationOption(rawValue: kCGImageDestinationLossyCompressionQuality as String)
+      guard let data = ciContext.jpegRepresentation(of: image, colorSpace: space, options: [key: quality])
+      else { return nil }
+      if data.count > Self.maxBytes { continue }
+      let url = Self.directory.appendingPathComponent("\(id.uuidString).jpg")
+      do {
+        try data.write(to: url, options: .atomic)
+        return url.path
+      } catch {
+        os_log("wall photo not written: %{public}@", log: Self.log, type: .error, error.localizedDescription)
+        return nil
+      }
+    }
+    return nil
+  }
+
+  private func deleteSaved(_ ids: [UUID]) {
+    ioQueue.async { [weak self] in
+      for id in ids {
+        if let entry = self?.saved.removeValue(forKey: id) {
+          try? FileManager.default.removeItem(atPath: entry.path)
+        }
+      }
+    }
+  }
+
+  /// The photos of the room just scanned; starts over for the next room.
+  /// Waits for a picture still being saved.
+  func takeFrames() -> [[String: Any]] {
+    let keep = Set(selector.keptFrameIds)
+    selector.reset()
+    walls = []
+    var out: [[String: Any]] = []
+    ioQueue.sync {
+      for (id, entry) in saved {
+        if keep.contains(id) {
+          out.append(["path": entry.path, "camera": entry.camera.map { Double($0) }])
+        } else {
+          try? FileManager.default.removeItem(atPath: entry.path)
+        }
+      }
+      saved = [:]
+    }
+    os_log("wall photos taken: %d", log: Self.log, type: .info, out.count)
+    return out
+  }
+
+  /// Cancelled: no photo is kept.
+  func discardAll() {
+    stop()
+    selector.reset()
+    ioQueue.sync {
+      for entry in saved.values { try? FileManager.default.removeItem(atPath: entry.path) }
+      saved = [:]
+    }
+  }
+
+  static func flatten(_ m: simd_float4x4) -> [Float] {
+    [m.columns.0, m.columns.1, m.columns.2, m.columns.3].flatMap { [$0.x, $0.y, $0.z, $0.w] }
+  }
+
+  /// Deletes photo files handed out earlier (a scan cancelled after rooms
+  /// were done).
+  static func delete(frames: [[String: Any]]) {
+    for f in frames {
+      if let p = f["path"] as? String { try? FileManager.default.removeItem(atPath: p) }
+    }
+  }
+}

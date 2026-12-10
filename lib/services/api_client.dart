@@ -531,6 +531,7 @@ class ApiClient {
 
   /// Like [uploadFile] but for several files in one `multipart/form-data`
   /// request (POST unless [method] says otherwise, e.g. PATCH); each entry is `(fieldName, bytes, filename, contentType)`.
+  /// A field name may repeat (`frames` × N): every file is sent.
   Future<T> uploadFiles<T>(
     String path, {
     required List<(String, List<int>, String, String)> files,
@@ -539,11 +540,13 @@ class ApiClient {
     required T Function(dynamic) fromJson,
   }) async {
     try {
-      final formData = FormData.fromMap({
-        ...fields,
-        for (final f in files)
-          f.$1: MultipartFile.fromBytes(f.$2, filename: f.$3, contentType: DioMediaType.parse(f.$4)),
-      });
+      final formData = FormData.fromMap(fields);
+      for (final f in files) {
+        formData.files.add(MapEntry(
+          f.$1,
+          MultipartFile.fromBytes(f.$2, filename: f.$3, contentType: DioMediaType.parse(f.$4)),
+        ));
+      }
       final response = await _dio.request<dynamic>(
         path,
         data: formData,

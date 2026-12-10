@@ -3048,6 +3048,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanCoachKeepGoing => 'Keep scanning';
 
   @override
+  String get scanFinishHint => 'We\'re picking up the wall colours too';
+
+  @override
   String get errorNoInternet =>
       'No internet connection. Check your connection.';
 

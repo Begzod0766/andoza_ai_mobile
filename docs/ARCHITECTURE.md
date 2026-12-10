@@ -215,8 +215,9 @@ Pinterest ilovasida pin ulashilganda (masalan `"Check out this Pin! https://pin.
 **Kanal:** `andoza/roomscan` (`ios/Runner/RoomScan/RoomScanPlugin.swift`).
 Metodlar:
 - `isSupported` → `{supported, reason, multiRoom}`, `reason` qiymati `no_lidar` yoki `ios_too_old`; `multiRoom` faqat LiDAR va iOS 17+ da `true`;
-- `scanRoom` → `{json, usdzPath, version: "roomplan-1"}`, bekor qilinsa `null`;
-- `scanRooms` (iOS 17+, argument `{labels}`) → `{rooms: [{json, usdzPath}], version, partial}`, bekor qilinsa `null` (`MultiRoomScanViewController.swift`);
+- `scanRoom` → `{json, usdzPath, version: "roomplan-1", frames}`, bekor qilinsa `null`;
+- `scanRooms` (iOS 17+, argument `{labels}`) → `{rooms: [{json, usdzPath, frames}], version, partial}`, bekor qilinsa `null` (`MultiRoomScanViewController.swift`);
+- `frames` — devor rasmlari: `[{path, camera}]`, `camera` — kamera holati (16 son, column-major).
 - `scanObject` → `{usdzPath}` (iOS 17 Object Capture, hozircha hech qaysi ekran chaqirmaydi).
 
 **Oqim:**
@@ -227,11 +228,23 @@ Metodlar:
    - `POST /apartments/{id}/rooms` bilan xona yaratiladi.
 4. Tugallanmagan skaner o'chiriladi.
 5. `POST /rooms/{id}/room-scan` (`usdz` va `room_json`) va `POST /rooms/{id}/thumbnail` yuboriladi. Bu qadam xato bersa ham oqim to'xtamaydi.
+   Skan saqlangach devor rasmlari `POST /rooms/{id}/room-scan/frames` ga yuboriladi (javobi kutilmaydi, xatosi ko'rsatilmaydi), keyin fayllar o'chiriladi.
 6. Xona 3D studiyada ochiladi: `/studio/{id}?focus=1`.
 
 Server skanerni o'zi qayta o'giradi va xona geometriyasini yangilaydi.
 Xuddi shu xona 30 daqiqa ichida qayta skanerlansa, server oldingi tegilmagan
 nusxani olib tashlaydi (`andoza_ai` backend, `room_scan_dedupe`).
+
+**Devor rasmlari (hozirgi qoplama):** skaner paytida `WallFrameRecorder` ARSession'ning
+`currentFrame` ini sekundiga ~3 marta oladi; `WallFrameSelector` (sof geometriya,
+`RunnerTests/WallFrameSelectorTests.swift`) har devorga 1–2 ta yaxshi kadrni qoldiradi:
+markaziy nur devorning o'rta 80 % iga tushadi, kamera devorga ≤ 35° qiyshiq, 1–4 m,
+telefon tez qimirlamaydi (≤ 0.6 rad/s, ≤ 0.5 m/s). Kadr darhol ≤ 1280 px JPEG qilib
+`tmp/roomscan-frames/` ga yoziladi. Dart'da `wall_frame_matcher.dart` kamera nurini
+yuklangan `CapturedRoom` devorlariga (`dimensions` borlari, backend kabi) tushiradi va
+devor indeksini topadi; burchakka tushgan yoki ishonchsiz kadr tashlanadi. Ko'p xonali
+skanerda har xona o'z kadrlari va o'z `CapturedRoom` i bilan. Skaner ekranida
+«Devorlar rangini ham olyapmiz» qatori (`scanFinishHint`).
 
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).

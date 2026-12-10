@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -99,11 +100,16 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       String? uploadError;
       final scan = widget.args.scan;
       if (scan != null) {
+        final svc = ref.read(roomScanServiceProvider);
         try {
-          await ref.read(roomScanServiceProvider).upload(roomId, scan);
+          await svc.upload(roomId, scan);
+          // The wall photos go after the room is stored; the Studio does not
+          // wait for their analysis.
+          unawaited(svc.uploadWallFrames(roomId, scan));
         } catch (e) {
           _logger.w('roomscan artifact upload failed (Phase 4 endpoint?): $e');
           uploadError = mapErrorToMessage(e);
+          unawaited(svc.discardWallFrames(scan));
         }
       }
       // Best-effort: give the room a preview of its own shape, so it does not
