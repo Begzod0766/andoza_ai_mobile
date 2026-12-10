@@ -96,6 +96,7 @@ class _ArScanScreenState extends ConsumerState<ArScanScreen> with WidgetsBinding
         'arScanChooseDoorType': l10n.arScanChooseDoorType,
         'arScanDoorTypeTitle': l10n.arScanDoorTypeTitle,
         'arScanDoorOrientationTitle': l10n.arScanDoorOrientationTitle,
+        'arScanDoorPictureHint': l10n.arScanDoorPictureHint,
         'arScanDoorKindOpening': l10n.arScanDoorKindOpening,
         'arScanDoorKindHinged': l10n.arScanDoorKindHinged,
         'arScanDoorKindDoubleHinged': l10n.arScanDoorKindDoubleHinged,

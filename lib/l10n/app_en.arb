@@ -3062,6 +3062,7 @@
   "arScanChooseDoorType": "Choose the door type",
   "arScanDoorTypeTitle": "Door type",
   "arScanDoorOrientationTitle": "Which way the door opens",
+  "arScanDoorPictureHint": "Top view: the shaded side is the room",
   "arScanDoorKindOpening": "Opening (no door)",
   "arScanDoorKindHinged": "Hinged",
   "arScanDoorKindDoubleHinged": "Double hinged",

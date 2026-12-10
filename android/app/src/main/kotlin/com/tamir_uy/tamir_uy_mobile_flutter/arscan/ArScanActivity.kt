@@ -100,6 +100,7 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
         "arScanChooseDoorType" to "Eshik turini tanlang",
         "arScanDoorTypeTitle" to "Eshik turi",
         "arScanDoorOrientationTitle" to "Eshik qayerga ochiladi",
+        "arScanDoorPictureHint" to "Ustidan ko'rinish: bo'yalgan tomon — xona",
         "arScanDoorKindOpening" to "Eshiksiz o'tish joyi",
         "arScanDoorKindHinged" to "Bir tabaqali",
         "arScanDoorKindDoubleHinged" to "Ikki tabaqali",
@@ -271,41 +272,41 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
     }
 
     // ── door type and orientation (UI thread) ─────────────────────────────
-    /** The door type list; back drops the door just fixed. */
+    /** The door type picture cards; back drops the door just fixed. */
     private fun showDoorKinds() {
         if (finished || doorDialogOpen) return
         doorDialogOpen = true
         val kinds = DoorKind.values()
-        AlertDialog.Builder(this)
-            .setTitle(s("arScanDoorTypeTitle"))
-            .setItems(kinds.map { s(it.key) }.toTypedArray()) { _, which ->
+        DoorPickerSheet.show(
+            this, s("arScanDoorTypeTitle"), s("arScanDoorPictureHint"), DoorPickerSheet.kindCards(::s),
+            onPick = { which ->
                 doorDialogOpen = false
                 val kind = kinds[which]
                 if (kind.orientations.isEmpty()) onGl { flow.openings.commitDoor(kind, null) } else showDoorOrientations(kind)
-            }
-            .setOnCancelListener {
+            },
+            onCancel = {
                 doorDialogOpen = false
                 onGl { flow.openings.cancelDoor() }
-            }
-            .show()
+            },
+        )
     }
 
-    /** The orientation list for [kind]; back returns to the type list. */
+    /** The orientation picture cards for [kind]; back returns to the type cards. */
     private fun showDoorOrientations(kind: DoorKind) {
         if (finished) return
         doorDialogOpen = true
         val options = kind.orientations
-        AlertDialog.Builder(this)
-            .setTitle(s("arScanDoorOrientationTitle"))
-            .setItems(options.map { s(it.key) }.toTypedArray()) { _, which ->
+        DoorPickerSheet.show(
+            this, s("arScanDoorOrientationTitle"), s("arScanDoorPictureHint"), DoorPickerSheet.orientationCards(kind, ::s),
+            onPick = { which ->
                 doorDialogOpen = false
                 onGl { flow.openings.commitDoor(kind, options[which]) }
-            }
-            .setOnCancelListener {
+            },
+            onCancel = {
                 doorDialogOpen = false
                 showDoorKinds()
-            }
-            .show()
+            },
+        )
     }
 
     /** The pill under the hint: "Xonani yopish", or opening/ending doors and windows. */

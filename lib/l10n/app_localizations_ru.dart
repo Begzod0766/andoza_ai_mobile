@@ -3373,6 +3373,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arScanDoorOrientationTitle => 'Куда открывается дверь';
 
   @override
+  String get arScanDoorPictureHint =>
+      'Вид сверху: закрашенная сторона — комната';
+
+  @override
   String get arScanDoorKindOpening => 'Проём без двери';
 
   @override

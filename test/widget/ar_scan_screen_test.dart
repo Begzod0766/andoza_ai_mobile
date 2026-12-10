@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -104,6 +106,7 @@ void main() {
       'arScanOpeningOverlap': l10n.arScanOpeningOverlap,
       'arScanChooseDoorType': l10n.arScanChooseDoorType, 'arScanDoorTypeTitle': l10n.arScanDoorTypeTitle,
       'arScanDoorOrientationTitle': l10n.arScanDoorOrientationTitle,
+      'arScanDoorPictureHint': l10n.arScanDoorPictureHint,
       'arScanDoorKindOpening': l10n.arScanDoorKindOpening, 'arScanDoorKindHinged': l10n.arScanDoorKindHinged,
       'arScanDoorKindDoubleHinged': l10n.arScanDoorKindDoubleHinged,
       'arScanDoorKindSliding': l10n.arScanDoorKindSliding,
@@ -117,6 +120,25 @@ void main() {
     }.entries) {
       expect(s[e.key], e.value, reason: e.key);
       expect(e.value, isNotEmpty, reason: e.key);
+    }
+  });
+
+  testWidgets('every copy key the Android scanner reads is passed in the app language', (tester) async {
+    // The native screen falls back to its own Uzbek copy for a missing key, so
+    // a key only Kotlin knows would show Uzbek in a Russian or English app.
+    final kt = [
+      'ArScanActivity.kt', 'ArScanChrome.kt', 'OpeningCapture.kt',
+    ].map((f) => File('android/app/src/main/kotlin/com/tamir_uy/tamir_uy_mobile_flutter/arscan/$f').readAsStringSync()).join();
+    final keys = {
+      ...RegExp(r'\bs\("(arScan\w+)"\)').allMatches(kt).map((m) => m.group(1)!),
+      ...RegExp(r'"(arScan\w+)"').allMatches(kt).map((m) => m.group(1)!),
+    };
+    expect(keys, contains('arScanDoorKindHinged'));
+    final fake = _FakeArScan(raw: _scan([[0, 0], [4, 0], [4, 3], [0, 3]]));
+    await _pump(tester, fake);
+    final s = fake.lastStrings!;
+    for (final k in keys) {
+      expect(s[k], isNotNull, reason: '$k is read by Kotlin but not passed from Flutter');
     }
   });
 

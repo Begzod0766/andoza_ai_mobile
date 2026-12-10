@@ -3370,6 +3370,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arScanDoorOrientationTitle => 'Which way the door opens';
 
   @override
+  String get arScanDoorPictureHint => 'Top view: the shaded side is the room';
+
+  @override
   String get arScanDoorKindOpening => 'Opening (no door)';
 
   @override
