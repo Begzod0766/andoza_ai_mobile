@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../../providers/apartment_provider.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/estimate_api_provider.dart';
 import 'guest_signup_nudge.dart';
 
 /// Fetches the project list again once [child] (the Studio) leaves the tree.
@@ -17,9 +17,13 @@ import 'guest_signup_nudge.dart';
 /// place that covers them all. A guest is also offered, now and then, to sign
 /// up ([GuestSignupNudge]).
 class ProjectsRefreshOnLeave extends StatefulWidget {
-  const ProjectsRefreshOnLeave({super.key, required this.child});
+  const ProjectsRefreshOnLeave({super.key, required this.child, this.roomId});
 
   final Widget child;
+
+  /// The room open in the Studio: its Home card smeta is made fresh once the
+  /// list is back ([refreshAfterStudio]).
+  final String? roomId;
 
   @override
   State<ProjectsRefreshOnLeave> createState() => _ProjectsRefreshOnLeaveState();
@@ -47,7 +51,8 @@ class _ProjectsRefreshOnLeaveState extends State<ProjectsRefreshOnLeave> {
     final container = _container;
     // Not while the tree is being torn down: the listeners it wakes rebuild.
     if (container != null) {
-      Future.microtask(() => container.invalidate(apartmentsProvider));
+      final roomId = widget.roomId;
+      Future.microtask(() => refreshAfterStudio(container, roomId));
       _offerSignup(container);
     }
     super.dispose();
