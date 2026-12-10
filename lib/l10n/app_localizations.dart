@@ -5104,6 +5104,48 @@ abstract class AppLocalizations {
   /// **'Devorlar rangini ham olyapmiz'**
   String get scanFinishHint;
 
+  /// LiDAR scanner: live count of the walls that already have a photo for detecting their colour/finish, e.g. 3/7. {done} and {total} are numbers filled in by the native scanner.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devor rangi: {done}/{total}'**
+  String scanWallCoverage(String done, String total);
+
+  /// LiDAR scanner, optional step after Finish: asks the user to point the phone at the walls that still have no colour photo for about 2 seconds each.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu devorlarga 2 soniya qarating'**
+  String get scanGuideTitle;
+
+  /// LiDAR scanner guide step: the next wall without a photo is to the left; turn left.
+  ///
+  /// In uz, this message translates to:
+  /// **'← Chapga buriling'**
+  String get scanGuideLeft;
+
+  /// LiDAR scanner guide step: the next wall without a photo is to the right; turn right.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'ngga buriling →'**
+  String get scanGuideRight;
+
+  /// LiDAR scanner guide step: the next wall without a photo is behind the user; turn around.
+  ///
+  /// In uz, this message translates to:
+  /// **'↻ Orqaga o\'giriling'**
+  String get scanGuideBehind;
+
+  /// LiDAR scanner guide step: the wall is in front but no good photo yet; face it square-on from 1–3 m and keep the phone still.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devorga 1–3 m dan to\'g\'ri qarab, qimirlamay turing'**
+  String get scanGuideAhead;
+
+  /// LiDAR scanner guide step: button to skip the optional wall-photo step and finish the scan now.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'tkazib yuborish'**
+  String get scanGuideSkip;
+
   /// Error message: the device has no network connection
   ///
   /// In uz, this message translates to:

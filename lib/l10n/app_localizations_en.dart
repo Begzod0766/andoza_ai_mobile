@@ -2774,6 +2774,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanFinishHint => 'We\'re picking up the wall colours too';
 
   @override
+  String scanWallCoverage(String done, String total) {
+    return 'Wall colours: $done/$total';
+  }
+
+  @override
+  String get scanGuideTitle => 'Point the camera at these walls for 2 seconds';
+
+  @override
+  String get scanGuideLeft => '← Turn left';
+
+  @override
+  String get scanGuideRight => 'Turn right →';
+
+  @override
+  String get scanGuideBehind => '↻ Turn around';
+
+  @override
+  String get scanGuideAhead => 'Face the wall from 1–3 m and hold still';
+
+  @override
+  String get scanGuideSkip => 'Skip';
+
+  @override
   String get errorNoInternet =>
       'No internet connection. Check your connection.';
 

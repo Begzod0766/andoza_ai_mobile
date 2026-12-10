@@ -47,7 +47,9 @@ class WallMatchRules {
   const WallMatchRules({
     this.margin = 0.15,
     this.minDistance = 0.5,
-    this.maxDistance = 5.0,
+    // The native selector keeps photos up to 5 m from the live wall; the
+    // final wall can sit a little further.
+    this.maxDistance = 5.5,
     this.minFacing = 0.5,
     this.ambiguityGap = 0.25,
   });
@@ -127,6 +129,27 @@ List<({ScanFrame frame, int wallIndex})> matchFramesToWalls(
     out.add((frame: f, wallIndex: index));
   }
   return out;
+}
+
+/// Walls narrower than this (risers, jogs) are not counted in [photoCoverage],
+/// as on the native side (`WallCoverage.minWidth`).
+const double minPhotoWallWidth = 0.8;
+
+/// How many of the room's walls (at least [minPhotoWallWidth] wide) got a
+/// photo, given the matched [wallIndexes]. For the log: it measures the scan's
+/// wall-colour coverage in the field.
+({int covered, int total}) photoCoverage(
+  List<ScanSurface> walls,
+  List<int> wallIndexes,
+) {
+  final hit = wallIndexes.toSet();
+  var covered = 0, total = 0;
+  for (var i = 0; i < walls.length; i++) {
+    if (walls[i].dimensions.x < minPhotoWallWidth) continue;
+    total++;
+    if (hit.contains(i)) covered++;
+  }
+  return (covered: covered, total: total);
 }
 
 class _V {

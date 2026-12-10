@@ -2780,6 +2780,30 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanFinishHint => 'Заодно определяем цвет стен';
 
   @override
+  String scanWallCoverage(String done, String total) {
+    return 'Цвет стен: $done/$total';
+  }
+
+  @override
+  String get scanGuideTitle => 'Наведите камеру на эти стены на 2 секунды';
+
+  @override
+  String get scanGuideLeft => '← Повернитесь влево';
+
+  @override
+  String get scanGuideRight => 'Повернитесь вправо →';
+
+  @override
+  String get scanGuideBehind => '↻ Повернитесь назад';
+
+  @override
+  String get scanGuideAhead =>
+      'Смотрите прямо на стену с 1–3 м и не двигайтесь';
+
+  @override
+  String get scanGuideSkip => 'Пропустить';
+
+  @override
   String get errorNoInternet =>
       'Нет подключения к интернету. Проверьте соединение.';
 
