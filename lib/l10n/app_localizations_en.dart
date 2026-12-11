@@ -3154,22 +3154,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arScanDoorOrientationTitle => 'Which way the door opens';
 
   @override
-  String get arScanDoorPictureHint => 'Top view: the shaded side is the room';
+  String get arScanDoorPictureHint =>
+      'As you see the door from inside the room';
 
   @override
-  String get arScanDoorKindOpening => 'Opening (no door)';
+  String get arScanDoorKindOpening => 'Doorway (no door)';
 
   @override
-  String get arScanDoorKindHinged => 'Hinged';
+  String get arScanDoorKindHinged => 'Single door';
 
   @override
-  String get arScanDoorKindDoubleHinged => 'Double hinged';
+  String get arScanDoorKindDoubleHinged => 'Double door';
 
   @override
-  String get arScanDoorKindSliding => 'Sliding';
+  String get arScanDoorKindSliding => 'Sliding door';
 
   @override
-  String get arScanDoorKindDoubleSliding => 'Double sliding';
+  String get arScanDoorKindDoubleSliding => 'Double sliding door';
 
   @override
   String get arScanDoorLeftIn => 'Hinge left, opens into the room';

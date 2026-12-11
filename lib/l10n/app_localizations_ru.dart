@@ -3160,8 +3160,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arScanDoorOrientationTitle => 'Куда открывается дверь';
 
   @override
-  String get arScanDoorPictureHint =>
-      'Вид сверху: закрашенная сторона — комната';
+  String get arScanDoorPictureHint => 'Как вы видите дверь изнутри комнаты';
 
   @override
   String get arScanDoorKindOpening => 'Проём без двери';
@@ -3170,13 +3169,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get arScanDoorKindHinged => 'Распашная';
 
   @override
-  String get arScanDoorKindDoubleHinged => 'Двустворчатая';
+  String get arScanDoorKindDoubleHinged => 'Распашная двустворчатая';
 
   @override
   String get arScanDoorKindSliding => 'Раздвижная';
 
   @override
-  String get arScanDoorKindDoubleSliding => 'Двойная раздвижная';
+  String get arScanDoorKindDoubleSliding => 'Раздвижная двустворчатая';
 
   @override
   String get arScanDoorLeftIn => 'Петли слева, внутрь комнаты';
