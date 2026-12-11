@@ -103,6 +103,8 @@ final class MultiRoomScanViewController: UIViewController {
   private let labels: RoomScanLabels
   private let arSession = ARSession()
   private var roomCaptureView: RoomCaptureView!
+  /// Hides RoomPlan's own system-language coaching text ([AppleCoachingText]).
+  private var appleTextTimer: Timer?
   private let captureConfig = RoomCaptureSession.Configuration()
 
   private var rooms: [CapturedRoom] = []
@@ -156,10 +158,22 @@ final class MultiRoomScanViewController: UIViewController {
 
   override func viewDidAppear(_ animated: Bool) {
     super.viewDidAppear(animated)
+    startHidingAppleText()
     startRoom()
   }
 
+  private func startHidingAppleText() {
+    guard appleTextTimer == nil else { return }
+    let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+      guard let view = self?.roomCaptureView else { return }
+      AppleCoachingText.hide(in: view)
+    }
+    RunLoop.main.add(t, forMode: .common)
+    appleTextTimer = t
+  }
+
   deinit {
+    appleTextTimer?.invalidate()
     NotificationCenter.default.removeObserver(self)
   }
 
@@ -444,6 +458,7 @@ extension MultiRoomScanViewController: RoomCaptureSessionDelegate {
     let text = labels.instruction(instruction)
     DispatchQueue.main.async { [weak self] in
       self?.hintLabel.text = text
+      if let view = self?.roomCaptureView { AppleCoachingText.hide(in: view) }
     }
   }
 

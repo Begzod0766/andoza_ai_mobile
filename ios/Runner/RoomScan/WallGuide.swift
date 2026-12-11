@@ -12,9 +12,10 @@ import UIKit
 /// user is never blocked.
 ///
 /// Since 2026-12-11 the same card then asks for a floor photo and a ceiling
-/// photo ([ScanGuideStep]): the floor/ceiling selector needs the phone 50°
-/// down or up, which a user panning the walls almost never does, so scans
-/// came back with no floor or ceiling finish.
+/// photo ([ScanGuideStep]): a user panning the walls almost never tilts the
+/// phone that far, so scans came back with no floor or ceiling finish. A ring
+/// fills while the phone is held toward the surface ([SurfaceHold]); at 2 s
+/// the photo is taken and the card moves on, so the step always ends.
 @available(iOS 16.0, *)
 final class WallGuide {
   let coverageLabel = PaddedLabel()
@@ -22,6 +23,7 @@ final class WallGuide {
   private let titleLabel = UILabel()
   private let hintLabel = UILabel()
   private let countLabel = UILabel()
+  private let ring = ProgressRing()
   private let skipButton = UIButton(type: .system)
 
   private let labels: RoomScanLabels
@@ -41,6 +43,7 @@ final class WallGuide {
   func install(in view: UIView, below: UIView, above: UIView, recorder: WallFrameRecorder) {
     self.recorder = recorder
     recorder.onCoverage = { [weak self] in self?.coverageChanged($0) }
+    recorder.onSurfaceHold = { [weak self] in self?.ring.progress = CGFloat($0) }
 
     coverageLabel.translatesAutoresizingMaskIntoConstraints = false
     coverageLabel.textColor = .white
@@ -81,7 +84,8 @@ final class WallGuide {
     skipButton.contentEdgeInsets = UIEdgeInsets(top: 0, left: 20, bottom: 0, right: 20)
     skipButton.addTarget(self, action: #selector(skipTapped), for: .touchUpInside)
 
-    let stack = UIStackView(arrangedSubviews: [titleLabel, hintLabel, countLabel, skipButton])
+    ring.isHidden = true
+    let stack = UIStackView(arrangedSubviews: [titleLabel, hintLabel, ring, countLabel, skipButton])
     stack.axis = .vertical
     stack.alignment = .center
     stack.spacing = 10
@@ -104,6 +108,8 @@ final class WallGuide {
       titleLabel.widthAnchor.constraint(equalTo: stack.widthAnchor),
       hintLabel.widthAnchor.constraint(equalTo: stack.widthAnchor),
       skipButton.heightAnchor.constraint(equalToConstant: 40),
+      ring.widthAnchor.constraint(equalToConstant: 56),
+      ring.heightAnchor.constraint(equalToConstant: 56),
     ])
   }
 
@@ -121,6 +127,7 @@ final class WallGuide {
     }
     pending = action
     isGuiding = true
+    recorder?.guideActive = true
     card.isHidden = false
     updateCard()
     let t = Timer(timeInterval: 0.4, repeats: true) { [weak self] _ in self?.updateCard() }
@@ -145,6 +152,8 @@ final class WallGuide {
   }
 
   private func end() {
+    recorder?.guideActive = false
+    ring.isHidden = true
     isGuiding = false
     finishing = false
     pending = nil
@@ -167,6 +176,7 @@ final class WallGuide {
     countLabel.text = format(coverage)
     guard let step = recorder.guideStep else {
       hintLabel.text = "✓"
+      ring.isHidden = true
       if !finishing {
         // Let the user see the last photo counted, then end the room.
         finishing = true
@@ -179,15 +189,18 @@ final class WallGuide {
       titleLabel.text = labels.guideFloorTitle
       hintLabel.text = labels.guideFloor
       countLabel.isHidden = true
+      ring.isHidden = false
       return
     case .ceiling:
       titleLabel.text = labels.guideCeilingTitle
       hintLabel.text = labels.guideCeiling
       countLabel.isHidden = true
+      ring.isHidden = false
       return
     case .walls:
       titleLabel.text = labels.guideTitle
       countLabel.isHidden = false
+      ring.isHidden = true
     }
     switch recorder.guide()?.hint ?? .ahead {
     case .left: hintLabel.text = labels.guideLeft
@@ -204,6 +217,43 @@ final class WallGuide {
   }
 }
 
+/// The 2-second hold of the floor/ceiling step: a white track that fills in
+/// yellow, like the hint above it.
+final class ProgressRing: UIView {
+  private let track = CAShapeLayer()
+  private let fill = CAShapeLayer()
+
+  var progress: CGFloat = 0 {
+    didSet { fill.strokeEnd = max(0, min(1, progress)) }
+  }
+
+  override init(frame: CGRect) {
+    super.init(frame: frame)
+    for (layer, color) in [(track, UIColor.white.withAlphaComponent(0.25)), (fill, UIColor.systemYellow)] {
+      layer.fillColor = UIColor.clear.cgColor
+      layer.strokeColor = color.cgColor
+      layer.lineWidth = 6
+      layer.lineCap = .round
+      self.layer.addSublayer(layer)
+    }
+    fill.strokeEnd = 0
+    isAccessibilityElement = false
+  }
+
+  @available(*, unavailable)
+  required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
+
+  override func layoutSubviews() {
+    super.layoutSubviews()
+    let inset = bounds.insetBy(dx: 3, dy: 3)
+    let path = UIBezierPath(
+      arcCenter: CGPoint(x: inset.midX, y: inset.midY), radius: min(inset.width, inset.height) / 2,
+      startAngle: -.pi / 2, endAngle: 1.5 * .pi, clockwise: true)
+    track.path = path.cgPath
+    fill.path = path.cgPath
+  }
+}
+
 /// A label with room around its text (the coverage pill).
 final class PaddedLabel: UILabel {
   var insets = UIEdgeInsets(top: 4, left: 12, bottom: 4, right: 12)
@@ -215,5 +265,33 @@ final class PaddedLabel: UILabel {
   override var intrinsicContentSize: CGSize {
     let s = super.intrinsicContentSize
     return CGSize(width: s.width + insets.left + insets.right, height: s.height + insets.top + insets.bottom)
+  }
+}
+
+/// RoomPlan's `RoomCaptureView` writes its own coaching lines («Move closer to
+/// the wall»…) in the iPhone's system language, which RoomPlan offers no way
+/// to change or turn off; our hint label already says the same instruction in
+/// the app's language. With a Russian iPhone and the app in Uzbek the owner saw
+/// both languages at once (2026-12-11), so the scanners hide Apple's text:
+/// every `UILabel` inside the capture view, and views whose class names it as
+/// coaching or instruction text. Best effort — Apple's private views can
+/// change; nothing else of the capture view is touched.
+enum AppleCoachingText {
+  /// Hides that text under [root]; returns how many views it hid.
+  @discardableResult
+  static func hide(in root: UIView) -> Int {
+    var hidden = 0
+    for v in root.subviews {
+      let name = String(describing: type(of: v)).lowercased()
+      if v is UILabel || v is UITextView || name.contains("coaching") || name.contains("instruction") {
+        if !v.isHidden {
+          v.isHidden = true
+          hidden += 1
+        }
+      } else {
+        hidden += hide(in: v)
+      }
+    }
+    return hidden
   }
 }
