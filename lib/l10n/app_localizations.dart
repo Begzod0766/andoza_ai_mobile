@@ -2608,6 +2608,42 @@ abstract class AppLocalizations {
   /// **'Yaqinroqdan, sekinroq qayta skanerlang.'**
   String get scanReviewSummaryRescanHint;
 
+  /// Room-scan review: heading above the scanned plan asking whether the scan missed a door or window (e.g. a flush door RoomPlan cannot see).
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik yoki deraza qolib ketdimi?'**
+  String get scanReviewMissedOpeningTitle;
+
+  /// Room-scan review: under the missed-opening heading; tapping a wall on the plan opens the door/window sheet at that spot.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejada devorni bosing — o\'sha joyga eshik yoki deraza qo\'shasiz.'**
+  String get scanReviewMissedOpeningTap;
+
+  /// Multi-room scan review: under the missed-opening heading; points to the per-room doors-and-windows button.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona ostidagi «Eshik va derazalar» tugmasini bosing va qo\'shing.'**
+  String get flatReviewMissedOpeningHint;
+
+  /// Multi-room scan review: button under a room's name that opens its plan and door/window list; count = doors and windows in that room.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik va derazalar: {count}'**
+  String flatReviewRoomOpenings(int count);
+
+  /// Multi-room scan review: closes one room's doors-and-windows sheet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor'**
+  String get flatReviewRoomOpeningsDone;
+
+  /// Snackbar after saving a scanned room when the user's review edits could not be written back over the server's scan conversion.
+  ///
+  /// In uz, this message translates to:
+  /// **'Skan natijasidagi o\'zgarishlar (eshik, deraza, shift balandligi) saqlanmadi — Studiyada tuzating.'**
+  String get scanReviewEditsNotSaved;
+
   /// Room-scan review: snackbar when the room could not be saved.
   ///
   /// In uz, this message translates to:

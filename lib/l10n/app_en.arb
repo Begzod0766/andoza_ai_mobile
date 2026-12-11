@@ -1636,6 +1636,12 @@
   "@scanReviewSummaryRescanHint": {
     "description": "Room-scan review summary hint: second line telling the user how to improve the scan."
   },
+  "scanReviewMissedOpeningTitle": "Missed a door or window?",
+  "scanReviewMissedOpeningTap": "Tap a wall on the plan to add a door or window right there.",
+  "flatReviewMissedOpeningHint": "Tap «Doors and windows» under a room to add one.",
+  "flatReviewRoomOpenings": "Doors and windows: {count}",
+  "flatReviewRoomOpeningsDone": "Done",
+  "scanReviewEditsNotSaved": "Your scan fixes (doors, windows, ceiling height) were not saved — fix them in the Studio.",
   "scanReviewSaveFailed": "Couldn't save the room. Check your internet connection.",
   "@scanReviewSaveFailed": {
     "description": "Room-scan review: snackbar when the room could not be saved."

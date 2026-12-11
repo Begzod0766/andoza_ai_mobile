@@ -1636,6 +1636,12 @@
   "@scanReviewSummaryRescanHint": {
     "description": "Room-scan review summary hint: second line telling the user how to improve the scan."
   },
+  "scanReviewMissedOpeningTitle": "Пропущена дверь или окно?",
+  "scanReviewMissedOpeningTap": "Нажмите на стену на плане — добавите дверь или окно в этом месте.",
+  "flatReviewMissedOpeningHint": "Нажмите «Двери и окна» под комнатой и добавьте.",
+  "flatReviewRoomOpenings": "Двери и окна: {count}",
+  "flatReviewRoomOpeningsDone": "Готово",
+  "scanReviewEditsNotSaved": "Правки скана (двери, окна, высота потолка) не сохранились — исправьте в Студии.",
   "scanReviewSaveFailed": "Не удалось сохранить комнату. Проверьте интернет.",
   "@scanReviewSaveFailed": {
     "description": "Room-scan review: snackbar when the room could not be saved."
