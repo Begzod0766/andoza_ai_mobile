@@ -35,6 +35,9 @@ class _FakePersistence extends RoomPersistenceNotifier {
   }
 }
 
+/// What reached the server, in order (the write-back and the wall photos).
+final events = <String>[];
+
 class _RecordingRepo extends ApartmentRepository {
   _RecordingRepo({this.fail = false}) : super(ApiClient(baseUrl: 'http://test'));
   final bool fail;
@@ -49,7 +52,9 @@ class _RecordingRepo extends ApartmentRepository {
       Map<String, dynamic>? surfaces,
       List<dynamic>? furnitureLayout,
       Map<String, dynamic>? state}) async {
+    await Future<void>.delayed(const Duration(milliseconds: 20));
     if (fail) throw Exception('HTTP 500');
+    events.add('patch $roomId');
     patches[roomId] = geometry!;
     ceilings[roomId] = ceilingH;
     return RoomOut(id: roomId, apartmentId: 'apt-1', name: 'Xona', updatedAt: DateTime(2026));
@@ -67,7 +72,11 @@ class _OkScanService implements RoomScanService {
   @override
   Future<Map<String, dynamic>> uploadThumbnail(String roomId, Uint8List png) async => {};
   @override
-  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async => true;
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async {
+    events.add('frames $roomId');
+    return true;
+  }
+
   @override
   Future<void> discardWallFrames(ScanResult scan) async {}
   @override
@@ -92,6 +101,7 @@ RoomScanReviewArgs _args() => RoomScanReviewArgs(
     );
 
 Future<(_OkScanService, _RecordingRepo)> _pump(WidgetTester tester, {_RecordingRepo? repo}) async {
+  events.clear();
   tester.view.physicalSize = const Size(800, 3000);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -166,5 +176,24 @@ void main() {
     await _continue(tester);
     expect(find.text('studio room-9'), findsOneWidget);
     expect(find.text(l10n.scanReviewEditsNotSaved), findsOneWidget);
+  });
+
+  testWidgets('the wall photos go after the write-back, so they are tied to the final walls', (tester) async {
+    // The server maps each photo to a wall id of the room's geometry at the
+    // moment it reads them. Sent alongside the PATCH, they could be mapped on
+    // the server's own conversion and then shown on the reviewed walls
+    // (office scan d92686db, 2026-12-11: the dark back wall got the long
+    // walls' light grey).
+    await _pump(tester);
+    await _addDoorOnWall2(tester);
+    await _continue(tester);
+    expect(events, ['patch room-9', 'frames room-9']);
+  });
+
+  testWidgets('a failed write-back still sends the photos', (tester) async {
+    await _pump(tester, repo: _RecordingRepo(fail: true));
+    await _addDoorOnWall2(tester);
+    await _continue(tester);
+    expect(events, ['frames room-9']);
   });
 }

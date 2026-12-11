@@ -307,8 +307,17 @@ qoplamasini `walls=N/M` deb yozadi (`photoCoverage`).
 RoomPlan devorlarining eng past/eng baland chetidagi tekislikka tushiradi: 0.7–5 m, xona qutisi ichida,
 devorlardan ≥ 0.3 m, telefon tez qimirlamaydi; har turdan 2 ta, bir-biridan ≥ 1 m. 50° da devor
 rasmi bo'lishi mumkin emas, shuning uchun bitta kadr ikkalasiga tushmaydi. «Devor rangi» hisoblagichi
-va `WallGuide` faqat devor rasmlarini sanaydi. Dart'da ular devorga moslanmaydi (`pickSurfaceFrames`)
+faqat devor rasmlarini sanaydi. Devorlarni aylanib skanerlayotgan odam telefonni 50° ga deyarli
+egmaydi (ofis skani d92686db da pol ham, ship ham bo'sh qaytdi), shuning uchun `WallGuide` devorlardan
+keyin «Polga 2 soniya qarating» (`scanGuideFloorTitle`), so'ng «Shipga 2 soniya qarating»
+(`scanGuideCeilingTitle`) deb so'raydi — tartib `ScanGuideStep` da; «O'tkazib yuborish» hammasini
+o'tkazadi. Dart'da ular devorga moslanmaydi (`pickSurfaceFrames`)
 va `surface_frames` + `surfaces` (`["floor","ceiling"]`) bo'lib yuboriladi.
+
+**Televizorga o'xshash deraza (2026-12-11):** RoomPlan televizorlarni ham deraza deb beradi.
+Ko'rish sahifasida LiDAR derazasi ekranga o'xshasa (`mayBeScreen`: eni bo'yidan 1.5–2.3 marta katta,
+bo'yi ≤ 1.4 m, tagi poldan 0.6–2.2 m) ro'yxatda TV belgisi va «Televizor yoki ekran bo'lishi mumkin»
+chiqadi; o'chirishni foydalanuvchi o'zi hal qiladi (o'zi hech narsa tashlanmaydi).
 
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).

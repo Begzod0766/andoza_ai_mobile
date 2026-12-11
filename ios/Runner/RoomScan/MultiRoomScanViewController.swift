@@ -33,6 +33,10 @@ struct RoomScanLabels {
   var guideBehind = "↻ Orqaga o'giriling"
   var guideAhead = "Devorga 1–3 m dan to'g'ri qarab, qimirlamay turing"
   var guideSkip = "O'tkazib yuborish"
+  var guideFloorTitle = "Polga 2 soniya qarating"
+  var guideFloor = "↓ Telefonni pastga, polga qarating"
+  var guideCeilingTitle = "Shipga 2 soniya qarating"
+  var guideCeiling = "↑ Telefonni yuqoriga, shipga qarating"
 
   init(_ args: Any?) {
     guard let map = (args as? [String: Any])?["labels"] as? [String: Any] else { return }
@@ -60,6 +64,10 @@ struct RoomScanLabels {
     take("guideBehind", &guideBehind)
     take("guideAhead", &guideAhead)
     take("guideSkip", &guideSkip)
+    take("guideFloorTitle", &guideFloorTitle)
+    take("guideFloor", &guideFloor)
+    take("guideCeilingTitle", &guideCeilingTitle)
+    take("guideCeiling", &guideCeiling)
   }
 
   #if canImport(RoomPlan)

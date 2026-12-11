@@ -443,3 +443,33 @@ final class SurfaceFrameSelectorTests: XCTestCase {
     XCTAssertEqual(kind(offerSteady(s, cam, at: 0, walls: walls)), .ceiling)
   }
 }
+
+/// The end-of-room guide's order: walls without a photo, then the floor, then
+/// the ceiling (2026-12-11: a scan came back with no floor or ceiling photo,
+/// because nothing asked the user to look 50° down or up).
+final class ScanGuideStepTests: XCTestCase {
+  let wall = LiveWall(id: UUID(), transform: matrix_identity_float4x4, width: 4, height: 2.7)
+
+  func coverage(done: Bool) -> WallCoverage {
+    WallCoverage(walls: [wall], keptWallIds: done ? [wall.id] : [])
+  }
+
+  func testWallsComeFirst() {
+    XCTAssertEqual(ScanGuideStep.next(walls: coverage(done: false), floorPhotos: 0, ceilingPhotos: 0), .walls)
+  }
+
+  func testThenTheFloorThenTheCeiling() {
+    XCTAssertEqual(ScanGuideStep.next(walls: coverage(done: true), floorPhotos: 0, ceilingPhotos: 0), .floor)
+    XCTAssertEqual(ScanGuideStep.next(walls: coverage(done: true), floorPhotos: 1, ceilingPhotos: 0), .ceiling)
+  }
+
+  func testDoneWhenEverythingHasAPhoto() {
+    XCTAssertNil(ScanGuideStep.next(walls: coverage(done: true), floorPhotos: 1, ceilingPhotos: 2))
+  }
+
+  func testNoWallsYetMeansNothingToGuide() {
+    // Without walls there is no room box, so no floor or ceiling photo can be taken.
+    let empty = WallCoverage(walls: [], keptWallIds: [])
+    XCTAssertNil(ScanGuideStep.next(walls: empty, floorPhotos: 0, ceilingPhotos: 0))
+  }
+}

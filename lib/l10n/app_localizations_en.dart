@@ -2820,6 +2820,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanGuideSkip => 'Skip';
 
   @override
+  String get scanGuideFloorTitle => 'Look at the floor for 2 seconds';
+
+  @override
+  String get scanGuideFloor => '↓ Tilt the phone down at the floor';
+
+  @override
+  String get scanGuideCeilingTitle => 'Look at the ceiling for 2 seconds';
+
+  @override
+  String get scanGuideCeiling => '↑ Tilt the phone up at the ceiling';
+
+  @override
+  String get scanReviewMaybeScreen => 'May be a TV or screen';
+
+  @override
+  String get scanReviewMaybeScreenNote =>
+      'The scanner can take a TV for a window. Tap a marked window and delete it if it isn\'t one.';
+
+  @override
   String get errorNoInternet =>
       'No internet connection. Check your connection.';
 

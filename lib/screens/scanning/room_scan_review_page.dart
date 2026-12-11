@@ -116,9 +116,6 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
         final svc = ref.read(roomScanServiceProvider);
         try {
           await svc.upload(roomId, scan);
-          // The wall photos go after the room is stored; the Studio does not
-          // wait for their analysis.
-          unawaited(svc.uploadWallFrames(roomId, scan));
           // The upload re-converted RoomPlan's own JSON over the room: put
           // back the doors, windows and ceiling the user fixed here.
           if (scanReviewEdited(widget.args.draft.plan, plan)) {
@@ -129,6 +126,10 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
               editsLost = true;
             }
           }
+          // The wall photos go last: the server ties each one to a wall id of
+          // the room's geometry as it stands when it reads them, so that must
+          // already be the final one. The Studio does not wait for the analysis.
+          unawaited(svc.uploadWallFrames(roomId, scan));
         } catch (e) {
           _logger.w('roomscan artifact upload failed (Phase 4 endpoint?): $e');
           uploadError = mapErrorToMessage(e);

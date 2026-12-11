@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tamir_uy_mobile_flutter/features/ar_scan/arcore_plan.dart';
 import 'package:tamir_uy_mobile_flutter/geometry/room_geometry.dart';
 import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
+import 'package:tamir_uy_mobile_flutter/utils/room_geometry_mapper.dart';
 
 ArScanRaw _raw(List<List<double>> pts,
         {bool closed = false, double height = 2.7, List<ArRawOpening> openings = const []}) =>
@@ -352,5 +353,22 @@ void main() {
       final o = only(p, 1);
       expect(o.sillHeight + o.height, lessThanOrEqualTo(2.4 + 1e-9));
     });
+  });
+
+  test('a clerestory window keeps its sill all the way to the saved room (4.4 m office)', () {
+    // An Android scan of the office on 2026-12-11 saved its high windows with
+    // sill 2.5 m: the build before #122 capped every sill at 2.5 m in
+    // roomPlanToPolygonRoomCreate. The sill now follows the ceiling.
+    final raw = _raw(
+      [[0, 0], [11, 0], [11, 5.5], [0, 5.5]],
+      closed: true,
+      height: 4.4,
+      openings: const [ArRawOpening('window', 0, 0.3, 0.5, bottom: 3.6, top: 4.2)],
+    );
+    final body = roomPlanToPolygonRoomCreate(_ok(buildArcorePlan(raw)));
+    final w = body.geometry.walls.expand((w) => w.elements).single;
+    expect(w.sillHeight, closeTo(3.6, 0.01));
+    expect(w.height, closeTo(0.6, 0.02));
+    expect(w.sillHeight + w.height, lessThanOrEqualTo(4.4));
   });
 }

@@ -206,8 +206,6 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
       final scan = widget.args.scans[i];
       try {
         await svc.upload(ids[i], scan, scanGroup: group);
-        // Each room's photos are matched to that room's own walls.
-        unawaited(svc.uploadWallFrames(ids[i], scan));
         // The upload re-converted RoomPlan's JSON over the room: put back the
         // doors and windows the user fixed here.
         if (scanReviewEdited(widget.args.drafts[i].plan, _drafts[i].plan)) {
@@ -219,6 +217,9 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
             editsLost = true;
           }
         }
+        // Each room's photos are matched to that room's own walls, as they
+        // stand after the write-back (the server reads the geometry then).
+        unawaited(svc.uploadWallFrames(ids[i], scan));
       } catch (e) {
         _logger.w('flat room ${ids[i]} scan upload failed: $e');
         uploadError ??= mapErrorToMessage(e);
