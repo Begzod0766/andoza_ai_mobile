@@ -5182,6 +5182,42 @@ abstract class AppLocalizations {
   /// **'O\'tkazib yuborish'**
   String get scanGuideSkip;
 
+  /// LiDAR scanner guide step after the walls: asks the user to look at the floor for about 2 seconds so the app gets a floor photo (floor type and colour).
+  ///
+  /// In uz, this message translates to:
+  /// **'Polga 2 soniya qarating'**
+  String get scanGuideFloorTitle;
+
+  /// LiDAR scanner guide step: tilt the phone down to point at the floor, about 1–2 m ahead, and hold still.
+  ///
+  /// In uz, this message translates to:
+  /// **'↓ Telefonni pastga, polga qarating'**
+  String get scanGuideFloor;
+
+  /// LiDAR scanner guide step after the floor: asks the user to look at the ceiling for about 2 seconds so the app gets a ceiling photo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shipga 2 soniya qarating'**
+  String get scanGuideCeilingTitle;
+
+  /// LiDAR scanner guide step: tilt the phone up to point at the ceiling and hold still.
+  ///
+  /// In uz, this message translates to:
+  /// **'↑ Telefonni yuqoriga, shipga qarating'**
+  String get scanGuideCeiling;
+
+  /// Scan review, under a window in the doors/windows list: the scanner may have taken a TV or screen on the wall for a window. Tap to check and delete it if so.
+  ///
+  /// In uz, this message translates to:
+  /// **'Televizor yoki ekran bo\'lishi mumkin'**
+  String get scanReviewMaybeScreen;
+
+  /// Scan review, note above the doors/windows list when some windows look like a TV or screen: tap a marked window and delete it if it is not a window.
+  ///
+  /// In uz, this message translates to:
+  /// **'Skaner televizorni ham deraza deb olishi mumkin. Belgilangan derazani bosing: deraza bo\'lmasa, o\'chiring.'**
+  String get scanReviewMaybeScreenNote;
+
   /// Error message: the device has no network connection
   ///
   /// In uz, this message translates to:

@@ -113,6 +113,10 @@ Map<String, String> roomScanLabels(AppLocalizations l10n) => {
       'guideBehind': l10n.scanGuideBehind,
       'guideAhead': l10n.scanGuideAhead,
       'guideSkip': l10n.scanGuideSkip,
+      'guideFloorTitle': l10n.scanGuideFloorTitle,
+      'guideFloor': l10n.scanGuideFloor,
+      'guideCeilingTitle': l10n.scanGuideCeilingTitle,
+      'guideCeiling': l10n.scanGuideCeiling,
     };
 
 /// Bridges the native RoomPlan module (`MethodChannel("andoza/roomscan")`) and

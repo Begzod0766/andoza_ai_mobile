@@ -2827,6 +2827,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanGuideSkip => 'Пропустить';
 
   @override
+  String get scanGuideFloorTitle => 'Посмотрите на пол 2 секунды';
+
+  @override
+  String get scanGuideFloor => '↓ Наклоните телефон вниз, на пол';
+
+  @override
+  String get scanGuideCeilingTitle => 'Посмотрите на потолок 2 секунды';
+
+  @override
+  String get scanGuideCeiling => '↑ Наклоните телефон вверх, на потолок';
+
+  @override
+  String get scanReviewMaybeScreen => 'Возможно, это телевизор или экран';
+
+  @override
+  String get scanReviewMaybeScreenNote =>
+      'Сканер может принять телевизор за окно. Нажмите на отмеченное окно и удалите его, если это не окно.';
+
+  @override
   String get errorNoInternet =>
       'Нет подключения к интернету. Проверьте соединение.';
 

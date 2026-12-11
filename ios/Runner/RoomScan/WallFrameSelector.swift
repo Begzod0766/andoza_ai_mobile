@@ -448,3 +448,18 @@ final class SurfaceFrameSelector {
     previous = nil
   }
 }
+
+/// What the end-of-room guide asks for next: the walls still without a photo,
+/// then a floor photo, then a ceiling photo. `nil` when there is nothing left
+/// (or no walls yet, so no room box to aim at). Tested in `ScanGuideStepTests`.
+enum ScanGuideStep: Equatable {
+  case walls, floor, ceiling
+
+  static func next(walls: WallCoverage, floorPhotos: Int, ceilingPhotos: Int) -> ScanGuideStep? {
+    guard walls.total > 0 else { return nil }
+    if !walls.isComplete { return .walls }
+    if floorPhotos == 0 { return .floor }
+    if ceilingPhotos == 0 { return .ceiling }
+    return nil
+  }
+}

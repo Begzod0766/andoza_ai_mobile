@@ -2826,6 +2826,25 @@ class AppLocalizationsUz extends AppLocalizations {
   String get scanGuideSkip => 'O\'tkazib yuborish';
 
   @override
+  String get scanGuideFloorTitle => 'Polga 2 soniya qarating';
+
+  @override
+  String get scanGuideFloor => '↓ Telefonni pastga, polga qarating';
+
+  @override
+  String get scanGuideCeilingTitle => 'Shipga 2 soniya qarating';
+
+  @override
+  String get scanGuideCeiling => '↑ Telefonni yuqoriga, shipga qarating';
+
+  @override
+  String get scanReviewMaybeScreen => 'Televizor yoki ekran bo\'lishi mumkin';
+
+  @override
+  String get scanReviewMaybeScreenNote =>
+      'Skaner televizorni ham deraza deb olishi mumkin. Belgilangan derazani bosing: deraza bo\'lmasa, o\'chiring.';
+
+  @override
   String get errorNoInternet => 'Internet aloqasi yo\'q. Ulanishni tekshiring.';
 
   @override

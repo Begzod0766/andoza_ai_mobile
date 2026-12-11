@@ -2943,6 +2943,30 @@
   "@scanGuideSkip": {
     "description": "LiDAR scanner guide step: button to skip the optional wall-photo step and finish the scan now."
   },
+  "scanGuideFloorTitle": "Polga 2 soniya qarating",
+  "@scanGuideFloorTitle": {
+    "description": "LiDAR scanner guide step after the walls: asks the user to look at the floor for about 2 seconds so the app gets a floor photo (floor type and colour)."
+  },
+  "scanGuideFloor": "↓ Telefonni pastga, polga qarating",
+  "@scanGuideFloor": {
+    "description": "LiDAR scanner guide step: tilt the phone down to point at the floor, about 1–2 m ahead, and hold still."
+  },
+  "scanGuideCeilingTitle": "Shipga 2 soniya qarating",
+  "@scanGuideCeilingTitle": {
+    "description": "LiDAR scanner guide step after the floor: asks the user to look at the ceiling for about 2 seconds so the app gets a ceiling photo."
+  },
+  "scanGuideCeiling": "↑ Telefonni yuqoriga, shipga qarating",
+  "@scanGuideCeiling": {
+    "description": "LiDAR scanner guide step: tilt the phone up to point at the ceiling and hold still."
+  },
+  "scanReviewMaybeScreen": "Televizor yoki ekran bo'lishi mumkin",
+  "@scanReviewMaybeScreen": {
+    "description": "Scan review, under a window in the doors/windows list: the scanner may have taken a TV or screen on the wall for a window. Tap to check and delete it if so."
+  },
+  "scanReviewMaybeScreenNote": "Skaner televizorni ham deraza deb olishi mumkin. Belgilangan derazani bosing: deraza bo'lmasa, o'chiring.",
+  "@scanReviewMaybeScreenNote": {
+    "description": "Scan review, note above the doors/windows list when some windows look like a TV or screen: tap a marked window and delete it if it is not a window."
+  },
   "errorNoInternet": "Internet aloqasi yo'q. Ulanishni tekshiring.",
   "@errorNoInternet": {
     "description": "Error message: the device has no network connection"

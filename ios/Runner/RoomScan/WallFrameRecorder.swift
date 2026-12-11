@@ -89,6 +89,13 @@ final class WallFrameRecorder {
   /// How many walls of the live room have a photo (main queue).
   var coverage: WallCoverage { selector.coverage(walls: walls) }
 
+  /// What the end-of-room guide should ask for next (main queue).
+  var guideStep: ScanGuideStep? {
+    ScanGuideStep.next(walls: coverage,
+                       floorPhotos: surfaceSelector.kept[.floor]?.count ?? 0,
+                       ceilingPhotos: surfaceSelector.kept[.ceiling]?.count ?? 0)
+  }
+
   /// The missing wall nearest to where the camera looks, and which way to
   /// turn to it (main queue).
   func guide() -> (wallId: UUID, hint: TurnHint)? {

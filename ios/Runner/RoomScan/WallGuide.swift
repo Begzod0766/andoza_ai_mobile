@@ -10,6 +10,11 @@ import UIKit
 /// with an arrow toward the nearest one. The room ends when every wall has a
 /// photo, when the user taps skip, or when they tap the end button again. The
 /// user is never blocked.
+///
+/// Since 2026-12-11 the same card then asks for a floor photo and a ceiling
+/// photo ([ScanGuideStep]): the floor/ceiling selector needs the phone 50°
+/// down or up, which a user panning the walls almost never does, so scans
+/// came back with no floor or ceiling finish.
 @available(iOS 16.0, *)
 final class WallGuide {
   let coverageLabel = PaddedLabel()
@@ -24,6 +29,8 @@ final class WallGuide {
   private var refresh: Timer?
   private var pending: (() -> Void)?
   private(set) var isGuiding = false
+  /// The guide has nothing left to ask and ends the room in a moment.
+  private var finishing = false
   private var lastCoverage: WallCoverage?
 
   init(labels: RoomScanLabels) {
@@ -108,7 +115,7 @@ final class WallGuide {
       action()
       return
     }
-    guard let coverage = recorder?.coverage, coverage.total > 0, !coverage.isComplete else {
+    guard recorder?.guideStep != nil else {
       action()
       return
     }
@@ -139,6 +146,7 @@ final class WallGuide {
 
   private func end() {
     isGuiding = false
+    finishing = false
     pending = nil
     refresh?.invalidate()
     refresh = nil
@@ -151,19 +159,35 @@ final class WallGuide {
     coverageLabel.text = format(coverage)
     guard isGuiding else { return }
     updateCard()
-    if coverage.isComplete {
-      // Let the user see the last wall counted, then end the room.
-      DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.finishGuide() }
-    }
   }
 
   private func updateCard() {
     guard isGuiding, let recorder = recorder else { return }
     let coverage = lastCoverage ?? recorder.coverage
     countLabel.text = format(coverage)
-    if coverage.isComplete {
+    guard let step = recorder.guideStep else {
       hintLabel.text = "✓"
+      if !finishing {
+        // Let the user see the last photo counted, then end the room.
+        finishing = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in self?.finishGuide() }
+      }
       return
+    }
+    switch step {
+    case .floor:
+      titleLabel.text = labels.guideFloorTitle
+      hintLabel.text = labels.guideFloor
+      countLabel.isHidden = true
+      return
+    case .ceiling:
+      titleLabel.text = labels.guideCeilingTitle
+      hintLabel.text = labels.guideCeiling
+      countLabel.isHidden = true
+      return
+    case .walls:
+      titleLabel.text = labels.guideTitle
+      countLabel.isHidden = false
     }
     switch recorder.guide()?.hint ?? .ahead {
     case .left: hintLabel.text = labels.guideLeft
