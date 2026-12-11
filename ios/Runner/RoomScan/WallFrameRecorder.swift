@@ -35,6 +35,15 @@ final class WallFrameRecorder {
   private var timer: Timer?
   /// Called on the main queue when the wall-colour coverage changes.
   var onCoverage: ((WallCoverage) -> Void)?
+  /// Called on the main queue with the guided floor/ceiling hold, 0…1.
+  var onSurfaceHold: ((Float) -> Void)?
+  /// The end-of-room guide card is up ([WallGuide]): its floor/ceiling step
+  /// takes a photo after a 2-second hold even when the checks say no.
+  var guideActive = false {
+    didSet { if !guideActive { resetHold() } }
+  }
+  private var hold = SurfaceHold()
+  private var holdStep: ScanGuideStep?
   private var lastCoverage: WallCoverage?
   /// One picture is saved at a time; while it is, samples are skipped so no
   /// more than one camera buffer is held back from ARKit.
@@ -120,15 +129,26 @@ final class WallFrameRecorder {
     let frameId = UUID()
     let wall = selector.offer(sample, walls: walls, frameId: frameId)
     let surface = surfaceSelector.offer(sample, walls: walls, frameId: frameId)
+    let forced = guidedHold(sample)
     let kind: SurfaceKind?
-    switch (wall, surface) {
-    case let (.keep(_, _, evicted), _):
+    switch (wall, surface, forced) {
+    case let (.keep(_, _, evicted), _, _):
       if !evicted.isEmpty { deleteSaved(evicted) }
+      // Never both (see SurfaceFrameSelector); if it ever were, the wall wins.
+      if case .keep = surface { surfaceSelector.remove(frameId: frameId) }
       kind = nil
       publishCoverage()
-    case let (.skip, .keep(_, k, evicted)):
+    case let (.skip, .keep(_, k, evicted), _):
       if !evicted.isEmpty { deleteSaved(evicted) }
       kind = k
+      resetHold()
+    case let (.skip, .skip, want?):
+      // Held toward the floor/ceiling for 2 s: take it (office re-scan 2026-12-11).
+      let evicted = surfaceSelector.forceKeep(frameId: frameId, kind: want, camera: frame.camera.transform)
+      if !evicted.isEmpty { deleteSaved(evicted) }
+      os_log("guided %{public}@ photo taken after the hold", log: Self.log, type: .info, want.rawValue)
+      kind = want
+      resetHold()
     default:
       return
     }
@@ -149,6 +169,28 @@ final class WallFrameRecorder {
         }
       }
     }
+  }
+
+  /// Feeds the guided floor/ceiling hold; the surface to take by force when
+  /// the hold is complete, else nil.
+  private func guidedHold(_ sample: FrameSample) -> SurfaceKind? {
+    guard guideActive, let step = guideStep, step != .walls else {
+      if holdStep != nil { resetHold() }
+      return nil
+    }
+    if holdStep != step {
+      hold.reset()
+      holdStep = step
+    }
+    let done = hold.offer(sample, want: step == .floor ? .floor : .ceiling)
+    onSurfaceHold?(hold.progress)
+    return done ? (step == .floor ? .floor : .ceiling) : nil
+  }
+
+  private func resetHold() {
+    hold.reset()
+    holdStep = nil
+    onSurfaceHold?(0)
   }
 
   /// The camera picture (landscape sensor image) turned upright for a phone
@@ -198,6 +240,7 @@ final class WallFrameRecorder {
            surfaceSelector.kept[.floor]?.count ?? 0, surfaceSelector.kept[.ceiling]?.count ?? 0)
     selector.reset()
     surfaceSelector.reset()
+    resetHold()
     walls = []
     publishCoverage()
     var out: [[String: Any]] = []

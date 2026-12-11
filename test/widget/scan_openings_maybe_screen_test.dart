@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tamir_uy_mobile_flutter/features/room_scan/screen_window.dart';
 import 'package:tamir_uy_mobile_flutter/geometry/room_geometry.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations_uz.dart';
@@ -20,49 +21,49 @@ RoomPlan _plan(RoomSource source) => withWallOpenings(
       const [_tv, _high],
     );
 
-Future<List<RoomPlan>> _pump(WidgetTester tester, RoomPlan plan) async {
-  final changes = <RoomPlan>[];
+Future<List<SetAsideScreen>> _pump(WidgetTester tester, RoomPlan plan, List<SetAsideScreen> screens) async {
+  final kept = <SetAsideScreen>[];
   await tester.pumpWidget(MaterialApp(
     locale: const Locale('uz'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
-      body: SingleChildScrollView(child: ScanOpeningsEditor(plan: plan, onChanged: changes.add)),
+      body: SingleChildScrollView(
+        child: ScanOpeningsEditor(plan: plan, onChanged: (_) {}, screens: screens, onKeepScreen: kept.add),
+      ),
     ),
   ));
   await tester.pumpAndSettle();
-  return changes;
+  return kept;
 }
 
 void main() {
-  testWidgets('a LiDAR window shaped like a TV is marked for the user to check', (tester) async {
-    await _pump(tester, _plan(RoomSource.lidar));
+  // Office re-scan 2026-12-11: flagging alone still saved the TVs as windows.
+  testWidgets('a set-aside TV shows struck through with «Bu deraza»; the real windows stay', (tester) async {
+    final r = setAsideScreens(_plan(RoomSource.lidar));
+    await _pump(tester, r.plan, r.screens);
 
-    expect(find.text(l10n.scanReviewMaybeScreenNote), findsOneWidget);
-    // Only the TV-shaped one, not the high window.
-    expect(find.textContaining(l10n.scanReviewMaybeScreen), findsOneWidget);
-    expect(
-      find.descendant(of: find.byKey(const Key('scan-opening-1-0')), matching: find.textContaining(l10n.scanReviewMaybeScreen)),
-      findsOneWidget,
-    );
+    expect(find.text(l10n.scanReviewScreensNote(1)), findsOneWidget);
+    final row = find.byKey(const Key('scan-screen-0'));
+    expect(find.descendant(of: row, matching: find.text(l10n.scanReviewScreenSetAside)), findsOneWidget);
+    final title = tester.widget<Text>(find.descendant(of: row, matching: find.textContaining('2.40 × 1.20 m')));
+    expect(title.style!.decoration, TextDecoration.lineThrough);
+    // The high window is a window: listed normally, not flagged.
+    expect(find.byKey(const Key('scan-opening-1-0')), findsOneWidget);
+    expect(find.byKey(const Key('scan-opening-1-1')), findsNothing);
   });
 
-  testWidgets('the user deletes it from its sheet; nothing is dropped without them', (tester) async {
-    final changes = await _pump(tester, _plan(RoomSource.lidar));
-    expect(changes, isEmpty);
-
-    await tester.tap(find.byKey(const Key('scan-opening-1-0')));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text(l10n.openingDelete));
-    await tester.tap(find.text(l10n.openingDelete));
-    await tester.pumpAndSettle();
-
-    expect(changes.single.walls[1].openings.single.sillHeight, 3.59);
+  testWidgets('«Bu deraza» hands the window back', (tester) async {
+    final r = setAsideScreens(_plan(RoomSource.lidar));
+    final kept = await _pump(tester, r.plan, r.screens);
+    await tester.tap(find.text(l10n.scanReviewKeepWindow));
+    expect(kept.single.opening, _tv);
   });
 
-  testWidgets('windows drawn by hand on Android are not second-guessed', (tester) async {
-    await _pump(tester, _plan(RoomSource.arcore));
-    expect(find.text(l10n.scanReviewMaybeScreenNote), findsNothing);
-    expect(find.textContaining(l10n.scanReviewMaybeScreen), findsNothing);
+  testWidgets('with nothing set aside there is no note', (tester) async {
+    await _pump(tester, _plan(RoomSource.arcore), const []);
+    expect(find.text(l10n.scanReviewScreensNote(1)), findsNothing);
+    expect(find.byKey(const Key('scan-opening-1-0')), findsOneWidget);
+    expect(find.byKey(const Key('scan-opening-1-1')), findsOneWidget);
   });
 }

@@ -194,43 +194,20 @@ void main() {
     expect(find.text(errorGeneric), findsOneWidget);
   });
 
-  testWidgets('"Smetani ko\'rish" saves the scan and opens the estimate', (
-    tester,
-  ) async {
-    final router = GoRouter(
-      initialLocation: '/review',
-      routes: [
-        GoRoute(
-          path: '/review',
-          builder: (_, _) => RoomScanReviewPage(args: _args()),
+  testWidgets('the estimate lives in the Studio: no smeta button on the review', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('uz'),
+          home: RoomScanReviewPage(args: _args()),
         ),
-        GoRoute(
-          path: '/estimation/e1',
-          builder: (_, _) => const Scaffold(body: Text('E1')),
-        ),
-      ],
-    );
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        roomPersistenceProvider.overrideWith((r) => _FakePersistence(r)),
-        roomScanServiceProvider.overrideWithValue(_FailingScanService()),
-      ],
-      child: MaterialApp.router(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('uz'),
-        routerConfig: router,
       ),
-    ));
+    );
     await tester.pumpAndSettle();
-    final smeta = find.text("Smetani ko'rish");
-    await tester.scrollUntilVisible(smeta, 300);
-    await tester.pumpAndSettle();
-    await tester.runAsync(() async {
-      await tester.tap(smeta);
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-    });
-    await tester.pumpAndSettle();
-    expect(find.text('E1'), findsOneWidget);
+    expect(find.text("Smetani ko'rish"), findsNothing);
+    expect(find.text('Davom etish'), findsOneWidget);
+    expect(find.text('Qayta skanerlash'), findsOneWidget);
   });
 }

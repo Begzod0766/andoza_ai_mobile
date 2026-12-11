@@ -21,6 +21,8 @@ final class RoomScanViewController: UIViewController {
   private let completion: (RoomScanOutcome) -> Void
   private let labels: RoomScanLabels
   private var roomCaptureView: RoomCaptureView!
+  /// Hides RoomPlan's own system-language coaching text ([AppleCoachingText]).
+  private var appleTextTimer: Timer?
   private let captureConfig = RoomCaptureSession.Configuration()
   private var didFinish = false
   private var didStop = false
@@ -60,6 +62,7 @@ final class RoomScanViewController: UIViewController {
 
   override func viewDidAppear(_ animated: Bool) {
     super.viewDidAppear(animated)
+    startHidingAppleText()
     startSession()
   }
 
@@ -198,7 +201,18 @@ final class RoomScanViewController: UIViewController {
     return url
   }
 
+  private func startHidingAppleText() {
+    guard appleTextTimer == nil else { return }
+    let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+      guard let view = self?.roomCaptureView else { return }
+      AppleCoachingText.hide(in: view)
+    }
+    RunLoop.main.add(t, forMode: .common)
+    appleTextTimer = t
+  }
+
   deinit {
+    appleTextTimer?.invalidate()
     NotificationCenter.default.removeObserver(self)
     os_log("deinit", log: Self.log, type: .info)
   }
@@ -255,6 +269,7 @@ extension RoomScanViewController: RoomCaptureSessionDelegate {
     os_log("instruction: %{public}@", log: Self.log, type: .info, String(describing: instruction))
     DispatchQueue.main.async { [weak self] in
       self?.hintLabel.text = text
+      if let view = self?.roomCaptureView { AppleCoachingText.hide(in: view) }
     }
   }
 

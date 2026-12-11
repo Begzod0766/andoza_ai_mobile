@@ -2471,8 +2471,6 @@
   "scanGuideFloor": "↓ Наклоните телефон вниз, на пол",
   "scanGuideCeilingTitle": "Посмотрите на потолок 2 секунды",
   "scanGuideCeiling": "↑ Наклоните телефон вверх, на потолок",
-  "scanReviewMaybeScreen": "Возможно, это телевизор или экран",
-  "scanReviewMaybeScreenNote": "Сканер может принять телевизор за окно. Нажмите на отмеченное окно и удалите его, если это не окно.",
   "errorNoInternet": "Нет подключения к интернету. Проверьте соединение.",
   "errorTimeout": "Сервер не ответил. Попробуйте ещё раз.",
   "errorValidation": "Введены неверные данные. Проверьте и введите заново.",
@@ -2816,5 +2814,10 @@
   "appModeSeller": "Продавец",
   "appModeUsta": "Мастер",
   "appModeSheetTitle": "Выберите режим",
-  "appModeSwitcherTooltip": "Сменить режим"
+  "appModeSwitcherTooltip": "Сменить режим",
+  "scanReviewScreenSetAside": "Похоже на телевизор, не добавлено",
+  "scanReviewScreensNote": "Окна, похожие на телевизор ({count}), не добавлены в план. Если это настоящее окно, нажмите «Это окно».",
+  "scanReviewKeepWindow": "Это окно",
+  "scanReviewCeilingScanned": "Скан: {value}",
+  "scanReviewArea": "{area} м²"
 }

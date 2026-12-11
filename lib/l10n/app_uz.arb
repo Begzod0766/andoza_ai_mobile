@@ -2959,14 +2959,6 @@
   "@scanGuideCeiling": {
     "description": "LiDAR scanner guide step: tilt the phone up to point at the ceiling and hold still."
   },
-  "scanReviewMaybeScreen": "Televizor yoki ekran bo'lishi mumkin",
-  "@scanReviewMaybeScreen": {
-    "description": "Scan review, under a window in the doors/windows list: the scanner may have taken a TV or screen on the wall for a window. Tap to check and delete it if so."
-  },
-  "scanReviewMaybeScreenNote": "Skaner televizorni ham deraza deb olishi mumkin. Belgilangan derazani bosing: deraza bo'lmasa, o'chiring.",
-  "@scanReviewMaybeScreenNote": {
-    "description": "Scan review, note above the doors/windows list when some windows look like a TV or screen: tap a marked window and delete it if it is not a window."
-  },
   "errorNoInternet": "Internet aloqasi yo'q. Ulanishni tekshiring.",
   "@errorNoInternet": {
     "description": "Error message: the device has no network connection"
@@ -3776,5 +3768,40 @@
   "appModeSheetTitle": "Rejimni tanlang",
   "@appModeSheetTitle": {"description": "Title of the bottom sheet opened from the Home mode chip"},
   "appModeSwitcherTooltip": "Rejimni almashtirish",
-  "@appModeSwitcherTooltip": {"description": "Screen-reader label / tooltip of the Home mode chip"}
+  "@appModeSwitcherTooltip": {"description": "Screen-reader label / tooltip of the Home mode chip"},
+  "scanReviewScreenSetAside": "Televizorga o'xshaydi, qo'shilmadi",
+  "@scanReviewScreenSetAside": {
+    "description": "Scan review, under a window shaped like a TV that was left out of the plan (shown greyed and struck through)."
+  },
+  "scanReviewScreensNote": "Televizorga o'xshash {count} ta deraza rejaga qo'shilmadi. Haqiqiy deraza bo'lsa, «Bu deraza» ni bosing.",
+  "@scanReviewScreensNote": {
+    "description": "Scan review, note above the doors/windows list: the scanner takes TVs for windows, so windows shaped like a TV start out of the plan; the button «Bu deraza» (scanReviewKeepWindow) puts one back.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scanReviewKeepWindow": "Bu deraza",
+  "@scanReviewKeepWindow": {
+    "description": "Scan review, button on a window left out because it looks like a TV: keep it, it is a real window."
+  },
+  "scanReviewCeilingScanned": "Skan: {value}",
+  "@scanReviewCeilingScanned": {
+    "description": "Scan review, the first ceiling-height choice: the height the scanner measured, e.g. «Skan: 4.41 m».",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "scanReviewArea": "{area} m²",
+  "@scanReviewArea": {
+    "description": "Scan review, the scanned room's floor area at the top of the plan card, e.g. «60.5 m²».",
+    "placeholders": {
+      "area": {
+        "type": "String"
+      }
+    }
+  }
 }

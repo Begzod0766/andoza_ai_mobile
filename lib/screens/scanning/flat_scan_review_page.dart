@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:logger/logger.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/room_scan/screen_window.dart';
 import '../../features/room_scan/pending_scan_store.dart';
 import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
@@ -64,8 +65,22 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
   List<String>? _prefilled;
   bool _busy = false;
 
-  /// The scanned rooms with the user's door/window edits.
-  late final List<RoomScanDraft> _drafts = [...widget.args.drafts];
+  /// The scanned rooms with the user's door/window edits; TV-shaped windows
+  /// start out of each plan ([setAsideScreens]) and are kept in [_screens].
+  late final List<RoomScanDraft> _drafts;
+  late final List<List<SetAsideScreen>> _screens;
+
+  @override
+  void initState() {
+    super.initState();
+    _drafts = [];
+    _screens = [];
+    for (final d in widget.args.drafts) {
+      final r = setAsideScreens(d.plan);
+      _drafts.add(RoomScanDraft(plan: r.plan, objects: d.objects, worldOrigin: d.worldOrigin));
+      _screens.add(r.screens);
+    }
+  }
 
   int _openingCount(int i) =>
       _drafts[i].plan.walls.fold(0, (n, w) => n + w.openings.length);
@@ -89,6 +104,11 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
                 ));
           }
 
+          void keep(SetAsideScreen s) {
+            _screens[i] = [..._screens[i]]..remove(s);
+            changed(keepScreenAsWindow(plan, s));
+          }
+
           return DraggableScrollableSheet(
             expand: false,
             initialChildSize: 0.9,
@@ -102,7 +122,12 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
                 const SizedBox(height: DesignTokens.spacingMd),
                 ScanOpeningsPlan(plan: plan, onChanged: changed),
                 const SizedBox(height: DesignTokens.spacingLg),
-                ScanOpeningsEditor(plan: plan, onChanged: changed),
+                ScanOpeningsEditor(
+                  plan: plan,
+                  onChanged: changed,
+                  screens: _screens[i],
+                  onKeepScreen: keep,
+                ),
                 const SizedBox(height: DesignTokens.spacingMd),
                 FilledButton(
                   onPressed: () => Navigator.of(sheet).pop(),

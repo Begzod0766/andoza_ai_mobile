@@ -303,21 +303,44 @@ xona tugaydi; foydalanuvchi hech qachon to'xtab qolmaydi. Dart log'i yuborilgan 
 qoplamasini `walls=N/M` deb yozadi (`photoCoverage`).
 
 **Pol va ship rasmlari (2026-12-11):** xuddi shu tikda `SurfaceFrameSelector` (sof geometriya,
-`SurfaceFrameSelectorTests`) kamera ≥ 50° pastga (pol) yoki yuqoriga (ship) qaraganda nurni
-RoomPlan devorlarining eng past/eng baland chetidagi tekislikka tushiradi: 0.7–5 m, xona qutisi ichida,
-devorlardan ≥ 0.3 m, telefon tez qimirlamaydi; har turdan 2 ta, bir-biridan ≥ 1 m. 50° da devor
-rasmi bo'lishi mumkin emas, shuning uchun bitta kadr ikkalasiga tushmaydi. «Devor rangi» hisoblagichi
-faqat devor rasmlarini sanaydi. Devorlarni aylanib skanerlayotgan odam telefonni 50° ga deyarli
-egmaydi (ofis skani d92686db da pol ham, ship ham bo'sh qaytdi), shuning uchun `WallGuide` devorlardan
-keyin «Polga 2 soniya qarating» (`scanGuideFloorTitle`), so'ng «Shipga 2 soniya qarating»
-(`scanGuideCeilingTitle`) deb so'raydi — tartib `ScanGuideStep` da; «O'tkazib yuborish» hammasini
-o'tkazadi. Dart'da ular devorga moslanmaydi (`pickSurfaceFrames`)
-va `surface_frames` + `surfaces` (`["floor","ceiling"]`) bo'lib yuboriladi.
+`SurfaceFrameSelectorTests`) kamera ≥ 40° pastga (pol) yoki yuqoriga (ship) qaraganda nurni
+RoomPlan devorlarining eng past/eng baland chetidagi tekislikka tushiradi: pol 0.7–5 m, ship 0.7–6.5 m,
+xona qutisi ichida, devorlardan ≥ 0.3 m, yo'lda devor yo'q (L shaklli xonaning burchagi), telefon tez
+qimirlamaydi; har turdan 2 ta, bir-biridan ≥ 1 m. Nur avval devorga tegsa — bu devor rasmi, polga
+tushmaydi, shuning uchun bitta kadr ikkalasiga tushmaydi. «Devor rangi» hisoblagichi faqat devor
+rasmlarini sanaydi. Devorlarni aylanib skanerlayotgan odam telefonni deyarli egmaydi, shuning uchun
+`WallGuide` devorlardan keyin «Polga 2 soniya qarating» (`scanGuideFloorTitle`), so'ng «Shipga 2 soniya
+qarating» (`scanGuideCeilingTitle`) deb so'raydi — tartib `ScanGuideStep` da; «O'tkazib yuborish»
+hammasini o'tkazadi. Kartada halqa to'ladi: telefon kerakli tomonga ≥ 30° qarab, qimirlamay turgan
+vaqt (`SurfaceHold`, kuzatuv sifati tekshirilmaydi). 2 soniyada kadr tekshiruvlarsiz olinadi
+(`forceKeep`, ball 0 — keyin yaxshirog'i uni almashtiradi) va karta keyingi qadamga o'tadi, ya'ni qadam
+doim tugaydi. Chegara 50° edi: tik turib 1.5 m oldidagi polga qarash ~43°, ofis qayta skanida
+(2026-12-11) pol qadami hech tugamadi va bitta ham pol/ship kadri yuborilmadi. Dart'da ular devorga
+moslanmaydi (`pickSurfaceFrames`) va `surface_frames` + `surfaces` (`["floor","ceiling"]`) bo'lib
+yuboriladi.
+
+**Skaner matnlari tili:** tugmalar, maslahat qatori va yo'l ko'rsatuvchi karta ilova tilida keladi
+(`RoomScanLabels`, Dart `labels`). RoomPlan'ning o'z `RoomCaptureView` i esa maslahatlarini («Move closer
+to the wall»…) iPhone tizim tilida chizadi va buni o'zgartirish yoki o'chirish API'si yo'q; ruscha iPhone
+va o'zbekcha ilovada ikkala til aralashib chiqdi (2026-12-11). Shuning uchun skanerlar Apple matnini
+yashiradi (`AppleCoachingText`: capture view ichidagi har `UILabel` va nomida coaching/instruction bor
+ko'rinishlar, har 0.5 s va har yangi ko'rsatmada) — o'sha ko'rsatmani bizning pastki qatorimiz ilova
+tilida aytadi. Bu Apple'ning yopiq ko'rinishlariga tayanadi (best effort).
 
 **Televizorga o'xshash deraza (2026-12-11):** RoomPlan televizorlarni ham deraza deb beradi.
-Ko'rish sahifasida LiDAR derazasi ekranga o'xshasa (`mayBeScreen`: eni bo'yidan 1.5–2.3 marta katta,
-bo'yi ≤ 1.4 m, tagi poldan 0.6–2.2 m) ro'yxatda TV belgisi va «Televizor yoki ekran bo'lishi mumkin»
-chiqadi; o'chirishni foydalanuvchi o'zi hal qiladi (o'zi hech narsa tashlanmaydi).
+LiDAR derazasi ekranga o'xshasa (`mayBeScreen`: eni bo'yidan 1.5–2.3 marta katta, bo'yi ≤ 1.4 m,
+tagi poldan 0.6–2.2 m) ko'rish sahifasi uni boshidanoq rejadan chiqarib qo'yadi (`setAsideScreens`,
+bitta xona va kvartira ko'rishida): ro'yxatda kulrang, ustidan chizilgan, «Bu deraza» tugmasi bilan
+(`keepScreenAsWindow`). Chiqarilgani reja o'zgarishi hisoblanadi va yuklashdan keyin PATCH bilan
+yoziladi (server RoomPlan JSON'idan uni yana deraza qilib oladi). Faqat belgilash yetmadi: ofis qayta
+skanida ikkala TV ham deraza bo'lib saqlandi.
+
+**«Skan natijasi» sahifasi (qayta dizayn, 2026-12-11):** tepada reja kartasi (maydon m², devor/eshik/
+deraza soni, reja, «devorni bosing» maslahati), keyin eshik va derazalar («+ Qo'shish» sarlavha
+yonida), xona turi va shift balandligi — bir qatorli kichik chiplar (`RoomTypePicker(compact: true)`,
+`ScanCeilingPicker`: skan o'lchagan balandlik birinchi va tanlangan), devorlar 4 ustunli to'r
+(`ScanWallLengths`, 0.8 m dan qisqalari xira). Pastda doim ko'rinadigan «Qayta skanerlash» va
+«Davom etish». «Smetani ko'rish» olib tashlandi: smeta 3D Studiyada.
 
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).

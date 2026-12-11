@@ -326,21 +326,28 @@ enum SurfaceGeometry {
 /// Picks 1–2 photos of the floor and 1–2 of the ceiling while the room is
 /// scanned, for the backend's floor type (carpet vs tile) and ceiling kind.
 ///
-/// A photo is good when the camera looks at least 50° down (floor) or up
-/// (ceiling), the centre ray meets that plane 0.7–5 m away, inside the room
-/// and at least 0.3 m from its walls (so the picture is mostly floor or
-/// ceiling), and the phone is steady. At 50° a wall photo is impossible
-/// (`WallFrameSelector` needs the wall within 45° of square, which a level
-/// wall normal allows only up to 45° of pitch), so one sample is never both.
+/// A photo is good when the camera looks at least 40° down (floor) or up
+/// (ceiling), the centre ray meets that plane 0.7–5 m away (the ceiling up to
+/// 6.5 m: the owner's office is 4.4 m high), inside the room and at least
+/// 0.3 m from its walls (so the picture is mostly floor or ceiling), no wall
+/// is hit on the way (a jog of an L-shaped room), and the phone is steady.
 /// Per kind it keeps the two best, at least 1 m apart.
+///
+/// The limit was 50° until the office re-scan of 2026-12-11: standing and
+/// looking at the floor 1.5 m ahead is ~43°, so the guided floor step never
+/// got a photo. A sample is still never both a wall and a floor photo: if
+/// the ray meets a wall first it is skipped here, and a wall met beyond the
+/// floor point lies below the floor, outside the wall's rectangle. The guided
+/// step also has [SurfaceHold] and [forceKeep], so it always ends.
 ///
 /// Not thread safe: call it from one queue (the main queue).
 final class SurfaceFrameSelector {
   struct Config {
-    /// sin(50°): the camera at least 50° off level.
-    var minPitchSin: Float = 0.766
+    /// sin(40°): the camera at least 40° off level.
+    var minPitchSin: Float = 0.643
     var minDistance: Float = 0.7
     var maxDistance: Float = 5.0
+    var maxCeilingDistance: Float = 6.5
     /// The hit at least this far inside the walls' box.
     var wallMargin: Float = 0.3
     var maxAngularSpeed: Float = 0.6
@@ -401,7 +408,12 @@ final class SurfaceFrameSelector {
       return .skip
     }
     let distance = (planeY - origin.y) / dir.y
-    guard distance >= config.minDistance, distance <= config.maxDistance else { return .skip }
+    let maxDistance = kind == .ceiling ? config.maxCeilingDistance : config.maxDistance
+    guard distance >= config.minDistance, distance <= maxDistance else { return .skip }
+    // A wall on the way (the jog of an L-shaped room): the picture is of it.
+    if let wall = WallFrameGeometry.centreHit(camera: sample.camera, walls: walls), wall.distance < distance - 0.05 {
+      return .skip
+    }
     let point = origin + dir * distance
     let m = config.wallMargin
     guard point.x >= box.minX + m, point.x <= box.maxX - m,
@@ -436,6 +448,26 @@ final class SurfaceFrameSelector {
     return .keep(frameId: frameId, kind: kind, evicted: [evicted])
   }
 
+  /// Keeps the sample [frameId] as a photo of [kind] whatever the checks say:
+  /// the guided step's 2-second hold ([SurfaceHold]) is proof enough that the
+  /// phone looked at that surface. It scores 0, so any photo the checks
+  /// accept later replaces it. Returns the photos it pushed out.
+  @discardableResult
+  func forceKeep(frameId: UUID, kind: SurfaceKind, camera: simd_float4x4) -> [UUID] {
+    let origin = SIMD3<Float>(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
+    let dir = simd_normalize(-SIMD3<Float>(camera.columns.2.x, camera.columns.2.y, camera.columns.2.z))
+    let candidate = Kept(frameId: frameId, score: 0, point: origin + dir * 1.5)
+    var list = kept[kind] ?? []
+    var evicted: [UUID] = []
+    if list.count >= config.perKind, let worst = list.indices.min(by: { list[$0].score < list[$1].score }) {
+      evicted = [list[worst].frameId]
+      list.remove(at: worst)
+    }
+    list.append(candidate)
+    kept[kind] = list
+    return evicted
+  }
+
   func remove(frameId: UUID) {
     for (k, list) in kept {
       let rest = list.filter { $0.frameId != frameId }
@@ -446,6 +478,52 @@ final class SurfaceFrameSelector {
   func reset() {
     kept = [:]
     previous = nil
+  }
+}
+
+/// The guided floor/ceiling step's hold: the phone pointed toward the wanted
+/// surface (≥ 30° down or up) and steady for [duration] seconds fills
+/// [progress] to 1 (the ring on the card) and [offer] returns true; looking
+/// away or moving fast starts over. Tracking quality is not checked: a plain
+/// floor can drop ARKit to limited tracking and the picture is still fine.
+/// Tested in `SurfaceHoldTests`.
+struct SurfaceHold {
+  static let duration: TimeInterval = 2.0
+  var minPitchSin: Float = 0.5
+  var maxAngularSpeed: Float = 0.8
+  var maxSampleGap: TimeInterval = 1.5
+
+  private(set) var progress: Float = 0
+  private var start: TimeInterval?
+  private var previous: FrameSample?
+
+  mutating func offer(_ sample: FrameSample, want: SurfaceKind) -> Bool {
+    let prev = previous
+    previous = sample
+    let c = sample.camera.columns.2
+    let dirY = -c.y / max(1e-6, simd_length(SIMD3<Float>(c.x, c.y, c.z)))
+    let aimed = want == .floor ? dirY <= -minPitchSin : dirY >= minPitchSin
+    var steady = true
+    if let prev = prev {
+      let dt = sample.time - prev.time
+      steady = dt > 0 && dt <= maxSampleGap
+        && WallFrameGeometry.rotationAngle(prev.camera, sample.camera) / Float(dt) <= maxAngularSpeed
+    }
+    guard aimed, steady else {
+      start = nil
+      progress = 0
+      return false
+    }
+    let began = start ?? sample.time
+    start = began
+    progress = Float(min(1, (sample.time - began) / Self.duration))
+    return progress >= 1
+  }
+
+  mutating func reset() {
+    start = nil
+    previous = nil
+    progress = 0
   }
 }
 

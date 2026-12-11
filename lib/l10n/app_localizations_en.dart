@@ -2832,13 +2832,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanGuideCeiling => '↑ Tilt the phone up at the ceiling';
 
   @override
-  String get scanReviewMaybeScreen => 'May be a TV or screen';
-
-  @override
-  String get scanReviewMaybeScreenNote =>
-      'The scanner can take a TV for a window. Tap a marked window and delete it if it isn\'t one.';
-
-  @override
   String get errorNoInternet =>
       'No internet connection. Check your connection.';
 
@@ -3538,4 +3531,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appModeSwitcherTooltip => 'Switch mode';
+
+  @override
+  String get scanReviewScreenSetAside => 'Looks like a TV, not added';
+
+  @override
+  String scanReviewScreensNote(int count) {
+    return '$count windows that look like a TV were left out of the plan. If one is a real window, tap «It\'s a window».';
+  }
+
+  @override
+  String get scanReviewKeepWindow => 'It\'s a window';
+
+  @override
+  String scanReviewCeilingScanned(String value) {
+    return 'Scan: $value';
+  }
+
+  @override
+  String scanReviewArea(String area) {
+    return '$area m²';
+  }
 }

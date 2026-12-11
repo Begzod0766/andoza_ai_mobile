@@ -2839,13 +2839,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanGuideCeiling => '↑ Наклоните телефон вверх, на потолок';
 
   @override
-  String get scanReviewMaybeScreen => 'Возможно, это телевизор или экран';
-
-  @override
-  String get scanReviewMaybeScreenNote =>
-      'Сканер может принять телевизор за окно. Нажмите на отмеченное окно и удалите его, если это не окно.';
-
-  @override
   String get errorNoInternet =>
       'Нет подключения к интернету. Проверьте соединение.';
 
@@ -3547,4 +3540,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appModeSwitcherTooltip => 'Сменить режим';
+
+  @override
+  String get scanReviewScreenSetAside => 'Похоже на телевизор, не добавлено';
+
+  @override
+  String scanReviewScreensNote(int count) {
+    return 'Окна, похожие на телевизор ($count), не добавлены в план. Если это настоящее окно, нажмите «Это окно».';
+  }
+
+  @override
+  String get scanReviewKeepWindow => 'Это окно';
+
+  @override
+  String scanReviewCeilingScanned(String value) {
+    return 'Скан: $value';
+  }
+
+  @override
+  String scanReviewArea(String area) {
+    return '$area м²';
+  }
 }

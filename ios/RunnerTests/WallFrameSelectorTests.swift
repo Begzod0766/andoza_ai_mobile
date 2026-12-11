@@ -1,5 +1,6 @@
 import XCTest
 import simd
+import UIKit
 
 @testable import Runner
 
@@ -368,7 +369,7 @@ final class SurfaceFrameSelectorTests: XCTestCase {
   }
 
   func testAWallPhotoAngleIsNeverAFloorPhoto() {
-    // 45° down at a wall: a wall photo may still take it (facing 0.707), so the floor needs ≥ 50°.
+    // 45° down at a wall: the hit is at the wall's foot (inside the 0.3 m margin), not floor.
     let s = SurfaceFrameSelector()
     let cam = W.camera(at: [0, 1.4, 1.5], lookingAt: [0, 0, 0.1])
     XCTAssertNil(kind(offerSteady(s, cam, at: 0)))
@@ -430,6 +431,35 @@ final class SurfaceFrameSelectorTests: XCTestCase {
     XCTAssertNil(kind(offerSteady(s, W.camera(at: [0, 1.4, 1.5], lookingAt: [0.2, 0, 1.0]), at: 0, walls: [])))
   }
 
+  // Office re-scan 2026-12-11: «Polga 2 soniya qarating» never finished. Standing and looking
+  // at the floor 1.5 m ahead is ~43° down; the old 50° limit took no floor photo at all.
+  func testANaturalLookAtTheFloorIsKept() {
+    let s = SurfaceFrameSelector()
+    let cam = W.camera(at: [0, 1.4, 2.6], lookingAt: [0, 0, 1.1])  // ~43° down
+    XCTAssertEqual(kind(offerSteady(s, cam, at: 0)), .floor)
+  }
+
+  func testAWallBeforeTheFloorPointMakesItAWallPhoto() {
+    // An L-shaped room: a jog wall at z = 1.5 (x -2…0) stands between the camera and a floor
+    // point that is inside the room's box. The picture is of the jog, not the floor.
+    let jog = LiveWall(id: UUID(), transform: W.wallTransform(centre: [-1, 1.35, 1.5], yaw: 0),
+                       width: 2, height: 2.7)
+    let s = SurfaceFrameSelector()
+    let cam = W.camera(at: [-1, 1.4, 2.6], lookingAt: [-1, 0, 1.1])  // ~43° down
+    XCTAssertNil(kind(offerSteady(s, cam, at: 0, walls: room + [jog])))
+    // Without the jog the same look is a floor photo.
+    XCTAssertEqual(kind(offerSteady(SurfaceFrameSelector(), cam, at: 2)), .floor)
+  }
+
+  func testForceKeepTakesTheFrameAsAPhotoOfThatKind() {
+    let s = SurfaceFrameSelector()
+    let id = UUID()
+    let cam = W.camera(at: [0, 1.4, 1.5], lookingAt: [0.2, 0, 1.0])
+    XCTAssertEqual(s.forceKeep(frameId: id, kind: .floor, camera: cam), [])
+    XCTAssertEqual(s.kind(of: id), .floor)
+    XCTAssertEqual(s.kept[.floor]?.count, 1)
+  }
+
   func testHighCeilingOfTheOwnersOffice() {
     // 4.39 m ceiling, 11 × 5.5 m room: a ceiling photo from 1.4 m is ~3 m away.
     let walls = [
@@ -441,6 +471,73 @@ final class SurfaceFrameSelectorTests: XCTestCase {
     let s = SurfaceFrameSelector()
     let cam = W.camera(at: [0, 1.4, 2.75], lookingAt: [0.5, 4.39, 2.0])
     XCTAssertEqual(kind(offerSteady(s, cam, at: 0, walls: walls)), .ceiling)
+    // ~41° up (the old 50° limit refused it): the ceiling is ~4.5 m along the ray.
+    let shallow = W.camera(at: [0, 1.4, 2.75], lookingAt: [3.4, 4.39, 2.75])
+    XCTAssertEqual(kind(offerSteady(SurfaceFrameSelector(), shallow, at: 2, walls: walls)), .ceiling)
+  }
+}
+
+/// The guided floor/ceiling step: hold the phone toward the surface for 2 s
+/// and the photo is taken, whatever the room box says (2026-12-11).
+final class SurfaceHoldTests: XCTestCase {
+  typealias W = WallFrameSelectorTests
+  let down = W.camera(at: [0, 1.4, 1.5], lookingAt: [0.3, 0, 0.6])  // ~55° down
+  let up = W.camera(at: [0, 1.4, 1.5], lookingAt: [0.3, 2.7, 0.6])
+  let level = W.camera(at: [0, 1.4, 1.5], lookingAt: [0, 1.4, 0])
+
+  func hold(_ h: inout SurfaceHold, _ cam: simd_float4x4, from t0: TimeInterval, to t1: TimeInterval,
+            want: SurfaceKind) -> Bool {
+    var done = false
+    var t = t0
+    while t <= t1 + 1e-6 {
+      done = h.offer(FrameSample(time: t, camera: cam, trackingNormal: true), want: want)
+      t += 0.35
+    }
+    return done
+  }
+
+  func testTwoSecondsTowardTheFloorCompletesWithProgress() {
+    var h = SurfaceHold()
+    XCTAssertFalse(hold(&h, down, from: 0, to: 1.05, want: .floor))
+    XCTAssertEqual(h.progress, 0.525, accuracy: 0.01)
+    XCTAssertTrue(hold(&h, down, from: 1.4, to: 2.1, want: .floor))
+    XCTAssertEqual(h.progress, 1)
+  }
+
+  func testLookingAwayStartsOver() {
+    var h = SurfaceHold()
+    _ = hold(&h, down, from: 0, to: 1.4, want: .floor)
+    XCTAssertFalse(h.offer(FrameSample(time: 1.75, camera: level, trackingNormal: true), want: .floor))
+    XCTAssertEqual(h.progress, 0)
+    XCTAssertFalse(hold(&h, down, from: 2.1, to: 3.5, want: .floor))
+  }
+
+  func testTheOtherSurfaceDoesNotCount() {
+    var h = SurfaceHold()
+    XCTAssertFalse(hold(&h, up, from: 0, to: 3, want: .floor))
+    XCTAssertEqual(h.progress, 0)
+    XCTAssertTrue(hold(&h, up, from: 4, to: 6.1, want: .ceiling))
+  }
+
+  func testShakingIsNotHolding() {
+    var h = SurfaceHold()
+    let other = W.camera(at: [0, 1.4, 1.5], lookingAt: [-1.2, 0, 1.4])
+    var t: TimeInterval = 0
+    for i in 0..<10 {
+      _ = h.offer(FrameSample(time: t, camera: i % 2 == 0 ? down : other, trackingNormal: true), want: .floor)
+      t += 0.35
+    }
+    XCTAssertLessThan(h.progress, 0.2)
+  }
+
+  func testLimitedTrackingStillCounts() {
+    // A plain floor can drop ARKit to limited tracking; the picture is still fine.
+    var h = SurfaceHold()
+    var done = false
+    for i in 0...6 {
+      done = h.offer(FrameSample(time: Double(i) * 0.35, camera: down, trackingNormal: false), want: .floor)
+    }
+    XCTAssertTrue(done)
   }
 }
 
@@ -471,5 +568,34 @@ final class ScanGuideStepTests: XCTestCase {
     // Without walls there is no room box, so no floor or ceiling photo can be taken.
     let empty = WallCoverage(walls: [], keptWallIds: [])
     XCTAssertNil(ScanGuideStep.next(walls: empty, floorPhotos: 0, ceilingPhotos: 0))
+  }
+}
+
+/// Apple's system-language coaching text inside RoomCaptureView is hidden
+/// (mixed Russian and Uzbek at the start of the owner's scan, 2026-12-11).
+final class AppleCoachingTextTests: XCTestCase {
+  final class FakeCoachingOverlay: UIView {}
+
+  func testHidesLabelsAndCoachingViewsButNothingElse() {
+    let root = UIView()
+    let label = UILabel()
+    let nested = UIView()
+    let deepLabel = UILabel()
+    let coaching = FakeCoachingOverlay()
+    let mesh = UIView()
+    nested.addSubview(deepLabel)
+    root.addSubview(label)
+    root.addSubview(nested)
+    root.addSubview(coaching)
+    root.addSubview(mesh)
+
+    XCTAssertEqual(AppleCoachingText.hide(in: root), 3)
+    XCTAssertTrue(label.isHidden)
+    XCTAssertTrue(deepLabel.isHidden)
+    XCTAssertTrue(coaching.isHidden)
+    XCTAssertFalse(nested.isHidden)
+    XCTAssertFalse(mesh.isHidden)
+    // Already hidden: nothing more to do on the next pass.
+    XCTAssertEqual(AppleCoachingText.hide(in: root), 0)
   }
 }

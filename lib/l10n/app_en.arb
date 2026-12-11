@@ -2471,8 +2471,6 @@
   "scanGuideFloor": "↓ Tilt the phone down at the floor",
   "scanGuideCeilingTitle": "Look at the ceiling for 2 seconds",
   "scanGuideCeiling": "↑ Tilt the phone up at the ceiling",
-  "scanReviewMaybeScreen": "May be a TV or screen",
-  "scanReviewMaybeScreenNote": "The scanner can take a TV for a window. Tap a marked window and delete it if it isn't one.",
   "errorNoInternet": "No internet connection. Check your connection.",
   "errorTimeout": "The server didn't respond. Try again.",
   "errorValidation": "Some of the details are invalid. Check them and try again.",
@@ -2816,5 +2814,10 @@
   "appModeSeller": "Seller",
   "appModeUsta": "Master",
   "appModeSheetTitle": "Choose a mode",
-  "appModeSwitcherTooltip": "Switch mode"
+  "appModeSwitcherTooltip": "Switch mode",
+  "scanReviewScreenSetAside": "Looks like a TV, not added",
+  "scanReviewScreensNote": "{count} windows that look like a TV were left out of the plan. If one is a real window, tap «It's a window».",
+  "scanReviewKeepWindow": "It's a window",
+  "scanReviewCeilingScanned": "Scan: {value}",
+  "scanReviewArea": "{area} m²"
 }

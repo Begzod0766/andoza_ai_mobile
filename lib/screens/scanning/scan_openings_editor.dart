@@ -157,16 +157,25 @@ RoomOpening keepDoorDetails(RoomOpening was, RoomOpening edited) =>
 /// Scan review: the plan's doors and windows, each editable or removable in
 /// the door/window sheet, plus "+ Qo'shish" for ones the scan missed. Changes
 /// come back through [onChanged] as a new plan; nothing is saved here.
+///
+/// [screens] are the TV-shaped windows the page took out of the plan
+/// ([setAsideScreens]): shown greyed and struck through, each with «Bu deraza»
+/// ([onKeepScreen]) to put a real window back.
 class ScanOpeningsEditor extends StatelessWidget {
-  const ScanOpeningsEditor({required this.plan, required this.onChanged, super.key});
+  const ScanOpeningsEditor({
+    required this.plan,
+    required this.onChanged,
+    this.screens = const [],
+    this.onKeepScreen,
+    super.key,
+  });
 
   final RoomPlan plan;
   final ValueChanged<RoomPlan> onChanged;
+  final List<SetAsideScreen> screens;
+  final ValueChanged<SetAsideScreen>? onKeepScreen;
 
   static bool _isWindow(RoomOpening o) => o.type == 'window';
-
-  /// Only RoomPlan's own windows: one the user drew on Android is what they meant.
-  bool _maybeScreen(RoomOpening o) => plan.source == RoomSource.lidar && mayBeScreen(o);
 
   Future<void> _edit(BuildContext context, int wall, int index) {
     final w = plan.walls[wall];
@@ -230,27 +239,27 @@ class ScanOpeningsEditor extends StatelessWidget {
       for (var i = 0; i < plan.walls.length; i++)
         for (var k = 0; k < plan.walls[i].openings.length; k++)
           _row(context, l10n, i, k, plan.walls[i].openings[k]),
+      for (var k = 0; k < screens.length; k++) _screenRow(l10n, k, screens[k]),
     ];
-    final anyScreen = plan.walls.any((w) => w.openings.any(_maybeScreen));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(l10n.scanReviewOpeningsTitle, style: DesignTokens.subtitle2),
-        const SizedBox(height: DesignTokens.spacingXs),
-        if (anyScreen)
+        Row(
+          children: [
+            Expanded(child: Text(l10n.scanReviewOpeningsTitle, style: DesignTokens.subtitle2)),
+            TextButton(onPressed: () => _add(context), child: Text(l10n.scanReviewOpeningAdd)),
+          ],
+        ),
+        if (screens.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(bottom: DesignTokens.spacingXs),
-            child: Text(l10n.scanReviewMaybeScreenNote,
-                style: DesignTokens.caption.copyWith(color: DesignTokens.accentOrangeStrong)),
+            child: Text(l10n.scanReviewScreensNote(screens.length),
+                style: DesignTokens.caption.copyWith(color: DesignTokens.textGray)),
           ),
         if (rows.isEmpty)
           Text(l10n.scanReviewOpeningsEmpty, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray))
         else
           ...rows,
-        Align(
-          alignment: Alignment.centerLeft,
-          child: TextButton(onPressed: () => _add(context), child: Text(l10n.scanReviewOpeningAdd)),
-        ),
       ],
     );
   }
@@ -258,23 +267,51 @@ class ScanOpeningsEditor extends StatelessWidget {
   Widget _row(BuildContext context, AppLocalizations l10n, int wall, int index, RoomOpening o) {
     final window = _isWindow(o);
     final type = window ? l10n.openingTypeWindow : l10n.openingTypeDoor;
-    final screen = _maybeScreen(o);
     return ListTile(
       key: Key('scan-opening-$wall-$index'),
       dense: true,
+      visualDensity: VisualDensity.compact,
       contentPadding: EdgeInsets.zero,
       leading: Icon(
-        screen ? Icons.tv_outlined : (window ? Icons.window_outlined : Icons.door_front_door_outlined),
+        window ? Icons.window_outlined : Icons.door_front_door_outlined,
         // Same colours as the plan preview: door green, window blue.
-        color: screen ? DesignTokens.accentOrangeStrong : (window ? DesignTokens.primaryBlue : DesignTokens.success),
+        color: window ? DesignTokens.primaryBlue : DesignTokens.success,
       ),
       title: Text(l10n.scanReviewWall(wall + 1), style: DesignTokens.body2),
-      subtitle: Text(
-          '$type · ${o.width.toStringAsFixed(2)} × ${o.height.toStringAsFixed(2)} m'
-          '${screen ? '\n${l10n.scanReviewMaybeScreen}' : ''}',
-          style: DesignTokens.caption.copyWith(color: screen ? DesignTokens.accentOrangeStrong : DesignTokens.textGray)),
-      trailing: const Icon(Icons.edit_outlined, size: 18),
+      subtitle: Text('$type · ${o.width.toStringAsFixed(2)} × ${o.height.toStringAsFixed(2)} m',
+          style: DesignTokens.caption.copyWith(color: DesignTokens.textGray)),
+      trailing: const Icon(Icons.edit_outlined, size: 18, color: DesignTokens.textGray),
       onTap: () => _edit(context, wall, index),
+    );
+  }
+
+  /// A window left out as a TV: greyed, struck through, «Bu deraza» keeps it.
+  Widget _screenRow(AppLocalizations l10n, int k, SetAsideScreen s) {
+    final o = s.opening;
+    const muted = DesignTokens.disabledGray;
+    return ListTile(
+      key: Key('scan-screen-$k'),
+      dense: true,
+      visualDensity: VisualDensity.compact,
+      contentPadding: EdgeInsets.zero,
+      leading: const Icon(Icons.tv_outlined, color: muted),
+      title: Text(l10n.scanReviewWall(s.wall + 1), style: DesignTokens.body2.copyWith(color: muted)),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '${l10n.openingTypeWindow} · ${o.width.toStringAsFixed(2)} × ${o.height.toStringAsFixed(2)} m',
+            style: DesignTokens.caption.copyWith(color: muted, decoration: TextDecoration.lineThrough),
+          ),
+          Text(l10n.scanReviewScreenSetAside, style: DesignTokens.caption.copyWith(color: DesignTokens.textGray)),
+        ],
+      ),
+      trailing: onKeepScreen == null
+          ? null
+          : TextButton(
+              onPressed: () => onKeepScreen!(s),
+              child: Text(l10n.scanReviewKeepWindow),
+            ),
     );
   }
 }
