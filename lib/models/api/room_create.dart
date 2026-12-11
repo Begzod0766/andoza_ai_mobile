@@ -23,7 +23,8 @@ enum WallElementType {
 }
 
 /// A door/window opening on a wall, in the create-room request shape.
-/// Backend bounds: width 0.3–5.0, height 0.3–3.5, sillHeight 0.0–2.5,
+/// Backend bounds: width 0.3–5.0, height 0.3–3.5, sillHeight 0.0–6.0 (and
+/// height + sill within the room's ceiling; up to 2.5 before andoza_ai#530),
 /// position 0.0–1.0 (fraction along the wall).
 @freezed
 abstract class WallElementCreate with _$WallElementCreate {
