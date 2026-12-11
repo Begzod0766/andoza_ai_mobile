@@ -261,6 +261,17 @@ raqamlari ro'yxatdagi «Devor N» bilan bir xil.
 hammasini yozadi, `television` ham). Yonma-yon turgan stollarni RoomPlan o'zi bitta `table` qilib beradi; devordagi
 televizor, monitor va konditsioner uchun uning turi yo'q yoki ishonchsiz. Soxta obyekt qo'shilmaydi.
 
+**Xona turi va mebel turi (iOS 17+, 2026-12-11):** `RoomScanExtras.swift` RoomPlan JSON'iga ikki narsa qo'shadi
+(Apple'ning o'z kalitlari o'zgarmaydi; iOS 15–16 da hech narsa qo'shilmaydi): yuqorida `roomSections`
+(`[{label, center, story}]`, `label` — `livingRoom`, `bedroom`, `kitchen`, `bathroom`, `diningRoom`, `unidentified`)
+va har obyektda `attributeValues` (`["TableShapeType.circularElliptic", "SofaType.lShaped", …]`, obyekt
+`identifier` bo'yicha). Dart'da `room_sections.dart` belgini xona turiga o'giradi (oshxona, yotoqxona, hammom,
+mehmonxona; `diningRoom` → mehmonxona, `unidentified` → tur yo'q): markazi xona devorlari ichida bo'lgan bo'lim
+olinadi, ichida hech biri bo'lmasa — yagona bo'lim. Bitta xonali ko'rish sahifasida tur chipi oldindan tanlangan
+bo'ladi; ko'p xonalida nom maydoni turdan boshlanadi («Oshxona», takrorlansa «Yotoqxona 1/2»), foydalanuvchi nomni
+o'zgartirsa tur yuborilmaydi. Mebel atributlarini backend o'qiydi (`room_scan.objects[i].subtype`) va Studio
+«Skanerda topildi» varag'ida katalogdan shu turdagi modelni birinchi taklif qiladi («Dumaloq stol», «Burchakli divan»).
+
 **Devor rasmlari (hozirgi qoplama):** skaner paytida `WallFrameRecorder` ARSession'ning
 `currentFrame` ini sekundiga ~3 marta oladi; `WallFrameSelector` (sof geometriya,
 `RunnerTests/WallFrameSelectorTests.swift`) har devorga 1–2 ta yaxshi kadrni qoldiradi:

@@ -372,7 +372,7 @@ final class MultiRoomScanViewController: UIViewController {
           let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("roomscan-\(UUID().uuidString).usdz")
           try room.export(to: url, exportOptions: .parametric)
-          let data = try JSONEncoder().encode(room)
+          let data = RoomScanExtras.augment(try JSONEncoder().encode(room), room: room)
           guard let json = String(data: data, encoding: .utf8) else {
             throw NSError(domain: "roomscan", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "CapturedRoom JSON kodlashda xato"])

@@ -10,6 +10,7 @@ import '../../config/design_tokens.dart';
 import '../../features/room_scan/pending_scan_store.dart';
 import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
+import '../../features/room_scan/room_sections.dart';
 import '../../features/room_scan/scan_review_edits.dart';
 import '../../features/room_scan/scan_save_error.dart';
 import '../../models/room_plan.dart';
@@ -57,6 +58,10 @@ class FlatScanReviewPage extends ConsumerStatefulWidget {
 class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
   static final Logger _logger = Logger();
   List<TextEditingController>? _names;
+
+  /// The names the rooms started with. A room renamed away from its kind
+  /// («Oshxona» → «Zal») is saved without RoomPlan's guess at the kind.
+  List<String>? _prefilled;
   bool _busy = false;
 
   /// The scanned rooms with the user's door/window edits.
@@ -115,10 +120,10 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final l10n = AppLocalizations.of(context)!;
-    _names ??= [
-      for (var i = 0; i < _drafts.length; i++)
-        TextEditingController(text: l10n.scanRoomN(i + 1)),
-    ];
+    // A room RoomPlan recognised starts named by its kind («Oshxona»).
+    _prefilled ??=
+        scannedRoomNames(l10n, [for (final d in _drafts) d.plan.roomType]);
+    _names ??= [for (final n in _prefilled!) TextEditingController(text: n)];
   }
 
   @override
@@ -127,6 +132,21 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
       c.dispose();
     }
     super.dispose();
+  }
+
+  static RoomScanDraft _withoutType(RoomScanDraft d) {
+    final p = d.plan;
+    return RoomScanDraft(
+      plan: RoomPlan(
+        corners: p.corners,
+        walls: p.walls,
+        ceilingHeightM: p.ceilingHeightM,
+        source: p.source,
+        name: p.name,
+      ),
+      objects: d.objects,
+      worldOrigin: d.worldOrigin,
+    );
   }
 
   /// One id per session, so the backend never takes two of its rooms for a
@@ -148,7 +168,11 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
     List<String> ids;
     Object? saveError;
     try {
-      ids = await handoffScannedFlat(ref, _drafts,
+      final drafts = [
+        for (var i = 0; i < _drafts.length; i++)
+          names[i] == _prefilled![i] ? _drafts[i] : _withoutType(_drafts[i]),
+      ];
+      ids = await handoffScannedFlat(ref, drafts,
           names: names, ceilings: [for (final d in _drafts) d.plan.ceilingHeightM]);
     } on FlatHandoffException catch (e) {
       _logger.e('flat handoff stopped', error: e.cause);

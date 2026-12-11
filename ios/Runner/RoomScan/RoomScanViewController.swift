@@ -226,7 +226,7 @@ extension RoomScanViewController: RoomCaptureViewDelegate {
     }
     do {
       let usdzURL = try exportUSDZ(processedResult)
-      let jsonData = try JSONEncoder().encode(processedResult)
+      let jsonData = RoomScanExtras.augment(try JSONEncoder().encode(processedResult), room: processedResult)
       guard let jsonString = String(data: jsonData, encoding: .utf8) else {
         finish(.failed("CapturedRoom JSON kodlashda xato"))
         return

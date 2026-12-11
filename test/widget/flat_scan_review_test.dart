@@ -15,7 +15,22 @@ import 'package:tamir_uy_mobile_flutter/repositories/apartment_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/flat_scan_review_page.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
 
+import 'package:tamir_uy_mobile_flutter/features/room_scan/room_scan_converter.dart';
+import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
+
 import '../features/room_scan/flat_layout_test.dart' show box;
+
+RoomScanDraft _typed(RoomScanDraft d, String type) => RoomScanDraft(
+      plan: RoomPlan(
+        corners: d.plan.corners,
+        walls: d.plan.walls,
+        ceilingHeightM: d.plan.ceilingHeightM,
+        source: d.plan.source,
+        roomType: type,
+      ),
+      objects: d.objects,
+      worldOrigin: d.worldOrigin,
+    );
 
 RoomOut _room(String id) =>
     RoomOut(id: id, apartmentId: 'a1', name: 'x', updatedAt: DateTime(2026));
@@ -32,11 +47,13 @@ class _FakeRepo extends ApartmentRepository {
   _FakeRepo({this.failCreate = false}) : super(ApiClient(baseUrl: 'http://test'));
   final bool failCreate;
   final names = <String, String>{};
+  final types = <String?>[];
   final geometries = <String, Map<String, dynamic>>{};
   var _n = 1;
   @override
   Future<RoomOut> createRoom(String apartmentId, RoomCreate body) async {
     if (failCreate) throw Exception('HTTP 500');
+    types.add(body.roomType);
     return _room('r${++_n}');
   }
 
@@ -154,6 +171,29 @@ void main() {
     // Each room's wall photos go after its scan, against its own walls.
     expect(scan.frames.keys, ['r1', 'r2']);
     expect(scan.discarded, isEmpty);
+  });
+
+  testWidgets('a room RoomPlan recognised is named and typed by its kind',
+      (tester) async {
+    final args = FlatScanReviewArgs(drafts: [
+      box(4, 3),
+      _typed(box(3, 3, ox: 4.1), 'oshxona'),
+      _typed(box(3, 3, ox: 7.2), 'hammom'),
+    ], scans: const [_scan, _scan, _scan]);
+    final (_, repo) = await _pump(tester, args);
+    expect(find.text('1-xona'), findsOneWidget);
+    expect(find.text('Oshxona'), findsOneWidget);
+    expect(find.text('Hammom'), findsOneWidget);
+
+    // Renamed by the owner: RoomPlan's guess at the kind is not sent.
+    await tester.enterText(find.widgetWithText(TextField, 'Hammom'), 'Kiyim xona');
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Studiyada ochish'));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
+    await tester.pumpAndSettle();
+    expect(repo.names, {'r1': '1-xona', 'r2': 'Oshxona', 'r3': 'Kiyim xona'});
+    expect(repo.types, ['oshxona', null]);
   });
 
   testWidgets('flat review shows the partial and dropped notices', (tester) async {

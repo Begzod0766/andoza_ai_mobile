@@ -61,14 +61,14 @@ RoomPlan _plan() {
   return withWallOpenings(base, 0, const [door]);
 }
 
-Future<ProviderContainer> _pump(WidgetTester tester) async {
+Future<ProviderContainer> _pump(WidgetTester tester, {RoomPlan? plan}) async {
   final router = GoRouter(
     initialLocation: '/review',
     routes: [
       GoRoute(
         path: '/review',
         builder: (_, _) => RoomScanReviewPage(
-          args: RoomScanReviewArgs(draft: RoomScanDraft(plan: _plan(), objects: const []), scan: null),
+          args: RoomScanReviewArgs(draft: RoomScanDraft(plan: plan ?? _plan(), objects: const []), scan: null),
         ),
       ),
       GoRoute(path: '/studio/:roomId', builder: (_, s) => Text('studio ${s.pathParameters['roomId']}')),
@@ -204,6 +204,17 @@ void main() {
     expect(saved.roomType, 'hammom');
     expect([for (final w in saved.walls) w.lengthM], [for (final w in _plan().walls) w.lengthM]);
     expect(saved.walls[0].openings.single.type, 'door');
+  });
+
+  testWidgets('the room type RoomPlan recognised starts picked', (tester) async {
+    final p = _plan();
+    await _pump(tester, plan: RoomPlan(
+      corners: p.corners, walls: p.walls, ceilingHeightM: p.ceilingHeightM,
+      source: RoomSource.lidar, roomType: 'oshxona'));
+    final chip = find.byKey(const ValueKey('roomType_oshxona'));
+    await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).first);
+    expect(tester.widget<ChoiceChip>(chip).selected, isTrue);
+    expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('roomType_hammom'))).selected, isFalse);
   });
 
   testWidgets('after a scan the screen asks about a missed door or window', (tester) async {

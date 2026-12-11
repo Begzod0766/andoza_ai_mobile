@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tamir_uy_mobile_flutter/features/room_scan/room_scan_converter.dart';
 import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
+import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
+import 'package:tamir_uy_mobile_flutter/providers/room_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/apartment_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/apartment_repository.dart';
@@ -31,6 +34,7 @@ class _FakeRepo extends ApartmentRepository {
   Future<List<RoomOut>> listRooms(String apartmentId) async =>
       [...existing, for (final id in states.keys) _room(id)];
   final created = <String>[]; // apartment ids
+  final bodies = <RoomCreate>[];
   final states = <String, Map<String, dynamic>>{};
   final names = <String, String>{};
   var _n = 1;
@@ -40,6 +44,7 @@ class _FakeRepo extends ApartmentRepository {
     _n++;
     if (failOn == _n) throw Exception('HTTP 500');
     created.add(apartmentId);
+    bodies.add(body);
     return _room('r$_n');
   }
 
@@ -83,6 +88,29 @@ void main() {
     expect(ids, ['r1', 'r2']);
     expect(repo.created, ['a1']);
     expect(repo.names, {'r1': 'Zal', 'r2': 'Yotoqxona'});
+  });
+
+  testWidgets('sends the room type RoomPlan read off the scan', (tester) async {
+    final repo = _FakeRepo();
+    final ref = await _pump(tester, repo);
+    final typed = [
+      for (final (d, t) in [(box(4, 3), 'oshxona'), (box(3, 3, ox: 4.1), 'hammom')])
+        RoomScanDraft(
+          plan: RoomPlan(
+            corners: d.plan.corners,
+            walls: d.plan.walls,
+            ceilingHeightM: d.plan.ceilingHeightM,
+            source: d.plan.source,
+            roomType: t,
+          ),
+          objects: d.objects,
+          worldOrigin: d.worldOrigin,
+        ),
+    ];
+    await handoffScannedFlat(ref, typed,
+        names: ['Oshxona', 'Hammom'], ceilings: [2.7, 2.7]);
+    expect(ref.read(activeRoomPlanProvider)?.roomType, 'oshxona');
+    expect(repo.bodies.single.roomType, 'hammom');
   });
 
   testWidgets('writes layoutPos', (tester) async {
