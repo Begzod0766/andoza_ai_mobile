@@ -229,7 +229,8 @@ Metodlar:
 - `isSupported` → `{supported, reason, multiRoom}`, `reason` qiymati `no_lidar` yoki `ios_too_old`; `multiRoom` faqat LiDAR va iOS 17+ da `true`;
 - `scanRoom` → `{json, usdzPath, version: "roomplan-1", frames}`, bekor qilinsa `null`;
 - `scanRooms` (iOS 17+, argument `{labels}`) → `{rooms: [{json, usdzPath, frames}], version, partial}`, bekor qilinsa `null` (`MultiRoomScanViewController.swift`);
-- `frames` — devor rasmlari: `[{path, camera}]`, `camera` — kamera holati (16 son, column-major).
+- `frames` — devor, pol va ship rasmlari: `[{path, camera, surface?}]`, `camera` — kamera holati (16 son, column-major);
+  `surface` faqat pol (`"floor"`) va ship (`"ceiling"`) rasmlarida bor.
 - `scanObject` → `{usdzPath}` (iOS 17 Object Capture, hozircha hech qaysi ekran chaqirmaydi).
 
 **Oqim:**
@@ -266,6 +267,14 @@ xonani darhol tugatmaydi: skan davom etadi va karta «Bu devorlarga 2 soniya qar
 to'g'ri qarang). Hamma devor rasmli bo'lsa, «O'tkazib yuborish» yoki tugma qayta bosilsa —
 xona tugaydi; foydalanuvchi hech qachon to'xtab qolmaydi. Dart log'i yuborilgan rasmlar
 qoplamasini `walls=N/M` deb yozadi (`photoCoverage`).
+
+**Pol va ship rasmlari (2026-12-11):** xuddi shu tikda `SurfaceFrameSelector` (sof geometriya,
+`SurfaceFrameSelectorTests`) kamera ≥ 50° pastga (pol) yoki yuqoriga (ship) qaraganda nurni
+RoomPlan devorlarining eng past/eng baland chetidagi tekislikka tushiradi: 0.7–5 m, xona qutisi ichida,
+devorlardan ≥ 0.3 m, telefon tez qimirlamaydi; har turdan 2 ta, bir-biridan ≥ 1 m. 50° da devor
+rasmi bo'lishi mumkin emas, shuning uchun bitta kadr ikkalasiga tushmaydi. «Devor rangi» hisoblagichi
+va `WallGuide` faqat devor rasmlarini sanaydi. Dart'da ular devorga moslanmaydi (`pickSurfaceFrames`)
+va `surface_frames` + `surfaces` (`["floor","ceiling"]`) bo'lib yuboriladi.
 
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).

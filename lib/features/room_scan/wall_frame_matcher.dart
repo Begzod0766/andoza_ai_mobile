@@ -2,16 +2,23 @@ import 'dart:math' as math;
 
 import 'models/captured_room.dart';
 
-/// A wall photo taken during the LiDAR scan: the JPEG on disk and the camera
+/// What a floor or ceiling photo shows (`surface` in the native map; the
+/// backend's `surfaces` value is the [name]).
+enum ScanSurfaceKind { floor, ceiling }
+
+/// A photo taken during the LiDAR scan: the JPEG on disk and the camera
 /// pose it was taken from (ARKit camera transform, 16 floats column-major;
-/// the lens looks along the camera's local -Z).
+/// the lens looks along the camera's local -Z). A wall photo has no
+/// [surface]; the native side marks floor and ceiling photos.
 class ScanFrame {
   final String path;
   final List<double> camera;
+  final ScanSurfaceKind? surface;
 
-  const ScanFrame({required this.path, required this.camera});
+  const ScanFrame({required this.path, required this.camera, this.surface});
 
-  /// `{path, camera: [16 numbers]}` from the native side; null when malformed.
+  /// `{path, camera: [16 numbers], surface?: "floor" | "ceiling"}` from the
+  /// native side; null when malformed (an unknown surface included).
   static ScanFrame? fromMap(Object? raw) {
     if (raw is! Map) return null;
     final path = raw['path'];
@@ -19,12 +26,18 @@ class ScanFrame {
     if (path is! String || path.isEmpty || camera is! List || camera.length != 16) {
       return null;
     }
+    ScanSurfaceKind? surface;
+    final s = raw['surface'];
+    if (s != null) {
+      surface = ScanSurfaceKind.values.where((k) => k.name == s).firstOrNull;
+      if (surface == null) return null;
+    }
     final values = <double>[];
     for (final v in camera) {
       if (v is! num) return null;
       values.add(v.toDouble());
     }
-    return ScanFrame(path: path, camera: values);
+    return ScanFrame(path: path, camera: values, surface: surface);
   }
 }
 
@@ -121,12 +134,29 @@ List<({ScanFrame frame, int wallIndex})> matchFramesToWalls(
   final counts = <int, int>{};
   for (final f in frames) {
     if (out.length >= maxTotal) break;
+    if (f.surface != null) continue;
     final index = wallIndexForCamera(walls, f.camera, rules: rules);
     if (index == null) continue;
     final n = counts[index] ?? 0;
     if (n >= perWall) continue;
     counts[index] = n + 1;
     out.add((frame: f, wallIndex: index));
+  }
+  return out;
+}
+
+/// The floor and ceiling photos, at most [perKind] of each (the backend's
+/// limit), in the order taken.
+List<ScanFrame> pickSurfaceFrames(List<ScanFrame> frames, {int perKind = 2}) {
+  final counts = <ScanSurfaceKind, int>{};
+  final out = <ScanFrame>[];
+  for (final f in frames) {
+    final kind = f.surface;
+    if (kind == null) continue;
+    final n = counts[kind] ?? 0;
+    if (n >= perKind) continue;
+    counts[kind] = n + 1;
+    out.add(f);
   }
   return out;
 }

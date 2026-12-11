@@ -179,4 +179,43 @@ void main() {
       expect(ScanFrame.fromMap('x'), isNull);
     });
   });
+  group('floor and ceiling frames', () {
+    final cam = List<double>.filled(16, 0);
+
+    test('fromMap reads surface floor/ceiling and drops an unknown one', () {
+      ScanFrame? read(Object? surface) => ScanFrame.fromMap({
+            'path': '/tmp/a.jpg',
+            'camera': cam,
+            'surface': ?surface,
+          });
+      expect(read(null)?.surface, isNull);
+      expect(read('floor')?.surface, ScanSurfaceKind.floor);
+      expect(read('ceiling')?.surface, ScanSurfaceKind.ceiling);
+      expect(read('wall'), isNull);
+      expect(read(3), isNull);
+    });
+
+    test('matchFramesToWalls leaves floor and ceiling frames out', () {
+      final w = walls(boxRoom());
+      final front = camera(centre, [0, 1.4, 0]);
+      final out = matchFramesToWalls(w, [
+        ScanFrame(path: 'floor', camera: front, surface: ScanSurfaceKind.floor),
+        ScanFrame(path: 'wall', camera: front),
+      ]);
+      expect([for (final m in out) m.frame.path], ['wall']);
+    });
+
+    test('pickSurfaceFrames keeps at most two of each kind, in order', () {
+      ScanFrame f(String p, ScanSurfaceKind? k) => ScanFrame(path: p, camera: cam, surface: k);
+      final out = pickSurfaceFrames([
+        f('w', null),
+        f('f1', ScanSurfaceKind.floor),
+        f('c1', ScanSurfaceKind.ceiling),
+        f('f2', ScanSurfaceKind.floor),
+        f('f3', ScanSurfaceKind.floor),
+        f('c2', ScanSurfaceKind.ceiling),
+      ]);
+      expect([for (final s in out) s.path], ['f1', 'c1', 'f2', 'c2']);
+    });
+  });
 }
