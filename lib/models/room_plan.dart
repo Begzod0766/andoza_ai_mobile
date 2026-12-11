@@ -89,6 +89,12 @@ class RoomPlan {
   /// Studio does not have to guess the type from the name.
   final String? roomType;
 
+  /// The floor's own outline from a LiDAR scan (iOS 17 RoomPlan `floors`), in
+  /// metres in the frame of [corners], or null (every other room, and scans
+  /// without one). When set, the floor area — and so the estimate — comes
+  /// from it, and it is sent as the room's `floor_polygon`.
+  final List<Vec2>? floorPolygon;
+
   const RoomPlan({
     required this.corners,
     required this.walls,
@@ -96,6 +102,7 @@ class RoomPlan {
     required this.source,
     this.name = 'Xona',
     this.roomType,
+    this.floorPolygon,
   });
 
   /// Build a plain axis-aligned rectangle plan from a [width] (walls B/D span)
@@ -164,7 +171,9 @@ class RoomPlan {
     );
   }
 
-  double get areaM2 => shoelaceArea(corners);
+  /// Floor area (m²): the scanned floor outline when there is one, else the
+  /// walls' outline.
+  double get areaM2 => shoelaceArea(floorPolygon ?? corners);
   double get perimeterM => perimeter(corners);
 
   /// Net wall (paintable) area: the full wall band ([perimeterM] × ceiling)

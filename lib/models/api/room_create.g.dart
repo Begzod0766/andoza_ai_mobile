@@ -69,10 +69,20 @@ _RoomGeometryCreate _$RoomGeometryCreateFromJson(Map<String, dynamic> json) =>
                 (e as List<dynamic>).map((e) => (e as num).toDouble()).toList(),
           )
           .toList(),
+      floorPolygon: (json['floor_polygon'] as List<dynamic>?)
+          ?.map(
+            (e) =>
+                (e as List<dynamic>).map((e) => (e as num).toDouble()).toList(),
+          )
+          .toList(),
     );
 
 Map<String, dynamic> _$RoomGeometryCreateToJson(_RoomGeometryCreate instance) =>
-    <String, dynamic>{'walls': instance.walls, 'vertices': ?instance.vertices};
+    <String, dynamic>{
+      'walls': instance.walls,
+      'vertices': ?instance.vertices,
+      'floor_polygon': ?instance.floorPolygon,
+    };
 
 _RoomCreate _$RoomCreateFromJson(Map<String, dynamic> json) => _RoomCreate(
   name: json['name'] as String,

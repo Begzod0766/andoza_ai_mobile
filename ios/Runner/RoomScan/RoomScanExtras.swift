@@ -17,8 +17,10 @@ struct ObjectAttributes {
 }
 
 /// Adds the iOS 17 RoomPlan data the app uses to the JSON RoomPlan encodes:
-/// `roomSections` at the top (what kind of room each part is) and
-/// `attributeValues` on each object (e.g. `"TableShapeType.circularElliptic"`).
+/// `roomSections` at the top (what kind of room each part is),
+/// `attributeValues` on each object (e.g. `"TableShapeType.circularElliptic"`)
+/// and `floorPolygons` at the top (each floor's outline, world `[x, z]`
+/// metres — the real shape of an L-shaped room's floor).
 /// Apple's own keys are never changed, and on iOS 15–16 nothing is added, so
 /// the backend and the Dart parser see the same JSON as before.
 enum RoomScanExtras {
@@ -33,7 +35,18 @@ enum RoomScanExtras {
     let attributes = room.objects.map {
       ObjectAttributes(id: $0.identifier.uuidString, values: $0.attributes.map { attributeValue($0) })
     }
-    return augment(data, sections: sections, objectAttributes: attributes)
+    let floors = room.floors.map { worldFloorPolygon($0.polygonCorners, transform: $0.transform) }
+    return augment(data, sections: sections, objectAttributes: attributes, floors: floors)
+  }
+
+  /// A floor's `polygonCorners` (local to its `transform`) on the world
+  /// floor plane, `[x, z]` — the same mapping the walls get: world =
+  /// transform × (corner, 1), then X and Z.
+  static func worldFloorPolygon(_ corners: [SIMD3<Float>], transform: simd_float4x4) -> [SIMD2<Float>] {
+    corners.map { c in
+      let w = transform * SIMD4<Float>(c.x, c.y, c.z, 1)
+      return SIMD2<Float>(w.x, w.z)
+    }
   }
 
   /// `"<attribute type>.<case>"`, e.g. `"SofaType.lShaped"`: the case alone
@@ -48,9 +61,11 @@ enum RoomScanExtras {
   /// case), or by its place in the list when it carries none. Bytes that are
   /// not a JSON object, or nothing to add, come back unchanged.
   static func augment(_ data: Data, sections: [RoomSectionInfo],
-                      objectAttributes: [ObjectAttributes]) -> Data {
+                      objectAttributes: [ObjectAttributes],
+                      floors: [[SIMD2<Float>]] = []) -> Data {
     let anyAttributes = objectAttributes.contains { !$0.values.isEmpty }
-    if sections.isEmpty && !anyAttributes { return data }
+    let outlines = floors.filter { $0.count >= 3 && $0.allSatisfy { $0.x.isFinite && $0.y.isFinite } }
+    if sections.isEmpty && !anyAttributes && outlines.isEmpty { return data }
     guard var root = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else {
       return data
     }
@@ -60,6 +75,9 @@ enum RoomScanExtras {
          "center": [Double(s.center.x), Double(s.center.y), Double(s.center.z)],
          "story": s.story]
       }
+    }
+    if !outlines.isEmpty {
+      root["floorPolygons"] = outlines.map { poly in poly.map { [Double($0.x), Double($0.y)] } }
     }
     if anyAttributes, var objects = root["objects"] as? [[String: Any]] {
       let byId = Dictionary(objectAttributes.map { ($0.id.uppercased(), $0.values) },

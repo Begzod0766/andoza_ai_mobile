@@ -133,6 +133,7 @@ RoomPlan withWallOpenings(RoomPlan plan, int wall, List<RoomOpening> openings) =
       source: plan.source,
       name: plan.name,
       roomType: plan.roomType,
+      floorPolygon: plan.floorPolygon,
     );
 
 /// [edited] from the door/window sheet, keeping [was]'s door kind, hinge and

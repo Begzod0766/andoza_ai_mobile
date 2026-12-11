@@ -589,7 +589,9 @@ as List<WallElementCreate>,
 /// @nodoc
 mixin _$RoomGeometryCreate {
 
- List<WallCreate> get walls;@JsonKey(name: 'vertices', includeIfNull: false) List<List<double>>? get vertices;
+ List<WallCreate> get walls;@JsonKey(name: 'vertices', includeIfNull: false) List<List<double>>? get vertices;/// A LiDAR scan's floor outline (metres, the frame of [vertices]); the
+/// backend takes the floor area from it. Omitted when there is none.
+@JsonKey(name: 'floor_polygon', includeIfNull: false) List<List<double>>? get floorPolygon;
 /// Create a copy of RoomGeometryCreate
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -603,20 +605,20 @@ $RoomGeometryCreateCopyWith<RoomGeometryCreate> get copyWith => _$RoomGeometryCr
 @override
 bool operator ==(Object other) {
   final _this = this as RoomGeometryCreate;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RoomGeometryCreate&&const DeepCollectionEquality().equals(other.walls, _this.walls)&&const DeepCollectionEquality().equals(other.vertices, _this.vertices));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RoomGeometryCreate&&const DeepCollectionEquality().equals(other.walls, _this.walls)&&const DeepCollectionEquality().equals(other.vertices, _this.vertices)&&const DeepCollectionEquality().equals(other.floorPolygon, _this.floorPolygon));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RoomGeometryCreate;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.walls),const DeepCollectionEquality().hash(_this.vertices));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.walls),const DeepCollectionEquality().hash(_this.vertices),const DeepCollectionEquality().hash(_this.floorPolygon));
 }
 
 @override
 String toString() {
   final _this = this as RoomGeometryCreate;
-  return 'RoomGeometryCreate(walls: ${_this.walls}, vertices: ${_this.vertices})';
+  return 'RoomGeometryCreate(walls: ${_this.walls}, vertices: ${_this.vertices}, floorPolygon: ${_this.floorPolygon})';
 }
 
 
@@ -627,7 +629,7 @@ abstract mixin class $RoomGeometryCreateCopyWith<$Res>  {
   factory $RoomGeometryCreateCopyWith(RoomGeometryCreate value, $Res Function(RoomGeometryCreate) _then) = _$RoomGeometryCreateCopyWithImpl;
 @useResult
 $Res call({
- List<WallCreate> walls,@JsonKey(name: 'vertices', includeIfNull: false) List<List<double>>? vertices
+ List<WallCreate> walls,@JsonKey(name: 'vertices', includeIfNull: false) List<List<double>>? vertices,@JsonKey(name: 'floor_polygon', includeIfNull: false) List<List<double>>? floorPolygon
 });
 
 
@@ -644,10 +646,11 @@ class _$RoomGeometryCreateCopyWithImpl<$Res>
 
 /// Create a copy of RoomGeometryCreate
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? walls = null,Object? vertices = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? walls = null,Object? vertices = freezed,Object? floorPolygon = freezed,}) {
   return _then(RoomGeometryCreate(
 walls: null == walls ? _self.walls : walls // ignore: cast_nullable_to_non_nullable
 as List<WallCreate>,vertices: freezed == vertices ? _self.vertices : vertices // ignore: cast_nullable_to_non_nullable
+as List<List<double>>?,floorPolygon: freezed == floorPolygon ? _self.floorPolygon : floorPolygon // ignore: cast_nullable_to_non_nullable
 as List<List<double>>?,
   ));
 }
@@ -733,10 +736,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices, @JsonKey(name: 'floor_polygon', includeIfNull: false)  List<List<double>>? floorPolygon)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RoomGeometryCreate() when $default != null:
-return $default(_that.walls,_that.vertices);case _:
+return $default(_that.walls,_that.vertices,_that.floorPolygon);case _:
   return orElse();
 
 }
@@ -754,10 +757,10 @@ return $default(_that.walls,_that.vertices);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices, @JsonKey(name: 'floor_polygon', includeIfNull: false)  List<List<double>>? floorPolygon)  $default,) {final _that = this;
 switch (_that) {
 case _RoomGeometryCreate():
-return $default(_that.walls,_that.vertices);case _:
+return $default(_that.walls,_that.vertices,_that.floorPolygon);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -774,10 +777,10 @@ return $default(_that.walls,_that.vertices);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices, @JsonKey(name: 'floor_polygon', includeIfNull: false)  List<List<double>>? floorPolygon)?  $default,) {final _that = this;
 switch (_that) {
 case _RoomGeometryCreate() when $default != null:
-return $default(_that.walls,_that.vertices);case _:
+return $default(_that.walls,_that.vertices,_that.floorPolygon);case _:
   return null;
 
 }
@@ -789,7 +792,7 @@ return $default(_that.walls,_that.vertices);case _:
 @JsonSerializable()
 
 class _RoomGeometryCreate implements RoomGeometryCreate {
-  const _RoomGeometryCreate({required  List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices}): _walls = walls,_vertices = vertices;
+  const _RoomGeometryCreate({required  List<WallCreate> walls, @JsonKey(name: 'vertices', includeIfNull: false)  List<List<double>>? vertices, @JsonKey(name: 'floor_polygon', includeIfNull: false)  List<List<double>>? floorPolygon}): _walls = walls,_vertices = vertices,_floorPolygon = floorPolygon;
   factory _RoomGeometryCreate.fromJson(Map<String, dynamic> json) => _$RoomGeometryCreateFromJson(json);
 
  final  List<WallCreate> _walls;
@@ -808,6 +811,19 @@ class _RoomGeometryCreate implements RoomGeometryCreate {
   return EqualUnmodifiableListView(value);
 }
 
+/// A LiDAR scan's floor outline (metres, the frame of [vertices]); the
+/// backend takes the floor area from it. Omitted when there is none.
+ final  List<List<double>>? _floorPolygon;
+/// A LiDAR scan's floor outline (metres, the frame of [vertices]); the
+/// backend takes the floor area from it. Omitted when there is none.
+@override@JsonKey(name: 'floor_polygon', includeIfNull: false) List<List<double>>? get floorPolygon {
+  final value = _floorPolygon;
+  if (value == null) return null;
+  if (_floorPolygon is EqualUnmodifiableListView) return _floorPolygon;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(value);
+}
+
 
 /// Create a copy of RoomGeometryCreate
 /// with the given fields replaced by the non-null parameter values.
@@ -822,18 +838,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RoomGeometryCreate&&const DeepCollectionEquality().equals(other.walls, _walls)&&const DeepCollectionEquality().equals(other.vertices, _vertices));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RoomGeometryCreate&&const DeepCollectionEquality().equals(other.walls, _walls)&&const DeepCollectionEquality().equals(other.vertices, _vertices)&&const DeepCollectionEquality().equals(other.floorPolygon, _floorPolygon));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_walls),const DeepCollectionEquality().hash(_vertices));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_walls),const DeepCollectionEquality().hash(_vertices),const DeepCollectionEquality().hash(_floorPolygon));
 }
 
 @override
 String toString() {
-    return 'RoomGeometryCreate(walls: $walls, vertices: $vertices)';
+    return 'RoomGeometryCreate(walls: $walls, vertices: $vertices, floorPolygon: $floorPolygon)';
 }
 
 
@@ -844,7 +860,7 @@ abstract mixin class _$RoomGeometryCreateCopyWith<$Res> implements $RoomGeometry
   factory _$RoomGeometryCreateCopyWith(_RoomGeometryCreate value, $Res Function(_RoomGeometryCreate) _then) = __$RoomGeometryCreateCopyWithImpl;
 @override @useResult
 $Res call({
- List<WallCreate> walls,@JsonKey(name: 'vertices', includeIfNull: false) List<List<double>>? vertices
+ List<WallCreate> walls,@JsonKey(name: 'vertices', includeIfNull: false) List<List<double>>? vertices,@JsonKey(name: 'floor_polygon', includeIfNull: false) List<List<double>>? floorPolygon
 });
 
 
@@ -861,10 +877,11 @@ class __$RoomGeometryCreateCopyWithImpl<$Res>
 
 /// Create a copy of RoomGeometryCreate
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? walls = null,Object? vertices = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? walls = null,Object? vertices = freezed,Object? floorPolygon = freezed,}) {
   return _then(_RoomGeometryCreate(
 walls: null == walls ? _self._walls : walls // ignore: cast_nullable_to_non_nullable
 as List<WallCreate>,vertices: freezed == vertices ? _self._vertices : vertices // ignore: cast_nullable_to_non_nullable
+as List<List<double>>?,floorPolygon: freezed == floorPolygon ? _self._floorPolygon : floorPolygon // ignore: cast_nullable_to_non_nullable
 as List<List<double>>?,
   ));
 }

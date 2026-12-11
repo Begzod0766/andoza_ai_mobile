@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import '../../geometry/geometry_config.dart';
 import '../../geometry/room_geometry.dart';
 import '../../models/room_plan.dart';
+import 'floor_polygon.dart';
 import 'models/captured_room.dart';
 import 'room_sections.dart';
 
@@ -186,9 +187,11 @@ class RoomScanConverter {
       }
     }
 
-    // 6. Assemble the RoomPlan (corners + walls carrying their openings).
-    final plan =
-        _assemble(corners, openingsPerWall, ceiling, source, name, roomType);
+    // 6. Assemble the RoomPlan (corners + walls carrying their openings), with
+    //    RoomPlan's own floor outline (iOS 17) when it lines up with them.
+    final floor = corners.length >= 3 ? _floorOutline(room.floors, origin, corners) : null;
+    final plan = _assemble(
+        corners, openingsPerWall, ceiling, source, name, roomType, floor);
 
     // 7. Furniture detection is deliberately dropped: a LiDAR scan is for the
     //    room's own shape (walls, doors, windows), and RoomPlan's furniture
@@ -479,6 +482,23 @@ class RoomScanConverter {
     return median.clamp(GeometryConfig.minHeightM, GeometryConfig.maxHeightM);
   }
 
+  /// RoomPlan's largest floor outline in the walls' frame (minus the same
+  /// [origin]), tidied like the walls (±3° snap, 5 cm lengths), or null when
+  /// there is none or it is not a sane outline lining up with [corners].
+  /// Same rule as the backend's `_floor_outline`.
+  static List<Vec2>? _floorOutline(
+      List<List<Vec2>> floors, Vec2 origin, List<Vec2> corners) {
+    if (floors.isEmpty) return null;
+    var largest = floors.first;
+    for (final f in floors) {
+      if (shoelaceArea(f) > shoelaceArea(largest)) largest = f;
+    }
+    final local = _ensureCcw([for (final p in largest) p - origin]);
+    if (local.length < 3) return null;
+    final floor = cleanFloorPolygon(_straighten(local));
+    return floor != null && linesUp(floor, corners) ? floor : null;
+  }
+
   static RoomPlan _assemble(
     List<Vec2> corners,
     List<List<RoomOpening>> openingsPerWall,
@@ -486,6 +506,7 @@ class RoomScanConverter {
     RoomSource source,
     String name,
     String? roomType,
+    List<Vec2>? floorPolygon,
   ) {
     if (corners.length < 3) {
       // Degenerate scan — hand back a minimal (invalid) plan; the UI surfaces
@@ -516,6 +537,7 @@ class RoomScanConverter {
       source: source,
       name: name,
       roomType: roomType,
+      floorPolygon: floorPolygon,
     );
   }
 }

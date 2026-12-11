@@ -1,5 +1,6 @@
 import RoomPlan
 import XCTest
+import simd
 
 @testable import Runner
 
@@ -80,5 +81,30 @@ final class RoomScanExtrasTests: XCTestCase {
       "TableShapeType.circularElliptic", "SofaType.lShaped", "ChairType.swivel", "StorageType.shelf",
       "TableType.coffee",
     ])
+  }
+
+  func testAddsFloorPolygonsAtTheTop() throws {
+    let out = try object(RoomScanExtras.augment(
+      apple, sections: [], objectAttributes: [],
+      floors: [[[1, 2], [6, 2], [6, 7], [1, 7]], [[0, 0], [1, 1]]]))
+    let floors = try XCTUnwrap(out["floorPolygons"] as? [[[Double]]])
+    XCTAssertEqual(floors.count, 1, "an outline under three points is left out")
+    XCTAssertEqual(floors[0], [[1, 2], [6, 2], [6, 7], [1, 7]])
+    XCTAssertNotNil(out["walls"], "RoomPlan's own keys stay")
+  }
+
+  func testNoFloorsLeavesTheJsonAlone() throws {
+    XCTAssertEqual(RoomScanExtras.augment(apple, sections: [], objectAttributes: [], floors: []), apple)
+  }
+
+  func testFloorCornersGoToTheWorldFloorPlane() {
+    // A floor turned flat (local Y -> world -Z) and moved to (2, -1.6, 3).
+    let t = simd_float4x4(columns: (SIMD4<Float>(1, 0, 0, 0), SIMD4<Float>(0, 0, -1, 0),
+                                    SIMD4<Float>(0, 1, 0, 0), SIMD4<Float>(2, -1.6, 3, 1)))
+    let world = RoomScanExtras.worldFloorPolygon([[-2, -1.5, 0], [2, 1.5, 0]], transform: t)
+    XCTAssertEqual(world[0].x, 0, accuracy: 1e-5)
+    XCTAssertEqual(world[0].y, 4.5, accuracy: 1e-5)
+    XCTAssertEqual(world[1].x, 4, accuracy: 1e-5)
+    XCTAssertEqual(world[1].y, 1.5, accuracy: 1e-5)
   }
 }

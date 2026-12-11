@@ -232,7 +232,13 @@ RoomCreate roomPlanToPolygonRoomCreate(RoomPlan plan, {String name = 'Xona'}) {
   return RoomCreate(
     name: name.isEmpty ? 'Xona' : name,
     ceilingH: ceiling,
-    geometry: RoomGeometryCreate(walls: walls, vertices: vertices),
+    geometry: RoomGeometryCreate(
+      walls: walls,
+      vertices: vertices,
+      floorPolygon: plan.floorPolygon == null
+          ? null
+          : [for (final p in plan.floorPolygon!) [p.x, p.y]],
+    ),
     roomType: plan.roomType,
   );
 }

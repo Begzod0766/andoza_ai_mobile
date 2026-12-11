@@ -1459,7 +1459,9 @@ $Vec3CopyWith<$Res> get center {
 mixin _$CapturedRoom {
 
  List<ScanSurface> get walls; List<ScanSurface> get doors; List<ScanSurface> get windows; List<ScanSurface> get openings; List<ScanObject> get objects;/// Empty for iOS 15–16 scans and older app builds.
- List<ScanSection> get sections;
+ List<ScanSection> get sections;/// RoomPlan's floor outlines (iOS 17+), each in world `(x, z)` metres
+/// (`Vec2.y` = world Z). Empty for iOS 15–16 scans and older builds.
+ List<List<Vec2>> get floors;
 /// Create a copy of CapturedRoom
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1471,20 +1473,20 @@ $CapturedRoomCopyWith<CapturedRoom> get copyWith => _$CapturedRoomCopyWithImpl<C
 @override
 bool operator ==(Object other) {
   final _this = this as CapturedRoom;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CapturedRoom&&const DeepCollectionEquality().equals(other.walls, _this.walls)&&const DeepCollectionEquality().equals(other.doors, _this.doors)&&const DeepCollectionEquality().equals(other.windows, _this.windows)&&const DeepCollectionEquality().equals(other.openings, _this.openings)&&const DeepCollectionEquality().equals(other.objects, _this.objects)&&const DeepCollectionEquality().equals(other.sections, _this.sections));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CapturedRoom&&const DeepCollectionEquality().equals(other.walls, _this.walls)&&const DeepCollectionEquality().equals(other.doors, _this.doors)&&const DeepCollectionEquality().equals(other.windows, _this.windows)&&const DeepCollectionEquality().equals(other.openings, _this.openings)&&const DeepCollectionEquality().equals(other.objects, _this.objects)&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&const DeepCollectionEquality().equals(other.floors, _this.floors));
 }
 
 
 @override
 int get hashCode {
   final _this = this as CapturedRoom;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.walls),const DeepCollectionEquality().hash(_this.doors),const DeepCollectionEquality().hash(_this.windows),const DeepCollectionEquality().hash(_this.openings),const DeepCollectionEquality().hash(_this.objects),const DeepCollectionEquality().hash(_this.sections));
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.walls),const DeepCollectionEquality().hash(_this.doors),const DeepCollectionEquality().hash(_this.windows),const DeepCollectionEquality().hash(_this.openings),const DeepCollectionEquality().hash(_this.objects),const DeepCollectionEquality().hash(_this.sections),const DeepCollectionEquality().hash(_this.floors));
 }
 
 @override
 String toString() {
   final _this = this as CapturedRoom;
-  return 'CapturedRoom(walls: ${_this.walls}, doors: ${_this.doors}, windows: ${_this.windows}, openings: ${_this.openings}, objects: ${_this.objects}, sections: ${_this.sections})';
+  return 'CapturedRoom(walls: ${_this.walls}, doors: ${_this.doors}, windows: ${_this.windows}, openings: ${_this.openings}, objects: ${_this.objects}, sections: ${_this.sections}, floors: ${_this.floors})';
 }
 
 
@@ -1495,7 +1497,7 @@ abstract mixin class $CapturedRoomCopyWith<$Res>  {
   factory $CapturedRoomCopyWith(CapturedRoom value, $Res Function(CapturedRoom) _then) = _$CapturedRoomCopyWithImpl;
 @useResult
 $Res call({
- List<ScanSurface> walls, List<ScanSurface> doors, List<ScanSurface> windows, List<ScanSurface> openings, List<ScanObject> objects, List<ScanSection> sections
+ List<ScanSurface> walls, List<ScanSurface> doors, List<ScanSurface> windows, List<ScanSurface> openings, List<ScanObject> objects, List<ScanSection> sections, List<List<Vec2>> floors
 });
 
 
@@ -1512,7 +1514,7 @@ class _$CapturedRoomCopyWithImpl<$Res>
 
 /// Create a copy of CapturedRoom
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? walls = null,Object? doors = null,Object? windows = null,Object? openings = null,Object? objects = null,Object? sections = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? walls = null,Object? doors = null,Object? windows = null,Object? openings = null,Object? objects = null,Object? sections = null,Object? floors = null,}) {
   return _then(CapturedRoom(
 walls: null == walls ? _self.walls : walls // ignore: cast_nullable_to_non_nullable
 as List<ScanSurface>,doors: null == doors ? _self.doors : doors // ignore: cast_nullable_to_non_nullable
@@ -1520,7 +1522,8 @@ as List<ScanSurface>,windows: null == windows ? _self.windows : windows // ignor
 as List<ScanSurface>,openings: null == openings ? _self.openings : openings // ignore: cast_nullable_to_non_nullable
 as List<ScanSurface>,objects: null == objects ? _self.objects : objects // ignore: cast_nullable_to_non_nullable
 as List<ScanObject>,sections: null == sections ? _self.sections : sections // ignore: cast_nullable_to_non_nullable
-as List<ScanSection>,
+as List<ScanSection>,floors: null == floors ? _self.floors : floors // ignore: cast_nullable_to_non_nullable
+as List<List<Vec2>>,
   ));
 }
 
@@ -1605,10 +1608,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ScanSurface> walls,  List<ScanSurface> doors,  List<ScanSurface> windows,  List<ScanSurface> openings,  List<ScanObject> objects,  List<ScanSection> sections)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<ScanSurface> walls,  List<ScanSurface> doors,  List<ScanSurface> windows,  List<ScanSurface> openings,  List<ScanObject> objects,  List<ScanSection> sections,  List<List<Vec2>> floors)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CapturedRoom() when $default != null:
-return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objects,_that.sections);case _:
+return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objects,_that.sections,_that.floors);case _:
   return orElse();
 
 }
@@ -1626,10 +1629,10 @@ return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objec
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ScanSurface> walls,  List<ScanSurface> doors,  List<ScanSurface> windows,  List<ScanSurface> openings,  List<ScanObject> objects,  List<ScanSection> sections)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<ScanSurface> walls,  List<ScanSurface> doors,  List<ScanSurface> windows,  List<ScanSurface> openings,  List<ScanObject> objects,  List<ScanSection> sections,  List<List<Vec2>> floors)  $default,) {final _that = this;
 switch (_that) {
 case _CapturedRoom():
-return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objects,_that.sections);case _:
+return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objects,_that.sections,_that.floors);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1646,10 +1649,10 @@ return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objec
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ScanSurface> walls,  List<ScanSurface> doors,  List<ScanSurface> windows,  List<ScanSurface> openings,  List<ScanObject> objects,  List<ScanSection> sections)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<ScanSurface> walls,  List<ScanSurface> doors,  List<ScanSurface> windows,  List<ScanSurface> openings,  List<ScanObject> objects,  List<ScanSection> sections,  List<List<Vec2>> floors)?  $default,) {final _that = this;
 switch (_that) {
 case _CapturedRoom() when $default != null:
-return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objects,_that.sections);case _:
+return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objects,_that.sections,_that.floors);case _:
   return null;
 
 }
@@ -1661,7 +1664,7 @@ return $default(_that.walls,_that.doors,_that.windows,_that.openings,_that.objec
 
 
 class _CapturedRoom implements CapturedRoom {
-  const _CapturedRoom({ List<ScanSurface> walls = const <ScanSurface>[],  List<ScanSurface> doors = const <ScanSurface>[],  List<ScanSurface> windows = const <ScanSurface>[],  List<ScanSurface> openings = const <ScanSurface>[],  List<ScanObject> objects = const <ScanObject>[],  List<ScanSection> sections = const <ScanSection>[]}): _walls = walls,_doors = doors,_windows = windows,_openings = openings,_objects = objects,_sections = sections;
+  const _CapturedRoom({ List<ScanSurface> walls = const <ScanSurface>[],  List<ScanSurface> doors = const <ScanSurface>[],  List<ScanSurface> windows = const <ScanSurface>[],  List<ScanSurface> openings = const <ScanSurface>[],  List<ScanObject> objects = const <ScanObject>[],  List<ScanSection> sections = const <ScanSection>[],  List<List<Vec2>> floors = const <List<Vec2>>[]}): _walls = walls,_doors = doors,_windows = windows,_openings = openings,_objects = objects,_sections = sections,_floors = floors;
   
 
  final  List<ScanSurface> _walls;
@@ -1708,6 +1711,17 @@ class _CapturedRoom implements CapturedRoom {
   return EqualUnmodifiableListView(_sections);
 }
 
+/// RoomPlan's floor outlines (iOS 17+), each in world `(x, z)` metres
+/// (`Vec2.y` = world Z). Empty for iOS 15–16 scans and older builds.
+ final  List<List<Vec2>> _floors;
+/// RoomPlan's floor outlines (iOS 17+), each in world `(x, z)` metres
+/// (`Vec2.y` = world Z). Empty for iOS 15–16 scans and older builds.
+@override@JsonKey() List<List<Vec2>> get floors {
+  if (_floors is EqualUnmodifiableListView) return _floors;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_floors);
+}
+
 
 /// Create a copy of CapturedRoom
 /// with the given fields replaced by the non-null parameter values.
@@ -1719,18 +1733,18 @@ _$CapturedRoomCopyWith<_CapturedRoom> get copyWith => __$CapturedRoomCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CapturedRoom&&const DeepCollectionEquality().equals(other.walls, _walls)&&const DeepCollectionEquality().equals(other.doors, _doors)&&const DeepCollectionEquality().equals(other.windows, _windows)&&const DeepCollectionEquality().equals(other.openings, _openings)&&const DeepCollectionEquality().equals(other.objects, _objects)&&const DeepCollectionEquality().equals(other.sections, _sections));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CapturedRoom&&const DeepCollectionEquality().equals(other.walls, _walls)&&const DeepCollectionEquality().equals(other.doors, _doors)&&const DeepCollectionEquality().equals(other.windows, _windows)&&const DeepCollectionEquality().equals(other.openings, _openings)&&const DeepCollectionEquality().equals(other.objects, _objects)&&const DeepCollectionEquality().equals(other.sections, _sections)&&const DeepCollectionEquality().equals(other.floors, _floors));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_walls),const DeepCollectionEquality().hash(_doors),const DeepCollectionEquality().hash(_windows),const DeepCollectionEquality().hash(_openings),const DeepCollectionEquality().hash(_objects),const DeepCollectionEquality().hash(_sections));
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_walls),const DeepCollectionEquality().hash(_doors),const DeepCollectionEquality().hash(_windows),const DeepCollectionEquality().hash(_openings),const DeepCollectionEquality().hash(_objects),const DeepCollectionEquality().hash(_sections),const DeepCollectionEquality().hash(_floors));
 }
 
 @override
 String toString() {
-    return 'CapturedRoom(walls: $walls, doors: $doors, windows: $windows, openings: $openings, objects: $objects, sections: $sections)';
+    return 'CapturedRoom(walls: $walls, doors: $doors, windows: $windows, openings: $openings, objects: $objects, sections: $sections, floors: $floors)';
 }
 
 
@@ -1741,7 +1755,7 @@ abstract mixin class _$CapturedRoomCopyWith<$Res> implements $CapturedRoomCopyWi
   factory _$CapturedRoomCopyWith(_CapturedRoom value, $Res Function(_CapturedRoom) _then) = __$CapturedRoomCopyWithImpl;
 @override @useResult
 $Res call({
- List<ScanSurface> walls, List<ScanSurface> doors, List<ScanSurface> windows, List<ScanSurface> openings, List<ScanObject> objects, List<ScanSection> sections
+ List<ScanSurface> walls, List<ScanSurface> doors, List<ScanSurface> windows, List<ScanSurface> openings, List<ScanObject> objects, List<ScanSection> sections, List<List<Vec2>> floors
 });
 
 
@@ -1758,7 +1772,7 @@ class __$CapturedRoomCopyWithImpl<$Res>
 
 /// Create a copy of CapturedRoom
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? walls = null,Object? doors = null,Object? windows = null,Object? openings = null,Object? objects = null,Object? sections = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? walls = null,Object? doors = null,Object? windows = null,Object? openings = null,Object? objects = null,Object? sections = null,Object? floors = null,}) {
   return _then(_CapturedRoom(
 walls: null == walls ? _self._walls : walls // ignore: cast_nullable_to_non_nullable
 as List<ScanSurface>,doors: null == doors ? _self._doors : doors // ignore: cast_nullable_to_non_nullable
@@ -1766,7 +1780,8 @@ as List<ScanSurface>,windows: null == windows ? _self._windows : windows // igno
 as List<ScanSurface>,openings: null == openings ? _self._openings : openings // ignore: cast_nullable_to_non_nullable
 as List<ScanSurface>,objects: null == objects ? _self._objects : objects // ignore: cast_nullable_to_non_nullable
 as List<ScanObject>,sections: null == sections ? _self._sections : sections // ignore: cast_nullable_to_non_nullable
-as List<ScanSection>,
+as List<ScanSection>,floors: null == floors ? _self._floors : floors // ignore: cast_nullable_to_non_nullable
+as List<List<Vec2>>,
   ));
 }
 
