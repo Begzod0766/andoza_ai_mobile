@@ -97,7 +97,7 @@ final class WallFrameSelectorTests: XCTestCase {
   func testTooCloseOrTooFarIsSkipped() {
     let near = Self.camera(at: [0, 1.4, 0.6], lookingAt: [0, 1.4, 0])
     XCTAssertEqual(offerSteady(WallFrameSelector(), near, walls: [wallA], at: 0), .skip)
-    let far = Self.camera(at: [0, 1.4, 4.6], lookingAt: [0, 1.4, 0])
+    let far = Self.camera(at: [0, 1.4, 5.3], lookingAt: [0, 1.4, 0])
     XCTAssertEqual(offerSteady(WallFrameSelector(), far, walls: [wallA], at: 0), .skip)
   }
 
@@ -178,5 +178,141 @@ final class WallFrameSelectorTests: XCTestCase {
     XCTAssertTrue(s.kept.isEmpty)
     // After a reset the first sample primes motion again.
     XCTAssertEqual(s.offer(sample(20, cam), walls: [wallA]), .skip)
+  }
+
+  // MARK: - Relaxed limits (real scan 2026-12-10: only 3 walls got a photo)
+
+  func testFortyDegreesOffSquareIsKept() {
+    // From 2 m away, aimed 1.68 m along the wall: 40° off square.
+    let cam = Self.camera(at: [-0.8, 1.4, 2], lookingAt: [0.878, 1.4, 0])
+    guard case .keep = offerSteady(WallFrameSelector(), cam, walls: [wallA], at: 0) else {
+      return XCTFail("40° off square should be kept")
+    }
+  }
+
+  func testCloseAndFarWithinTheNewRangeAreKept() {
+    let near = Self.camera(at: [0, 1.4, 0.8], lookingAt: [0, 1.4, 0])
+    guard case .keep = offerSteady(WallFrameSelector(), near, walls: [wallA], at: 0) else {
+      return XCTFail("0.8 m should be kept")
+    }
+    let far = Self.camera(at: [0, 1.4, 4.6], lookingAt: [0, 1.4, 0])
+    guard case .keep = offerSteady(WallFrameSelector(), far, walls: [wallA], at: 0) else {
+      return XCTFail("4.6 m should be kept")
+    }
+  }
+
+  func testWallJustBehindAnotherIsAmbiguousAndSkipped() {
+    // The Dart matcher drops a photo whose next wall along the ray is < 0.25 m
+    // behind the first; such a photo must not count as the wall's colour here.
+    let behind = LiveWall(id: UUID(), transform: Self.wallTransform(centre: [0, 1.35, -0.15], yaw: 0),
+                          width: 4, height: 2.7)
+    let cam = Self.camera(at: [0, 1.4, 2], lookingAt: [0, 1.4, 0])
+    XCTAssertEqual(offerSteady(WallFrameSelector(), cam, walls: [wallA, behind], at: 0), .skip)
+    let clear = LiveWall(id: UUID(), transform: Self.wallTransform(centre: [0, 1.35, -0.6], yaw: 0),
+                         width: 4, height: 2.7)
+    guard case .keep = offerSteady(WallFrameSelector(), cam, walls: [wallA, clear], at: 0) else {
+      return XCTFail("a wall well behind is not ambiguous")
+    }
+  }
+
+  // MARK: - Coverage
+
+  func wall(width: Float, at centre: SIMD3<Float> = [0, 1.35, 0], yaw: Float = 0) -> LiveWall {
+    LiveWall(id: UUID(), transform: Self.wallTransform(centre: centre, yaw: yaw), width: width, height: 2.7)
+  }
+
+  func testCoverageCountsOnlyWallsWorthAPhoto() {
+    let long = wall(width: 4), mid = wall(width: 3), riser = wall(width: 0.5), short = wall(width: 2)
+    let cov = WallCoverage(walls: [long, mid, riser, short], keptWallIds: [long.id, riser.id])
+    XCTAssertEqual(cov.total, 3, "a riser under 0.8 m is not counted")
+    XCTAssertEqual(cov.covered, 1)
+    XCTAssertEqual(cov.missing.map(\.id), [mid.id, short.id])
+    XCTAssertFalse(cov.isComplete)
+    XCTAssertTrue(WallCoverage(walls: [riser], keptWallIds: []).isComplete, "nothing to photograph")
+  }
+
+  func testSelectorCoverageFollowsKeptPhotos() {
+    let s = WallFrameSelector()
+    let other = wall(width: 3, at: [2, 1.35, 1.5], yaw: .pi / 2)
+    XCTAssertEqual(s.coverage(walls: [wallA, other]).covered, 0)
+    offerSteady(s, Self.camera(at: [0, 1.4, 2], lookingAt: [0, 1.4, 0]), walls: [wallA, other], at: 0)
+    let cov = s.coverage(walls: [wallA, other])
+    XCTAssertEqual(cov.covered, 1)
+    XCTAssertEqual(cov.total, 2)
+    XCTAssertEqual(cov.missing.map(\.id), [other.id])
+  }
+
+  // MARK: - Turn hint
+
+  func testTurnHintPointsToTheWall() {
+    let cam = Self.camera(at: [0, 1.4, 0], lookingAt: [0, 1.4, -2])  // facing -z
+    XCTAssertEqual(WallFrameGeometry.turnHint(camera: cam, toward: [0, 1.35, -3]), .ahead)
+    XCTAssertEqual(WallFrameGeometry.turnHint(camera: cam, toward: [3, 1.35, -1]), .right)
+    XCTAssertEqual(WallFrameGeometry.turnHint(camera: cam, toward: [-3, 1.35, -1]), .left)
+    XCTAssertEqual(WallFrameGeometry.turnHint(camera: cam, toward: [0.5, 1.35, 3]), .behind)
+  }
+
+  func testGuideChoosesTheMissingWallClosestToTheView() {
+    let cam = Self.camera(at: [0, 1.4, 1.5], lookingAt: [0, 1.4, 0])  // facing the front wall
+    let right = wall(width: 3, at: [2, 1.35, 1.5], yaw: .pi / 2)
+    let back = wall(width: 4, at: [0, 1.35, 3], yaw: .pi)
+    let guide = WallFrameGeometry.guide(camera: cam, missing: [back, right])
+    XCTAssertEqual(guide?.wallId, right.id)
+    XCTAssertEqual(guide?.hint, .right)
+    XCTAssertNil(WallFrameGeometry.guide(camera: cam, missing: []))
+  }
+
+  // MARK: - Effect of the relaxed limits
+
+  /// A walk around a 5 × 4 m room with a 1.2 m jog, about 1 m from the walls,
+  /// the phone swinging between 25° and 65° off the walking direction toward
+  /// the wall (how people sweep a wall with RoomPlan). Not a real scan: it shows
+  /// the direction of the change, the owner's iPhone test gives the number.
+  func testRelaxedLimitsCoverMoreWallsOnADiagonalSweep() {
+    // Corners of an L-ish room (counter-clockwise seen from above), y = floor.
+    let corners: [SIMD2<Float>] = [[0, 0], [5, 0], [5, 2.8], [3.8, 2.8], [3.8, 4], [0, 4]]
+    var walls: [LiveWall] = []
+    for i in 0..<corners.count {
+      let a = corners[i], b = corners[(i + 1) % corners.count]
+      let mid = (a + b) / 2
+      let len = simd_length(b - a)
+      let dir = (b - a) / len
+      // local x along the wall; yaw so that rotating +x gives dir.
+      let yaw = atan2(-dir.y, dir.x)
+      walls.append(LiveWall(id: UUID(), transform: Self.wallTransform(centre: [mid.x, 1.35, mid.y], yaw: yaw),
+                            width: len, height: 2.7))
+    }
+    // The walking path, 1 m inside the walls.
+    let path: [SIMD2<Float>] = [[1, 1], [4, 1], [4, 1.8], [2.8, 1.8], [2.8, 3], [1, 3]]
+    func run(_ config: WallFrameSelector.Config) -> Int {
+      let s = WallFrameSelector(config: config)
+      var t: TimeInterval = 0
+      for i in 0..<path.count {
+        let a = path[i], b = path[(i + 1) % path.count]
+        let len = simd_length(b - a)
+        let dir = (b - a) / len
+        // The wall is on the walker's right (path is counter-clockwise in x/z
+        // with z down the page, so the outside is to the right of travel).
+        let steps = Int(len / (0.3 * 0.35))
+        for k in 0...steps {
+          let p = a + dir * (Float(k) / Float(max(steps, 1))) * len
+          let swing = (25 + 20 * (1 + sin(Float(t) * 1.2))) * .pi / 180
+          let c = cos(-swing), sn = sin(-swing)
+          let look = SIMD2<Float>(dir.x * c - dir.y * sn, dir.x * sn + dir.y * c)
+          let cam = Self.camera(at: [p.x, 1.4, p.y], lookingAt: [p.x + look.x, 1.3, p.y + look.y])
+          s.offer(sample(t, cam), walls: walls)
+          t += 0.35
+        }
+      }
+      return s.coverage(walls: walls).covered
+    }
+    var old = WallFrameSelector.Config()
+    old.minFacing = 0.82
+    old.minDistance = 1.0
+    old.maxDistance = 4.0
+    let before = run(old)
+    let after = run(WallFrameSelector.Config())
+    print("wall coverage on the synthetic sweep: before \(before)/\(walls.count), after \(after)/\(walls.count)")
+    XCTAssertGreaterThan(after, before)  // 4/6 → 5/6 when written
   }
 }

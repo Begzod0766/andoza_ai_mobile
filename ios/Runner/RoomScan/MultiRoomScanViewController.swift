@@ -25,6 +25,14 @@ struct RoomScanLabels {
   var good = "Zo'r ketyapti — xonani shu tezlikda aylanib chiqing"
   var keepGoing = "Skanerlashda davom eting"
   var finishHint = "Devorlar rangini ham olyapmiz"
+  /// Holds `{done}` and `{total}`.
+  var coverage = "Devor rangi: {done}/{total}"
+  var guideTitle = "Bu devorlarga 2 soniya qarating"
+  var guideLeft = "← Chapga buriling"
+  var guideRight = "O'ngga buriling →"
+  var guideBehind = "↻ Orqaga o'giriling"
+  var guideAhead = "Devorga 1–3 m dan to'g'ri qarab, qimirlamay turing"
+  var guideSkip = "O'tkazib yuborish"
 
   init(_ args: Any?) {
     guard let map = (args as? [String: Any])?["labels"] as? [String: Any] else { return }
@@ -45,6 +53,13 @@ struct RoomScanLabels {
     take("good", &good)
     take("keepGoing", &keepGoing)
     take("finishHint", &finishHint)
+    take("coverage", &coverage)
+    take("guideTitle", &guideTitle)
+    take("guideLeft", &guideLeft)
+    take("guideRight", &guideRight)
+    take("guideBehind", &guideBehind)
+    take("guideAhead", &guideAhead)
+    take("guideSkip", &guideSkip)
   }
 
   #if canImport(RoomPlan)
@@ -100,9 +115,12 @@ final class MultiRoomScanViewController: UIViewController {
   private let counterLabel = UILabel()
   private let nextButton = UIButton(type: .system)
   private let finishButton = UIButton(type: .system)
+  /// Live wall-colour count and the optional look-at-the-missing-walls step.
+  private let wallGuide: WallGuide
 
   init(labels: RoomScanLabels, completion: @escaping (RoomScanOutcome) -> Void) {
     self.labels = labels
+    self.wallGuide = WallGuide(labels: labels)
     self.completion = completion
     super.init(nibName: nil, bundle: nil)
   }
@@ -122,6 +140,7 @@ final class MultiRoomScanViewController: UIViewController {
     view.addSubview(roomCaptureView)
     frameRecorder = WallFrameRecorder(arSession: arSession)
     setUpChrome()
+    wallGuide.install(in: view, below: finishHintLabel, above: hintLabel, recorder: frameRecorder)
     NotificationCenter.default.addObserver(
       self, selector: #selector(appDidEnterBackground),
       name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -238,6 +257,12 @@ final class MultiRoomScanViewController: UIViewController {
   /// frame) running for the next one.
   @objc private func nextTapped() {
     guard capturing, !finishing else { return }
+    // First the walls with no photo yet (optional, skippable).
+    wallGuide.run { [weak self] in self?.endRoomForNext() }
+  }
+
+  private func endRoomForNext() {
+    guard capturing, !finishing else { return }
     capturing = false
     processing = true
     frameRecorder.stop()
@@ -246,6 +271,16 @@ final class MultiRoomScanViewController: UIViewController {
   }
 
   @objc private func finishTapped() {
+    guard !finishing, !didFinish else { return }
+    if capturing {
+      // First the walls with no photo yet (optional, skippable).
+      wallGuide.run { [weak self] in self?.finishNow() }
+    } else {
+      finishNow()
+    }
+  }
+
+  private func finishNow() {
     guard !finishing, !didFinish else { return }
     finishing = true
     updateCounter()
@@ -265,6 +300,7 @@ final class MultiRoomScanViewController: UIViewController {
   }
 
   @objc private func cancelTapped() {
+    wallGuide.cancel()
     roomCaptureView.captureSession.stop()
     discardFrames()
     finish(.cancelled)
@@ -273,6 +309,7 @@ final class MultiRoomScanViewController: UIViewController {
   /// Going to the background ends the AR session; keep what is done.
   @objc private func appDidEnterBackground() {
     guard !didFinish else { return }
+    wallGuide.cancel()
     finishing = true
     roomCaptureView.captureSession.stop()
     // The room cut off mid-scan is dropped, and so are its photos.

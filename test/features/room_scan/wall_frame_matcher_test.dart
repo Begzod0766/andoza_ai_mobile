@@ -91,6 +91,15 @@ void main() {
       expect(wallIndexForCamera(w, camera([0, 1.4, 2], [0, 1.4, 0])), 0);
     });
 
+    test('every photo the native selector keeps (≤ 45°, 0.7–5 m) still matches', () {
+      final w = walls([wallJson(0, 1.35, 0)]);
+      // 5 m on the live wall; the final wall a few cm further.
+      expect(wallIndexForCamera(w, camera([0, 1.4, 5.2], [0, 1.4, 0])), 0);
+      expect(wallIndexForCamera(w, camera([0, 1.4, 0.7], [0, 1.4, 0])), 0);
+      // 45° off square.
+      expect(wallIndexForCamera(w, camera([-1, 1.4, 2], [1, 1.4, 0])), 0);
+    });
+
     test('a slightly shifted final wall still matches (margin)', () {
       // The photo aimed at the very end of the live wall; the final wall is
       // 10 cm shorter.
@@ -137,6 +146,23 @@ void main() {
         ],
       ];
       expect(matchFramesToWalls(w, frames), hasLength(24));
+    });
+  });
+
+  group('photoCoverage', () {
+    test('counts walls of at least 0.8 m that got a photo', () {
+      // Front 4 m, a 0.5 m riser, right 3 m, back 4 m.
+      final w = walls([
+        wallJson(0, 1.35, 0),
+        wallJson(2.25, 1.35, 0.25, yaw: math.pi / 2, width: 0.5),
+        wallJson(2, 1.35, 1.5, yaw: math.pi / 2, width: 3),
+        wallJson(0, 1.35, 3, yaw: math.pi),
+      ]);
+      final c = photoCoverage(w, [0, 1, 0]);
+      expect(c.covered, 1);
+      expect(c.total, 3);
+      expect(photoCoverage(w, [0, 2, 3]).covered, 3);
+      expect(photoCoverage(w, const []).covered, 0);
     });
   });
 

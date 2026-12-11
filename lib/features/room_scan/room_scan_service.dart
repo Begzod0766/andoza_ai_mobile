@@ -106,6 +106,13 @@ Map<String, String> roomScanLabels(AppLocalizations l10n) => {
       'good': l10n.scanCoachGood,
       'keepGoing': l10n.scanCoachKeepGoing,
       'finishHint': l10n.scanFinishHint,
+      'coverage': l10n.scanWallCoverage('{done}', '{total}'),
+      'guideTitle': l10n.scanGuideTitle,
+      'guideLeft': l10n.scanGuideLeft,
+      'guideRight': l10n.scanGuideRight,
+      'guideBehind': l10n.scanGuideBehind,
+      'guideAhead': l10n.scanGuideAhead,
+      'guideSkip': l10n.scanGuideSkip,
     };
 
 /// Bridges the native RoomPlan module (`MethodChannel("andoza/roomscan")`) and
@@ -320,8 +327,9 @@ class RoomScanService {
         files.add(('frames', bytes, 'wall_$i.jpg', 'image/jpeg'));
         indexes.add(matched[i].wallIndex);
       }
+      final cov = photoCoverage(scan.room.walls, indexes);
       _logger.i('roomscan frames → room=$roomId taken=${scan.frames.length} '
-          'sent=${files.length}');
+          'sent=${files.length} walls=${cov.covered}/${cov.total}');
       if (files.isEmpty) return false;
       await _api.uploadFiles<void>(
         '/rooms/$roomId/room-scan/frames',

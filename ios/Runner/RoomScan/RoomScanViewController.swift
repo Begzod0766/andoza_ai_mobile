@@ -29,9 +29,12 @@ final class RoomScanViewController: UIViewController {
   private let finishHintLabel = UILabel()
   /// Wall photos for the backend's existing-finish analysis.
   private var frameRecorder: WallFrameRecorder?
+  /// Live wall-colour count and the optional look-at-the-missing-walls step.
+  private let wallGuide: WallGuide
 
   init(labels: RoomScanLabels, completion: @escaping (RoomScanOutcome) -> Void) {
     self.labels = labels
+    self.wallGuide = WallGuide(labels: labels)
     self.completion = completion
     super.init(nibName: nil, bundle: nil)
   }
@@ -46,6 +49,9 @@ final class RoomScanViewController: UIViewController {
     view.backgroundColor = .black
     setUpCaptureView()
     setUpChrome()
+    if let recorder = frameRecorder {
+      wallGuide.install(in: view, below: finishHintLabel, above: hintLabel, recorder: recorder)
+    }
     NotificationCenter.default.addObserver(
       self, selector: #selector(appDidEnterBackground),
       name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -144,6 +150,7 @@ final class RoomScanViewController: UIViewController {
   private func stopSession() {
     guard !didStop else { return }
     didStop = true
+    wallGuide.cancel()
     frameRecorder?.stop()
     roomCaptureView.captureSession.stop()
     os_log("capture session stopped", log: Self.log, type: .info)
@@ -157,10 +164,14 @@ final class RoomScanViewController: UIViewController {
   }
 
   @objc private func doneTapped() {
-    os_log("done tapped — stopping session, awaiting processing", log: Self.log, type: .info)
-    // Stopping triggers RoomCaptureView processing; results arrive in
+    guard !didStop else { return }
+    // First the walls with no photo yet (optional, skippable), then stop:
+    // stopping triggers RoomCaptureView processing; results arrive in
     // captureView(didPresent:error:).
-    stopSession()
+    wallGuide.run { [weak self] in
+      os_log("done — stopping session, awaiting processing", log: Self.log, type: .info)
+      self?.stopSession()
+    }
   }
 
   @objc private func appDidEnterBackground() {

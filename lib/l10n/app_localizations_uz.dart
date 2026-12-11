@@ -2779,6 +2779,30 @@ class AppLocalizationsUz extends AppLocalizations {
   String get scanFinishHint => 'Devorlar rangini ham olyapmiz';
 
   @override
+  String scanWallCoverage(String done, String total) {
+    return 'Devor rangi: $done/$total';
+  }
+
+  @override
+  String get scanGuideTitle => 'Bu devorlarga 2 soniya qarating';
+
+  @override
+  String get scanGuideLeft => '← Chapga buriling';
+
+  @override
+  String get scanGuideRight => 'O\'ngga buriling →';
+
+  @override
+  String get scanGuideBehind => '↻ Orqaga o\'giriling';
+
+  @override
+  String get scanGuideAhead =>
+      'Devorga 1–3 m dan to\'g\'ri qarab, qimirlamay turing';
+
+  @override
+  String get scanGuideSkip => 'O\'tkazib yuborish';
+
+  @override
   String get errorNoInternet => 'Internet aloqasi yo\'q. Ulanishni tekshiring.';
 
   @override

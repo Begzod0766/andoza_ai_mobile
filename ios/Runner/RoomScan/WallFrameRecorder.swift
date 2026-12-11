@@ -29,6 +29,9 @@ final class WallFrameRecorder {
   private let selector = WallFrameSelector()
   private var walls: [LiveWall] = []
   private var timer: Timer?
+  /// Called on the main queue when the wall-colour coverage changes.
+  var onCoverage: ((WallCoverage) -> Void)?
+  private var lastCoverage: WallCoverage?
   /// One picture is saved at a time; while it is, samples are skipped so no
   /// more than one camera buffer is held back from ARKit.
   private var encoding = false
@@ -72,9 +75,29 @@ final class WallFrameRecorder {
       LiveWall(id: $0.identifier, transform: $0.transform,
                width: $0.dimensions.x, height: $0.dimensions.y)
     }
-    DispatchQueue.main.async { [weak self] in self?.walls = live }
+    DispatchQueue.main.async { [weak self] in
+      self?.walls = live
+      self?.publishCoverage()
+    }
   }
   #endif
+
+  /// How many walls of the live room have a photo (main queue).
+  var coverage: WallCoverage { selector.coverage(walls: walls) }
+
+  /// The missing wall nearest to where the camera looks, and which way to
+  /// turn to it (main queue).
+  func guide() -> (wallId: UUID, hint: TurnHint)? {
+    guard let camera = arSession.currentFrame?.camera.transform else { return nil }
+    return WallFrameGeometry.guide(camera: camera, missing: coverage.missing)
+  }
+
+  private func publishCoverage() {
+    let c = coverage
+    guard c != lastCoverage else { return }
+    lastCoverage = c
+    onCoverage?(c)
+  }
 
   private func tick() {
     guard !encoding, !walls.isEmpty, let frame = arSession.currentFrame else { return }
@@ -83,6 +106,7 @@ final class WallFrameRecorder {
     let sample = FrameSample(time: frame.timestamp, camera: frame.camera.transform, trackingNormal: normal)
     guard case let .keep(frameId, _, evicted) = selector.offer(sample, walls: walls) else { return }
     if !evicted.isEmpty { deleteSaved(evicted) }
+    publishCoverage()
 
     encoding = true
     let pixelBuffer = frame.capturedImage
@@ -93,7 +117,10 @@ final class WallFrameRecorder {
       if let path = path { self.saved[frameId] = (path, camera) }
       DispatchQueue.main.async {
         self.encoding = false
-        if path == nil { self.selector.remove(frameId: frameId) }
+        if path == nil {
+          self.selector.remove(frameId: frameId)
+          self.publishCoverage()
+        }
       }
     }
   }
@@ -139,8 +166,11 @@ final class WallFrameRecorder {
   /// Waits for a picture still being saved.
   func takeFrames() -> [[String: Any]] {
     let keep = Set(selector.keptFrameIds)
+    os_log("wall colour coverage: %{public}@", log: Self.log, type: .info,
+           "\(coverage.covered)/\(coverage.total)")
     selector.reset()
     walls = []
+    publishCoverage()
     var out: [[String: Any]] = []
     ioQueue.sync {
       for (id, entry) in saved {

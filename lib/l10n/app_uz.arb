@@ -2880,6 +2880,42 @@
   "@scanFinishHint": {
     "description": "LiDAR scanner: one short line under the top bar saying the app also takes wall photos to detect each wall's current colour or finish."
   },
+  "scanWallCoverage": "Devor rangi: {done}/{total}",
+  "@scanWallCoverage": {
+    "description": "LiDAR scanner: live count of the walls that already have a photo for detecting their colour/finish, e.g. 3/7. {done} and {total} are numbers filled in by the native scanner.",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "scanGuideTitle": "Bu devorlarga 2 soniya qarating",
+  "@scanGuideTitle": {
+    "description": "LiDAR scanner, optional step after Finish: asks the user to point the phone at the walls that still have no colour photo for about 2 seconds each."
+  },
+  "scanGuideLeft": "← Chapga buriling",
+  "@scanGuideLeft": {
+    "description": "LiDAR scanner guide step: the next wall without a photo is to the left; turn left."
+  },
+  "scanGuideRight": "O'ngga buriling →",
+  "@scanGuideRight": {
+    "description": "LiDAR scanner guide step: the next wall without a photo is to the right; turn right."
+  },
+  "scanGuideBehind": "↻ Orqaga o'giriling",
+  "@scanGuideBehind": {
+    "description": "LiDAR scanner guide step: the next wall without a photo is behind the user; turn around."
+  },
+  "scanGuideAhead": "Devorga 1–3 m dan to'g'ri qarab, qimirlamay turing",
+  "@scanGuideAhead": {
+    "description": "LiDAR scanner guide step: the wall is in front but no good photo yet; face it square-on from 1–3 m and keep the phone still."
+  },
+  "scanGuideSkip": "O'tkazib yuborish",
+  "@scanGuideSkip": {
+    "description": "LiDAR scanner guide step: button to skip the optional wall-photo step and finish the scan now."
+  },
   "errorNoInternet": "Internet aloqasi yo'q. Ulanishni tekshiring.",
   "@errorNoInternet": {
     "description": "Error message: the device has no network connection"

@@ -250,13 +250,22 @@ nusxani olib tashlaydi (`andoza_ai` backend, `room_scan_dedupe`).
 **Devor rasmlari (hozirgi qoplama):** skaner paytida `WallFrameRecorder` ARSession'ning
 `currentFrame` ini sekundiga ~3 marta oladi; `WallFrameSelector` (sof geometriya,
 `RunnerTests/WallFrameSelectorTests.swift`) har devorga 1–2 ta yaxshi kadrni qoldiradi:
-markaziy nur devorning o'rta 80 % iga tushadi, kamera devorga ≤ 35° qiyshiq, 1–4 m,
-telefon tez qimirlamaydi (≤ 0.6 rad/s, ≤ 0.5 m/s). Kadr darhol ≤ 1280 px JPEG qilib
+markaziy nur devorning o'rta 80 % iga tushadi, kamera devorga ≤ 45° qiyshiq, 0.7–5 m,
+nur bo'ylab 0.25 m ichida boshqa devor yo'q (matcher burchak kadri deb tashlaydigan holat),
+telefon tez qimirlamaydi (≤ 0.6 rad/s, ≤ 0.5 m/s). (2026-12-10 gacha 35° va 1–4 m edi;
+haqiqiy skanda faqat 3 devorga rang chiqqani uchun yumshatildi.) Kadr darhol ≤ 1280 px JPEG qilib
 `tmp/roomscan-frames/` ga yoziladi. Dart'da `wall_frame_matcher.dart` kamera nurini
 yuklangan `CapturedRoom` devorlariga (`dimensions` borlari, backend kabi) tushiradi va
 devor indeksini topadi; burchakka tushgan yoki ishonchsiz kadr tashlanadi. Ko'p xonali
 skanerda har xona o'z kadrlari va o'z `CapturedRoom` i bilan. Skaner ekranida
-«Devorlar rangini ham olyapmiz» qatori (`scanFinishHint`).
+«Devorlar rangini ham olyapmiz» qatori (`scanFinishHint`) va jonli hisoblagich
+«Devor rangi: 3/7» (`scanWallCoverage`; ≥ 0.8 m devorlar sanaladi, `WallCoverage`).
+«Tugatish»/«Tayyor»/«Keyingi xona» bosilganda rasmsiz devor qolsa, `WallGuide` (`WallGuide.swift`)
+xonani darhol tugatmaydi: skan davom etadi va karta «Bu devorlarga 2 soniya qarating»
+(`scanGuideTitle`) eng yaqin rasmsiz devor tomonga yo'l ko'rsatadi (chapga/o'ngga/orqaga/
+to'g'ri qarang). Hamma devor rasmli bo'lsa, «O'tkazib yuborish» yoki tugma qayta bosilsa —
+xona tugaydi; foydalanuvchi hech qachon to'xtab qolmaydi. Dart log'i yuborilgan rasmlar
+qoplamasini `walls=N/M` deb yozadi (`photoCoverage`).
 
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).

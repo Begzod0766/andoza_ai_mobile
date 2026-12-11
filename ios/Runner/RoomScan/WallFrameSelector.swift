@@ -32,16 +32,52 @@ struct WallHit: Equatable {
   let point: SIMD3<Float>
 }
 
+/// Which way to turn the phone to face a wall that still has no photo.
+enum TurnHint: Equatable {
+  case ahead, left, right, behind
+}
+
+/// How many of the room's walls already have a photo. Walls narrower than
+/// [minWidth] (risers, jogs, door returns) are not counted: the backend's
+/// colour for them matters little and the guide should not chase them.
+struct WallCoverage: Equatable {
+  static let minWidth: Float = 0.8
+
+  let covered: Int
+  let total: Int
+  /// The counted walls with no photo yet, in the order given.
+  let missing: [LiveWall]
+
+  var isComplete: Bool { missing.isEmpty }
+
+  init(walls: [LiveWall], keptWallIds: Set<UUID>, minWidth: Float = WallCoverage.minWidth) {
+    let counted = walls.filter { $0.width >= minWidth }
+    missing = counted.filter { !keptWallIds.contains($0.id) }
+    total = counted.count
+    covered = total - missing.count
+  }
+
+  static func == (a: WallCoverage, b: WallCoverage) -> Bool {
+    a.covered == b.covered && a.total == b.total && a.missing.map(\.id) == b.missing.map(\.id)
+  }
+}
+
 /// Pure geometry for the wall photos: no ARKit, so it is unit tested
 /// (`RunnerTests/WallFrameSelectorTests.swift`).
 enum WallFrameGeometry {
   /// The nearest wall that the ray through the camera centre hits inside its
   /// rectangle (with [margin] metres of slack), or nil.
   static func centreHit(camera: simd_float4x4, walls: [LiveWall], margin: Float = 0) -> WallHit? {
+    centreHits(camera: camera, walls: walls, margin: margin).first
+  }
+
+  /// Every wall the centre ray hits inside its rectangle (with [margin]
+  /// metres of slack), nearest first.
+  static func centreHits(camera: simd_float4x4, walls: [LiveWall], margin: Float = 0) -> [WallHit] {
     let origin = SIMD3<Float>(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
     let forward = -SIMD3<Float>(camera.columns.2.x, camera.columns.2.y, camera.columns.2.z)
     let dir = simd_normalize(forward)
-    var best: WallHit?
+    var hits: [WallHit] = []
     for wall in walls where wall.width > 0 && wall.height > 0 {
       let t = wall.transform
       let centre = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
@@ -59,15 +95,47 @@ enum WallFrameGeometry {
       let halfW = wall.width / 2
       let halfH = wall.height / 2
       if lx > halfW + margin || ly > halfH + margin { continue }
-      if let b = best, b.distance <= dist { continue }
-      best = WallHit(
+      hits.append(WallHit(
         wallId: wall.id,
         distance: dist,
         facing: abs(denom),
         offCentre: max(lx / halfW, ly / halfH),
-        point: point)
+        point: point))
     }
-    return best
+    return hits.sorted { $0.distance < $1.distance }
+  }
+
+  /// Which way to turn so the camera faces [point]: ahead within 30°, behind
+  /// past 135°, else left or right (judged level, ignoring pitch).
+  static func turnHint(camera: simd_float4x4, toward point: SIMD3<Float>) -> TurnHint {
+    let origin = SIMD3<Float>(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
+    let f = -SIMD2<Float>(camera.columns.2.x, camera.columns.2.z)
+    let to = SIMD2<Float>(point.x - origin.x, point.z - origin.z)
+    guard simd_length(f) > 1e-4, simd_length(to) > 1e-4 else { return .ahead }
+    let a = simd_normalize(f), b = simd_normalize(to)
+    let cross = a.y * b.x - a.x * b.y  // (f × to).y in x/z: < 0 means to the right
+    let angle = atan2(abs(cross), simd_dot(a, b))
+    if angle <= 30 * .pi / 180 { return .ahead }
+    if angle >= 135 * .pi / 180 { return .behind }
+    return cross < 0 ? .right : .left
+  }
+
+  /// The missing wall nearest to where the camera looks, and which way to
+  /// turn to it; nil when nothing is missing.
+  static func guide(camera: simd_float4x4, missing: [LiveWall]) -> (wallId: UUID, hint: TurnHint)? {
+    let origin = SIMD3<Float>(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
+    let forward = -SIMD2<Float>(camera.columns.2.x, camera.columns.2.z)
+    // Phone pointing straight down: no heading to compare with.
+    let f = simd_length(forward) > 1e-4 ? simd_normalize(forward) : SIMD2<Float>(0, -1)
+    func turn(_ w: LiveWall) -> Float {
+      let c = w.transform.columns.3
+      let to = SIMD2<Float>(c.x - origin.x, c.z - origin.z)
+      guard simd_length(to) > 1e-4 else { return 0 }
+      return acos(max(-1, min(1, simd_dot(f, simd_normalize(to)))))
+    }
+    guard let best = missing.min(by: { turn($0) < turn($1) }) else { return nil }
+    let c = best.transform.columns.3
+    return (best.id, turnHint(camera: camera, toward: SIMD3<Float>(c.x, c.y, c.z)))
   }
 
   /// Rotation angle (radians) between two camera orientations.
@@ -82,17 +150,21 @@ enum WallFrameGeometry {
 /// Picks the best 1–2 photos of each wall while the room is scanned.
 ///
 /// A photo is good when the wall is in the middle of the picture, the camera
-/// roughly faces it, it is 1–4 m away and the phone is not moving fast (motion
-/// between two samples stands in for blur). Per wall it keeps the two best,
+/// roughly faces it (≤ 45° off square), it is 0.7–5 m away, no other wall is
+/// right behind the hit (the Dart matcher would drop it as a corner shot) and
+/// the phone is not moving fast (motion between two samples stands in for
+/// blur). The limits were 35° and 1–4 m until a real scan on 2026-12-10 gave
+/// photos for only 3 walls; the matcher (`wall_frame_matcher.dart`) accepts
+/// 60° and 0.5–5.5 m, so every photo kept here still matches. Per wall it keeps the two best,
 /// and the second must show another part of the wall than the first.
 ///
 /// Not thread safe: call it from one queue (the scanners use the main queue).
 final class WallFrameSelector {
   struct Config {
-    var minDistance: Float = 1.0
-    var maxDistance: Float = 4.0
-    /// cos(35°): the camera at most 35° off square to the wall.
-    var minFacing: Float = 0.82
+    var minDistance: Float = 0.7
+    var maxDistance: Float = 5.0
+    /// cos(45°): the camera at most 45° off square to the wall.
+    var minFacing: Float = 0.707
     /// The hit within the middle 80 % of the wall.
     var maxOffCentre: Float = 0.8
     /// Faster than this between two samples blurs the picture.
@@ -103,6 +175,10 @@ final class WallFrameSelector {
     var perWall = 2
     /// Two photos of one wall must look at points at least this far apart.
     var minSeparation: Float = 0.6
+    /// Another wall this close behind the hit (with [ambiguityMargin] of slack
+    /// around its rectangle) makes it a corner shot: as `WallMatchRules`.
+    var ambiguityGap: Float = 0.25
+    var ambiguityMargin: Float = 0.15
   }
 
   enum Decision: Equatable {
@@ -128,6 +204,11 @@ final class WallFrameSelector {
   }
 
   var keptFrameIds: [UUID] { kept.values.flatMap { $0.map(\.frameId) } }
+
+  /// How many of [walls] have a kept photo.
+  func coverage(walls: [LiveWall]) -> WallCoverage {
+    WallCoverage(walls: walls, keptWallIds: Set(kept.keys))
+  }
 
   /// Quality in 0…1 of a sample that passed every check: facing the wall,
   /// centred, about 2 m away, steady.
@@ -157,6 +238,11 @@ final class WallFrameSelector {
       hit.distance >= config.minDistance, hit.distance <= config.maxDistance,
       hit.facing >= config.minFacing, hit.offCentre <= config.maxOffCentre
     else { return .skip }
+    let behind = WallFrameGeometry.centreHits(
+      camera: sample.camera, walls: walls, margin: config.ambiguityMargin)
+    if behind.contains(where: { $0.wallId != hit.wallId && $0.distance - hit.distance < config.ambiguityGap }) {
+      return .skip
+    }
 
     let candidate = Kept(
       frameId: frameId, wallId: hit.wallId,
