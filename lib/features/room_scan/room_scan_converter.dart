@@ -95,12 +95,12 @@ class RoomScanConverter {
   /// [GeometryConfig.angleSnapToleranceDeg] (12°) on purpose.
   static const double _scanStraightenToleranceDeg = 3.0;
 
-  // Sill limits, all measured from the room's own floor plane.
-  /// Schema cap for `RoomOpening.sillHeight`.
-  static const double _maxSillM = 2.5;
+  // Sill limits, all measured from the room's own floor plane. There is no
+  // fixed upper cap: a clerestory window sits ~3.6 m up in a 4.4 m room. The
+  // room's own ceiling bounds it.
 
-  /// How far below the derived floor a sill may sit before it counts as bad
-  /// data rather than measurement noise.
+  /// How far below the derived floor (or above the ceiling) a sill may sit
+  /// before it counts as bad data rather than measurement noise.
   static const double _sillSlackM = 0.25;
 
   /// Used only for missing / absurd data — the manual mapper's default.
@@ -154,7 +154,9 @@ class RoomScanConverter {
         // half of it); only then is the opening fitted under the ceiling.
         final fitted = fitOpeningUnderCeiling(
           height: measured,
-          sill: type == 'window' ? _windowSill(s, measured, floorY) : 0.0,
+          sill: type == 'window'
+              ? _windowSill(s, measured, floorY, ceiling)
+              : 0.0,
           ceiling: ceiling,
         );
         openingsPerWall[hit.wallIndex].add(
@@ -395,14 +397,30 @@ class RoomScanConverter {
   /// space; subtracting the floor plane is what makes it a sill. The old code
   /// used the absolute world Y, which on every real scan is negative and so hit
   /// the fallback every time.
-  static double _windowSill(ScanSurface s, double height, double? floorY) {
+  ///
+  /// The real sill is kept up to `ceiling - _minOpeningM`: a high window stays
+  /// high, and [fitOpeningUnderCeiling] then trims its height. Until 2026-12-11
+  /// anything above 2.5 m fell back to 0.9 m, so the two clerestory windows of
+  /// a 4.39 m office (real sills ~3.64 / 3.59 m) were saved at 0.9 m (prod
+  /// room d69defc2). The fallback is only for bad data: non-finite, well below
+  /// the floor, or a bottom edge above the ceiling. Same rule as the backend's
+  /// `_window_sill`.
+  static double _windowSill(
+    ScanSurface s,
+    double height,
+    double? floorY,
+    double ceiling,
+  ) {
     if (floorY == null) return _fallbackSillM;
     final sill = s.transform.m[13] - height / 2.0 - floorY;
-    if (!sill.isFinite || sill < -_sillSlackM || sill > _maxSillM) {
+    if (!sill.isFinite ||
+        sill < -_sillSlackM ||
+        sill > ceiling + _sillSlackM) {
       return _fallbackSillM;
     }
-    // A hair below the floor plane is measurement noise, not bad data.
-    return math.max(0.0, sill);
+    // A hair below the floor plane is measurement noise, not bad data; a sill
+    // so high that not even a minimum opening fits is lowered just enough.
+    return math.max(0.0, math.min(sill, ceiling - _minOpeningM));
   }
 
   /// Fits an opening under [ceiling]: a top above the ceiling is cut to it,

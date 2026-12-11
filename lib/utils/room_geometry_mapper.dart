@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import '../models/api/room_create.dart';
 import '../models/room_model.dart' as client;
 import '../models/room_plan.dart';
@@ -7,6 +9,10 @@ import '../models/room_plan.dart';
 /// 422 on a slightly-out-of-range value.
 double _clamp(double v, double lo, double hi) =>
     v < lo ? lo : (v > hi ? hi : v);
+
+/// The backend's smallest opening height: a sill may sit at most this far
+/// under the ceiling.
+const double _minOpeningM = 0.3;
 
 /// Shortest wall length sent in a room's geometry. The backend's outline
 /// `Wall.length` must be > 0.05 m (a polygon can have a short jog), so this is
@@ -186,7 +192,16 @@ RoomCreate roomPlanToPolygonRoomCreate(RoomPlan plan, {String name = 'Xona'}) {
                   // disagreeing meant `height + sill_height` could still exceed
                   // ceiling_h after clamping — exactly the 422 this clamp exists
                   // to prevent, just reintroduced through the back door.
-                  final sill = _clamp(opening.sillHeight, 0.0, 2.5);
+                  //
+                  // The sill's own bound is the room's ceiling (less a minimum
+                  // opening), not a fixed 2.5 m: a clerestory window sits
+                  // ~3.6 m up in a 4.4 m room (prod, 2026-12-11). The backend
+                  // accepts it since andoza_ai#530 (sill_height le=6.0).
+                  final sill = _clamp(
+                    opening.sillHeight,
+                    0.0,
+                    math.max(0.0, ceiling - _minOpeningM),
+                  );
                   return WallElementCreate(
                     type: opening.type == 'window'
                         ? WallElementType.deraza

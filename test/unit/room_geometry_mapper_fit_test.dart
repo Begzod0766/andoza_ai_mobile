@@ -18,7 +18,8 @@ void expectBackendAccepts(RoomCreate body) {
       );
       expect(e.width, inInclusiveRange(0.3, 5.0));
       expect(e.height, inInclusiveRange(0.3, 3.5));
-      expect(e.sillHeight, inInclusiveRange(0.0, 2.5));
+      expect(e.sillHeight, inInclusiveRange(0.0, 6.0));
+      expect(e.sillHeight, lessThanOrEqualTo(body.ceilingH - 0.3 + 1e-9));
       area += e.width * e.height;
     }
     expect(
@@ -116,6 +117,45 @@ void main() {
       expect((w.width, w.height, w.sillHeight), (1.2, 1.4, 0.9));
       final d = body.geometry.walls[2].elements.single;
       expect((d.width, d.height), (0.9, 2.05));
+    });
+  });
+
+  // Prod room d69defc2 (2026-12-11): two clerestory windows ~3.6 m up in a
+  // 4.39 m office. The mapper capped every sill at 2.5 m.
+  group('high window sills', () {
+    RoomPlan office(double sill, double height) => RoomPlan.rectangle(
+          width: 3,
+          length: 4,
+          ceilingHeightM: 4.39,
+          source: RoomSource.lidar,
+          wallOpenings: [
+            [
+              RoomOpening(
+                type: 'window',
+                width: 1.2,
+                height: height,
+                sillHeight: sill,
+              ),
+            ],
+            const [],
+            const [],
+            const [],
+          ],
+        );
+
+    test('a 3.64 m sill under a 4.39 m ceiling is sent as is', () {
+      final body = roomPlanToPolygonRoomCreate(office(3.64, 0.703));
+      final w = body.geometry.walls[0].elements.single;
+      expect(w.sillHeight, closeTo(3.64, 1e-9));
+      expect(w.height, closeTo(0.703, 1e-9));
+      expectBackendAccepts(body);
+    });
+
+    test('a sill too high for a minimum opening is lowered to ceiling - 0.3', () {
+      final body = roomPlanToPolygonRoomCreate(office(4.3, 0.5));
+      final w = body.geometry.walls[0].elements.single;
+      expect(w.sillHeight, closeTo(4.09, 1e-9));
+      expectBackendAccepts(body);
     });
   });
 

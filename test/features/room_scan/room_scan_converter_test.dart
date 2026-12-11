@@ -340,7 +340,7 @@ void main() {
       expect(_sillOfOnly(room, 'window'), 0.9);
     });
 
-    test('an absurdly high sill (> 2.5 m above the floor) falls back to 0.9 m', () {
+    test('a sill above the ceiling is bad data and falls back to 0.9 m', () {
       final room = _roomWithFloor(
         floorY: floorY,
         wallHeight: 2.6,
@@ -488,6 +488,66 @@ void main() {
       final w = _openingsOf(d).single;
       expect(w.height, closeTo(1.4, 1e-9));
       expect(w.sillHeight, closeTo(0.9, 1e-9));
+    });
+  });
+
+  // Prod room d69defc2 (2026-12-11), the owner's office: 4.39 m high, two
+  // clerestory windows just under the ceiling. RoomPlan's own numbers: walls
+  // centre Y 0.8256, height 4.393 (floor at -1.371); windows centre Y 2.621 /
+  // 2.581, heights 0.703 / 0.723 — real sills ~3.64 / 3.59 m. Both were saved
+  // at 0.9 m because anything above 2.5 m fell back.
+  group('RoomScanConverter — clerestory windows keep their real sill', () {
+    const wallCentreY = 0.8256, wallH = 4.393;
+    const floorY = wallCentreY - wallH / 2;
+
+    ScanSurface window(double cx, double centreY, double h) => _opening(
+          cx: cx,
+          cz: 1.5,
+          width: 1.2,
+          yMin: centreY - h / 2,
+          yMax: centreY + h / 2,
+        );
+
+    test('the office windows come out at ~3.64 m and ~3.59 m', () {
+      final d = RoomScanConverter.toRoomDraft(
+        _roomWithFloor(
+          floorY: floorY,
+          wallHeight: wallH,
+          windows: <ScanSurface>[
+            window(-1.0, 2.621, 0.703),
+            window(1.0, 2.581, 0.723),
+          ],
+        ),
+      );
+      expect(d.plan.ceilingHeightM, closeTo(4.393, 1e-9));
+      final sills = [for (final o in _openingsOf(d)) o.sillHeight]..sort();
+      expect(sills[0], closeTo(3.590, 0.002));
+      expect(sills[1], closeTo(3.640, 0.002));
+      for (final o in _openingsOf(d)) {
+        expect(o.height + o.sillHeight, lessThanOrEqualTo(4.393 + 1e-9));
+        expect(o.height, greaterThan(0.7)); // not trimmed: they fit
+      }
+    });
+
+    test('a bottom edge just under the ceiling keeps a minimum opening', () {
+      final d = RoomScanConverter.toRoomDraft(
+        _roomWithFloor(
+          floorY: floorY,
+          wallHeight: wallH,
+          windows: <ScanSurface>[
+            _opening(
+              cx: 0.5,
+              cz: 1.5,
+              width: 1.0,
+              yMin: floorY + 4.25,
+              yMax: floorY + 4.65,
+            ),
+          ],
+        ),
+      );
+      final w = _openingsOf(d).single;
+      expect(w.sillHeight, closeTo(4.393 - 0.3, 1e-9));
+      expect(w.height, closeTo(0.3, 1e-9));
     });
   });
 }
