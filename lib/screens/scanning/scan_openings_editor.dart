@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/room_scan/screen_window.dart';
 import '../../geometry/room_geometry.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/room_model.dart' show OpeningType;
@@ -164,6 +165,9 @@ class ScanOpeningsEditor extends StatelessWidget {
 
   static bool _isWindow(RoomOpening o) => o.type == 'window';
 
+  /// Only RoomPlan's own windows: one the user drew on Android is what they meant.
+  bool _maybeScreen(RoomOpening o) => plan.source == RoomSource.lidar && mayBeScreen(o);
+
   Future<void> _edit(BuildContext context, int wall, int index) {
     final w = plan.walls[wall];
     final o = w.openings[index];
@@ -227,11 +231,18 @@ class ScanOpeningsEditor extends StatelessWidget {
         for (var k = 0; k < plan.walls[i].openings.length; k++)
           _row(context, l10n, i, k, plan.walls[i].openings[k]),
     ];
+    final anyScreen = plan.walls.any((w) => w.openings.any(_maybeScreen));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(l10n.scanReviewOpeningsTitle, style: DesignTokens.subtitle2),
         const SizedBox(height: DesignTokens.spacingXs),
+        if (anyScreen)
+          Padding(
+            padding: const EdgeInsets.only(bottom: DesignTokens.spacingXs),
+            child: Text(l10n.scanReviewMaybeScreenNote,
+                style: DesignTokens.caption.copyWith(color: DesignTokens.accentOrangeStrong)),
+          ),
         if (rows.isEmpty)
           Text(l10n.scanReviewOpeningsEmpty, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray))
         else
@@ -247,18 +258,21 @@ class ScanOpeningsEditor extends StatelessWidget {
   Widget _row(BuildContext context, AppLocalizations l10n, int wall, int index, RoomOpening o) {
     final window = _isWindow(o);
     final type = window ? l10n.openingTypeWindow : l10n.openingTypeDoor;
+    final screen = _maybeScreen(o);
     return ListTile(
       key: Key('scan-opening-$wall-$index'),
       dense: true,
       contentPadding: EdgeInsets.zero,
       leading: Icon(
-        window ? Icons.window_outlined : Icons.door_front_door_outlined,
+        screen ? Icons.tv_outlined : (window ? Icons.window_outlined : Icons.door_front_door_outlined),
         // Same colours as the plan preview: door green, window blue.
-        color: window ? DesignTokens.primaryBlue : DesignTokens.success,
+        color: screen ? DesignTokens.accentOrangeStrong : (window ? DesignTokens.primaryBlue : DesignTokens.success),
       ),
       title: Text(l10n.scanReviewWall(wall + 1), style: DesignTokens.body2),
-      subtitle: Text('$type · ${o.width.toStringAsFixed(2)} × ${o.height.toStringAsFixed(2)} m',
-          style: DesignTokens.caption.copyWith(color: DesignTokens.textGray)),
+      subtitle: Text(
+          '$type · ${o.width.toStringAsFixed(2)} × ${o.height.toStringAsFixed(2)} m'
+          '${screen ? '\n${l10n.scanReviewMaybeScreen}' : ''}',
+          style: DesignTokens.caption.copyWith(color: screen ? DesignTokens.accentOrangeStrong : DesignTokens.textGray)),
       trailing: const Icon(Icons.edit_outlined, size: 18),
       onTap: () => _edit(context, wall, index),
     );
