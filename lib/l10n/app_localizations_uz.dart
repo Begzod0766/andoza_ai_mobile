@@ -2838,13 +2838,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get scanGuideCeiling => '↑ Telefonni yuqoriga, shipga qarating';
 
   @override
-  String get scanReviewMaybeScreen => 'Televizor yoki ekran bo\'lishi mumkin';
-
-  @override
-  String get scanReviewMaybeScreenNote =>
-      'Skaner televizorni ham deraza deb olishi mumkin. Belgilangan derazani bosing: deraza bo\'lmasa, o\'chiring.';
-
-  @override
   String get errorNoInternet => 'Internet aloqasi yo\'q. Ulanishni tekshiring.';
 
   @override
@@ -3552,4 +3545,25 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get appModeSwitcherTooltip => 'Rejimni almashtirish';
+
+  @override
+  String get scanReviewScreenSetAside => 'Televizorga o\'xshaydi, qo\'shilmadi';
+
+  @override
+  String scanReviewScreensNote(int count) {
+    return 'Televizorga o\'xshash $count ta deraza rejaga qo\'shilmadi. Haqiqiy deraza bo\'lsa, «Bu deraza» ni bosing.';
+  }
+
+  @override
+  String get scanReviewKeepWindow => 'Bu deraza';
+
+  @override
+  String scanReviewCeilingScanned(String value) {
+    return 'Skan: $value';
+  }
+
+  @override
+  String scanReviewArea(String area) {
+    return '$area m²';
+  }
 }

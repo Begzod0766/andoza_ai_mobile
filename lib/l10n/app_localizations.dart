@@ -5206,18 +5206,6 @@ abstract class AppLocalizations {
   /// **'↑ Telefonni yuqoriga, shipga qarating'**
   String get scanGuideCeiling;
 
-  /// Scan review, under a window in the doors/windows list: the scanner may have taken a TV or screen on the wall for a window. Tap to check and delete it if so.
-  ///
-  /// In uz, this message translates to:
-  /// **'Televizor yoki ekran bo\'lishi mumkin'**
-  String get scanReviewMaybeScreen;
-
-  /// Scan review, note above the doors/windows list when some windows look like a TV or screen: tap a marked window and delete it if it is not a window.
-  ///
-  /// In uz, this message translates to:
-  /// **'Skaner televizorni ham deraza deb olishi mumkin. Belgilangan derazani bosing: deraza bo\'lmasa, o\'chiring.'**
-  String get scanReviewMaybeScreenNote;
-
   /// Error message: the device has no network connection
   ///
   /// In uz, this message translates to:
@@ -6501,6 +6489,36 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Rejimni almashtirish'**
   String get appModeSwitcherTooltip;
+
+  /// Scan review, under a window shaped like a TV that was left out of the plan (shown greyed and struck through).
+  ///
+  /// In uz, this message translates to:
+  /// **'Televizorga o\'xshaydi, qo\'shilmadi'**
+  String get scanReviewScreenSetAside;
+
+  /// Scan review, note above the doors/windows list: the scanner takes TVs for windows, so windows shaped like a TV start out of the plan; the button «Bu deraza» (scanReviewKeepWindow) puts one back.
+  ///
+  /// In uz, this message translates to:
+  /// **'Televizorga o\'xshash {count} ta deraza rejaga qo\'shilmadi. Haqiqiy deraza bo\'lsa, «Bu deraza» ni bosing.'**
+  String scanReviewScreensNote(int count);
+
+  /// Scan review, button on a window left out because it looks like a TV: keep it, it is a real window.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu deraza'**
+  String get scanReviewKeepWindow;
+
+  /// Scan review, the first ceiling-height choice: the height the scanner measured, e.g. «Skan: 4.41 m».
+  ///
+  /// In uz, this message translates to:
+  /// **'Skan: {value}'**
+  String scanReviewCeilingScanned(String value);
+
+  /// Scan review, the scanned room's floor area at the top of the plan card, e.g. «60.5 m²».
+  ///
+  /// In uz, this message translates to:
+  /// **'{area} m²'**
+  String scanReviewArea(String area);
 }
 
 class _AppLocalizationsDelegate

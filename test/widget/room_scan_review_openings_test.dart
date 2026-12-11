@@ -213,14 +213,16 @@ void main() {
       source: RoomSource.lidar, roomType: 'oshxona'));
     final chip = find.byKey(const ValueKey('roomType_oshxona'));
     await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).first);
-    expect(tester.widget<ChoiceChip>(chip).selected, isTrue);
-    expect(tester.widget<ChoiceChip>(find.byKey(const ValueKey('roomType_hammom'))).selected, isFalse);
+    ChoiceChip chipOf(String type) => tester.widget<ChoiceChip>(
+        find.descendant(of: find.byKey(ValueKey('roomType_$type')), matching: find.byType(ChoiceChip)));
+    expect(chipOf('oshxona').selected, isTrue);
+    expect(chipOf('hammom').selected, isFalse);
   });
 
   testWidgets('after a scan the screen asks about a missed door or window', (tester) async {
     await _pump(tester);
-    expect(find.text(l10n.scanReviewMissedOpeningTitle), findsOneWidget);
-    expect(find.text(l10n.scanReviewMissedOpeningTap), findsOneWidget);
+    expect(find.textContaining(l10n.scanReviewMissedOpeningTitle, findRichText: true), findsOneWidget);
+    expect(find.textContaining(l10n.scanReviewMissedOpeningTap, findRichText: true), findsOneWidget);
   });
 
   testWidgets('tapping a wall in the plan adds a door where it was tapped', (tester) async {

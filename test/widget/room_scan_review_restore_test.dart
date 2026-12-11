@@ -16,6 +16,7 @@ import 'package:tamir_uy_mobile_flutter/providers/apartment_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/apartment_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
+import 'package:tamir_uy_mobile_flutter/screens/scanning/scan_openings_editor.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
 
 /// The server re-converts the uploaded RoomPlan JSON and overwrites the room's
@@ -83,13 +84,20 @@ class _OkScanService implements RoomScanService {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-RoomScanReviewArgs _args() => RoomScanReviewArgs(
+RoomPlan _room() => RoomPlan.fromCorners(
+      const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 3), Vec2(0, 3)],
+      ceilingHeightM: 2.8,
+      source: RoomSource.lidar,
+    );
+
+/// [_room] with a TV on wall 1 that RoomPlan reported as a window (office re-scan 2026-12-11).
+RoomPlan _roomWithTv() => withWallOpenings(_room(), 0, const [
+      RoomOpening(type: 'window', width: 2.24, height: 1.18, position: 0.5, sillHeight: 1.62),
+    ]);
+
+RoomScanReviewArgs _args([RoomPlan? plan]) => RoomScanReviewArgs(
       draft: RoomScanDraft(
-        plan: RoomPlan.fromCorners(
-          const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 3), Vec2(0, 3)],
-          ceilingHeightM: 2.8,
-          source: RoomSource.lidar,
-        ),
+        plan: plan ?? _room(),
         objects: const [],
       ),
       scan: const ScanResult(
@@ -100,7 +108,8 @@ RoomScanReviewArgs _args() => RoomScanReviewArgs(
       ),
     );
 
-Future<(_OkScanService, _RecordingRepo)> _pump(WidgetTester tester, {_RecordingRepo? repo}) async {
+Future<(_OkScanService, _RecordingRepo)> _pump(WidgetTester tester,
+    {_RecordingRepo? repo, RoomPlan? plan}) async {
   events.clear();
   tester.view.physicalSize = const Size(800, 3000);
   tester.view.devicePixelRatio = 1;
@@ -108,7 +117,7 @@ Future<(_OkScanService, _RecordingRepo)> _pump(WidgetTester tester, {_RecordingR
   final service = _OkScanService();
   repo ??= _RecordingRepo();
   final router = GoRouter(initialLocation: '/review', routes: [
-    GoRoute(path: '/review', builder: (_, _) => RoomScanReviewPage(args: _args())),
+    GoRoute(path: '/review', builder: (_, _) => RoomScanReviewPage(args: _args(plan))),
     GoRoute(path: '/studio/:roomId', builder: (_, s) => Scaffold(body: Text('studio ${s.pathParameters['roomId']}'))),
   ]);
   await tester.pumpWidget(ProviderScope(
@@ -195,5 +204,22 @@ void main() {
     await _addDoorOnWall2(tester);
     await _continue(tester);
     expect(events, ['frames room-9']);
+  });
+
+  testWidgets('a TV-shaped window is left out unless the user keeps it', (tester) async {
+    final (_, repo) = await _pump(tester, plan: _roomWithTv());
+    await _continue(tester);
+    // The server's conversion has the TV as a window: the write-back drops it.
+    final walls = (repo.patches['room-9']!['walls'] as List).cast<Map<String, dynamic>>();
+    expect(walls[0]['elements'] as List, isEmpty);
+  });
+
+  testWidgets('«Bu deraza» keeps it: nothing to write back', (tester) async {
+    final (_, repo) = await _pump(tester, plan: _roomWithTv());
+    await tester.ensureVisible(find.text(l10n.scanReviewKeepWindow));
+    await tester.tap(find.text(l10n.scanReviewKeepWindow));
+    await tester.pumpAndSettle();
+    await _continue(tester);
+    expect(repo.patches, isEmpty);
   });
 }

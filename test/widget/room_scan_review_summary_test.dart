@@ -49,7 +49,8 @@ void main() {
       ),
     );
 
-    expect(find.text('Nimalar aniqlandi'), findsOneWidget);
+    // The room's area heads the plan card (redesign 2026-12-11).
+    expect(find.textContaining(' m²'), findsOneWidget);
     expect(find.text('5 Devor'), findsOneWidget);
     expect(find.text('1 Eshik'), findsOneWidget);
     expect(find.text('1 Deraza'), findsOneWidget);

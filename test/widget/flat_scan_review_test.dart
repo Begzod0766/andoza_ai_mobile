@@ -19,6 +19,7 @@ import 'package:tamir_uy_mobile_flutter/features/room_scan/room_scan_converter.d
 import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
 
 import '../features/room_scan/flat_layout_test.dart' show box;
+import 'package:tamir_uy_mobile_flutter/screens/scanning/scan_openings_editor.dart' show withWallOpenings;
 
 RoomScanDraft _typed(RoomScanDraft d, String type) => RoomScanDraft(
       plan: RoomPlan(
@@ -246,7 +247,7 @@ void main() {
         findsOneWidget);
     await tester.tap(room2);
     await tester.pumpAndSettle();
-    expect(find.text(l10n.scanReviewMissedOpeningTap), findsOneWidget);
+    expect(find.textContaining(l10n.scanReviewMissedOpeningTap, findRichText: true), findsOneWidget);
 
     await tester.tap(find.text(l10n.scanReviewOpeningAdd));
     await tester.pumpAndSettle();
@@ -273,5 +274,29 @@ void main() {
     expect((walls[0]['elements'] as List).single['type'], 'eshik');
     // Its photos go after the write-back, so the server ties them to the final walls.
     expect(order.where((e) => e.endsWith('r2')), ['patch r2', 'frames r2']);
+  });
+
+  // Office re-scan 2026-12-11: a TV RoomPlan took for a window starts out of the room.
+  testWidgets('a TV-shaped window is left out of a flat room and written back without it',
+      (tester) async {
+    final tv = box(4, 3);
+    final withTv = RoomScanDraft(
+      plan: withWallOpenings(tv.plan, 0, const [
+        RoomOpening(type: 'window', width: 2.24, height: 1.18, position: 0.5, sillHeight: 1.62),
+      ]),
+      objects: tv.objects,
+      worldOrigin: tv.worldOrigin,
+    );
+    final args = FlatScanReviewArgs(drafts: [withTv, box(3, 3, ox: 4.1)], scans: const [_scan, _scan]);
+    order.clear();
+    final (_, repo) = await _pump(tester, args);
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Studiyada ochish'));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
+    await tester.pumpAndSettle();
+    expect(repo.geometries.keys, ['r1']);
+    final walls = (repo.geometries['r1']!['walls'] as List).cast<Map<String, dynamic>>();
+    expect(walls[0]['elements'] as List, isEmpty);
   });
 }
