@@ -17,8 +17,11 @@ import RoomPlan
 /// goes with each photo: Dart casts the ray against the final room to find the
 /// wall's index in the uploaded list.
 ///
+/// [SurfaceFrameSelector] keeps 1–2 photos of the floor and of the ceiling
+/// the same way (since 2026-12-11); they carry `surface: "floor" | "ceiling"`.
+///
 /// Frames come back from [takeFrames] as `[{path, camera: [16 floats,
-/// column-major]}]`. Dart deletes the files after the upload.
+/// column-major], surface?}]`. Dart deletes the files after the upload.
 @available(iOS 16.0, *)
 final class WallFrameRecorder {
   private static let log = OSLog(subsystem: "uz.andoza.roomscan", category: "wallframes")
@@ -27,6 +30,7 @@ final class WallFrameRecorder {
 
   private let arSession: ARSession
   private let selector = WallFrameSelector()
+  private let surfaceSelector = SurfaceFrameSelector()
   private var walls: [LiveWall] = []
   private var timer: Timer?
   /// Called on the main queue when the wall-colour coverage changes.
@@ -37,7 +41,7 @@ final class WallFrameRecorder {
   private var encoding = false
 
   /// Saved photos, touched only on [ioQueue].
-  private var saved: [UUID: (path: String, camera: [Float])] = [:]
+  private var saved: [UUID: (path: String, camera: [Float], surface: SurfaceKind?)] = [:]
   private let ioQueue = DispatchQueue(label: "uz.andoza.roomscan.wallframes")
   private let ciContext = CIContext(options: [.cacheIntermediates: false])
 
@@ -104,9 +108,23 @@ final class WallFrameRecorder {
     var normal = false
     if case .normal = frame.camera.trackingState { normal = true }
     let sample = FrameSample(time: frame.timestamp, camera: frame.camera.transform, trackingNormal: normal)
-    guard case let .keep(frameId, _, evicted) = selector.offer(sample, walls: walls) else { return }
-    if !evicted.isEmpty { deleteSaved(evicted) }
-    publishCoverage()
+    // Both see every sample (each judges motion from its own previous one); a
+    // sample is never both a wall and a floor/ceiling photo (see SurfaceFrameSelector).
+    let frameId = UUID()
+    let wall = selector.offer(sample, walls: walls, frameId: frameId)
+    let surface = surfaceSelector.offer(sample, walls: walls, frameId: frameId)
+    let kind: SurfaceKind?
+    switch (wall, surface) {
+    case let (.keep(_, _, evicted), _):
+      if !evicted.isEmpty { deleteSaved(evicted) }
+      kind = nil
+      publishCoverage()
+    case let (.skip, .keep(_, k, evicted)):
+      if !evicted.isEmpty { deleteSaved(evicted) }
+      kind = k
+    default:
+      return
+    }
 
     encoding = true
     let pixelBuffer = frame.capturedImage
@@ -114,11 +132,12 @@ final class WallFrameRecorder {
     ioQueue.async { [weak self] in
       guard let self = self else { return }
       let path = self.save(pixelBuffer, id: frameId)
-      if let path = path { self.saved[frameId] = (path, camera) }
+      if let path = path { self.saved[frameId] = (path, camera, kind) }
       DispatchQueue.main.async {
         self.encoding = false
         if path == nil {
           self.selector.remove(frameId: frameId)
+          self.surfaceSelector.remove(frameId: frameId)
           self.publishCoverage()
         }
       }
@@ -165,17 +184,22 @@ final class WallFrameRecorder {
   /// The photos of the room just scanned; starts over for the next room.
   /// Waits for a picture still being saved.
   func takeFrames() -> [[String: Any]] {
-    let keep = Set(selector.keptFrameIds)
+    let keep = Set(selector.keptFrameIds + surfaceSelector.keptFrameIds)
     os_log("wall colour coverage: %{public}@", log: Self.log, type: .info,
            "\(coverage.covered)/\(coverage.total)")
+    os_log("floor photos: %d, ceiling photos: %d", log: Self.log, type: .info,
+           surfaceSelector.kept[.floor]?.count ?? 0, surfaceSelector.kept[.ceiling]?.count ?? 0)
     selector.reset()
+    surfaceSelector.reset()
     walls = []
     publishCoverage()
     var out: [[String: Any]] = []
     ioQueue.sync {
       for (id, entry) in saved {
         if keep.contains(id) {
-          out.append(["path": entry.path, "camera": entry.camera.map { Double($0) }])
+          var f: [String: Any] = ["path": entry.path, "camera": entry.camera.map { Double($0) }]
+          if let surface = entry.surface { f["surface"] = surface.rawValue }
+          out.append(f)
         } else {
           try? FileManager.default.removeItem(atPath: entry.path)
         }
@@ -190,6 +214,7 @@ final class WallFrameRecorder {
   func discardAll() {
     stop()
     selector.reset()
+    surfaceSelector.reset()
     ioQueue.sync {
       for entry in saved.values { try? FileManager.default.removeItem(atPath: entry.path) }
       saved = [:]

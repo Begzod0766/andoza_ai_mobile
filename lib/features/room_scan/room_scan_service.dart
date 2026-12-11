@@ -11,7 +11,7 @@ import '../../services/api_client.dart';
 import 'models/captured_room.dart';
 import 'wall_frame_matcher.dart';
 
-export 'wall_frame_matcher.dart' show ScanFrame;
+export 'wall_frame_matcher.dart' show ScanFrame, ScanSurfaceKind;
 
 /// Result of the native `isSupported` probe.
 class ScanSupport {
@@ -305,11 +305,13 @@ class RoomScanService {
   /// The backend's limit for one wall photo.
   static const maxFrameBytes = 3 * 1024 * 1024;
 
-  /// Sends the scan's wall photos to `POST /rooms/{id}/room-scan/frames` for
-  /// the existing-finish analysis, after [upload] has stored the room. Each
+  /// Sends the scan's photos to `POST /rooms/{id}/room-scan/frames` for the
+  /// existing-finish analysis, after [upload] has stored the room. Each wall
   /// photo's wall is found by casting its camera's centre ray against the
   /// room's walls as uploaded (see [wallIndexForCamera]); a photo that hits
-  /// no wall reliably is left out.
+  /// no wall reliably is left out. Floor and ceiling photos (≤ 2 of each) go
+  /// as `surface_frames` with their kinds in `surfaces` (backend 2026-12-11;
+  /// an older backend ignores them).
   ///
   /// Fire and forget: never throws, shows nothing (429 = daily limit, 502 =
   /// the model failed; the Studio offers photos instead). Deletes every photo
@@ -327,14 +329,30 @@ class RoomScanService {
         files.add(('frames', bytes, 'wall_$i.jpg', 'image/jpeg'));
         indexes.add(matched[i].wallIndex);
       }
+      final surfaces = <String>[];
+      final picked = pickSurfaceFrames(scan.frames);
+      for (var i = 0; i < picked.length; i++) {
+        final file = File(picked[i].path);
+        if (!await file.exists()) continue;
+        final bytes = await file.readAsBytes();
+        if (bytes.isEmpty || bytes.length > maxFrameBytes) continue;
+        final kind = picked[i].surface!.name;
+        files.add(('surface_frames', bytes, '${kind}_$i.jpg', 'image/jpeg'));
+        surfaces.add(kind);
+      }
       final cov = photoCoverage(scan.room.walls, indexes);
       _logger.i('roomscan frames → room=$roomId taken=${scan.frames.length} '
-          'sent=${files.length} walls=${cov.covered}/${cov.total}');
+          'sent=${files.length} walls=${cov.covered}/${cov.total} '
+          'floor=${surfaces.where((s) => s == 'floor').length} '
+          'ceiling=${surfaces.where((s) => s == 'ceiling').length}');
       if (files.isEmpty) return false;
       await _api.uploadFiles<void>(
         '/rooms/$roomId/room-scan/frames',
         files: files,
-        fields: {'wall_indexes': jsonEncode(indexes)},
+        fields: {
+          'wall_indexes': jsonEncode(indexes),
+          if (surfaces.isNotEmpty) 'surfaces': jsonEncode(surfaces),
+        },
         fromJson: (_) {},
       );
       return true;

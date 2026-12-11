@@ -265,6 +265,36 @@ void main() {
       expect(dir.listSync(), isEmpty);
     });
 
+    test('floor and ceiling frames go as surface_frames with their kinds', () async {
+      ScanFrame surface(String name, ScanSurfaceKind kind) {
+        final file = File('${dir.path}/$name.jpg')..writeAsBytesSync(List.filled(10, 2));
+        return ScanFrame(path: file.path, camera: facing, surface: kind);
+      }
+
+      final scan = scanWith([
+        frame('a', facing),
+        surface('f', ScanSurfaceKind.floor),
+        surface('c', ScanSurfaceKind.ceiling),
+      ]);
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', scan), isTrue);
+      expect(api.files!.map((f) => f.$1), ['frames', 'surface_frames', 'surface_frames']);
+      expect(api.fields?['wall_indexes'], '[0]');
+      expect(api.fields?['surfaces'], '["floor","ceiling"]');
+      expect(dir.listSync(), isEmpty);
+    });
+
+    test('only floor/ceiling frames are still sent; old-style scans send no surfaces field', () async {
+      final file = File('${dir.path}/f.jpg')..writeAsBytesSync(List.filled(10, 2));
+      final onlyFloor = scanWith([ScanFrame(path: file.path, camera: away, surface: ScanSurfaceKind.floor)]);
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', onlyFloor), isTrue);
+      expect(api.files!.map((f) => f.$1), ['surface_frames']);
+      expect(api.fields?['wall_indexes'], '[]');
+
+      final walls = scanWith([frame('a', facing)]);
+      await RoomScanService(apiClient: api).uploadWallFrames('r1', walls);
+      expect(api.fields!.containsKey('surfaces'), isFalse);
+    });
+
     test('discardWallFrames deletes the files', () async {
       final scan = scanWith([frame('a', facing)]);
       await RoomScanService(apiClient: api).discardWallFrames(scan);

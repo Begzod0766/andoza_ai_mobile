@@ -316,3 +316,130 @@ final class WallFrameSelectorTests: XCTestCase {
     XCTAssertGreaterThan(after, before)  // 4/6 → 5/6 when written
   }
 }
+
+/// The floor and ceiling photos (2026-12-11: the owner's carpet was read as «tile» from wall
+/// photos, and the ceiling was never photographed at all).
+final class SurfaceFrameSelectorTests: XCTestCase {
+  typealias W = WallFrameSelectorTests
+
+  /// A 4 × 3 m room, 2.7 m high, floor at y = 0: walls on z = 0, x = 2, z = 3, x = -2.
+  let room: [LiveWall] = [
+    LiveWall(id: UUID(), transform: W.wallTransform(centre: [0, 1.35, 0], yaw: 0), width: 4, height: 2.7),
+    LiveWall(id: UUID(), transform: W.wallTransform(centre: [2, 1.35, 1.5], yaw: .pi / 2), width: 3, height: 2.7),
+    LiveWall(id: UUID(), transform: W.wallTransform(centre: [0, 1.35, 3], yaw: .pi), width: 4, height: 2.7),
+    LiveWall(id: UUID(), transform: W.wallTransform(centre: [-2, 1.35, 1.5], yaw: -.pi / 2), width: 3, height: 2.7),
+  ]
+
+  @discardableResult
+  func offerSteady(_ s: SurfaceFrameSelector, _ cam: simd_float4x4, at t: TimeInterval, walls: [LiveWall]? = nil)
+    -> SurfaceFrameSelector.Decision
+  {
+    s.offer(FrameSample(time: t, camera: cam, trackingNormal: true), walls: walls ?? room)
+    return s.offer(FrameSample(time: t + 0.35, camera: cam, trackingNormal: true), walls: walls ?? room)
+  }
+
+  func kind(_ d: SurfaceFrameSelector.Decision) -> SurfaceKind? {
+    if case let .keep(_, kind, _) = d { return kind }
+    return nil
+  }
+
+  func testRoomBoundsFromTheWalls() {
+    let b = SurfaceGeometry.bounds(walls: room)
+    XCTAssertEqual(b?.floorY ?? 9, 0, accuracy: 1e-4)
+    XCTAssertEqual(b?.ceilingY ?? 0, 2.7, accuracy: 1e-4)
+    XCTAssertEqual(b?.minX ?? 9, -2, accuracy: 1e-4)
+    XCTAssertEqual(b?.maxX ?? 0, 2, accuracy: 1e-4)
+    XCTAssertEqual(b?.minZ ?? 9, 0, accuracy: 1e-4)
+    XCTAssertEqual(b?.maxZ ?? 0, 3, accuracy: 1e-4)
+    XCTAssertNil(SurfaceGeometry.bounds(walls: []))
+  }
+
+  func testLookingDownKeepsAFloorPhoto() {
+    let s = SurfaceFrameSelector()
+    let cam = W.camera(at: [0, 1.4, 1.5], lookingAt: [0.2, 0, 1.0])
+    XCTAssertEqual(kind(offerSteady(s, cam, at: 0)), .floor)
+    XCTAssertEqual(s.keptFrameIds.count, 1)
+  }
+
+  func testLookingUpKeepsACeilingPhoto() {
+    let s = SurfaceFrameSelector()
+    let cam = W.camera(at: [0, 1.4, 1.5], lookingAt: [0.3, 2.7, 1.2])
+    XCTAssertEqual(kind(offerSteady(s, cam, at: 0)), .ceiling)
+  }
+
+  func testAWallPhotoAngleIsNeverAFloorPhoto() {
+    // 45° down at a wall: a wall photo may still take it (facing 0.707), so the floor needs ≥ 50°.
+    let s = SurfaceFrameSelector()
+    let cam = W.camera(at: [0, 1.4, 1.5], lookingAt: [0, 0, 0.1])
+    XCTAssertNil(kind(offerSteady(s, cam, at: 0)))
+    let level = W.camera(at: [0, 1.4, 1.5], lookingAt: [0, 1.4, 0])
+    XCTAssertNil(kind(offerSteady(s, level, at: 2)))
+  }
+
+  func testAHitOutsideTheRoomOrNearAWallIsSkipped() {
+    let s = SurfaceFrameSelector()
+    // Steeply down, but the hit is past the front wall (z < 0).
+    let out = W.camera(at: [0, 1.4, 0.3], lookingAt: [0, 0, -0.6])
+    XCTAssertNil(kind(offerSteady(s, out, at: 0)))
+    // Right at the foot of a wall: the photo is mostly wall.
+    let foot = W.camera(at: [1.5, 1.4, 1.5], lookingAt: [1.95, 0, 1.5])
+    XCTAssertNil(kind(offerSteady(s, foot, at: 2)))
+  }
+
+  func testFastMotionOrLostTrackingIsSkipped() {
+    let s = SurfaceFrameSelector()
+    let a = W.camera(at: [0, 1.4, 1.5], lookingAt: [0.2, 0, 1.0])
+    let b = W.camera(at: [0, 1.4, 1.5], lookingAt: [-1.5, 0, 2.5])
+    s.offer(FrameSample(time: 0, camera: a, trackingNormal: true), walls: room)
+    XCTAssertNil(kind(s.offer(FrameSample(time: 0.35, camera: b, trackingNormal: true), walls: room)))
+    s.offer(FrameSample(time: 1, camera: a, trackingNormal: true), walls: room)
+    XCTAssertNil(kind(s.offer(FrameSample(time: 1.35, camera: a, trackingNormal: false), walls: room)))
+  }
+
+  func testTwoPerKindFarApartAndABetterOneReplacesTheWorst() {
+    let s = SurfaceFrameSelector()
+    let p: SIMD3<Float> = [0, 1.4, 1.5]
+    // Two floor spots more than 1 m apart.
+    XCTAssertEqual(kind(offerSteady(s, W.camera(at: p, lookingAt: [-1, 0, 1.0]), at: 0)), .floor)
+    XCTAssertEqual(kind(offerSteady(s, W.camera(at: p, lookingAt: [1, 0, 1.0]), at: 2)), .floor)
+    // A third spot near the first, steeper (better): replaces that one.
+    let better = W.camera(at: [-0.9, 1.4, 1.1], lookingAt: [-0.95, 0, 1.05])
+    guard case let .keep(_, k, evicted) = offerSteady(s, better, at: 4) else { return XCTFail("not kept") }
+    XCTAssertEqual(k, .floor)
+    XCTAssertEqual(evicted.count, 1)
+    XCTAssertEqual(s.kept[.floor]?.count, 2)
+    // Ceiling photos are counted apart.
+    XCTAssertEqual(kind(offerSteady(s, W.camera(at: p, lookingAt: [0, 2.7, 1.3]), at: 6)), .ceiling)
+    XCTAssertEqual(s.keptFrameIds.count, 3)
+  }
+
+  func testRemoveAndReset() {
+    let s = SurfaceFrameSelector()
+    guard case let .keep(id, _, _) = offerSteady(s, W.camera(at: [0, 1.4, 1.5], lookingAt: [0.2, 0, 1.0]), at: 0)
+    else { return XCTFail("not kept") }
+    XCTAssertEqual(s.kind(of: id), .floor)
+    s.remove(frameId: id)
+    XCTAssertTrue(s.keptFrameIds.isEmpty)
+    offerSteady(s, W.camera(at: [0, 1.4, 1.5], lookingAt: [0.2, 0, 1.0]), at: 2)
+    s.reset()
+    XCTAssertTrue(s.keptFrameIds.isEmpty)
+  }
+
+  func testNoWallsYetNoPhoto() {
+    let s = SurfaceFrameSelector()
+    XCTAssertNil(kind(offerSteady(s, W.camera(at: [0, 1.4, 1.5], lookingAt: [0.2, 0, 1.0]), at: 0, walls: [])))
+  }
+
+  func testHighCeilingOfTheOwnersOffice() {
+    // 4.39 m ceiling, 11 × 5.5 m room: a ceiling photo from 1.4 m is ~3 m away.
+    let walls = [
+      LiveWall(id: UUID(), transform: W.wallTransform(centre: [0, 2.195, 0], yaw: 0), width: 11, height: 4.39),
+      LiveWall(id: UUID(), transform: W.wallTransform(centre: [0, 2.195, 5.5], yaw: .pi), width: 11, height: 4.39),
+      LiveWall(id: UUID(), transform: W.wallTransform(centre: [5.5, 2.195, 2.75], yaw: .pi / 2), width: 5.5, height: 4.39),
+      LiveWall(id: UUID(), transform: W.wallTransform(centre: [-5.5, 2.195, 2.75], yaw: -.pi / 2), width: 5.5, height: 4.39),
+    ]
+    let s = SurfaceFrameSelector()
+    let cam = W.camera(at: [0, 1.4, 2.75], lookingAt: [0.5, 4.39, 2.0])
+    XCTAssertEqual(kind(offerSteady(s, cam, at: 0, walls: walls)), .ceiling)
+  }
+}

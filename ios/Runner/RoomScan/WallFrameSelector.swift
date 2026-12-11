@@ -285,3 +285,166 @@ final class WallFrameSelector {
     previous = nil
   }
 }
+
+// MARK: - Floor and ceiling photos
+
+/// What a floor or ceiling photo shows; the raw value goes to Dart as `surface`.
+enum SurfaceKind: String {
+  case floor, ceiling
+}
+
+/// The live room's box: the walls' outer ends in x/z, the lowest wall bottom
+/// (the floor) and the highest wall top (the ceiling).
+struct RoomBounds: Equatable {
+  let minX: Float, maxX: Float, minZ: Float, maxZ: Float
+  let floorY: Float, ceilingY: Float
+}
+
+/// Pure geometry for the floor and ceiling photos (tested in
+/// `SurfaceFrameSelectorTests`).
+enum SurfaceGeometry {
+  static func bounds(walls: [LiveWall]) -> RoomBounds? {
+    let usable = walls.filter { $0.width > 0 && $0.height > 0 }
+    guard !usable.isEmpty else { return nil }
+    var minX = Float.infinity, maxX = -Float.infinity, minZ = Float.infinity, maxZ = -Float.infinity
+    var floorY = Float.infinity, ceilingY = -Float.infinity
+    for w in usable {
+      let t = w.transform
+      let c = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+      let ax = simd_normalize(SIMD3<Float>(t.columns.0.x, t.columns.0.y, t.columns.0.z)) * (w.width / 2)
+      for end in [c - ax, c + ax] {
+        minX = min(minX, end.x); maxX = max(maxX, end.x)
+        minZ = min(minZ, end.z); maxZ = max(maxZ, end.z)
+      }
+      floorY = min(floorY, c.y - w.height / 2)
+      ceilingY = max(ceilingY, c.y + w.height / 2)
+    }
+    return RoomBounds(minX: minX, maxX: maxX, minZ: minZ, maxZ: maxZ, floorY: floorY, ceilingY: ceilingY)
+  }
+}
+
+/// Picks 1–2 photos of the floor and 1–2 of the ceiling while the room is
+/// scanned, for the backend's floor type (carpet vs tile) and ceiling kind.
+///
+/// A photo is good when the camera looks at least 50° down (floor) or up
+/// (ceiling), the centre ray meets that plane 0.7–5 m away, inside the room
+/// and at least 0.3 m from its walls (so the picture is mostly floor or
+/// ceiling), and the phone is steady. At 50° a wall photo is impossible
+/// (`WallFrameSelector` needs the wall within 45° of square, which a level
+/// wall normal allows only up to 45° of pitch), so one sample is never both.
+/// Per kind it keeps the two best, at least 1 m apart.
+///
+/// Not thread safe: call it from one queue (the main queue).
+final class SurfaceFrameSelector {
+  struct Config {
+    /// sin(50°): the camera at least 50° off level.
+    var minPitchSin: Float = 0.766
+    var minDistance: Float = 0.7
+    var maxDistance: Float = 5.0
+    /// The hit at least this far inside the walls' box.
+    var wallMargin: Float = 0.3
+    var maxAngularSpeed: Float = 0.6
+    var maxLinearSpeed: Float = 0.5
+    var maxSampleGap: TimeInterval = 1.5
+    var perKind = 2
+    var minSeparation: Float = 1.0
+  }
+
+  enum Decision: Equatable {
+    case skip
+    case keep(frameId: UUID, kind: SurfaceKind, evicted: [UUID])
+  }
+
+  struct Kept: Equatable {
+    let frameId: UUID
+    let score: Float
+    let point: SIMD3<Float>
+  }
+
+  let config: Config
+  private var previous: FrameSample?
+  private(set) var kept: [SurfaceKind: [Kept]] = [:]
+
+  init(config: Config = Config()) {
+    self.config = config
+  }
+
+  var keptFrameIds: [UUID] { kept.values.flatMap { $0.map(\.frameId) } }
+
+  func kind(of frameId: UUID) -> SurfaceKind? {
+    kept.first { $0.value.contains { $0.frameId == frameId } }?.key
+  }
+
+  func offer(_ sample: FrameSample, walls: [LiveWall], frameId: UUID = UUID()) -> Decision {
+    let prev = previous
+    previous = sample
+    guard sample.trackingNormal, let prev = prev else { return .skip }
+    let dt = sample.time - prev.time
+    guard dt > 0, dt <= config.maxSampleGap else { return .skip }
+    let angular = WallFrameGeometry.rotationAngle(prev.camera, sample.camera) / Float(dt)
+    let origin = SIMD3<Float>(sample.camera.columns.3.x, sample.camera.columns.3.y, sample.camera.columns.3.z)
+    let moved = simd_distance(
+      SIMD3<Float>(prev.camera.columns.3.x, prev.camera.columns.3.y, prev.camera.columns.3.z), origin)
+    guard angular <= config.maxAngularSpeed, moved / Float(dt) <= config.maxLinearSpeed else { return .skip }
+    guard let box = SurfaceGeometry.bounds(walls: walls) else { return .skip }
+
+    let dir = simd_normalize(-SIMD3<Float>(sample.camera.columns.2.x, sample.camera.columns.2.y, sample.camera.columns.2.z))
+    let kind: SurfaceKind
+    let planeY: Float
+    if dir.y <= -config.minPitchSin {
+      kind = .floor
+      planeY = box.floorY
+    } else if dir.y >= config.minPitchSin {
+      kind = .ceiling
+      planeY = box.ceilingY
+    } else {
+      return .skip
+    }
+    let distance = (planeY - origin.y) / dir.y
+    guard distance >= config.minDistance, distance <= config.maxDistance else { return .skip }
+    let point = origin + dir * distance
+    let m = config.wallMargin
+    guard point.x >= box.minX + m, point.x <= box.maxX - m,
+      point.z >= box.minZ + m, point.z <= box.maxZ - m
+    else { return .skip }
+
+    let steep = (abs(dir.y) - config.minPitchSin) / (1 - config.minPitchSin)
+    let ideal: Float = kind == .floor ? 1.5 : 2.5
+    let near = max(0, 1 - abs(distance - ideal) / ideal)
+    let steady = max(0, 1 - angular / config.maxAngularSpeed)
+    let candidate = Kept(frameId: frameId, score: 0.6 * steep + 0.25 * near + 0.15 * steady, point: point)
+
+    var list = kept[kind] ?? []
+    if let i = list.firstIndex(where: { simd_distance($0.point, point) < config.minSeparation }) {
+      guard candidate.score > list[i].score else { return .skip }
+      let evicted = list[i].frameId
+      list[i] = candidate
+      kept[kind] = list
+      return .keep(frameId: frameId, kind: kind, evicted: [evicted])
+    }
+    if list.count < config.perKind {
+      list.append(candidate)
+      kept[kind] = list
+      return .keep(frameId: frameId, kind: kind, evicted: [])
+    }
+    guard let worst = list.indices.min(by: { list[$0].score < list[$1].score }),
+      candidate.score > list[worst].score
+    else { return .skip }
+    let evicted = list[worst].frameId
+    list[worst] = candidate
+    kept[kind] = list
+    return .keep(frameId: frameId, kind: kind, evicted: [evicted])
+  }
+
+  func remove(frameId: UUID) {
+    for (k, list) in kept {
+      let rest = list.filter { $0.frameId != frameId }
+      if rest.count != list.count { kept[k] = rest.isEmpty ? nil : rest }
+    }
+  }
+
+  func reset() {
+    kept = [:]
+    previous = nil
+  }
+}
