@@ -143,6 +143,7 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
         ceilingHeightM: p.ceilingHeightM,
         source: p.source,
         name: p.name,
+        floorPolygon: p.floorPolygon,
       ),
       objects: d.objects,
       worldOrigin: d.worldOrigin,

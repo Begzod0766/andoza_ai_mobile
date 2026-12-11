@@ -71,6 +71,10 @@ abstract class RoomGeometryCreate with _$RoomGeometryCreate {
     required List<WallCreate> walls,
     @JsonKey(name: 'vertices', includeIfNull: false)
     List<List<double>>? vertices,
+    /// A LiDAR scan's floor outline (metres, the frame of [vertices]); the
+    /// backend takes the floor area from it. Omitted when there is none.
+    @JsonKey(name: 'floor_polygon', includeIfNull: false)
+    List<List<double>>? floorPolygon,
   }) = _RoomGeometryCreate;
 
   factory RoomGeometryCreate.fromJson(Map<String, dynamic> json) =>

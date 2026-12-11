@@ -272,6 +272,16 @@ bo'ladi; ko'p xonalida nom maydoni turdan boshlanadi («Oshxona», takrorlansa �
 o'zgartirsa tur yuborilmaydi. Mebel atributlarini backend o'qiydi (`room_scan.objects[i].subtype`) va Studio
 «Skanerda topildi» varag'ida katalogdan shu turdagi modelni birinchi taklif qiladi («Dumaloq stol», «Burchakli divan»).
 
+**Pol konturi (iOS 17+, 2026-12-11):** `RoomScanExtras.swift` RoomPlan JSON'iga `floorPolygons` qo'shadi —
+har `CapturedRoom.floors` ning `polygonCorners` i dunyo `[x, z]` metrda (transform × burchak, devorlar kabi).
+`RoomScanConverter` eng kattasini devorlar bilan bir xil boshlang'ich nuqtaga suradi, devorlar kabi tekislaydi
+(±3°, 5 sm) va `RoomPlan.floorPolygon` ga qo'yadi — faqat oddiy (kesishmaydigan), 3–64 burchakli, 1–400 m²
+va chegaralari devorlarnikidan ≤ 0,5 m farq qilsa (`floor_polygon.dart`). Bo'lsa: `areaM2` (smeta) undan
+hisoblanadi, ko'pburchak xona `geometry.floor_polygon` bilan yaratiladi, #124 PATCH ham uni yuboradi. Server
+skanerni qayta o'girganda o'zi ham xuddi shunday hisoblaydi (`floor_area` — shift maydoni ham shu), Studio pol
+va shiftni shu konturdan chizadi (devorlar `vertices` dan). iOS 15–16 da va `floors` siz skanerda hech narsa
+o'zgarmaydi. Devorlar egri (`polygonCorners` devorlarda) va qavatlar (`story`) hali ishlatilmaydi.
+
 **Devor rasmlari (hozirgi qoplama):** skaner paytida `WallFrameRecorder` ARSession'ning
 `currentFrame` ini sekundiga ~3 marta oladi; `WallFrameSelector` (sof geometriya,
 `RunnerTests/WallFrameSelectorTests.swift`) har devorga 1–2 ta yaxshi kadrni qoldiradi:

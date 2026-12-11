@@ -78,6 +78,7 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       source: _plan.source,
       name: _plan.name,
       roomType: _plan.roomType,
+      floorPolygon: _plan.floorPolygon,
     );
     try {
       final roomId = await handoffRoomPlan(ref, plan);
@@ -221,6 +222,7 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
                     source: _plan.source,
                     name: _plan.name,
                     roomType: t,
+                    floorPolygon: _plan.floorPolygon,
                   )),
             ),
             const SizedBox(height: DesignTokens.spacingLg),

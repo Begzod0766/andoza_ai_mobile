@@ -45,6 +45,7 @@ Future<List<String>> handoffScannedFlat(
         source: p.source,
         name: names[i],
         roomType: p.roomType,
+        floorPolygon: p.floorPolygon,
       );
       if (i == 0) {
         final first = await handoffRoomPlan(ref, plan);
