@@ -43,6 +43,9 @@ class _FakePersistence extends RoomPersistenceNotifier {
   }
 }
 
+/// Geometry write-backs and wall photos, in the order they reached the server.
+final order = <String>[];
+
 class _FakeRepo extends ApartmentRepository {
   _FakeRepo({this.failCreate = false}) : super(ApiClient(baseUrl: 'http://test'));
   final bool failCreate;
@@ -68,7 +71,11 @@ class _FakeRepo extends ApartmentRepository {
       List<dynamic>? furnitureLayout,
       Map<String, dynamic>? state}) async {
     if (name != null) names[roomId] = name;
-    if (geometry != null) geometries[roomId] = geometry;
+    if (geometry != null) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      geometries[roomId] = geometry;
+      order.add('patch $roomId');
+    }
     return _room(roomId);
   }
 }
@@ -95,6 +102,7 @@ class _RecordingScan implements RoomScanService {
   @override
   Future<bool> uploadWallFrames(String roomId, ScanResult scan) async {
     frames[roomId] = scan;
+    order.add('frames $roomId');
     return true;
   }
 
@@ -228,6 +236,7 @@ void main() {
     final l10n = AppLocalizationsUz();
     final args = FlatScanReviewArgs(
         drafts: [box(4, 3), box(3, 3, ox: 4.1)], scans: const [_scan, _scan]);
+    order.clear();
     final (_, repo) = await _pump(tester, args);
     expect(find.text(l10n.scanReviewMissedOpeningTitle), findsOneWidget);
 
@@ -262,5 +271,7 @@ void main() {
     expect(repo.geometries.keys, ['r2']);
     final walls = (repo.geometries['r2']!['walls'] as List).cast<Map<String, dynamic>>();
     expect((walls[0]['elements'] as List).single['type'], 'eshik');
+    // Its photos go after the write-back, so the server ties them to the final walls.
+    expect(order.where((e) => e.endsWith('r2')), ['patch r2', 'frames r2']);
   });
 }
