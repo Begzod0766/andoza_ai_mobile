@@ -4,6 +4,7 @@ import '../../geometry/geometry_config.dart';
 import '../../geometry/room_geometry.dart';
 import '../../models/room_plan.dart';
 import 'models/captured_room.dart';
+import 'room_sections.dart';
 
 /// A furniture/object detected by RoomPlan, projected onto the app's 2-D floor
 /// plane (metres). Kept separate from [RoomPlan] because the room DTO
@@ -113,6 +114,9 @@ class RoomScanConverter {
   }) {
     // 1. Corners from wall endpoints (world XZ), ordered into a loop.
     var corners = _buildCorners(room.walls);
+    // The room's kind from RoomPlan's sections (iOS 17+), matched on the
+    // traced walls while they are still in world coordinates.
+    final roomType = roomTypeForSections(room.sections, corners);
 
     // 2. Straighten near-axis edges (±3°), drop collinear points.
     if (corners.length >= 3) {
@@ -183,7 +187,8 @@ class RoomScanConverter {
     }
 
     // 6. Assemble the RoomPlan (corners + walls carrying their openings).
-    final plan = _assemble(corners, openingsPerWall, ceiling, source, name);
+    final plan =
+        _assemble(corners, openingsPerWall, ceiling, source, name, roomType);
 
     // 7. Furniture detection is deliberately dropped: a LiDAR scan is for the
     //    room's own shape (walls, doors, windows), and RoomPlan's furniture
@@ -480,6 +485,7 @@ class RoomScanConverter {
     double ceiling,
     RoomSource source,
     String name,
+    String? roomType,
   ) {
     if (corners.length < 3) {
       // Degenerate scan — hand back a minimal (invalid) plan; the UI surfaces
@@ -509,6 +515,7 @@ class RoomScanConverter {
       ceilingHeightM: ceiling,
       source: source,
       name: name,
+      roomType: roomType,
     );
   }
 }

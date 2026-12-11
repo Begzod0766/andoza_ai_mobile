@@ -86,6 +86,19 @@ abstract class ScanObject with _$ScanObject {
   }) = _ScanObject;
 }
 
+/// A RoomPlan section (iOS 17+): what kind of room RoomPlan thinks a part of
+/// the scan is. [label] is Apple's `CapturedRoom.Section.Label` raw value
+/// (`livingRoom`, `bedroom`, `bathroom`, `kitchen`, `diningRoom`,
+/// `unidentified`); [center] is in the scan's world frame, like transforms.
+@freezed
+abstract class ScanSection with _$ScanSection {
+  const factory ScanSection({
+    required String label,
+    required Vec3 center,
+    @Default(0) int story,
+  }) = _ScanSection;
+}
+
 @freezed
 abstract class CapturedRoom with _$CapturedRoom {
   const factory CapturedRoom({
@@ -94,6 +107,8 @@ abstract class CapturedRoom with _$CapturedRoom {
     @Default(<ScanSurface>[]) List<ScanSurface> windows,
     @Default(<ScanSurface>[]) List<ScanSurface> openings,
     @Default(<ScanObject>[]) List<ScanObject> objects,
+    /// Empty for iOS 15–16 scans and older app builds.
+    @Default(<ScanSection>[]) List<ScanSection> sections,
   }) = _CapturedRoom;
 }
 
@@ -106,7 +121,28 @@ CapturedRoom parseCapturedRoom(Map<String, dynamic> json) {
     windows: _surfaces(json['windows']),
     openings: _surfaces(json['openings']),
     objects: _objects(json['objects']),
+    // `roomSections` is what the app writes itself (RoomScanExtras.swift);
+    // Apple's own `sections` encoding is read only when that is absent.
+    sections: _sections(json['roomSections'] ?? json['sections']),
   );
+}
+
+List<ScanSection> _sections(Object? raw) {
+  if (raw is! List) return const [];
+  final out = <ScanSection>[];
+  for (final e in raw) {
+    if (e is! Map) continue;
+    final label = e['label'];
+    final center = _vec3(e['center']);
+    if (label is! String || label.isEmpty || center == null) continue;
+    final story = e['story'];
+    out.add(ScanSection(
+      label: label,
+      center: center,
+      story: story is num ? story.toInt() : 0,
+    ));
+  }
+  return out;
 }
 
 List<ScanSurface> _surfaces(Object? raw) {
