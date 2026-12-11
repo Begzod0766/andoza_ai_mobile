@@ -117,6 +117,19 @@ har reliz uchun oshadi). Commit odati: `chore: 1.0.0+N (<qisqa izoh>)`.
 | `ios.yml` | `main` ga push (`lib/`, `ios/`, `pubspec.*` o'zgarsa), qo'lda | Imzolangan IPA va TestFlight'ga yuklash. Server manzillari `API_URL_PROD`, `API_BASE_URL_PROD`, `STUDIO_BASE_URL_PROD` secret'laridan |
 | `release.yml` | `v*` tag, qo'lda | Imzolangan Android AAB (production manzillari bilan). Play'ga avtomatik yuklash hozircha o'chiq |
 
+**Reliz yo'li (to'liq tekshiruv).** Kundalik PR'lar tez yo'ldan (kesh, iOS fayllari
+o'zgarmasa iOS build skip) o'tadi. Reliz paytida hamma narsa eski usulda — path skip'siz va
+keshsiz — ishlaydi: `v*` tag (`release.yml` ham shu tag'dan imzolangan AAB yasaydi) yoki
+`full: true` bilan qo'lda ishga tushirish:
+
+```bash
+git checkout main && git pull
+git tag v1.0.8 && git push origin v1.0.8          # ci.yml + ios-check.yml (to'liq) + release.yml
+# yoki tag'siz:
+gh workflow run ci.yml --ref main -f full=true
+gh workflow run ios-check.yml --ref main -f full=true
+```
+
 Branch protection uchun majburiy (required) check nomlari: `analyze-and-test`,
 `build-android`, `build-ios-nosign`. `ios-check.yml`'ga workflow darajasida PR uchun
 `paths:` qo'shmang — ishga tushmagan workflow check'i hech qachon hisobot bermaydi va

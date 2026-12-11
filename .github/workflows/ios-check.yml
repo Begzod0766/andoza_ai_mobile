@@ -11,17 +11,32 @@ name: iOS Check (no signing)
 #
 # The push to main runs only to fill the caches: GitHub shares a cache saved on
 # main with every PR, but a cache saved on one PR's branch with no other PR.
+#
+# Release path («reliz»): a `v*` tag (the same one release.yml builds the AAB from) or
+# a manual run with `full: true` runs every job with no path skipping and no cache
+# restored, the way CI ran before the caches.
 
 on:
   pull_request:
   push:
     branches: [main]
+    # Path filters are not applied to tag pushes: a release tag always runs.
+    tags: ['v*']
     paths:
       - 'lib/**'
       - 'ios/**'
       - 'pubspec.yaml'
       - 'pubspec.lock'
       - '.github/workflows/ios-check.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Release check — no path skipping, no caches
+        type: boolean
+        default: false
+
+env:
+  FULL: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.full == true }}
 
 concurrency:
   group: ios-check-${{ github.ref }}
@@ -83,9 +98,10 @@ jobs:
         with:
           flutter-version: '3.47.5'
           channel: stable
-          cache: true
+          cache: ${{ env.FULL != 'true' }}
 
       - name: Cache CocoaPods
+        if: env.FULL != 'true'
         uses: actions/cache@v4
         with:
           path: |
@@ -102,6 +118,7 @@ jobs:
       # lock file, so a dependency change starts from the last cache and saves a
       # new one.
       - name: Cache Xcode DerivedData and Swift packages
+        if: env.FULL != 'true'
         uses: actions/cache@v4
         with:
           path: |

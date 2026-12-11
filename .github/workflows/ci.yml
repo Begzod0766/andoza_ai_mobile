@@ -4,10 +4,24 @@ name: CI
 # main and on PRs.
 # Deliberately does NOT sign with the upload key or touch secrets — this is a
 # fast correctness gate only.
+#
+# Release path («reliz»): a `v*` tag (the same one release.yml builds the AAB from) or
+# a manual run with `full: true` runs every job with no path skipping and no cache
+# restored, the way CI ran before the caches.
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Release check — no path skipping, no caches
+        type: boolean
+        default: false
+
+env:
+  FULL: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.full == true }}
 
 jobs:
   analyze-and-test:
@@ -22,7 +36,7 @@ jobs:
         with:
           flutter-version: 3.47.5
           channel: stable
-          cache: true
+          cache: ${{ env.FULL != 'true' }}
 
       - name: Install dependencies
         run: flutter pub get
@@ -52,14 +66,14 @@ jobs:
           distribution: temurin
           java-version: '17'
           # Gradle caches and wrapper, keyed on the build scripts and wrapper version.
-          cache: gradle
+          cache: ${{ env.FULL != 'true' && 'gradle' || '' }}
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.47.5
           channel: stable
-          cache: true
+          cache: ${{ env.FULL != 'true' }}
 
       - name: Install dependencies
         run: flutter pub get
