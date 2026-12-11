@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -14,7 +13,9 @@ import '../../features/room_scan/models/captured_room.dart';
 import '../../features/room_scan/pending_scan_store.dart';
 import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
+import '../../features/room_scan/scan_review_edits.dart';
 import '../../features/room_scan/scan_save_error.dart';
+import '../../providers/apartment_provider.dart';
 import '../../providers/room_persistence_provider.dart';
 import '../../geometry/room_geometry.dart';
 import '../../models/room_plan.dart';
@@ -108,6 +109,7 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       // Phase 4 endpoint exists; a failure here must not block the studio since
       // the room itself is already created from the parametric data.
       String? uploadError;
+      var editsLost = false;
       final scan = widget.args.scan;
       if (scan != null) {
         final svc = ref.read(roomScanServiceProvider);
@@ -116,6 +118,16 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
           // The wall photos go after the room is stored; the Studio does not
           // wait for their analysis.
           unawaited(svc.uploadWallFrames(roomId, scan));
+          // The upload re-converted RoomPlan's own JSON over the room: put
+          // back the doors, windows and ceiling the user fixed here.
+          if (scanReviewEdited(widget.args.draft.plan, plan)) {
+            try {
+              await restoreScanReviewEdits(ref.read(apartmentRepositoryProvider), roomId, plan);
+            } catch (e) {
+              _logger.w('roomscan review edits write-back failed: $e');
+              editsLost = true;
+            }
+          }
         } catch (e) {
           _logger.w('roomscan artifact upload failed (Phase 4 endpoint?): $e');
           uploadError = mapErrorToMessage(e);
@@ -156,6 +168,9 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
           SnackBar(content: Text(l10n.scanReviewThumbnailFailed(thumbnailError))),
         );
       }
+      if (editsLost) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.scanReviewEditsNotSaved)));
+      }
     } catch (e) {
       _logger.e('roomscan continue failed', error: e);
       messenger.showSnackBar(SnackBar(content: Text(mapErrorToMessage(e))));
@@ -166,7 +181,6 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final corners = _plan.corners;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.scanReviewTitle)),
       body: SafeArea(
@@ -186,23 +200,9 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
               ),
             const SizedBox(height: DesignTokens.spacingLg),
 
-            // 2-D top-down preview.
-            AspectRatio(
-              aspectRatio: 1,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF7F8FA),
-                  borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
-                  border: Border.all(color: DesignTokens.borderGray),
-                ),
-                child: CustomPaint(
-                  painter: RoomScanPainter(
-                    corners: corners,
-                    walls: _plan.walls,
-                  ),
-                ),
-              ),
-            ),
+            // 2-D top-down preview; a tap on a wall adds a door or window the
+            // scan missed (a flush door, office scan 2026-12-11).
+            ScanOpeningsPlan(plan: _plan, onChanged: (p) => setState(() => _plan = p)),
             const SizedBox(height: DesignTokens.spacingLg),
 
             // Doors and windows: fix what the scan got wrong or missed.
@@ -433,6 +433,91 @@ class _Count extends StatelessWidget {
   }
 }
 
+/// The scanned room's plan, asking about a door or window the scan missed:
+/// a tap on a wall opens the door/window sheet with the position under the
+/// finger ([addScanOpening]). RoomPlan cannot be made to see a flush door, so
+/// adding it here is the fix (office scan 2026-12-11).
+class ScanOpeningsPlan extends StatelessWidget {
+  const ScanOpeningsPlan({required this.plan, required this.onChanged, super.key});
+
+  final RoomPlan plan;
+  final ValueChanged<RoomPlan> onChanged;
+
+  void _tap(BuildContext context, Size size, Offset at) {
+    final hit = ScanPlanFrame(plan.corners, size).wallAt(at);
+    if (hit == null || hit.wall >= plan.walls.length) return;
+    addScanOpening(context, plan, hit.wall, onChanged,
+        atM: hit.t * plan.walls[hit.wall].lengthM);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(DesignTokens.spacingMd),
+          decoration: BoxDecoration(
+            color: DesignTokens.white,
+            borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+            border: Border.all(color: DesignTokens.warningYellow),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.touch_app_outlined, color: DesignTokens.success),
+              const SizedBox(width: DesignTokens.spacingSm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.scanReviewMissedOpeningTitle, style: DesignTokens.subtitle2),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.scanReviewMissedOpeningTap,
+                      style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: DesignTokens.spacingSm),
+        AspectRatio(
+          aspectRatio: 1,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final size = box.biggest;
+              return GestureDetector(
+                key: const Key('scan-plan'),
+                behavior: HitTestBehavior.opaque,
+                onTapUp: (d) => _tap(context, size, d.localPosition),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF7F8FA),
+                    borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+                    border: Border.all(color: DesignTokens.borderGray),
+                  ),
+                  child: CustomPaint(
+                    size: size,
+                    painter: RoomScanPainter(
+                      corners: plan.corners,
+                      walls: plan.walls,
+                      wallNumbers: true,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Draws a top-down floor plan of the scanned room: floor polygon, walls and
 /// openings (door = green, window = blue). Furniture is deliberately not
 /// drawn — a LiDAR scan covers the room's own shape, not what's in it.
@@ -440,36 +525,23 @@ class RoomScanPainter extends CustomPainter {
   RoomScanPainter({
     required this.corners,
     required this.walls,
+    this.wallNumbers = false,
   });
 
   final List<Vec2> corners;
   final List<RoomWall> walls;
+
+  /// Numbers each wall as the openings list names it («Devor 2»), so a row
+  /// can be found on the plan. Off for the project-card thumbnail.
+  final bool wallNumbers;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (corners.length < 3) return;
 
     // Fit the room (metres) into the canvas with padding, Y-up (north up).
-    const pad = 16.0;
-    var minX = corners.first.x, maxX = corners.first.x;
-    var minY = corners.first.y, maxY = corners.first.y;
-    for (final c in corners) {
-      minX = math.min(minX, c.x);
-      maxX = math.max(maxX, c.x);
-      minY = math.min(minY, c.y);
-      maxY = math.max(maxY, c.y);
-    }
-    final spanX = math.max(maxX - minX, 0.01);
-    final spanY = math.max(maxY - minY, 0.01);
-    final scale = math.min((size.width - 2 * pad) / spanX, (size.height - 2 * pad) / spanY);
-    // Centre the drawing.
-    final offX = (size.width - spanX * scale) / 2;
-    final offY = (size.height - spanY * scale) / 2;
-    Offset p(Vec2 v) => Offset(
-          offX + (v.x - minX) * scale,
-          // flip Y so +y (room length) points up on screen
-          size.height - (offY + (v.y - minY) * scale),
-        );
+    final frame = ScanPlanFrame(corners, size);
+    Offset p(Vec2 v) => frame.toScreen(v);
 
     // Floor fill.
     final path = Path()..moveTo(p(corners.first).dx, p(corners.first).dy);
@@ -512,11 +584,36 @@ class RoomScanPainter extends CustomPainter {
         canvas.drawLine(p(s0), p(s1), paint);
       }
     }
+
+    if (wallNumbers) _paintWallNumbers(canvas, p);
+  }
+
+  /// Each wall's number just inside the room, at the wall's middle.
+  void _paintWallNumbers(Canvas canvas, Offset Function(Vec2) p) {
+    var sum = Offset.zero;
+    for (final c in corners) {
+      sum += p(c);
+    }
+    final centre = sum / corners.length.toDouble();
+    final n = corners.length;
+    for (var i = 0; i < n; i++) {
+      final mid = (p(corners[i]) + p(corners[(i + 1) % n])) / 2;
+      final inward = centre - mid;
+      final at = inward.distance < 1 ? mid : mid + inward / inward.distance * 14;
+      final label = TextPainter(
+        text: TextSpan(
+          text: '${i + 1}',
+          style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      label.paint(canvas, at - Offset(label.width / 2, label.height / 2));
+    }
   }
 
   @override
   bool shouldRepaint(covariant RoomScanPainter old) =>
-      old.corners != corners || old.walls != walls;
+      old.corners != corners || old.walls != walls || old.wallNumbers != wallNumbers;
 }
 
 /// Renders the same top-down plan the review screen shows into a square PNG,

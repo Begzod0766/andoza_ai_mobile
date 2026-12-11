@@ -1419,6 +1419,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanReviewSummaryRescanHint => 'Rescan closer and slower.';
 
   @override
+  String get scanReviewMissedOpeningTitle => 'Missed a door or window?';
+
+  @override
+  String get scanReviewMissedOpeningTap =>
+      'Tap a wall on the plan to add a door or window right there.';
+
+  @override
+  String get flatReviewMissedOpeningHint =>
+      'Tap «Doors and windows» under a room to add one.';
+
+  @override
+  String flatReviewRoomOpenings(int count) {
+    return 'Doors and windows: $count';
+  }
+
+  @override
+  String get flatReviewRoomOpeningsDone => 'Done';
+
+  @override
+  String get scanReviewEditsNotSaved =>
+      'Your scan fixes (doors, windows, ceiling height) were not saved — fix them in the Studio.';
+
+  @override
   String get scanReviewSaveFailed =>
       'Couldn\'t save the room. Check your internet connection.';
 

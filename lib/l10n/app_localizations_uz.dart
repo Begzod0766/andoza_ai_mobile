@@ -1413,6 +1413,29 @@ class AppLocalizationsUz extends AppLocalizations {
       'Yaqinroqdan, sekinroq qayta skanerlang.';
 
   @override
+  String get scanReviewMissedOpeningTitle => 'Eshik yoki deraza qolib ketdimi?';
+
+  @override
+  String get scanReviewMissedOpeningTap =>
+      'Rejada devorni bosing — o\'sha joyga eshik yoki deraza qo\'shasiz.';
+
+  @override
+  String get flatReviewMissedOpeningHint =>
+      'Xona ostidagi «Eshik va derazalar» tugmasini bosing va qo\'shing.';
+
+  @override
+  String flatReviewRoomOpenings(int count) {
+    return 'Eshik va derazalar: $count';
+  }
+
+  @override
+  String get flatReviewRoomOpeningsDone => 'Tayyor';
+
+  @override
+  String get scanReviewEditsNotSaved =>
+      'Skan natijasidagi o\'zgarishlar (eshik, deraza, shift balandligi) saqlanmadi — Studiyada tuzating.';
+
+  @override
   String get scanReviewSaveFailed =>
       'Xonani saqlab bo\'lmadi. Internetni tekshiring.';
 

@@ -1418,6 +1418,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanReviewSummaryRescanHint => 'Пересканируйте ближе и медленнее.';
 
   @override
+  String get scanReviewMissedOpeningTitle => 'Пропущена дверь или окно?';
+
+  @override
+  String get scanReviewMissedOpeningTap =>
+      'Нажмите на стену на плане — добавите дверь или окно в этом месте.';
+
+  @override
+  String get flatReviewMissedOpeningHint =>
+      'Нажмите «Двери и окна» под комнатой и добавьте.';
+
+  @override
+  String flatReviewRoomOpenings(int count) {
+    return 'Двери и окна: $count';
+  }
+
+  @override
+  String get flatReviewRoomOpeningsDone => 'Готово';
+
+  @override
+  String get scanReviewEditsNotSaved =>
+      'Правки скана (двери, окна, высота потолка) не сохранились — исправьте в Студии.';
+
+  @override
   String get scanReviewSaveFailed =>
       'Не удалось сохранить комнату. Проверьте интернет.';
 

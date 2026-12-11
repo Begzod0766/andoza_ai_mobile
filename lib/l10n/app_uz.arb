@@ -1824,6 +1824,33 @@
   "@scanReviewSummaryRescanHint": {
     "description": "Room-scan review summary hint: second line telling the user how to improve the scan."
   },
+  "scanReviewMissedOpeningTitle": "Eshik yoki deraza qolib ketdimi?",
+  "@scanReviewMissedOpeningTitle": {
+    "description": "Room-scan review: heading above the scanned plan asking whether the scan missed a door or window (e.g. a flush door RoomPlan cannot see)."
+  },
+  "scanReviewMissedOpeningTap": "Rejada devorni bosing — o'sha joyga eshik yoki deraza qo'shasiz.",
+  "@scanReviewMissedOpeningTap": {
+    "description": "Room-scan review: under the missed-opening heading; tapping a wall on the plan opens the door/window sheet at that spot."
+  },
+  "flatReviewMissedOpeningHint": "Xona ostidagi «Eshik va derazalar» tugmasini bosing va qo'shing.",
+  "@flatReviewMissedOpeningHint": {
+    "description": "Multi-room scan review: under the missed-opening heading; points to the per-room doors-and-windows button."
+  },
+  "flatReviewRoomOpenings": "Eshik va derazalar: {count}",
+  "@flatReviewRoomOpenings": {
+    "description": "Multi-room scan review: button under a room's name that opens its plan and door/window list; count = doors and windows in that room.",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "flatReviewRoomOpeningsDone": "Tayyor",
+  "@flatReviewRoomOpeningsDone": {
+    "description": "Multi-room scan review: closes one room's doors-and-windows sheet."
+  },
+  "scanReviewEditsNotSaved": "Skan natijasidagi o'zgarishlar (eshik, deraza, shift balandligi) saqlanmadi — Studiyada tuzating.",
+  "@scanReviewEditsNotSaved": {
+    "description": "Snackbar after saving a scanned room when the user's review edits could not be written back over the server's scan conversion."
+  },
   "scanReviewSaveFailed": "Xonani saqlab bo'lmadi. Internetni tekshiring.",
   "@scanReviewSaveFailed": {
     "description": "Room-scan review: snackbar when the room could not be saved."

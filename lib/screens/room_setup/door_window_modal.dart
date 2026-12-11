@@ -60,6 +60,7 @@ class DoorWindowModal extends StatefulWidget {
     this.showSill = false,
     this.maxOffset,
     this.onDelete,
+    this.initialOffset,
     super.key,
   });
 
@@ -88,6 +89,10 @@ class DoorWindowModal extends StatefulWidget {
   /// Shows "O'chirish" when given.
   final VoidCallback? onDelete;
 
+  /// A new opening's starting offset from the wall's start, metres — where
+  /// the user tapped the wall on the scan plan. Ignored with [initial].
+  final double? initialOffset;
+
   @override
   State<DoorWindowModal> createState() => _DoorWindowModalState();
 }
@@ -115,6 +120,7 @@ class _DoorWindowModalState extends State<DoorWindowModal> {
       _sill.text = i.type == OpeningType.dual ? _cmText(i.sill) : '90';
     } else {
       _sill.text = '90';
+      if (widget.initialOffset case final o?) _offset = math.max(0.0, o);
     }
     _offsetCm.text = _cmText(_offset);
   }

@@ -10,13 +10,17 @@ import '../../config/design_tokens.dart';
 import '../../features/room_scan/pending_scan_store.dart';
 import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
+import '../../features/room_scan/scan_review_edits.dart';
 import '../../features/room_scan/scan_save_error.dart';
+import '../../models/room_plan.dart';
+import '../../providers/apartment_provider.dart';
 import '../../providers/room_persistence_provider.dart';
 import '../../geometry/room_geometry.dart';
 import '../../l10n/app_localizations.dart';
 import '../../services/flat_scan_handoff.dart';
 import '../../utils/error_mapper.dart';
 import 'room_scan_review_page.dart';
+import 'scan_openings_editor.dart';
 
 /// The rooms of one multi-room scan, on their way to the review page.
 class FlatScanReviewArgs {
@@ -55,7 +59,57 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
   List<TextEditingController>? _names;
   bool _busy = false;
 
-  List<RoomScanDraft> get _drafts => widget.args.drafts;
+  /// The scanned rooms with the user's door/window edits.
+  late final List<RoomScanDraft> _drafts = [...widget.args.drafts];
+
+  int _openingCount(int i) =>
+      _drafts[i].plan.walls.fold(0, (n, w) => n + w.openings.length);
+
+  /// Room [i]'s plan and doors/windows in a sheet; what is fixed there stays
+  /// with the room (and is written back after its scan upload).
+  Future<void> _editOpenings(int i) async {
+    final l10n = AppLocalizations.of(context)!;
+    var plan = _drafts[i].plan;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheet) => StatefulBuilder(
+        builder: (sheet, setSheet) {
+          void changed(RoomPlan p) {
+            setSheet(() => plan = p);
+            setState(() => _drafts[i] = RoomScanDraft(
+                  plan: p,
+                  objects: _drafts[i].objects,
+                  worldOrigin: _drafts[i].worldOrigin,
+                ));
+          }
+
+          return DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.9,
+            maxChildSize: 0.95,
+            builder: (sheet, scroll) => ListView(
+              controller: scroll,
+              padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
+              children: [
+                Text(_names![i].text.trim().isEmpty ? l10n.scanRoomN(i + 1) : _names![i].text.trim(),
+                    style: DesignTokens.subtitle1),
+                const SizedBox(height: DesignTokens.spacingMd),
+                ScanOpeningsPlan(plan: plan, onChanged: changed),
+                const SizedBox(height: DesignTokens.spacingLg),
+                ScanOpeningsEditor(plan: plan, onChanged: changed),
+                const SizedBox(height: DesignTokens.spacingMd),
+                FilledButton(
+                  onPressed: () => Navigator.of(sheet).pop(),
+                  child: Text(l10n.flatReviewRoomOpeningsDone),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
 
   @override
   void didChangeDependencies() {
@@ -122,12 +176,24 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
     final group = _newScanGroup();
     String? uploadError;
     String? thumbnailError;
+    var editsLost = false;
     for (var i = 0; i < ids.length; i++) {
       final scan = widget.args.scans[i];
       try {
         await svc.upload(ids[i], scan, scanGroup: group);
         // Each room's photos are matched to that room's own walls.
         unawaited(svc.uploadWallFrames(ids[i], scan));
+        // The upload re-converted RoomPlan's JSON over the room: put back the
+        // doors and windows the user fixed here.
+        if (scanReviewEdited(widget.args.drafts[i].plan, _drafts[i].plan)) {
+          try {
+            await restoreScanReviewEdits(
+                ref.read(apartmentRepositoryProvider), ids[i], _drafts[i].plan);
+          } catch (e) {
+            _logger.w('flat room ${ids[i]} review edits write-back failed: $e');
+            editsLost = true;
+          }
+        }
       } catch (e) {
         _logger.w('flat room ${ids[i]} scan upload failed: $e');
         uploadError ??= mapErrorToMessage(e);
@@ -158,6 +224,9 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
     if (thumbnailError != null) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.scanReviewThumbnailFailed(thumbnailError))));
     }
+    if (editsLost) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.scanReviewEditsNotSaved)));
+    }
   }
 
   @override
@@ -186,19 +255,33 @@ class _FlatScanReviewPageState extends ConsumerState<FlatScanReviewPage> {
                 child: CustomPaint(painter: FlatScanPainter(_drafts)),
               ),
             ),
-            const SizedBox(height: DesignTokens.spacingLg),
+            const SizedBox(height: DesignTokens.spacingMd),
+            Text(l10n.scanReviewMissedOpeningTitle, style: DesignTokens.subtitle2),
+            Text(l10n.flatReviewMissedOpeningHint, style: notice),
+            const SizedBox(height: DesignTokens.spacingMd),
             for (var i = 0; i < _drafts.length; i++)
               Padding(
                 padding: const EdgeInsets.only(bottom: DesignTokens.spacingMd),
-                child: TextField(
-                  controller: _names![i],
-                  enabled: !_busy,
-                  decoration: InputDecoration(
-                    labelText: l10n.flatReviewRoomName,
-                    helperText:
-                        '${_drafts[i].plan.areaM2.toStringAsFixed(1)} m² · ${formatLength(_drafts[i].plan.ceilingHeightM)}',
-                    prefixText: '${i + 1}. ',
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    TextField(
+                      controller: _names![i],
+                      enabled: !_busy,
+                      decoration: InputDecoration(
+                        labelText: l10n.flatReviewRoomName,
+                        helperText:
+                            '${_drafts[i].plan.areaM2.toStringAsFixed(1)} m² · ${formatLength(_drafts[i].plan.ceilingHeightM)}',
+                        prefixText: '${i + 1}. ',
+                      ),
+                    ),
+                    TextButton.icon(
+                      key: Key('flat-room-openings-$i'),
+                      onPressed: _busy ? null : () => _editOpenings(i),
+                      icon: const Icon(Icons.door_front_door_outlined, size: 18),
+                      label: Text(l10n.flatReviewRoomOpenings(_openingCount(i))),
+                    ),
+                  ],
                 ),
               ),
             const SizedBox(height: DesignTokens.spacingLg),

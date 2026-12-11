@@ -1,11 +1,123 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../config/design_tokens.dart';
+import '../../geometry/room_geometry.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/room_model.dart' show OpeningType;
 import '../../models/room_plan.dart';
 import '../../utils/opening_position.dart';
 import '../room_setup/door_window_modal.dart';
+
+/// Where a scanned room's plan sits in a box of [size]: fitted with [pad],
+/// centred, +y (the room's length) up. The review plan draws with it and a
+/// tap on the plan is read back through it, so the two always agree.
+class ScanPlanFrame {
+  factory ScanPlanFrame(List<Vec2> corners, Size size, {double pad = 16}) {
+    if (corners.isEmpty) return ScanPlanFrame._(corners, size, 0, 0, 1, 0, 0);
+    var minX = corners.first.x, maxX = corners.first.x;
+    var minY = corners.first.y, maxY = corners.first.y;
+    for (final c in corners) {
+      minX = math.min(minX, c.x);
+      maxX = math.max(maxX, c.x);
+      minY = math.min(minY, c.y);
+      maxY = math.max(maxY, c.y);
+    }
+    final spanX = math.max(maxX - minX, 0.01);
+    final spanY = math.max(maxY - minY, 0.01);
+    final scale = math.min((size.width - 2 * pad) / spanX, (size.height - 2 * pad) / spanY);
+    return ScanPlanFrame._(
+      corners,
+      size,
+      minX,
+      minY,
+      scale,
+      (size.width - spanX * scale) / 2,
+      (size.height - spanY * scale) / 2,
+    );
+  }
+
+  ScanPlanFrame._(this.corners, this.size, this._minX, this._minY, this.scale, this._offX, this._offY);
+
+  final List<Vec2> corners;
+  final Size size;
+  final double _minX, _minY, _offX, _offY;
+
+  /// Pixels per metre.
+  final double scale;
+
+  Offset toScreen(Vec2 v) => Offset(
+        _offX + (v.x - _minX) * scale,
+        size.height - (_offY + (v.y - _minY) * scale),
+      );
+
+  /// The wall (edge `corners[i] → corners[i+1]`) a tap at [tap] is on, and
+  /// how far along it (0..1); null when no wall is within [maxPx].
+  ({int wall, double t})? wallAt(Offset tap, {double maxPx = 24}) {
+    final n = corners.length;
+    if (n < 3) return null;
+    ({int wall, double t})? best;
+    var bestDist = maxPx;
+    for (var i = 0; i < n; i++) {
+      final a = toScreen(corners[i]);
+      final b = toScreen(corners[(i + 1) % n]);
+      final ab = b - a;
+      final len2 = ab.dx * ab.dx + ab.dy * ab.dy;
+      if (len2 == 0) continue;
+      final ap = tap - a;
+      final t = ((ap.dx * ab.dx + ap.dy * ab.dy) / len2).clamp(0.0, 1.0);
+      final d = (tap - (a + ab * t)).distance;
+      if (d <= bestDist) {
+        bestDist = d;
+        best = (wall: i, t: t);
+      }
+    }
+    return best;
+  }
+}
+
+/// Opens the door/window sheet for a new opening on wall [wall] of [plan];
+/// [atM] (metres from the wall's start, the opening's centre) presets the
+/// position, e.g. where the user tapped the plan. The new plan goes to
+/// [onChanged].
+Future<void> addScanOpening(
+  BuildContext context,
+  RoomPlan plan,
+  int wall,
+  ValueChanged<RoomPlan> onChanged, {
+  double? atM,
+}) {
+  final w = plan.walls[wall];
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (sheet) => DoorWindowModal(
+      showSill: true,
+      maxOffset: w.lengthM,
+      // The sheet starts on a 90 cm door: centre it under the finger.
+      initialOffset: atM == null ? null : (atM - 0.45).clamp(0.0, math.max(0.0, w.lengthM - 0.9)),
+      onAdd: (type, width, height, offset, sill) {
+        final opening = _openingFromSheet(w.lengthM, type, width, height, offset, sill);
+        onChanged(withWallOpenings(plan, wall, [...w.openings, opening]));
+        Navigator.of(sheet).pop();
+      },
+    ),
+  );
+}
+
+/// The opening the door/window sheet describes, on a wall [wallLengthM] long.
+RoomOpening _openingFromSheet(
+    double wallLengthM, OpeningType type, double width, double height, double offset, double sill) {
+  final window = type == OpeningType.dual;
+  return RoomOpening(
+    type: window ? 'window' : 'door',
+    width: width,
+    height: height,
+    position: leftEdgeToCentreFraction(offsetM: offset, wallLengthM: wallLengthM, widthM: width),
+    sillHeight: window ? sill : 0,
+  );
+}
 
 /// [plan] with wall [wall]'s openings replaced by [openings]; everything else as is.
 RoomPlan withWallOpenings(RoomPlan plan, int wall, List<RoomOpening> openings) => RoomPlan(
@@ -51,17 +163,6 @@ class ScanOpeningsEditor extends StatelessWidget {
 
   static bool _isWindow(RoomOpening o) => o.type == 'window';
 
-  RoomOpening _fromSheet(int wall, OpeningType type, double width, double height, double offset, double sill) {
-    final window = type == OpeningType.dual;
-    return RoomOpening(
-      type: window ? 'window' : 'door',
-      width: width,
-      height: height,
-      position: leftEdgeToCentreFraction(offsetM: offset, wallLengthM: plan.walls[wall].lengthM, widthM: width),
-      sillHeight: window ? sill : 0,
-    );
-  }
-
   Future<void> _edit(BuildContext context, int wall, int index) {
     final w = plan.walls[wall];
     final o = w.openings[index];
@@ -79,7 +180,7 @@ class ScanOpeningsEditor extends StatelessWidget {
         showSill: true,
         maxOffset: w.lengthM,
         onAdd: (type, width, height, offset, sill) {
-          final list = List.of(w.openings)..[index] = keepDoorDetails(o, _fromSheet(wall, type, width, height, offset, sill));
+          final list = List.of(w.openings)..[index] = keepDoorDetails(o, _openingFromSheet(w.lengthM, type, width, height, offset, sill));
           onChanged(withWallOpenings(plan, wall, list));
           Navigator.of(sheet).pop();
         },
@@ -114,19 +215,7 @@ class ScanOpeningsEditor extends StatelessWidget {
       ),
     );
     if (wall == null || !context.mounted) return;
-    await showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (sheet) => DoorWindowModal(
-        showSill: true,
-        maxOffset: plan.walls[wall].lengthM,
-        onAdd: (type, width, height, offset, sill) {
-          final list = [...plan.walls[wall].openings, _fromSheet(wall, type, width, height, offset, sill)];
-          onChanged(withWallOpenings(plan, wall, list));
-          Navigator.of(sheet).pop();
-        },
-      ),
-    );
+    await addScanOpening(context, plan, wall, onChanged);
   }
 
   @override

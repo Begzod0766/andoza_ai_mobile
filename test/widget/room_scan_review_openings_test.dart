@@ -205,4 +205,51 @@ void main() {
     expect([for (final w in saved.walls) w.lengthM], [for (final w in _plan().walls) w.lengthM]);
     expect(saved.walls[0].openings.single.type, 'door');
   });
+
+  testWidgets('after a scan the screen asks about a missed door or window', (tester) async {
+    await _pump(tester);
+    expect(find.text(l10n.scanReviewMissedOpeningTitle), findsOneWidget);
+    expect(find.text(l10n.scanReviewMissedOpeningTap), findsOneWidget);
+  });
+
+  testWidgets('tapping a wall in the plan adds a door where it was tapped', (tester) async {
+    await _pump(tester);
+    final plan = find.byKey(const Key('scan-plan'));
+    await tester.ensureVisible(plan);
+    await tester.pumpAndSettle();
+    final box = tester.getRect(plan);
+    // Wall 1 of the 4 × 3 m room is its right edge, (4,0)→(4,3); tap it
+    // two-thirds of the way up (2 m from its start).
+    final frame = ScanPlanFrame(_plan().corners, box.size);
+    final at = frame.toScreen(const Vec2(4, 2));
+    await tester.tapAt(box.topLeft + at);
+    await tester.pumpAndSettle();
+
+    // The door sheet opens with the position under the finger: the door's
+    // centre at 2 m, so its left edge 2 − 0.45 m from the wall's start.
+    expect(find.text(l10n.openingAddToWall), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byKey(const Key('opening-offset'))).controller!.text,
+      '155',
+    );
+    await tester.ensureVisible(find.text(l10n.openingAddToWall));
+    await tester.tap(find.text(l10n.openingAddToWall));
+    await tester.pumpAndSettle();
+
+    final row = find.byKey(const Key('scan-opening-1-0'));
+    await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.descendant(of: row, matching: find.text(l10n.scanReviewWall(2))), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.text('${l10n.openingTypeDoor} · 0.90 × 2.05 m')),
+        findsOneWidget);
+  });
+
+  testWidgets('a tap inside the room adds nothing', (tester) async {
+    await _pump(tester);
+    final plan = find.byKey(const Key('scan-plan'));
+    await tester.ensureVisible(plan);
+    await tester.pumpAndSettle();
+    await tester.tapAt(tester.getCenter(plan));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.openingAddToWall), findsNothing);
+  });
 }

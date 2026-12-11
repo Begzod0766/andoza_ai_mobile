@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tamir_uy_mobile_flutter/features/room_scan/models/captured_room.dart';
 import 'package:tamir_uy_mobile_flutter/features/room_scan/room_scan_service.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
+import 'package:tamir_uy_mobile_flutter/l10n/app_localizations_uz.dart';
 import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
 import 'package:tamir_uy_mobile_flutter/providers/apartment_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
@@ -31,6 +32,7 @@ class _FakeRepo extends ApartmentRepository {
   _FakeRepo({this.failCreate = false}) : super(ApiClient(baseUrl: 'http://test'));
   final bool failCreate;
   final names = <String, String>{};
+  final geometries = <String, Map<String, dynamic>>{};
   var _n = 1;
   @override
   Future<RoomOut> createRoom(String apartmentId, RoomCreate body) async {
@@ -49,6 +51,7 @@ class _FakeRepo extends ApartmentRepository {
       List<dynamic>? furnitureLayout,
       Map<String, dynamic>? state}) async {
     if (name != null) names[roomId] = name;
+    if (geometry != null) geometries[roomId] = geometry;
     return _room(roomId);
   }
 }
@@ -178,5 +181,46 @@ void main() {
     // The photos of the two rooms that were not created are deleted.
     expect(scan.frames.keys, ['r1']);
     expect(scan.discarded, hasLength(2));
+  });
+
+  testWidgets('a door added to one room of the flat is written back after its upload',
+      (tester) async {
+    final l10n = AppLocalizationsUz();
+    final args = FlatScanReviewArgs(
+        drafts: [box(4, 3), box(3, 3, ox: 4.1)], scans: const [_scan, _scan]);
+    final (_, repo) = await _pump(tester, args);
+    expect(find.text(l10n.scanReviewMissedOpeningTitle), findsOneWidget);
+
+    // Room 2's openings: none yet.
+    final room2 = find.byKey(const Key('flat-room-openings-1'));
+    expect(find.descendant(of: room2, matching: find.text(l10n.flatReviewRoomOpenings(0))),
+        findsOneWidget);
+    await tester.tap(room2);
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.scanReviewMissedOpeningTap), findsOneWidget);
+
+    await tester.tap(find.text(l10n.scanReviewOpeningAdd));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(
+        of: find.byType(BottomSheet).last, matching: find.text(l10n.scanReviewWall(1))));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(l10n.openingAddToWall));
+    await tester.tap(find.text(l10n.openingAddToWall));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.flatReviewRoomOpeningsDone));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: room2, matching: find.text(l10n.flatReviewRoomOpenings(1))),
+        findsOneWidget);
+
+    await tester.runAsync(() async {
+      await tester.tap(find.text('Studiyada ochish'));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
+    await tester.pumpAndSettle();
+
+    // Only the edited room is written back.
+    expect(repo.geometries.keys, ['r2']);
+    final walls = (repo.geometries['r2']!['walls'] as List).cast<Map<String, dynamic>>();
+    expect((walls[0]['elements'] as List).single['type'], 'eshik');
   });
 }

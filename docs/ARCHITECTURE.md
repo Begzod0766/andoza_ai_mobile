@@ -242,11 +242,24 @@ Metodlar:
 4. Tugallanmagan skaner o'chiriladi.
 5. `POST /rooms/{id}/room-scan` (`usdz` va `room_json`) va `POST /rooms/{id}/thumbnail` yuboriladi. Bu qadam xato bersa ham oqim to'xtamaydi.
    Skan saqlangach devor rasmlari `POST /rooms/{id}/room-scan/frames` ga yuboriladi (javobi kutilmaydi, xatosi ko'rsatilmaydi), keyin fayllar o'chiriladi.
+   Server `room_json` ni qayta o'girib xona geometriyasi va shiftini **ustidan yozadi**, shuning uchun
+   ko'rish sahifasida eshik/deraza yoki shift o'zgartirilgan bo'lsa (`scanReviewEdited`), yuklashdan keyin
+   tahrirlangan reja `PATCH /rooms/{id}` (`geometry` + `ceiling_h`) bilan qaytarib yoziladi
+   (`features/room_scan/scan_review_edits.dart`); xato bo'lsa studiya baribir ochiladi va «saqlanmadi» xabari chiqadi.
 6. Xona 3D studiyada ochiladi: `/studio/{id}?focus=1`.
 
 Server skanerni o'zi qayta o'giradi va xona geometriyasini yangilaydi.
 Xuddi shu xona 30 daqiqa ichida qayta skanerlansa, server oldingi tegilmagan
 nusxani olib tashlaydi (`andoza_ai` backend, `room_scan_dedupe`).
+
+**Qolib ketgan eshik/deraza:** RoomPlan devor bilan bir tekis (flush) eshikni ko'pincha ko'rmaydi. Ko'rish sahifasi
+rejaning tepasida «Eshik yoki deraza qolib ketdimi?» deb so'raydi; rejada devorni bosish (`ScanPlanFrame.wallAt`,
+≤ 24 px) eshik/deraza varag'ini (`DoorWindowModal`, `initialOffset`) barmoq turgan joyda ochadi. Rejada devor
+raqamlari ro'yxatdagi «Devor N» bilan bir xil.
+
+**Mebel soni:** ilova va backend RoomPlan obyektlarini birlashtirmaydi va tashlamaydi (backend `room_scan.objects` ga
+hammasini yozadi, `television` ham). Yonma-yon turgan stollarni RoomPlan o'zi bitta `table` qilib beradi; devordagi
+televizor, monitor va konditsioner uchun uning turi yo'q yoki ishonchsiz. Soxta obyekt qo'shilmaydi.
 
 **Devor rasmlari (hozirgi qoplama):** skaner paytida `WallFrameRecorder` ARSession'ning
 `currentFrame` ini sekundiga ~3 marta oladi; `WallFrameSelector` (sof geometriya,
@@ -279,7 +292,7 @@ va `surface_frames` + `surfaces` (`["floor","ceiling"]`) bo'lib yuboriladi.
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).
 2. Har bir xona odatdagidek o'giriladi; `RoomScanDraft.worldOrigin` xonaning dunyodagi o'rnini saqlaydi, `flatLayoutPositions` (`features/room_scan/flat_layout.dart`) undan `state.layoutPos` ni (xona markazi, metr) hisoblaydi — web studiya xonalarni shu bo'yicha joylaydi.
-3. Natija `PendingScanStore.saveFlat` ga saqlanadi va `/scanning/roomplan/review-flat` (`FlatScanReviewPage`) ochiladi: xonalar rejada, har biriga nom.
+3. Natija `PendingScanStore.saveFlat` ga saqlanadi va `/scanning/roomplan/review-flat` (`FlatScanReviewPage`) ochiladi: xonalar rejada, har biriga nom. Har xona ostida «Eshik va derazalar: N» — xona rejasi va eshik/derazalari pastdan chiqadigan varaqda tahrirlanadi; tahrir yuklashdan keyin xuddi bitta xonadagidek qaytarib yoziladi.
 4. `handoffScannedFlat` (`services/flat_scan_handoff.dart`) hamma xonani bitta kvartirada yaratadi va `layoutPos` ni yozadi; skanerlar bitta `scan_group` bilan yuklanadi (backend ularni bir-birining nusxasi deb o'chirmaydi); studiya butun kvartira bilan ochiladi (`/studio/{birinchi id}`, `focus` siz).
 
 **Android (ARCore):** `andoza/roomscan` u yerda yo'q, uning o'rnida `andoza/arscan`
