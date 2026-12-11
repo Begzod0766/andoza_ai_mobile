@@ -5788,10 +5788,10 @@ abstract class AppLocalizations {
   /// **'Eshik qayerga ochiladi'**
   String get arScanDoorOrientationTitle;
 
-  /// Android ARCore floor-plan scanner: caption under the door type / orientation sheet title, explaining that the pictures are a top view and the shaded side is the room
+  /// Android ARCore floor-plan scanner: caption under the door orientation sheet title: the pictures show the door as the user sees it standing inside the room (so left/right are the user's)
   ///
   /// In uz, this message translates to:
-  /// **'Ustidan ko\'rinish: bo\'yalgan tomon — xona'**
+  /// **'Xona ichidan eshikka qaraganingizdek'**
   String get arScanDoorPictureHint;
 
   /// Android ARCore floor-plan scanner: door type: a doorway with no leaf

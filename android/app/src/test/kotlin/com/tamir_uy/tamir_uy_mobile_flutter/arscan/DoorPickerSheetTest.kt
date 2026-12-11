@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup
 import android.widget.GridLayout
+import android.widget.TextView
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -29,11 +30,17 @@ class DoorPickerSheetTest {
 
     private val activity: Activity = Robolectric.buildActivity(Activity::class.java).setup().get()
 
-    /** The Flutter copy, as `ar_scan_screen.dart` passes it in Uzbek. */
-    private val uz: (String) -> String = run {
-        val json = JSONObject(File("../../lib/l10n/app_uz.arb").readText())
-        val f: (String) -> String = { key -> json.optString(key, key) }
-        f
+    /** The Flutter copy, as `ar_scan_screen.dart` passes it in [lang]. */
+    private fun arb(lang: String): (String) -> String {
+        val json = JSONObject(File("../../lib/l10n/app_$lang.arb").readText())
+        return { key -> json.optString(key, key) }
+    }
+    private val uz = arb("uz")
+
+    private fun texts(v: View): List<String> = when (v) {
+        is TextView -> listOf(v.text.toString())
+        is ViewGroup -> (0 until v.childCount).flatMap { texts(v.getChildAt(it)) }
+        else -> emptyList()
     }
 
     private fun cardsOf(root: View): List<View> {
@@ -64,7 +71,9 @@ class DoorPickerSheetTest {
 
     @Test fun doorTypeCardsShowUzbekCopyAndTapReturnsTheKind() {
         var picked = -1
-        val view = laidOut(DoorPickerSheet.content(activity, uz("arScanDoorTypeTitle"), uz("arScanDoorPictureHint"), DoorPickerSheet.kindCards(uz)) { picked = it })
+        // As ArScanActivity shows it: no caption, the pictures are enough.
+        val view = laidOut(DoorPickerSheet.content(activity, uz("arScanDoorTypeTitle"), "", DoorPickerSheet.kindCards(uz)) { picked = it })
+        assertEquals("title, then the card labels", listOf(uz("arScanDoorTypeTitle")) + DoorKind.values().map { uz(it.key) }, texts(view))
         val cards = cardsOf(view)
         assertEquals(DoorKind.values().size, cards.size)
         assertEquals(listOf("Eshiksiz o'tish joyi", "Bir tabaqali", "Ikki tabaqali", "Surma", "Ikki tabaqali surma"), cards.map { it.contentDescription })
@@ -83,7 +92,17 @@ class DoorPickerSheetTest {
             assertEquals(kind.orientations.map { uz(it.key) }, cards.map { it.contentDescription })
             cards.last().performClick()
             assertEquals(kind.orientations.size - 1, picked)
+            assertTrue(uz("arScanDoorPictureHint") in texts(view))
             screenshot(view, "2-${kind.wire}-qayerga-ochiladi-uz")
+        }
+    }
+
+    @Test fun doorTypeSheetInRussianAndEnglish() {
+        for (lang in listOf("ru", "en")) {
+            val s = arb(lang)
+            val view = laidOut(DoorPickerSheet.content(activity, s("arScanDoorTypeTitle"), "", DoorPickerSheet.kindCards(s)) {})
+            assertEquals(DoorKind.values().map { s(it.key) }, cardsOf(view).map { it.contentDescription })
+            screenshot(view, "1-eshik-turi-$lang")
         }
     }
 

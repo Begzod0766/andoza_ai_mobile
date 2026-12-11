@@ -100,7 +100,7 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
         "arScanChooseDoorType" to "Eshik turini tanlang",
         "arScanDoorTypeTitle" to "Eshik turi",
         "arScanDoorOrientationTitle" to "Eshik qayerga ochiladi",
-        "arScanDoorPictureHint" to "Ustidan ko'rinish: bo'yalgan tomon — xona",
+        "arScanDoorPictureHint" to "Xona ichidan eshikka qaraganingizdek",
         "arScanDoorKindOpening" to "Eshiksiz o'tish joyi",
         "arScanDoorKindHinged" to "Bir tabaqali",
         "arScanDoorKindDoubleHinged" to "Ikki tabaqali",
@@ -278,7 +278,8 @@ class ArScanActivity : Activity(), GLSurfaceView.Renderer {
         doorDialogOpen = true
         val kinds = DoorKind.values()
         DoorPickerSheet.show(
-            this, s("arScanDoorTypeTitle"), s("arScanDoorPictureHint"), DoorPickerSheet.kindCards(::s),
+            // The pictures speak for themselves: no caption under the title.
+            this, s("arScanDoorTypeTitle"), "", DoorPickerSheet.kindCards(::s),
             onPick = { which ->
                 doorDialogOpen = false
                 val kind = kinds[which]

@@ -3168,8 +3168,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get arScanDoorOrientationTitle => 'Eshik qayerga ochiladi';
 
   @override
-  String get arScanDoorPictureHint =>
-      'Ustidan ko\'rinish: bo\'yalgan tomon — xona';
+  String get arScanDoorPictureHint => 'Xona ichidan eshikka qaraganingizdek';
 
   @override
   String get arScanDoorKindOpening => 'Eshiksiz o\'tish joyi';

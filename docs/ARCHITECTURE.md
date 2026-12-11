@@ -336,9 +336,11 @@ devorda (kamera nuri devor tekisligiga, `WallRay`); so'ng qarama-qarshi burchak 
 ortidan devor tekisligida cho'ziladi, eni/bo'yi sm'da ko'rinadi, "Tasdiqlash" o'lchamni
 qotiradi. Eshikdan keyin tur (o'tish joyi / bir tabaqali / ikki tabaqali / surma / ikki
 tabaqali surma) va ochilish tomoni so'raladi — pastdan chiqadigan rasmli kartochkalar
-(`DoorPickerSheet`; rasm ustidan ko'rinish, `DoorPicture` geometriyasi `DoorPictureView`da
-Canvas bilan chiziladi, bo'yalgan tomon — xona; matnlar Flutter'dan `arScan*` kalitlari
-bilan keladi); ilgak tomoni kamera joyidan devorning boshi/oxiriga aylantiriladi.
+(`DoorPickerSheet`; rasm — xona ichidan eshikka qaragandagi old ko'rinish, yengil
+perspektivada: xonaga ochiladigan tabaqa ko'ruvchiga chiqadi, tashqariga ochiladigani
+eshik o'rni ichida ko'rinadi, ochilish yo'li polda punktir; `DoorPicture` geometriyasi
+`DoorPictureView`da Canvas bilan chiziladi, ranglar `DoorPalette` — telefonning yorug'/tungi
+mavzusiga qarab; matnlar Flutter'dan `arScan*` kalitlari bilan keladi); ilgak tomoni kamera joyidan devorning boshi/oxiriga aylantiriladi.
 Kotlin testlari (`android/app/src/test`, Robolectric) CI'da ishlamaydi:
 `cd android && ./gradlew :app:testDebugUnitTest`; picker skrinshotlari
 `build/door-picker-screenshots/` ga tushadi. ↶ avval eshik/derazalarni, keyin xonani qaytaradi.

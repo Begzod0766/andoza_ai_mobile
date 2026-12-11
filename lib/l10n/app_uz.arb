@@ -3386,9 +3386,9 @@
   "@arScanDoorOrientationTitle": {
     "description": "Android ARCore floor-plan scanner: title of the door orientation list"
   },
-  "arScanDoorPictureHint": "Ustidan ko'rinish: bo'yalgan tomon — xona",
+  "arScanDoorPictureHint": "Xona ichidan eshikka qaraganingizdek",
   "@arScanDoorPictureHint": {
-    "description": "Android ARCore floor-plan scanner: caption under the door type / orientation sheet title, explaining that the pictures are a top view and the shaded side is the room"
+    "description": "Android ARCore floor-plan scanner: caption under the door orientation sheet title: the pictures show the door as the user sees it standing inside the room (so left/right are the user's)"
   },
   "arScanDoorKindOpening": "Eshiksiz o'tish joyi",
   "@arScanDoorKindOpening": {
