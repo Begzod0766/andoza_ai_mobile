@@ -3,9 +3,19 @@ name: iOS Check (no signing)
 # Fast PR gate: proves the iOS target still compiles (pods resolve, plugins link,
 # Swift builds) WITHOUT any signing secrets. Catches RoomPlan/plugin breakage on
 # PRs cheaply; the full signed build + TestFlight lives in ios.yml on main.
+#
+# No workflow-level `paths:` on pull_request: a required check whose workflow never
+# starts never reports, and blocks the merge. Instead the `changes` job decides,
+# and build-ios-nosign is SKIPPED (which counts as passing) when a PR touches
+# nothing the iOS build reads.
+#
+# The push to main runs only to fill the caches: GitHub shares a cache saved on
+# main with every PR, but a cache saved on one PR's branch with no other PR.
 
 on:
   pull_request:
+  push:
+    branches: [main]
     paths:
       - 'lib/**'
       - 'ios/**'
@@ -15,13 +25,52 @@ on:
 
 concurrency:
   group: ios-check-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push to a PR supersedes its older run; main's cache runs all finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      ios: ${{ steps.result.outputs.ios }}
+    steps:
+      # On a PR the filter reads the PR's file list from the API (no checkout).
+      - id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: |
+            ios:
+              - 'lib/**'
+              - 'ios/**'
+              - 'pubspec.yaml'
+              - 'pubspec.lock'
+              - '.github/workflows/**'
+      - id: result
+        env:
+          EVENT: ${{ github.event_name }}
+          IOS: ${{ steps.filter.outputs.ios }}
+        run: |
+          if [ "$EVENT" != pull_request ] || [ "$IOS" = true ]; then
+            echo "ios=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No iOS-relevant files changed; build-ios-nosign is skipped."
+            echo "ios=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build-ios-nosign:
+    needs: changes
+    if: needs.changes.outputs.ios == 'true'
     # firebase-ios-sdk 12 needs Swift tools 6.1 (Xcode 16.3+); macos-14 ships
     # Xcode 15, which cannot resolve its Swift package.
     runs-on: macos-15
+    # A cold build takes ~10 min (2 of them fetching firebase-ios-sdk and friends);
+    # 30 leaves room for a slow runner without hanging for hours.
+    timeout-minutes: 30
     steps:
       - name: Xcode version
         run: xcodebuild -version
@@ -35,6 +84,32 @@ jobs:
           flutter-version: '3.47.5'
           channel: stable
           cache: true
+
+      - name: Cache CocoaPods
+        uses: actions/cache@v4
+        with:
+          path: |
+            ios/Pods
+            ~/Library/Caches/CocoaPods
+          key: pods-${{ runner.os }}-${{ hashFiles('ios/Podfile.lock') }}
+          restore-keys: pods-${{ runner.os }}-
+
+      # (Pub packages are cached by flutter-action's `cache: true`, keyed on pubspec.lock.)
+      # Swift packages (firebase-ios-sdk, GoogleSignIn, grpc, abseil...) are cloned
+      # into DerivedData: fetching them took ~2 min. Flutter puts the build products
+      # in build/ios (BUILD_DIR) and Xcode the intermediates in DerivedData; with
+      # both back, Xcode recompiles only what changed. Keyed on every
+      # lock file, so a dependency change starts from the last cache and saves a
+      # new one.
+      - name: Cache Xcode DerivedData and Swift packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Developer/Xcode/DerivedData
+            ~/Library/Caches/org.swift.swiftpm
+            build/ios
+          key: xcode-${{ runner.os }}-${{ hashFiles('pubspec.lock', 'ios/Podfile.lock', 'ios/Runner.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: xcode-${{ runner.os }}-
 
       - name: Ensure CocoaPods
         run: |

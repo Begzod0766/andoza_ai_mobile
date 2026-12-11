@@ -12,6 +12,7 @@ on:
 jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -40,6 +41,7 @@ jobs:
   # because no job built Android.
   build-android:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -49,6 +51,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          # Gradle caches and wrapper, keyed on the build scripts and wrapper version.
+          cache: gradle
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
