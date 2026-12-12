@@ -10,11 +10,6 @@ import 'dart:ui' show Offset, Size;
 ///   3. isometric-projects with `((x-y)cos30, (x+y)sin30 - z*heightScale)`,
 ///   4. auto-fits every floor (z=0) and top (z=height) corner into the canvas
 ///      with [padPx] padding, yielding a [scale] and screen [origin].
-///
-/// The whole (x, y) → screen map at z=0 is a constant affine map, so its linear
-/// part is a fixed 2×2 matrix. [floorDeltaFromScreen] inverts that matrix to
-/// turn a screen drag into a floor-plane metre delta, and
-/// [heightMetrePerScreenY] exposes the vertical (z) scale for height drags.
 class IsoProjector {
   IsoProjector({
     required List<Offset> floorCornersM,
@@ -50,7 +45,6 @@ class IsoProjector {
     final maxDim =
         math.max(maxX - minX, maxY - minY).clamp(0.1, double.infinity);
     _sNorm = 1.0 / maxDim;
-    _maxDim = maxDim.toDouble();
 
     // Fit: project all floor+top corners (pre-scale) and find their bounds.
     final raw = <Offset>[
@@ -88,22 +82,6 @@ class IsoProjector {
     final centre = Offset(canvasSize.width / 2, canvasSize.height / 2);
     scale = fitScale * zoom;
     origin = centre + (fitOrigin - centre) * zoom;
-
-    // Linear part of the z=0 floor map, by exact finite difference (the map is
-    // affine, so these differences are exact). Columns of the 2×2 matrix M.
-    final o = project(0, 0, 0);
-    final mx = project(1, 0, 0) - o; // M · (1,0)
-    final my = project(0, 1, 0) - o; // M · (0,1)
-    _m00 = mx.dx;
-    _m10 = mx.dy;
-    _m01 = my.dx;
-    _m11 = my.dy;
-    final det = _m00 * _m11 - _m01 * _m10;
-    final invDet = det.abs() < 1e-12 ? 0.0 : 1.0 / det;
-    _inv00 = _m11 * invDet;
-    _inv01 = -_m01 * invDet;
-    _inv10 = -_m10 * invDet;
-    _inv11 = _m00 * invDet;
   }
 
   final double heightM;
@@ -122,17 +100,12 @@ class IsoProjector {
   late final double _cx;
   late final double _cy;
   late final double _sNorm;
-  late final double _maxDim;
 
   /// Screen-space scale factor (metres·normalised → pixels) after auto-fit.
   late final double scale;
 
   /// Screen-space translation applied after [scale].
   late final Offset origin;
-
-  // Inverse of the z=0 floor linear map (screen → floor metres).
-  late final double _m00, _m01, _m10, _m11;
-  late final double _inv00, _inv01, _inv10, _inv11;
 
   static const _cos30 = 0.8660254; // cos(30°)
   static const _sin30 = 0.5; // sin(30°)
@@ -173,21 +146,4 @@ class IsoProjector {
 
   /// Number of floor corners.
   int get cornerCount => _floorM.length;
-
-  /// Invert the z=0 floor linear map: a screen-space delta → floor (x,y) metre
-  /// delta. Solves `M · dWorld = dScreen` with the precomputed inverse of the
-  /// constant 2×2 matrix M (orbit ∘ normalise ∘ iso ∘ scale, all linear at z=0).
-  Offset floorDeltaFromScreen(Offset screenDelta) => Offset(
-        _inv00 * screenDelta.dx + _inv01 * screenDelta.dy,
-        _inv10 * screenDelta.dx + _inv11 * screenDelta.dy,
-      );
-
-  /// Metres of room height represented by one screen-y pixel. Height enters the
-  /// iso map only through the `-z*heightScale` term (scaled by [scale] and the
-  /// normalisation), so this is the constant `maxDim / (scale * heightScale)`.
-  /// A vertical drag of `dy` pixels ⇒ a height change of `-dy * this`.
-  double get heightMetrePerScreenY {
-    final denom = scale * heightScale;
-    return denom.abs() < 1e-12 ? 0.0 : _maxDim / denom;
-  }
 }

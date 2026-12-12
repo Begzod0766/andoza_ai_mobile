@@ -82,59 +82,8 @@ double shoelaceArea(List<Vec2> poly) {
 // Cleanup primitives
 // ---------------------------------------------------------------------------
 
-/// Resample an open polyline to roughly even [step]-spaced points.
-List<Vec2> resample(List<Vec2> path,
-    [double step = GeometryConfig.resampleStepM]) {
-  if (path.length < 2 || step <= 0) return List.of(path);
-  final out = <Vec2>[path.first];
-  var acc = 0.0;
-  for (var i = 1; i < path.length; i++) {
-    var a = out.last;
-    final b = path[i];
-    var seg = a.distanceTo(b);
-    while (acc + seg >= step && seg > 1e-9) {
-      final t = (step - acc) / seg;
-      final np = a + (b - a) * t;
-      out.add(np);
-      a = np;
-      seg = a.distanceTo(b);
-      acc = 0;
-    }
-    acc += seg;
-  }
-  if (out.last.distanceTo(path.last) > 1e-9) out.add(path.last);
-  return out;
-}
-
-/// Ramer–Douglas–Peucker polyline simplification (keeps corner candidates).
-List<Vec2> rdpSimplify(List<Vec2> pts,
-    [double eps = GeometryConfig.rdpEpsilonM]) {
-  if (pts.length < 3) return List.of(pts);
-  var maxD = 0.0;
-  var idx = 0;
-  final end = pts.length - 1;
-  for (var i = 1; i < end; i++) {
-    final d = _perpDist(pts[i], pts[0], pts[end]);
-    if (d > maxD) {
-      maxD = d;
-      idx = i;
-    }
-  }
-  if (maxD > eps) {
-    final left = rdpSimplify(pts.sublist(0, idx + 1), eps);
-    final right = rdpSimplify(pts.sublist(idx), eps);
-    return [...left.sublist(0, left.length - 1), ...right];
-  }
-  return [pts.first, pts.last];
-}
-
-/// Merge polygon vertices that sit closer than [minDist] (incl. the wrap-around
-/// closing vertex).
-List<Vec2> mergeCloseVertices(List<Vec2> poly,
-        [double minDist = GeometryConfig.mergeDistM]) =>
-    [for (final i in mergeCloseVertexIndices(poly, minDist)) poly[i]];
-
-/// The indices of [poly] that [mergeCloseVertices] keeps, in order.
+/// The indices of [poly] to keep so that no two neighbours (the closing pair
+/// included) sit closer than [minDist], in order.
 List<int> mergeCloseVertexIndices(List<Vec2> poly,
     [double minDist = GeometryConfig.mergeDistM]) {
   if (poly.length < 3) return [for (var i = 0; i < poly.length; i++) i];
@@ -231,13 +180,6 @@ double _turnAngle(Vec2 a, Vec2 b, Vec2 c) {
   return math.acos((v1.dot(v2) / (l1 * l2)).clamp(-1.0, 1.0));
 }
 
-/// Full "raw finger stroke → clean polygon" pipeline used by freehand drawing:
-/// resample → RDP → merge-close → regularize.
-List<Vec2> regularizeFreehand(List<Vec2> raw) {
-  if (raw.length < 3) return List.of(raw);
-  return regularize(mergeCloseVertices(rdpSimplify(resample(raw))));
-}
-
 // ---------------------------------------------------------------------------
 // Validity
 // ---------------------------------------------------------------------------
@@ -290,13 +232,6 @@ double _angDiff(double a, double b) {
   var d = (a - b).abs() % 360;
   if (d > 180) d = 360 - d;
   return d;
-}
-
-double _perpDist(Vec2 p, Vec2 a, Vec2 b) {
-  final dx = b.x - a.x, dy = b.y - a.y;
-  final len = math.sqrt(dx * dx + dy * dy);
-  if (len == 0) return p.distanceTo(a);
-  return ((p.x - a.x) * dy - (p.y - a.y) * dx).abs() / len;
 }
 
 double _cross(Vec2 o, Vec2 a, Vec2 b) =>

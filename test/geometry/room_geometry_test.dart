@@ -15,17 +15,6 @@ double _distTo90(double deg) {
 }
 
 /// Sample points along edge a→b (excluding b), with small perpendicular noise.
-List<Vec2> _edge(Vec2 a, Vec2 b, int n, double noise) {
-  final dir = (b - a).normalized;
-  final nrm = Vec2(-dir.y, dir.x);
-  return [
-    for (var i = 0; i < n; i++)
-      a +
-          (b - a) * (i / n) +
-          nrm * (noise * math.sin(i * 1.7)), // deterministic wobble
-  ];
-}
-
 void main() {
   group('measures', () {
     test('shoelace area + perimeter of a rectangle', () {
@@ -54,41 +43,6 @@ void main() {
   });
 
   group('regularize', () {
-    test('a wobbly square → clean axis-aligned rectangle (~4 corners)', () {
-      const a = Vec2(0, 0), b = Vec2(4, 0), c = Vec2(4, 4), d = Vec2(0, 4);
-      final raw = [
-        ..._edge(a, b, 12, 0.03),
-        ..._edge(b, c, 12, 0.03),
-        ..._edge(c, d, 12, 0.03),
-        ..._edge(d, a, 12, 0.03),
-        a, // close back to start
-      ];
-      final poly = regularizeFreehand(raw);
-      expect(poly.length, inInclusiveRange(4, 5));
-      // Every edge should be within a few degrees of an axis.
-      for (var i = 0; i < poly.length; i++) {
-        final o = _orientDeg(poly[i], poly[(i + 1) % poly.length]);
-        expect(_distTo90(o), lessThan(8),
-            reason: 'edge $i orientation $o not axis-aligned');
-      }
-      expect(shoelaceArea(poly), closeTo(16, 3));
-    });
-
-    test('a noticeably wobbly square collapses to ~4 corners', () {
-      // Wobble (0.15 m) exceeds the RDP epsilon, so RDP keeps spurious points;
-      // angle-snap + collinear removal must still collapse them to ~4 corners.
-      const a = Vec2(0, 0), b = Vec2(4, 0), c = Vec2(4, 4), d = Vec2(0, 4);
-      final raw = [
-        ..._edge(a, b, 4, 0.15),
-        ..._edge(b, c, 4, 0.15),
-        ..._edge(c, d, 4, 0.15),
-        ..._edge(d, a, 4, 0.15),
-        a,
-      ];
-      final poly = regularizeFreehand(raw);
-      expect(poly.length, inInclusiveRange(4, 5));
-    });
-
     test('an L-shape keeps its 6 corners and stays rectilinear', () {
       final l = [
         const Vec2(0, 0),

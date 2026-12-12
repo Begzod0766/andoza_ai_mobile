@@ -6,14 +6,6 @@
 class GeometryConfig {
   const GeometryConfig._();
 
-  /// Even-spacing step used to normalise a raw freehand stroke before
-  /// simplification (m).
-  static const double resampleStepM = 0.10;
-
-  /// Ramer–Douglas–Peucker tolerance for corner detection (m). Larger → fewer
-  /// corners.
-  static const double rdpEpsilonM = 0.12;
-
   /// Vertices closer than this are merged into a single corner (m).
   static const double mergeDistM = 0.20;
 
@@ -41,16 +33,8 @@ class GeometryConfig {
   /// Minimum allowed wall length (m). Drags/shapes below this are rejected.
   static const double minWallM = 0.30;
 
-  /// Soft floor-area bounds (m²) — outside this we warn but do NOT block.
-  static const double minAreaWarnM2 = 2.0;
-  static const double maxAreaWarnM2 = 200.0;
-
   /// Ceiling-height clamp (m) and default.
   static const double minHeightM = 2.0;
   static const double maxHeightM = 5.0;
   static const double defaultHeightM = 2.8;
-
-  /// A freehand stroke auto-closes if its end lands within this of its start
-  /// (m).
-  static const double autoCloseDistM = 0.50;
 }

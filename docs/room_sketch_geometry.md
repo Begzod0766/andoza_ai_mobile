@@ -1,15 +1,17 @@
-# Room sketch — geometry pipeline & tuning
+# Room polygon — geometry & tuning
 
-The "O'zingiz chizing" (Draw your own) screen turns a finger sketch or a
-tapped/dragged polygon into a clean `RoomPlan`. All the geometry is a pure,
-UI-free layer so it can be unit-tested and reused.
+Pure, UI-free polygon geometry for rooms: the LiDAR/ARCore scan converters
+clean their outlines with it, and `RoomPlan` validates against it. (It was
+written for the native "O'zingiz chizing" screen; drawing moved to the web
+drawer `/scan/draw` on 2026-12-12 and that screen's freehand pipeline —
+resample, RDP, auto-close — was deleted with it.)
 
 ## Layers
 
 - `lib/geometry/room_geometry.dart` — pure geometry (only `dart:math`): `Vec2`,
-  `shoelaceArea`, `perimeter`, `boundingSize`, `resample`, `rdpSimplify`,
-  `mergeCloseVertices`, `snapAngleRad`, `regularize`, `regularizeFreehand`,
-  `removeCollinearVertices`, `isSelfIntersecting`, `formatLength`, `roundTo`.
+  `shoelaceArea`, `perimeter`, `boundingSize`, `mergeCloseVertexIndices`,
+  `snapAngleRad`, `regularize`, `removeCollinearVertices`,
+  `isSelfIntersecting`, `formatLength`, `roundTo`.
 - `lib/geometry/geometry_config.dart` — **every tuning constant** (below).
 - `lib/models/room_plan.dart` — the unified `RoomPlan{corners, walls,
   ceilingHeightM, source}` contract (N corners, not hardcoded to 4) with
@@ -18,14 +20,6 @@ UI-free layer so it can be unit-tested and reused.
   rectangular pipeline (by bounding size) → persists → opens the 3D Studio.
 - `lib/widgets/room/iso_projector.dart` + `isometric_room_view.dart` — the
   shared isometric 3D renderer (rectangle + polygon).
-
-## Freehand pipeline (`regularizeFreehand`)
-
-Raw finger stroke → `resample` (even spacing) → `rdpSimplify` (corner
-candidates) → `mergeCloseVertices` → `regularize` (snap edge angles, round
-lengths, re-close, drop collinear points). The result is a clean closed
-polygon; wobbly straight walls collapse to a single wall, but genuinely skewed
-rooms keep their free angles.
 
 ## Angle snapping
 
@@ -41,24 +35,19 @@ to `snapBasesDeg` if you want a finer grid and accept losing free angles.
 
 | Constant | Default | Meaning |
 |---|---|---|
-| `resampleStepM` | 0.10 m | Even-spacing of a raw stroke before simplifying |
-| `rdpEpsilonM` | 0.12 m | RDP corner tolerance (larger → fewer corners) |
 | `mergeDistM` | 0.20 m | Vertices closer than this merge into one |
 | `angleSnapToleranceDeg` | 12° | Snap an edge only within this of a base angle |
 | `snapBasesDeg` | [90, 45] | Base angles edges snap to |
 | `collinearToleranceDeg` | 8° | Turn below this = straight → vertex removed |
 | `wallLengthStepM` | 0.05 m | Wall lengths rounded to 5 cm |
 | `minWallM` | 0.30 m | Minimum wall length |
-| `minAreaWarnM2` / `maxAreaWarnM2` | 2 / 200 m² | Soft area warning (never blocks) |
 | `minHeightM` / `maxHeightM` / `defaultHeightM` | 2.0 / 5.0 / 2.8 m | Ceiling clamp + default |
-| `autoCloseDistM` | 0.50 m | Freehand auto-closes if the end is this near the start |
 
 ## Validity
 
 `RoomPlan.isValid` requires ≥3 corners, a simple (non-self-intersecting)
 polygon, every wall ≥ `minWallM`, and a ceiling height in range. When invalid,
-`invalidReason` gives a short user-facing message (the Yakunlash button shows
-it while disabled).
+`invalidReason` gives a short user-facing message.
 
 ## Handoff note
 

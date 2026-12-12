@@ -10,7 +10,6 @@ import '../services/push_router.dart';
 import '../screens/app_shell.dart';
 import '../screens/auth/login_screen.dart';
 import '../screens/room_setup/room_wizard_screen.dart';
-import '../screens/room_setup/draw_room_screen.dart';
 import '../screens/studio/studio_webview_screen.dart';
 import '../screens/splash/splash_screen.dart';
 import '../screens/home/home_route.dart';
@@ -469,9 +468,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             RoomWizardScreen(seed: state.extra as WizardSeed?),
       ),
-      // "Draw your own" — sketch the room by dragging a rectangle with live
-      // dimensions. Full-screen (outside the shell) so the drag has the whole
-      // canvas.
       // «Xonamni o'zim chizaman»: type, width, length and height on one screen.
       // `?type=` and `?h=` come from a single-room template.
       GoRoute(
@@ -494,10 +490,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) =>
             TemplateEstimateScreen(args: state.extra! as TemplateEstimateArgs),
       ),
+      // «Xonani chizish»: the web room drawer in a WebView, one drawer for web
+      // and app (owner, 2026-12-12). It goes on to the web wizard's ceiling
+      // height and the new room's Studio in the same WebView.
       GoRoute(
         path: '/setup/draw',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const DrawRoomScreen(),
+        builder: (context, state) => const StudioWebViewScreen.draw(),
       ),
     ],
   );
