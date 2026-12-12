@@ -20,8 +20,13 @@ import RoomPlan
 /// [SurfaceFrameSelector] keeps 1–2 photos of the floor and of the ceiling
 /// the same way (since 2026-12-11); they carry `surface: "floor" | "ceiling"`.
 ///
+/// A wall photo's score also weighs the room's windows (a picture of one is
+/// backlit) and how much of the picture is blown out (since 2026-12-12).
+///
 /// Frames come back from [takeFrames] as `[{path, camera: [16 floats,
-/// column-major], surface?}]`. Dart deletes the files after the upload.
+/// column-major], surface?, windowShare?}]`; `windowShare` (0…1, wall photos
+/// only) is the share of the pictured wall that is window. Dart deletes the
+/// files after the upload.
 @available(iOS 16.0, *)
 final class WallFrameRecorder {
   private static let log = OSLog(subsystem: "uz.andoza.roomscan", category: "wallframes")
@@ -50,7 +55,7 @@ final class WallFrameRecorder {
   private var encoding = false
 
   /// Saved photos, touched only on [ioQueue].
-  private var saved: [UUID: (path: String, camera: [Float], surface: SurfaceKind?)] = [:]
+  private var saved: [UUID: (path: String, camera: [Float], surface: SurfaceKind?, windowShare: Float?)] = [:]
   private let ioQueue = DispatchQueue(label: "uz.andoza.roomscan.wallframes")
   private let ciContext = CIContext(options: [.cacheIntermediates: false])
 
@@ -84,10 +89,19 @@ final class WallFrameRecorder {
   #if canImport(RoomPlan)
   /// The walls of the live room (`RoomCaptureSessionDelegate didUpdate`).
   func update(room: CapturedRoom) {
-    let live = room.walls.map {
+    let walls = room.walls.map {
       LiveWall(id: $0.identifier, transform: $0.transform,
                width: $0.dimensions.x, height: $0.dimensions.y)
     }
+    // The windows, so a picture of one (backlit: the wall reads too dark)
+    // scores lower; prod classroom 28b77c10, 2026-12-12.
+    let windows = room.windows.map { w -> LiveOpening in
+      var parent: UUID?
+      if #available(iOS 17.0, *) { parent = w.parentIdentifier }
+      return LiveOpening(transform: w.transform, width: w.dimensions.x, height: w.dimensions.y,
+                         parentId: parent)
+    }
+    let live = WallFrameGeometry.attachWindows(walls, windows: windows)
     DispatchQueue.main.async { [weak self] in
       self?.walls = live
       self?.publishCoverage()
@@ -128,7 +142,8 @@ final class WallFrameRecorder {
     let fx = frame.camera.intrinsics[0][0]
     let halfFov: Float? = fx > 0 ? atan(Float(frame.camera.imageResolution.width) / 2 / fx) : nil
     let sample = FrameSample(time: frame.timestamp, camera: frame.camera.transform,
-                             trackingNormal: normal, verticalHalfFov: halfFov)
+                             trackingNormal: normal, verticalHalfFov: halfFov,
+                             blownShare: Self.blownShare(frame.capturedImage))
     // Both see every sample (each judges motion from its own previous one); a
     // sample is never both a wall and a floor/ceiling photo (see SurfaceFrameSelector).
     let frameId = UUID()
@@ -161,10 +176,11 @@ final class WallFrameRecorder {
     encoding = true
     let pixelBuffer = frame.capturedImage
     let camera = Self.flatten(frame.camera.transform)
+    let windowShare = kind == nil ? selector.windowShare(of: frameId) : nil
     ioQueue.async { [weak self] in
       guard let self = self else { return }
       let path = self.save(pixelBuffer, id: frameId)
-      if let path = path { self.saved[frameId] = (path, camera, kind) }
+      if let path = path { self.saved[frameId] = (path, camera, kind, windowShare) }
       DispatchQueue.main.async {
         self.encoding = false
         if path == nil {
@@ -196,6 +212,22 @@ final class WallFrameRecorder {
     hold.reset()
     holdStep = nil
     onSurfaceHold?(0)
+  }
+
+  /// The blown-out share of the camera picture ([FrameExposure]), read from
+  /// the luma plane of ARKit's full-range YCbCr image; nil for another format.
+  private static func blownShare(_ buffer: CVPixelBuffer) -> Float? {
+    guard CVPixelBufferGetPlaneCount(buffer) >= 2,
+      CVPixelBufferLockBaseAddress(buffer, .readOnly) == kCVReturnSuccess
+    else { return nil }
+    defer { CVPixelBufferUnlockBaseAddress(buffer, .readOnly) }
+    guard let base = CVPixelBufferGetBaseAddressOfPlane(buffer, 0) else { return nil }
+    let width = CVPixelBufferGetWidthOfPlane(buffer, 0)
+    let height = CVPixelBufferGetHeightOfPlane(buffer, 0)
+    let stride = CVPixelBufferGetBytesPerRowOfPlane(buffer, 0)
+    return FrameExposure.blownShare(
+      luma: UnsafeRawBufferPointer(start: base, count: stride * height),
+      width: width, height: height, bytesPerRow: stride)
   }
 
   /// The camera picture (landscape sensor image) turned upright for a phone
@@ -254,6 +286,7 @@ final class WallFrameRecorder {
         if keep.contains(id) {
           var f: [String: Any] = ["path": entry.path, "camera": entry.camera.map { Double($0) }]
           if let surface = entry.surface { f["surface"] = surface.rawValue }
+          if let share = entry.windowShare { f["windowShare"] = Double(share) }
           out.append(f)
         } else {
           try? FileManager.default.removeItem(atPath: entry.path)

@@ -15,10 +15,22 @@ class ScanFrame {
   final List<double> camera;
   final ScanSurfaceKind? surface;
 
-  const ScanFrame({required this.path, required this.camera, this.surface});
+  /// For a wall photo, the share (0…1) of the pictured wall that is window,
+  /// as the native selector measured it (`WallFrameGeometry.windowShare`);
+  /// null when unknown. A picture of a window is backlit and reads the wall
+  /// too dark (prod classroom 28b77c10, 2026-12-12).
+  final double? windowShare;
 
-  /// `{path, camera: [16 numbers], surface?: "floor" | "ceiling"}` from the
-  /// native side; null when malformed (an unknown surface included).
+  const ScanFrame({
+    required this.path,
+    required this.camera,
+    this.surface,
+    this.windowShare,
+  });
+
+  /// `{path, camera: [16 numbers], surface?: "floor" | "ceiling",
+  /// windowShare?: 0…1}` from the native side; null when malformed (an
+  /// unknown surface included). A bad `windowShare` is only left out.
   static ScanFrame? fromMap(Object? raw) {
     if (raw is! Map) return null;
     final path = raw['path'];
@@ -37,7 +49,13 @@ class ScanFrame {
       if (v is! num) return null;
       values.add(v.toDouble());
     }
-    return ScanFrame(path: path, camera: values, surface: surface);
+    final share = raw['windowShare'];
+    return ScanFrame(
+      path: path,
+      camera: values,
+      surface: surface,
+      windowShare: share is num && share.isFinite ? share.toDouble().clamp(0.0, 1.0) : null,
+    );
   }
 }
 
@@ -128,8 +146,11 @@ int? wallIndexForCamera(
 }
 
 /// The frames that hit a wall, with that wall's index, within the backend's
-/// limits: at most [perWall] per wall and [maxTotal] in all (first come,
-/// first kept). The rest are left out (their files are deleted by the caller).
+/// limits: at most [perWall] per wall and [maxTotal] in all, in the order
+/// taken. When more than [perWall] hit one wall (two live walls became one
+/// final wall), the ones showing the least window are kept (unknown counts
+/// as none; ties go to the first taken). The rest are left out (their files
+/// are deleted by the caller).
 List<({ScanFrame frame, int wallIndex})> matchFramesToWalls(
   List<ScanSurface> walls,
   List<ScanFrame> frames, {
@@ -137,19 +158,29 @@ List<({ScanFrame frame, int wallIndex})> matchFramesToWalls(
   int maxTotal = 24,
   WallMatchRules rules = const WallMatchRules(),
 }) {
-  final out = <({ScanFrame frame, int wallIndex})>[];
-  final counts = <int, int>{};
+  final hits = <({ScanFrame frame, int wallIndex, int order})>[];
   for (final f in frames) {
-    if (out.length >= maxTotal) break;
     if (f.surface != null) continue;
     final index = wallIndexForCamera(walls, f.camera, rules: rules);
     if (index == null) continue;
-    final n = counts[index] ?? 0;
-    if (n >= perWall) continue;
-    counts[index] = n + 1;
-    out.add((frame: f, wallIndex: index));
+    hits.add((frame: f, wallIndex: index, order: hits.length));
   }
-  return out;
+  final ranked = [...hits]..sort((a, b) {
+      final c = (a.frame.windowShare ?? 0).compareTo(b.frame.windowShare ?? 0);
+      return c != 0 ? c : a.order.compareTo(b.order);
+    });
+  final counts = <int, int>{};
+  final keep = <int>{};
+  for (final h in ranked) {
+    final n = counts[h.wallIndex] ?? 0;
+    if (n >= perWall) continue;
+    counts[h.wallIndex] = n + 1;
+    keep.add(h.order);
+  }
+  return [
+    for (final h in hits)
+      if (keep.contains(h.order)) (frame: h.frame, wallIndex: h.wallIndex),
+  ].take(maxTotal).toList();
 }
 
 /// The floor and ceiling photos, at most [perKind] of each (the backend's
