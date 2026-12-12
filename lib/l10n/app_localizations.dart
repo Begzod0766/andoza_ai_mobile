@@ -2236,6 +2236,12 @@ abstract class AppLocalizations {
   /// **'Xona'**
   String get roomDefaultName;
 
+  /// Name of a room saved from a scan or a drawing (and of its project on Home), in the app's language.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mening xonam'**
+  String get myRoomDefaultName;
+
   /// Label above the ceiling-height control on the scan-review and draw-room screens.
   ///
   /// In uz, this message translates to:

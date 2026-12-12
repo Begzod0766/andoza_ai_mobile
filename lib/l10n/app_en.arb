@@ -1362,6 +1362,10 @@
   "@roomDefaultName": {
     "description": "Fallback room name used when the user leaves the room-name field empty."
   },
+  "myRoomDefaultName": "My room",
+  "@myRoomDefaultName": {
+    "description": "Name of a room saved from a scan or a drawing (and of its project on Home), in the app's language."
+  },
   "ceilingHeightLabel": "Ceiling height",
   "@ceilingHeightLabel": {
     "description": "Label above the ceiling-height control on the scan-review and draw-room screens."

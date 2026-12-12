@@ -1206,6 +1206,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get roomDefaultName => 'Xona';
 
   @override
+  String get myRoomDefaultName => 'Mening xonam';
+
+  @override
   String get ceilingHeightLabel => 'Shift balandligi';
 
   @override

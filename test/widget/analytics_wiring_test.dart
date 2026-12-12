@@ -184,11 +184,11 @@ void main() {
     );
 
     // First attempt fails (offline): nothing is logged.
-    expect(await handoffRoomPlan(ref, plan), isNull);
+    expect(await handoffRoomPlan(ref, plan, name: 'Room'), isNull);
     expect(sink.events, isEmpty);
 
     // The retry saves the room: exactly one room_created.
-    expect(await handoffRoomPlan(ref, plan), 'room-1');
+    expect(await handoffRoomPlan(ref, plan, name: 'Room'), 'room-1');
     await tester.pump();
     expect(sink.events.map((e) => '${e.$1} ${e.$2}').toList(), [
       'room_created {method: draw}',

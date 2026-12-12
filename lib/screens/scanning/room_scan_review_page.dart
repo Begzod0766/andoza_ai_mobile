@@ -130,7 +130,7 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       floorPolygon: _plan.floorPolygon,
     );
     try {
-      final roomId = await handoffRoomPlan(ref, plan);
+      final roomId = await handoffRoomPlan(ref, plan, name: l10n.myRoomDefaultName);
       if (roomId == null) {
         // The persistence provider keeps the save's error; say what it was
         // (a refused room is not "check your internet"). The scan stays in

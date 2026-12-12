@@ -826,8 +826,9 @@ class _DrawRoomScreenState extends ConsumerState<DrawRoomScreen>
   Future<void> _finish({bool toSmeta = false}) async {
     setState(() => _saving = true);
     final plan = _plan;
+    final name = AppLocalizations.of(context)!.myRoomDefaultName;
     final saved = await saveDrawnRoom(
-      () => handoffRoomPlan(ref, plan),
+      () => handoffRoomPlan(ref, plan, name: name),
       onSaved: (roomId) {
         if (mounted) {
           context.go(drawnRoomDestination(roomId, toSmeta: toSmeta));

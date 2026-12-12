@@ -52,7 +52,9 @@ void main() {
         source: RoomSource.sketch,
       );
 
-      await handoffRoomPlan(ref, plan);
+      // The caller names the room in the app's language (a Russian app
+      // saved its scans as «Mening xonam», 2026-12-12).
+      await handoffRoomPlan(ref, plan, name: 'Моя комната');
       await tester.pump();
 
       final container = ProviderScope.containerOf(
@@ -69,8 +71,8 @@ void main() {
       final legacy = container.read(activeRoomProvider);
       expect(legacy, isNotNull);
       expect(legacy!.walls, hasLength(4));
-      // Persistence name is preserved so backend behavior is unchanged.
-      expect(legacy.name, 'Mening xonam');
+      // The room (and so the saved room) carries the name it was given.
+      expect(legacy.name, 'Моя комната');
 
       // The estimate uses the TRUE polygon area (12 m²), not the 16 m² box.
       final estimate = container.read(estimateProvider);

@@ -1213,6 +1213,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roomDefaultName => 'Room';
 
   @override
+  String get myRoomDefaultName => 'My room';
+
+  @override
   String get ceilingHeightLabel => 'Ceiling height';
 
   @override
