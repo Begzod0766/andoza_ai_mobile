@@ -3,7 +3,9 @@ import 'dart:math' as math;
 import '../../geometry/geometry_config.dart';
 import '../../geometry/room_geometry.dart';
 import '../../models/room_plan.dart';
+import 'floor_polygon.dart';
 import 'models/captured_room.dart';
+import 'room_sections.dart';
 
 /// A furniture/object detected by RoomPlan, projected onto the app's 2-D floor
 /// plane (metres). Kept separate from [RoomPlan] because the room DTO
@@ -95,12 +97,12 @@ class RoomScanConverter {
   /// [GeometryConfig.angleSnapToleranceDeg] (12°) on purpose.
   static const double _scanStraightenToleranceDeg = 3.0;
 
-  // Sill limits, all measured from the room's own floor plane.
-  /// Schema cap for `RoomOpening.sillHeight`.
-  static const double _maxSillM = 2.5;
+  // Sill limits, all measured from the room's own floor plane. There is no
+  // fixed upper cap: a clerestory window sits ~3.6 m up in a 4.4 m room. The
+  // room's own ceiling bounds it.
 
-  /// How far below the derived floor a sill may sit before it counts as bad
-  /// data rather than measurement noise.
+  /// How far below the derived floor (or above the ceiling) a sill may sit
+  /// before it counts as bad data rather than measurement noise.
   static const double _sillSlackM = 0.25;
 
   /// Used only for missing / absurd data — the manual mapper's default.
@@ -113,6 +115,9 @@ class RoomScanConverter {
   }) {
     // 1. Corners from wall endpoints (world XZ), ordered into a loop.
     var corners = _buildCorners(room.walls);
+    // The room's kind from RoomPlan's sections (iOS 17+), matched on the
+    // traced walls while they are still in world coordinates.
+    final roomType = roomTypeForSections(room.sections, corners);
 
     // 2. Straighten near-axis edges (±3°), drop collinear points.
     if (corners.length >= 3) {
@@ -149,15 +154,25 @@ class RoomScanConverter {
         final centre = _worldToPlane(s.transform) - origin;
         final hit = _nearestWall(corners, centre);
         if (hit == null) return;
-        final height = s.dimensions.y.clamp(0.3, 3.5);
-        openingsPerWall[hit.wallIndex].add(RoomOpening(
-          type: type,
-          width: s.dimensions.x.clamp(0.3, 5.0),
-          height: height,
-          position: hit.position.clamp(0.0, 1.0),
-          sillHeight:
-              type == 'window' ? _windowSill(s, height, floorY) : 0.0,
-        ));
+        final measured = s.dimensions.y.clamp(0.3, 3.5);
+        // The sill comes from the measured height (the surface's centre minus
+        // half of it); only then is the opening fitted under the ceiling.
+        final fitted = fitOpeningUnderCeiling(
+          height: measured,
+          sill: type == 'window'
+              ? _windowSill(s, measured, floorY, ceiling)
+              : 0.0,
+          ceiling: ceiling,
+        );
+        openingsPerWall[hit.wallIndex].add(
+          RoomOpening(
+            type: type,
+            width: s.dimensions.x.clamp(0.3, 5.0),
+            height: fitted.height,
+            position: hit.position.clamp(0.0, 1.0),
+            sillHeight: fitted.sill,
+          ),
+        );
       }
 
       for (final d in room.doors) {
@@ -172,8 +187,11 @@ class RoomScanConverter {
       }
     }
 
-    // 6. Assemble the RoomPlan (corners + walls carrying their openings).
-    final plan = _assemble(corners, openingsPerWall, ceiling, source, name);
+    // 6. Assemble the RoomPlan (corners + walls carrying their openings), with
+    //    RoomPlan's own floor outline (iOS 17) when it lines up with them.
+    final floor = corners.length >= 3 ? _floorOutline(room.floors, origin, corners) : null;
+    final plan = _assemble(
+        corners, openingsPerWall, ceiling, source, name, roomType, floor);
 
     // 7. Furniture detection is deliberately dropped: a LiDAR scan is for the
     //    room's own shape (walls, doors, windows), and RoomPlan's furniture
@@ -387,15 +405,57 @@ class RoomScanConverter {
   /// space; subtracting the floor plane is what makes it a sill. The old code
   /// used the absolute world Y, which on every real scan is negative and so hit
   /// the fallback every time.
-  static double _windowSill(ScanSurface s, double height, double? floorY) {
+  ///
+  /// The real sill is kept up to `ceiling - _minOpeningM`: a high window stays
+  /// high, and [fitOpeningUnderCeiling] then trims its height. Until 2026-12-11
+  /// anything above 2.5 m fell back to 0.9 m, so the two clerestory windows of
+  /// a 4.39 m office (real sills ~3.64 / 3.59 m) were saved at 0.9 m (prod
+  /// room d69defc2). The fallback is only for bad data: non-finite, well below
+  /// the floor, or a bottom edge above the ceiling. Same rule as the backend's
+  /// `_window_sill`.
+  static double _windowSill(
+    ScanSurface s,
+    double height,
+    double? floorY,
+    double ceiling,
+  ) {
     if (floorY == null) return _fallbackSillM;
     final sill = s.transform.m[13] - height / 2.0 - floorY;
-    if (!sill.isFinite || sill < -_sillSlackM || sill > _maxSillM) {
+    if (!sill.isFinite ||
+        sill < -_sillSlackM ||
+        sill > ceiling + _sillSlackM) {
       return _fallbackSillM;
     }
-    // A hair below the floor plane is measurement noise, not bad data.
-    return math.max(0.0, sill);
+    // A hair below the floor plane is measurement noise, not bad data; a sill
+    // so high that not even a minimum opening fits is lowered just enough.
+    return math.max(0.0, math.min(sill, ceiling - _minOpeningM));
   }
+
+  /// Fits an opening under [ceiling]: a top above the ceiling is cut to it,
+  /// and a sill that leaves less than the 0.3 m minimum opening is lowered so
+  /// the minimum still fits. An opening that already fits is returned as is.
+  ///
+  /// The ceiling is the MEDIAN wall height, so a pass-through or door RoomPlan
+  /// measured a few cm taller, or a window high on the wall, used to reach
+  /// above it — and the backend refused the whole room (422) for that one
+  /// opening (prod, 2026-12-10). Same rule as the backend's `fit_openings`.
+  static ({double height, double sill}) fitOpeningUnderCeiling({
+    required double height,
+    required double sill,
+    required double ceiling,
+  }) {
+    if (height + sill <= ceiling) return (height: height, sill: sill);
+    final s = sill > ceiling - _minOpeningM
+        ? math.max(0.0, ceiling - _minOpeningM)
+        : sill;
+    return (
+      height: math.max(_minOpeningM, math.min(height, ceiling - s)),
+      sill: s,
+    );
+  }
+
+  /// RoomOpening's (and the backend's) smallest width / height.
+  static const double _minOpeningM = 0.3;
 
   // ── misc ─────────────────────────────────────────────────────────────────
 
@@ -422,12 +482,31 @@ class RoomScanConverter {
     return median.clamp(GeometryConfig.minHeightM, GeometryConfig.maxHeightM);
   }
 
+  /// RoomPlan's largest floor outline in the walls' frame (minus the same
+  /// [origin]), tidied like the walls (±3° snap, 5 cm lengths), or null when
+  /// there is none or it is not a sane outline lining up with [corners].
+  /// Same rule as the backend's `_floor_outline`.
+  static List<Vec2>? _floorOutline(
+      List<List<Vec2>> floors, Vec2 origin, List<Vec2> corners) {
+    if (floors.isEmpty) return null;
+    var largest = floors.first;
+    for (final f in floors) {
+      if (shoelaceArea(f) > shoelaceArea(largest)) largest = f;
+    }
+    final local = _ensureCcw([for (final p in largest) p - origin]);
+    if (local.length < 3) return null;
+    final floor = cleanFloorPolygon(_straighten(local));
+    return floor != null && linesUp(floor, corners) ? floor : null;
+  }
+
   static RoomPlan _assemble(
     List<Vec2> corners,
     List<List<RoomOpening>> openingsPerWall,
     double ceiling,
     RoomSource source,
     String name,
+    String? roomType,
+    List<Vec2>? floorPolygon,
   ) {
     if (corners.length < 3) {
       // Degenerate scan — hand back a minimal (invalid) plan; the UI surfaces
@@ -457,6 +536,8 @@ class RoomScanConverter {
       ceilingHeightM: ceiling,
       source: source,
       name: name,
+      roomType: roomType,
+      floorPolygon: floorPolygon,
     );
   }
 }

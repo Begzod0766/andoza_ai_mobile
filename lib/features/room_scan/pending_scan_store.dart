@@ -24,6 +24,7 @@ class PendingScanStore {
 
   static const _kRawJson = 'pending_scan_raw_json';
   static const _kVersion = 'pending_scan_version';
+  static const _kMode = 'pending_scan_mode';
   static const _kSavedAt = 'pending_scan_saved_at_ms';
   static const _kUsdzFileName = 'pending_scan.usdz';
 
@@ -46,6 +47,7 @@ class PendingScanStore {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kRawJson, scan.rawJson);
     await prefs.setString(_kVersion, scan.version);
+    await prefs.setString(_kMode, scan.mode.name);
     await prefs.setInt(_kSavedAt, DateTime.now().millisecondsSinceEpoch);
   }
 
@@ -76,6 +78,7 @@ class PendingScanStore {
         rawJson: rawJson,
         usdzPath: usdzFile.path,
         version: prefs.getString(_kVersion) ?? 'roomplan-1',
+        mode: ScanMode.parse(prefs.getString(_kMode)),
       );
       return (draft: draft, scan: scan);
     } catch (_) {
@@ -88,6 +91,7 @@ class PendingScanStore {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_kRawJson);
     await prefs.remove(_kVersion);
+    await prefs.remove(_kMode);
     await prefs.remove(_kSavedAt);
     try {
       final f = await _usdzFile();
@@ -103,6 +107,7 @@ class PendingScanStore {
 
   static const _kFlatJson = 'pending_flat_json';
   static const _kFlatPrefix = 'pending_flat_';
+  static const _kFlatMode = 'pending_flat_mode';
 
   static Future<File> _flatUsdz(int i) async =>
       File('${(await documentsDir()).path}/$_kFlatPrefix$i.usdz');
@@ -117,6 +122,9 @@ class PendingScanStore {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
         _kFlatJson, jsonEncode([for (final r in flat.rooms) r.rawJson]));
+    // One session, one mode.
+    await prefs.setString(
+        _kFlatMode, (flat.rooms.isEmpty ? ScanMode.real : flat.rooms.first.mode).name);
   }
 
   static Future<bool> hasPendingFlat() async {
@@ -132,6 +140,7 @@ class PendingScanStore {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_kFlatJson);
     if (raw == null) return null;
+    final mode = ScanMode.parse(prefs.getString(_kFlatMode));
     final drafts = <RoomScanDraft>[];
     final scans = <ScanResult>[];
     try {
@@ -147,7 +156,11 @@ class PendingScanStore {
           if (!draft.plan.isValid) continue;
           drafts.add(draft);
           scans.add(ScanResult(
-              room: room, rawJson: list[i], usdzPath: file.path, version: 'roomplan-1'));
+              room: room,
+              rawJson: list[i],
+              usdzPath: file.path,
+              version: 'roomplan-1',
+              mode: mode));
         } catch (_) {
           // One unreadable room does not lose the others.
         }
@@ -165,6 +178,7 @@ class PendingScanStore {
   static Future<void> clearFlat() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_kFlatJson);
+    await prefs.remove(_kFlatMode);
     try {
       final dir = await documentsDir();
       for (final f in dir.listSync().whereType<File>()) {

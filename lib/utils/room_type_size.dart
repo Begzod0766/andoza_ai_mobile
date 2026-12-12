@@ -10,6 +10,10 @@ const kRoomTypes = [
   'kabinet',
   'hammom',
   'balkon',
+  // Kinds RoomPlan cannot name (2026-12-12): a hallway, an office, a classroom.
+  'dahliz',
+  'ofis',
+  'sinf',
 ];
 
 /// A room's starting walls: [length] is walls A/C, [width] walls B/D (metres).
@@ -25,6 +29,9 @@ const Map<String, RoomSize> kRoomTypeSizeM = {
   'mehmonxona': (length: 5.0, width: 4.0),
   'kabinet': (length: 3.0, width: 2.5),
   'balkon': (length: 3.0, width: 1.2),
+  'dahliz': (length: 4.0, width: 1.5),
+  'ofis': (length: 6.0, width: 5.0),
+  'sinf': (length: 8.0, width: 6.0),
 };
 
 /// The app wizard's size for a room with no type (unchanged from before types).
@@ -62,6 +69,9 @@ String roomTypeLabel(AppLocalizations l10n, String type) => switch (type) {
       'kabinet' => l10n.roomKabinet,
       'hammom' => l10n.roomHammom,
       'balkon' => l10n.roomBalkon,
+      'dahliz' => l10n.roomDahliz,
+      'ofis' => l10n.roomOfis,
+      'sinf' => l10n.roomSinf,
       _ => type,
     };
 

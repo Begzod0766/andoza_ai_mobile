@@ -51,9 +51,9 @@ Hammasi `/api/v1` ga nisbatan. Har bir mavzu uchun bitta repository fayli (`lib/
 | Kvartira va xonalar | `GET/POST /apartments`; `GET/PATCH/DELETE /apartments/{id}`; `GET/POST /apartments/{id}/rooms` (yaratishda `room_type` — `hammom`, `oshxona`, … — tanlangan bo'lsa yuboriladi); `GET/PATCH/DELETE /rooms/{id}` (loyiha/xona nomini o'zgartirish va o'chirish: kartochkadagi "⋮", `screens/projects/project_menu.dart`) | `apartment_repository.dart` |
 | Xona holati | `GET/POST/PATCH /rooms/{id}/state`; `GET /rooms/{id}/delta` | `room_state_repository.dart` |
 | Bezak va elektr | `GET/PUT /rooms/{id}/decoration`; `GET/PUT /rooms/{id}/electrical` | `decoration_repository.dart`, `electrical_repository.dart` |
-| Smeta | `POST /rooms/{id}/estimate/preview`, `POST /rooms/{id}/estimate`; `GET /rooms/{id}/estimates`, `GET /estimates/{id}`; `GET /rooms/{id}/estimate/pdf` | `estimate_repository.dart` |
+| Smeta | `POST /rooms/{id}/estimate/preview`, `POST /rooms/{id}/estimate`; `GET /rooms/{id}/estimates`, `GET /estimates/{id}`; `GET /rooms/{id}/estimate/pdf`. Uy kartochkasidagi preview xona `updated_at` bo'yicha keshlanadi (`roomEstimateProvider`, 5 daqiqa): rejim almashtirish so'rov yubormaydi, faqat xona o'zgarsa, Studio'dan qaytilsa, kesh eskirsa yoki pastga tortilsa qayta so'raladi | `estimate_repository.dart`, `providers/estimate_api_provider.dart` |
 | AI | `POST /rooms/{id}/ai-build` (SSE oqim; tanlangan uslub so'rov boshiga `"Hi-Tech uslubida. "` deb qo'shiladi, `styledPrompt`); `POST /rooms/{id}/smeta/ask` | `ai_repository.dart` |
-| Skaner | `POST /rooms/{id}/room-scan` (multipart: `usdz`, `room_json`, ixtiyoriy `scan_group` — ko'p xonali sessiya); `POST /rooms/{id}/room-scan/objects`; `POST /rooms/{id}/thumbnail` | `features/room_scan/room_scan_service.dart` |
+| Skaner | `POST /rooms/{id}/room-scan` (multipart: `usdz`, `room_json` — iOS 17+ da ixtiyoriy `roomSections`, `floorPolygons` (pol konturi, dunyo `[x, z]` metr) va obyektlarda `attributeValues` bilan, ixtiyoriy `scan_group` — ko'p xonali sessiya, `scan_mode` — `simple` yoki `real`, standart `real`, 2026-12-12 dan); `POST /rooms/{id}/room-scan/frames` (`simple` skanga 409, ilova uni chaqirmaydi; multipart: `frames` × 1–24 JPEG ≤ 3 MB, `wall_indexes` — JSON massiv; ixtiyoriy `surface_frames` × ≤ 4 JPEG + `surfaces` — `["floor","ceiling",…]`, har turdan ≤ 2, backend 2026-12-11 dan; devor, pol va shipning hozirgi rangi/qoplamasi tahlili, javobi kutilmaydi, 429/502 jim o'tadi); `POST /rooms/{id}/room-scan/objects`; `POST /rooms/{id}/thumbnail` | `features/room_scan/room_scan_service.dart` |
 | Katalog | `GET /materials`, `/materials/{id}/offers`, `/furniture` (`?store=` bitta do'konniki), `/furniture/{id}`, `/stores`, `/stores/{id}`, `/ustalar`. Ro'yxatlar 100 talik sahifalar bo'yicha oxirigacha olinadi; do'kon qidiruvi serverda, `?q=` bilan (≤ 100 belgi) | `catalog_repository.dart` |
 | Buyurtmalar | `GET/POST /orders` | `orders_repository.dart` |
 | Oboylar | `GET /wallpapers`; `POST /wallpapers` (multipart) | `wallpaper_repository.dart` |
@@ -88,6 +88,15 @@ tekshiradi, shunda forma nima noto'g'ri ekanini aytadi:
   migratsiya 1786000056), `lat`/`lng` faqat juft va O'zbekiston qutisi ichida
   (lat 37–45.8, lng 55.8–73.3). PATCH'da ikkalasi `null` — pinni olib tashlash.
   Arizada ilova manzilni majburiy qiladi; server uni ixtiyoriy qoldiradi.
+- **Xona eshik/derazalari** (`POST /apartments/{id}/rooms`): `height + sill_height`
+  shiftdan (`ceiling_h`) oshmasin, bitta devordagi teshiklar maydoni devor
+  maydonidan (`length × ceiling_h`) katta bo'lmasin. Yaratishda (va
+  `/room-scan`da) server endi xonani rad etmaydi, teshikni moslaydi
+  (andoza_ai `fit_openings`); `PATCH` esa qat'iy qoladi. Ilova baribir o'zi
+  moslab yuboradi: `RoomScanConverter.fitOpeningUnderCeiling` va
+  `room_geometry_mapper.dart` (`_fitToWall`). Saqlash xatosi
+  `scanSaveFailedMessage` bilan sababiga qarab ko'rsatiladi; skan
+  `PendingScanStore`da qoladi.
 
 422 javobidagi `detail` ikki xil bo'ladi. Pydantic ro'yxati (`[{loc, msg, type}]`)
 inglizcha, shuning uchun foydalanuvchiga umumiy xabar ko'rsatiladi. Oddiy satr

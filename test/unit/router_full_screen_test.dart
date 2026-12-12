@@ -27,9 +27,6 @@ void main() {
     // shell-navigator U4 landed underneath it and the tap did nothing.
     '/masters/u4',
     '/masters/u5',
-    '/setup/dimensions',
-    '/setup/wall-measurements',
-    '/setup/summary',
     // «Yangi loyiha» paths: the size form, templates and the flat estimate.
     '/setup/quick',
     '/setup/templates',

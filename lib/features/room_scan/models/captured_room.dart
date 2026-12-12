@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../geometry/room_geometry.dart' show Vec2;
+
 part 'captured_room.freezed.dart';
 
 /// Models for the subset of Apple RoomPlan `CapturedRoom` JSON we actually
@@ -86,6 +88,19 @@ abstract class ScanObject with _$ScanObject {
   }) = _ScanObject;
 }
 
+/// A RoomPlan section (iOS 17+): what kind of room RoomPlan thinks a part of
+/// the scan is. [label] is Apple's `CapturedRoom.Section.Label` raw value
+/// (`livingRoom`, `bedroom`, `bathroom`, `kitchen`, `diningRoom`,
+/// `unidentified`); [center] is in the scan's world frame, like transforms.
+@freezed
+abstract class ScanSection with _$ScanSection {
+  const factory ScanSection({
+    required String label,
+    required Vec3 center,
+    @Default(0) int story,
+  }) = _ScanSection;
+}
+
 @freezed
 abstract class CapturedRoom with _$CapturedRoom {
   const factory CapturedRoom({
@@ -94,6 +109,11 @@ abstract class CapturedRoom with _$CapturedRoom {
     @Default(<ScanSurface>[]) List<ScanSurface> windows,
     @Default(<ScanSurface>[]) List<ScanSurface> openings,
     @Default(<ScanObject>[]) List<ScanObject> objects,
+    /// Empty for iOS 15–16 scans and older app builds.
+    @Default(<ScanSection>[]) List<ScanSection> sections,
+    /// RoomPlan's floor outlines (iOS 17+), each in world `(x, z)` metres
+    /// (`Vec2.y` = world Z). Empty for iOS 15–16 scans and older builds.
+    @Default(<List<Vec2>>[]) List<List<Vec2>> floors,
   }) = _CapturedRoom;
 }
 
@@ -106,7 +126,79 @@ CapturedRoom parseCapturedRoom(Map<String, dynamic> json) {
     windows: _surfaces(json['windows']),
     openings: _surfaces(json['openings']),
     objects: _objects(json['objects']),
+    // `roomSections` is what the app writes itself (RoomScanExtras.swift);
+    // Apple's own `sections` encoding is read only when that is absent.
+    sections: _sections(json['roomSections'] ?? json['sections']),
+    // `floorPolygons` is the app's own (RoomScanExtras.swift, world x/z);
+    // Apple's `floors` surfaces are read only when that is absent.
+    floors: json['floorPolygons'] != null
+        ? _floorPolygons(json['floorPolygons'])
+        : _appleFloors(json['floors']),
   );
+}
+
+const _maxFloors = 8;
+const _maxFloorCorners = 64;
+
+/// The app's `floorPolygons`: `[[[x, z], …], …]`. An outline with a bad
+/// point, or under 3 / over 64 points, is dropped whole.
+List<List<Vec2>> _floorPolygons(Object? raw) {
+  if (raw is! List) return const [];
+  final out = <List<Vec2>>[];
+  for (final poly in raw.take(_maxFloors)) {
+    if (poly is! List || poly.length < 3 || poly.length > _maxFloorCorners) continue;
+    final pts = <Vec2>[];
+    for (final p in poly) {
+      final x = p is List && p.length >= 2 ? _toDouble(p[0]) : null;
+      final z = p is List && p.length >= 2 ? _toDouble(p[1]) : null;
+      if (x == null || z == null || !x.isFinite || !z.isFinite) break;
+      pts.add(Vec2(x, z));
+    }
+    if (pts.length == poly.length) out.add(List.unmodifiable(pts));
+  }
+  return out;
+}
+
+/// Apple's own `floors` (a `CapturedRoom.Surface` each): `polygonCorners`
+/// local to its `transform`; world = transform × (corner, 1), then X and Z.
+List<List<Vec2>> _appleFloors(Object? raw) {
+  if (raw is! List) return const [];
+  final out = <List<Vec2>>[];
+  for (final e in raw.take(_maxFloors)) {
+    if (e is! Map) continue;
+    final corners = e['polygonCorners'];
+    if (corners is! List || corners.length < 3 || corners.length > _maxFloorCorners) continue;
+    final m = _transform(e['transform']).m;
+    final pts = <Vec2>[];
+    for (final c in corners) {
+      final v = _vec3(c);
+      if (v == null) break;
+      pts.add(Vec2(
+        m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12],
+        m[2] * v.x + m[6] * v.y + m[10] * v.z + m[14],
+      ));
+    }
+    if (pts.length == corners.length) out.add(List.unmodifiable(pts));
+  }
+  return out;
+}
+
+List<ScanSection> _sections(Object? raw) {
+  if (raw is! List) return const [];
+  final out = <ScanSection>[];
+  for (final e in raw) {
+    if (e is! Map) continue;
+    final label = e['label'];
+    final center = _vec3(e['center']);
+    if (label is! String || label.isEmpty || center == null) continue;
+    final story = e['story'];
+    out.add(ScanSection(
+      label: label,
+      center: center,
+      story: story is num ? story.toInt() : 0,
+    ));
+  }
+  return out;
 }
 
 List<ScanSurface> _surfaces(Object? raw) {

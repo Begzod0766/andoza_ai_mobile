@@ -70,18 +70,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loginEmptyFields => 'Пожалуйста, заполните все поля';
 
   @override
-  String get b1Question => 'В каком состоянии сейчас ваша комната?';
-
-  @override
-  String get b1DontKnowDifference => 'Не знаете разницу? →';
-
-  @override
-  String get b1FloorCeilingDifferent => 'Если пол или потолок отличаются →';
-
-  @override
-  String get b1EnterRoom => 'Войти в комнату';
-
-  @override
   String get brandName => 'AndozaAI';
 
   @override
@@ -521,13 +509,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopCheckout => 'Оформить заказ';
 
   @override
-  String get shopCheckoutTitle => 'Оплата';
+  String get shopCheckoutTitle => 'Оформление заказа';
 
   @override
   String get shopDeliveryAddress => 'Адрес доставки';
 
   @override
-  String get shopAddressHint => 'Адрес';
+  String get shopAddressHint => 'Город, район, улица, дом';
 
   @override
   String get shopPhoneHint => 'Номер телефона';
@@ -536,13 +524,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopPaymentMethod => 'Способ оплаты';
 
   @override
+  String get shopPaymentCashTitle => 'Наличные / по договорённости';
+
+  @override
+  String get shopPaymentCashHint =>
+      'В приложении деньги не списываются. Продавец свяжется с вами и договорится об оплате: наличными при доставке или по договорённости.';
+
+  @override
+  String get shopPlaceOrder => 'Оформить заказ';
+
+  @override
   String get shopOrderSummary => 'Сводка заказа';
-
-  @override
-  String get shopAmountDue => 'К оплате';
-
-  @override
-  String get shopPay => 'Оплатить';
 
   @override
   String shopOrderSaveError(String error) {
@@ -1021,108 +1013,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboardingDemoTryMyself => 'Попробую сам';
 
   @override
-  String get commonBackTo3d => 'Вернуться в 3D';
-
-  @override
-  String get designSurfaceFloorHeading => 'Пол';
-
-  @override
-  String get designSurfaceCeilingHeading => 'Потолок';
-
-  @override
-  String get designFloorRaw => 'Черновой бетон';
-
-  @override
-  String get designFloorPlastered => 'Стяжка';
-
-  @override
-  String get designFloorPuttied => 'Есть покрытие';
-
-  @override
-  String get designCeilingRaw => 'Черновой';
-
-  @override
-  String get designCeilingPlastered => 'Штукатурка';
-
-  @override
-  String get designCeilingPuttied => 'Готово';
-
-  @override
-  String designRoomEntryIntro(String condition) {
-    return 'Ваша комната в таком состоянии — $condition. Теперь оформим её поэтапно.';
-  }
-
-  @override
-  String get designConditionRaw => 'в состоянии коробки';
-
-  @override
-  String get designConditionPlastered => 'оштукатурена';
-
-  @override
-  String get designConditionPuttied => 'прошпаклёвана';
-
-  @override
-  String get designToastShpaklovkaAdded => '✓ Шпаклёвка добавлена';
-
-  @override
-  String get designStageBoyoqOboi => 'Этап краски/обоев';
-
-  @override
-  String get designRailTabBoyoq => 'Краска';
-
-  @override
-  String get designDragHint => 'Перетащите материал пальцем на стену';
-
-  @override
-  String get designNextStage => 'Следующий этап →';
-
-  @override
-  String get interiorToastFloorApplied => '✓ Применено к полу';
-
-  @override
-  String get interiorStagePol => 'Этап пола';
-
-  @override
-  String get interiorRailTabKafel => 'Плитка';
-
-  @override
-  String get interiorRailTabLaminat => 'Ламинат';
-
-  @override
-  String get interiorRailTabParket => 'Паркет';
-
-  @override
-  String get interiorRailTabBeton => 'Бетон';
-
-  @override
-  String get interiorStageMebel => 'Этап мебели';
-
-  @override
-  String get interiorRailTabMehmonxona => 'Гостиная';
-
-  @override
-  String get interiorRailTabOshxona => 'Кухня';
-
-  @override
-  String get interiorRailTabYotoqxona => 'Спальня';
-
-  @override
-  String get interiorRailTabVanna => 'Ванная';
-
-  @override
-  String get interiorWalkthroughHint =>
-      'Можно ходить по полу — проведите пальцем';
-
-  @override
-  String get interiorGoToPlan => 'Перейти к плану →';
-
-  @override
-  String get interiorDecorationComplete => 'Оформление завершено';
-
-  @override
-  String get interiorGoToElectrical => 'Перейти к электрике →';
-
-  @override
   String get interiorWallpaperAdded => '✓ Обои добавлены в библиотеку';
 
   @override
@@ -1142,36 +1032,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get interiorNoWallpapers =>
       'Обоев пока нет — загрузите первое изображение';
-
-  @override
-  String get electricalWireRouting => 'Прокладка проводки';
-
-  @override
-  String get electricalView2d => '2D план';
-
-  @override
-  String get electricalView3d => '3D';
-
-  @override
-  String get electricalViewBoth => 'Оба';
-
-  @override
-  String get electricalRecomputeRoute => 'Пересчитать трассу';
-
-  @override
-  String get electricalNext => 'Далее →';
-
-  @override
-  String get electricalResult => 'Результат электрики';
-
-  @override
-  String get electricalFinish => 'Завершить →';
-
-  @override
-  String get electricalProjectReady => 'Ваш проект готов';
-
-  @override
-  String get electricalViewEstimate => 'Смотреть смету →';
 
   @override
   String get estimateTitlePrefix => 'Смета ремонта';
@@ -1329,15 +1189,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studioLoginRequired => 'Войдите в систему, чтобы открыть студию.';
 
   @override
+  String get studioLoading => 'Студия загружается…';
+
+  @override
   String studioLoadFailed(String error) {
     return 'Студия не загрузилась: $error';
   }
 
   @override
   String get studioWebViewTitle => '3D Студия';
-
-  @override
-  String get actionAdd => 'Добавить';
 
   @override
   String get actionPrev => 'Назад';
@@ -1356,102 +1216,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get measureLength => 'Длина';
-
-  @override
-  String get furnitureDelete => 'Удалить';
-
-  @override
-  String get furnitureRotate => 'Повернуть';
-
-  @override
-  String get electricalTotalsTitle => 'Электрика рассчитана';
-
-  @override
-  String get electricalTotalsWireLabel => 'всего провода';
-
-  @override
-  String get electricalTotalsDeviceLabel => 'устройств';
-
-  @override
-  String electricalTotalsSocketWires(String meters) {
-    return 'Провода розеток $meters м';
-  }
-
-  @override
-  String electricalTotalsSwitchWires(String meters) {
-    return 'Провода выключателей $meters м';
-  }
-
-  @override
-  String electricalTotalsSwitchLightSummary(int switches, int lights) {
-    return '$switches выключателей · $lights светильников';
-  }
-
-  @override
-  String get electricalTotalsColDevice => 'Устройство';
-
-  @override
-  String get electricalTotalsColWall => 'Стена';
-
-  @override
-  String get electricalTotalsColHeight => 'Высота';
-
-  @override
-  String get dimensionsTitle => 'Размеры комнаты';
-
-  @override
-  String get dimensionsTabManual => 'Ввести вручную';
-
-  @override
-  String get dimensionsTabUpload => 'Загрузить план';
-
-  @override
-  String dimensionsTotalSummary(int count, String area) {
-    return 'Всего: $count комн. · $area м²';
-  }
-
-  @override
-  String get dimensionsNextMeasure => 'Далее: замер стен';
-
-  @override
-  String get dimensionsConvert3d => 'Преобразовать в 3D';
-
-  @override
-  String get dimensionsAddRoom => '+ Добавить комнату';
-
-  @override
-  String dimensionsRoomDefaultName(int number) {
-    return 'Комната $number';
-  }
-
-  @override
-  String get dimensionsRoomNameLabel => 'Название комнаты';
-
-  @override
-  String get dimensionsLengthLabel => 'Длина (м)';
-
-  @override
-  String get dimensionsWidthLabel => 'Ширина (м)';
-
-  @override
-  String get dimensionsHeightLabel => 'Высота (м)';
-
-  @override
-  String get dimensionsUploadTitle => 'Загрузите изображение плана';
-
-  @override
-  String get dimensionsUploadHint =>
-      'PNG или JPG · максимум 10 МБ\nИли перетащите сюда';
-
-  @override
-  String get dimensionsChooseFile => 'Выбрать файл';
-
-  @override
-  String get dimensionsUploadNote =>
-      'Для точного результата загрузите план с указанными размерами';
-
-  @override
-  String get openingAddTitle => 'Добавить дверь/окно';
 
   @override
   String get openingAddSpaced => 'Дверь / Окно добавить';
@@ -1496,43 +1260,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get newProjectLidarCaption => 'Отсканируйте комнату с LiDAR';
 
   @override
-  String get newProjectPhotoTitle => '360° Фотоскан';
-
-  @override
-  String get newProjectPhotoDesc =>
-      'Сфотографируйте комнату на 360° — приложение само определит точки';
-
-  @override
   String get newProjectDrawTitle => 'Нарисуйте сами';
 
   @override
   String get newProjectDrawCaption => 'Нарисуйте комнату пальцем';
 
   @override
-  String get summarySavedTitle => 'Размеры сохранены!';
-
-  @override
-  String get summaryStatFloor => 'пол';
-
-  @override
-  String get summaryStatWallNet => 'стена (нетто)';
-
-  @override
-  String get summaryStatPerimeter => 'периметр';
-
-  @override
-  String get summaryStatOpenings => 'дверь/окно';
-
-  @override
   String summaryOpeningsCount(int count) {
     return '$count шт.';
   }
-
-  @override
-  String get summaryOpeningsNote => 'Двери/окна автоматически вычтены (нетто)';
-
-  @override
-  String get summaryAddRoom => '+ Добавить новую комнату';
 
   @override
   String get roomSetupDefaultProjectName => 'Ремонт гостиной';
@@ -1606,14 +1342,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wizardStartDesign => 'Начать оформление';
 
   @override
-  String get measureOpenings => 'Двери / окна';
-
-  @override
-  String measureFromLeft(String offset) {
-    return 'Слева $offset м';
-  }
-
-  @override
   String get lidarScanning => 'Сканирование...';
 
   @override
@@ -1627,17 +1355,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lidarLabelWindow => 'окно';
-
-  @override
-  String photoPointsCount(int captured, int total) {
-    return '$captured/$total точка';
-  }
-
-  @override
-  String get photoTurnHint => 'Поверните телефон к следующей точке';
-
-  @override
-  String get photoCapture => 'Сфотографировать';
 
   @override
   String get scanReviewTitle => 'Результат сканирования';
@@ -1701,8 +1418,39 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanReviewSummaryRescanHint => 'Пересканируйте ближе и медленнее.';
 
   @override
+  String get scanReviewMissedOpeningTitle => 'Пропущена дверь или окно?';
+
+  @override
+  String get scanReviewMissedOpeningTap =>
+      'Нажмите на стену на плане — добавите дверь или окно в этом месте.';
+
+  @override
+  String get flatReviewMissedOpeningHint =>
+      'Нажмите «Двери и окна» под комнатой и добавьте.';
+
+  @override
+  String flatReviewRoomOpenings(int count) {
+    return 'Двери и окна: $count';
+  }
+
+  @override
+  String get flatReviewRoomOpeningsDone => 'Готово';
+
+  @override
+  String get scanReviewEditsNotSaved =>
+      'Правки скана (двери, окна, высота потолка) не сохранились — исправьте в Студии.';
+
+  @override
   String get scanReviewSaveFailed =>
       'Не удалось сохранить комнату. Проверьте интернет.';
+
+  @override
+  String get scanReviewSaveRejected =>
+      'Сервер не принял комнату. Скан сохранён на телефоне — попробуйте ещё раз.';
+
+  @override
+  String get scanReviewSaveServerError =>
+      'Ошибка при сохранении комнаты. Скан сохранён на телефоне — попробуйте ещё раз чуть позже.';
 
   @override
   String scanReviewUploadFailed(String error) {
@@ -2460,6 +2208,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanReviewRoomType => 'Тип комнаты';
 
   @override
+  String get roomDahliz => 'Прихожая';
+
+  @override
+  String get roomOfis => 'Офис';
+
+  @override
+  String get roomSinf => 'Учебный класс';
+
+  @override
+  String get scanReviewRoomTypeUnknown =>
+      'Сканер не определил тип комнаты. Выберите, что это за комната.';
+
+  @override
+  String get scanReviewRoomTypeRequired => 'Сначала выберите тип комнаты';
+
+  @override
   String get placementPol => 'На полу';
 
   @override
@@ -2883,9 +2647,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Товар для пола не выбран — цена взята по средней в магазинах (примерно).';
 
   @override
-  String get scanChoiceTitle => 'Что сканируем?';
-
-  @override
   String get scanChoiceOneRoom => 'Одну комнату';
 
   @override
@@ -2894,6 +2655,31 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get scanChoiceFlatHint =>
       'Сканируйте комнаты подряд — они встанут на свои места в плане';
+
+  @override
+  String get scanModeTitle => 'Тип сканирования';
+
+  @override
+  String get scanModeSimpleTitle => 'Простой';
+
+  @override
+  String get scanModeSimpleBody => 'Размеры комнаты, окна и двери';
+
+  @override
+  String get scanModeSimpleNote => 'Быстрее: без фото';
+
+  @override
+  String get scanModeRealTitle => 'Реальный';
+
+  @override
+  String get scanModeRealBody =>
+      'Настоящие цвета и оборудование комнаты, реальный вид в 3D';
+
+  @override
+  String get scanModeRealNote => 'Также фотографирует стены, пол и потолок';
+
+  @override
+  String get scanModeStart => 'Начать сканирование';
 
   @override
   String get scanNextRoom => 'Следующая комната';
@@ -3067,6 +2853,45 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanCoachKeepGoing => 'Продолжайте сканирование';
+
+  @override
+  String get scanFinishHint => 'Заодно определяем цвет стен';
+
+  @override
+  String scanWallCoverage(String done, String total) {
+    return 'Цвет стен: $done/$total';
+  }
+
+  @override
+  String get scanGuideTitle => 'Наведите камеру на эти стены на 2 секунды';
+
+  @override
+  String get scanGuideLeft => '← Повернитесь влево';
+
+  @override
+  String get scanGuideRight => 'Повернитесь вправо →';
+
+  @override
+  String get scanGuideBehind => '↻ Повернитесь назад';
+
+  @override
+  String get scanGuideAhead =>
+      'Смотрите прямо на стену с 1–3 м и не двигайтесь';
+
+  @override
+  String get scanGuideSkip => 'Пропустить';
+
+  @override
+  String get scanGuideFloorTitle => 'Посмотрите на пол 2 секунды';
+
+  @override
+  String get scanGuideFloor => '↓ Наклоните телефон вниз, на пол';
+
+  @override
+  String get scanGuideCeilingTitle => 'Посмотрите на потолок 2 секунды';
+
+  @override
+  String get scanGuideCeiling => '↑ Наклоните телефон вверх, на потолок';
 
   @override
   String get errorNoInternet =>
@@ -3340,35 +3165,105 @@ class AppLocalizationsRu extends AppLocalizations {
   String get forgotPasswordContactSupport => 'Написать в поддержку';
 
   @override
-  String get arScanOpeningsHint =>
-      'Наведите прицел под левый и правый край двери или окна и нажмите «Добавить край»';
-
-  @override
-  String get arScanAddEdge => 'Добавить край';
-
-  @override
   String get arScanDoor => 'Дверь';
 
   @override
   String get arScanWindow => 'Окно';
 
   @override
-  String get arScanOpeningOtherWall => 'Оба края должны быть на одной стене';
-
-  @override
-  String get arScanOpeningTooNarrow => 'Слишком узко — отметьте края заново';
+  String get arScanOpeningTooNarrow => 'Слишком узко — растяните шире';
 
   @override
   String get arScanOpeningOverlap => 'Здесь уже есть дверь или окно';
 
   @override
-  String get arScanAimWallBase => 'Наведите прицел на низ стены';
+  String get arScanAimWallBase => 'Наведите прицел на пол у стены, под дверью';
 
   @override
   String get arScanAddOpenings => 'Добавить двери и окна';
 
   @override
   String get arScanOpeningsDone => 'Готово';
+
+  @override
+  String get arScanPlacePoint => 'Поставить точку';
+
+  @override
+  String get arScanDoorStartHint =>
+      'Наведите прицел на пол у одного края двери, вплотную к стене';
+
+  @override
+  String get arScanWindowStartHint => 'Наведите прицел на один угол окна';
+
+  @override
+  String get arScanStretchHint =>
+      'Поверните телефон к противоположному углу и нажмите «Подтвердить»';
+
+  @override
+  String get arScanAimWall => 'Наведите прицел на стену';
+
+  @override
+  String get arScanOpeningTooShort => 'Слишком низко — растяните выше';
+
+  @override
+  String get arScanChooseDoorType => 'Выберите тип двери';
+
+  @override
+  String get arScanDoorTypeTitle => 'Тип двери';
+
+  @override
+  String get arScanDoorOrientationTitle => 'Куда открывается дверь';
+
+  @override
+  String get arScanDoorPictureHint => 'Как вы видите дверь изнутри комнаты';
+
+  @override
+  String get arScanDoorKindOpening => 'Проём без двери';
+
+  @override
+  String get arScanDoorKindHinged => 'Распашная';
+
+  @override
+  String get arScanDoorKindDoubleHinged => 'Распашная двустворчатая';
+
+  @override
+  String get arScanDoorKindSliding => 'Раздвижная';
+
+  @override
+  String get arScanDoorKindDoubleSliding => 'Раздвижная двустворчатая';
+
+  @override
+  String get arScanDoorLeftIn => 'Петли слева, внутрь комнаты';
+
+  @override
+  String get arScanDoorRightIn => 'Петли справа, внутрь комнаты';
+
+  @override
+  String get arScanDoorLeftOut => 'Петли слева, наружу';
+
+  @override
+  String get arScanDoorRightOut => 'Петли справа, наружу';
+
+  @override
+  String get arScanDoorRotationLeft => 'Петли слева, в обе стороны';
+
+  @override
+  String get arScanDoorRotationRight => 'Петли справа, в обе стороны';
+
+  @override
+  String get arScanDoorInside => 'Внутрь комнаты';
+
+  @override
+  String get arScanDoorOutside => 'Наружу';
+
+  @override
+  String get arScanDoorBothWays => 'В обе стороны';
+
+  @override
+  String get arScanDoorSlideLeft => 'Сдвигается влево';
+
+  @override
+  String get arScanDoorSlideRight => 'Сдвигается вправо';
 
   @override
   String get newProjectTaskSubtitle => 'Как добавим вашу комнату?';
@@ -3699,4 +3594,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get appModeSwitcherTooltip => 'Сменить режим';
+
+  @override
+  String get scanReviewScreenSetAside => 'Похоже на телевизор, не добавлено';
+
+  @override
+  String scanReviewScreensNote(int count) {
+    return 'Окна, похожие на телевизор ($count), не добавлены в план. Если это настоящее окно, нажмите «Это окно».';
+  }
+
+  @override
+  String get scanReviewKeepWindow => 'Это окно';
+
+  @override
+  String scanReviewCeilingScanned(String value) {
+    return 'Скан: $value';
+  }
+
+  @override
+  String scanReviewArea(String area) {
+    return '$area м²';
+  }
 }

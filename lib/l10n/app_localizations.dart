@@ -220,30 +220,6 @@ abstract class AppLocalizations {
   /// **'Barcha maydonlarni to\'ldiring'**
   String get loginEmptyFields;
 
-  /// B1 room-condition step: the single question asking the room's current baseline surface condition.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonangiz hozir qaysi holatda?'**
-  String get b1Question;
-
-  /// B1 room-condition step: link opening the floor/ceiling help sheet for users unsure of the difference.
-  ///
-  /// In uz, this message translates to:
-  /// **'Farqini bilmayapsizmi? →'**
-  String get b1DontKnowDifference;
-
-  /// B1 room-condition step: link to override floor/ceiling condition when they differ from the walls.
-  ///
-  /// In uz, this message translates to:
-  /// **'Pol yoki shift boshqacha bo\'lsa →'**
-  String get b1FloorCeilingDifferent;
-
-  /// B1 room-condition step: primary button that saves the condition and enters the room designer.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonaga kirish'**
-  String get b1EnterRoom;
-
   /// Brand wordmark (no space). Shown on the splash screen and the Home status pill.
   ///
   /// In uz, this message translates to:
@@ -1042,10 +1018,10 @@ abstract class AppLocalizations {
   /// **'Buyurtmani rasmiylashtirish'**
   String get shopCheckout;
 
-  /// S6 checkout: app bar title ('Payment').
+  /// S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app.
   ///
   /// In uz, this message translates to:
-  /// **'To\'lov'**
+  /// **'Rasmiylashtirish'**
   String get shopCheckoutTitle;
 
   /// S6 checkout: section title above the delivery-address fields.
@@ -1054,10 +1030,10 @@ abstract class AppLocalizations {
   /// **'Yetkazish manzili'**
   String get shopDeliveryAddress;
 
-  /// S6 checkout: hint text in the address field.
+  /// S6 checkout: hint text in the empty delivery-address field (what to type).
   ///
   /// In uz, this message translates to:
-  /// **'Manzil'**
+  /// **'Shahar, tuman, ko\'cha, uy'**
   String get shopAddressHint;
 
   /// S6 checkout: hint text in the phone-number field.
@@ -1066,29 +1042,35 @@ abstract class AppLocalizations {
   /// **'Telefon raqami'**
   String get shopPhoneHint;
 
-  /// S6 checkout: section title above the payment-method tiles.
+  /// S6 checkout: section title above the payment-method card.
   ///
   /// In uz, this message translates to:
   /// **'To\'lov usuli'**
   String get shopPaymentMethod;
+
+  /// S6 checkout: the only payment method until Payme/Click are integrated — cash or an agreement with the seller.
+  ///
+  /// In uz, this message translates to:
+  /// **'Naqd / kelishuv'**
+  String get shopPaymentCashTitle;
+
+  /// S6 checkout: line under the cash payment method — the app charges nothing; the seller calls to agree on payment.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilovada pul yechilmaydi. Sotuvchi siz bilan bog\'lanib, to\'lovni kelishadi: yetkazishda naqd yoki o\'zaro kelishuv bo\'yicha.'**
+  String get shopPaymentCashHint;
+
+  /// S6 checkout: primary button that sends the order to the seller ('Place order'). Not 'Pay': no payment happens in the app.
+  ///
+  /// In uz, this message translates to:
+  /// **'Buyurtma berish'**
+  String get shopPlaceOrder;
 
   /// S6 checkout: section title above the order summary.
   ///
   /// In uz, this message translates to:
   /// **'Buyurtma xulosasi'**
   String get shopOrderSummary;
-
-  /// S6 checkout: label for the total amount due in the sticky footer.
-  ///
-  /// In uz, this message translates to:
-  /// **'To\'lanadi'**
-  String get shopAmountDue;
-
-  /// S6 checkout: primary button that places the order ('Pay').
-  ///
-  /// In uz, this message translates to:
-  /// **'To\'lash'**
-  String get shopPay;
 
   /// S6 checkout: snackbar shown when persisting the placed order to the server fails.
   ///
@@ -1918,204 +1900,6 @@ abstract class AppLocalizations {
   /// **'O\'zim sinab ko\'raman'**
   String get onboardingDemoTryMyself;
 
-  /// Secondary button returning to the 3D view (C9 decoration-complete and D10 final-confirmation).
-  ///
-  /// In uz, this message translates to:
-  /// **'3D\'ga qaytish'**
-  String get commonBackTo3d;
-
-  /// B1-alt surface sheet: heading above the floor condition options.
-  ///
-  /// In uz, this message translates to:
-  /// **'Pol'**
-  String get designSurfaceFloorHeading;
-
-  /// B1-alt surface sheet: heading above the ceiling condition options.
-  ///
-  /// In uz, this message translates to:
-  /// **'Shift'**
-  String get designSurfaceCeilingHeading;
-
-  /// B1-alt surface sheet: floor option for raw concrete.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xom beton'**
-  String get designFloorRaw;
-
-  /// B1-alt surface sheet: floor option for screed (styajka).
-  ///
-  /// In uz, this message translates to:
-  /// **'Styajka'**
-  String get designFloorPlastered;
-
-  /// B1-alt surface sheet: floor option meaning a covering already exists.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qoplama bor'**
-  String get designFloorPuttied;
-
-  /// B1-alt surface sheet: ceiling option for raw/bare.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xom'**
-  String get designCeilingRaw;
-
-  /// B1-alt surface sheet: ceiling option for plastered (suvoq).
-  ///
-  /// In uz, this message translates to:
-  /// **'Suvoq'**
-  String get designCeilingPlastered;
-
-  /// B1-alt surface sheet: ceiling option for finished/ready.
-  ///
-  /// In uz, this message translates to:
-  /// **'Tayyor'**
-  String get designCeilingPuttied;
-
-  /// B2 room entry: intro card stating the room's current baseline condition and that decoration proceeds step by step.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonangiz shu holatda — {condition}. Endi bosqichma-bosqich bezaymiz.'**
-  String designRoomEntryIntro(String condition);
-
-  /// B2 room entry: wall condition label for the raw/bare-shell state, used inside designRoomEntryIntro.
-  ///
-  /// In uz, this message translates to:
-  /// **'korobka holatida'**
-  String get designConditionRaw;
-
-  /// B2 room entry: wall condition label for the plastered state, used inside designRoomEntryIntro.
-  ///
-  /// In uz, this message translates to:
-  /// **'suvoq qilingan'**
-  String get designConditionPlastered;
-
-  /// B2 room entry: wall condition label for the puttied state, used inside designRoomEntryIntro.
-  ///
-  /// In uz, this message translates to:
-  /// **'shpaklovka qilingan'**
-  String get designConditionPuttied;
-
-  /// B3 decoration rail: success toast after applying a paint/putty swatch to the wall.
-  ///
-  /// In uz, this message translates to:
-  /// **'✓ Shpaklovka qo\'shildi'**
-  String get designToastShpaklovkaAdded;
-
-  /// B3 decoration rail: stage-progress label for the paint/wallpaper stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bo\'yoq/Oboi bosqichi'**
-  String get designStageBoyoqOboi;
-
-  /// B3 decoration rail: rail tab label for paint swatches.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bo\'yoq'**
-  String get designRailTabBoyoq;
-
-  /// B3 decoration rail: one-time onboarding hint to drag a material onto the wall with your finger.
-  ///
-  /// In uz, this message translates to:
-  /// **'Materialni barmog\'ingiz bilan devorga sudrang'**
-  String get designDragHint;
-
-  /// Decoration flow: primary button advancing to the next renovation stage (B3, C4, C5).
-  ///
-  /// In uz, this message translates to:
-  /// **'Keyingi bosqich →'**
-  String get designNextStage;
-
-  /// C4 floor selection: success toast after applying a floor material.
-  ///
-  /// In uz, this message translates to:
-  /// **'✓ Polga qo\'llanildi'**
-  String get interiorToastFloorApplied;
-
-  /// C4 floor selection: stage-progress label for the flooring stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Pol bosqichi'**
-  String get interiorStagePol;
-
-  /// C4 floor selection: rail tab label for tile (kafel) floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kafel'**
-  String get interiorRailTabKafel;
-
-  /// C4 floor selection: rail tab label for laminate floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Laminat'**
-  String get interiorRailTabLaminat;
-
-  /// C4 floor selection: rail tab label for parquet floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Parket'**
-  String get interiorRailTabParket;
-
-  /// C4 floor selection: rail tab label for concrete (beton) floors.
-  ///
-  /// In uz, this message translates to:
-  /// **'Beton'**
-  String get interiorRailTabBeton;
-
-  /// C5 furniture placement: stage label for the furniture stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Mebel bosqichi'**
-  String get interiorStageMebel;
-
-  /// C5 furniture placement: room rail tab for the living room.
-  ///
-  /// In uz, this message translates to:
-  /// **'Mehmonxona'**
-  String get interiorRailTabMehmonxona;
-
-  /// C5 furniture placement: room rail tab for the kitchen.
-  ///
-  /// In uz, this message translates to:
-  /// **'Oshxona'**
-  String get interiorRailTabOshxona;
-
-  /// C5 furniture placement: room rail tab for the bedroom.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yotoqxona'**
-  String get interiorRailTabYotoqxona;
-
-  /// C5 furniture placement: room rail tab for the bathroom.
-  ///
-  /// In uz, this message translates to:
-  /// **'Vanna'**
-  String get interiorRailTabVanna;
-
-  /// C7 walkthrough: hint pill explaining you can walk on the floor by dragging with a finger.
-  ///
-  /// In uz, this message translates to:
-  /// **'Polda yurish mumkin — barmoq bilan suring'**
-  String get interiorWalkthroughHint;
-
-  /// C7 walkthrough: button switching to the top-down plan view.
-  ///
-  /// In uz, this message translates to:
-  /// **'Rejaga o\'tish →'**
-  String get interiorGoToPlan;
-
-  /// C9 decoration complete: success title ('Decoration finished').
-  ///
-  /// In uz, this message translates to:
-  /// **'Bezash yakunlandi'**
-  String get interiorDecorationComplete;
-
-  /// C9 decoration complete: primary button moving on to the electrical stage.
-  ///
-  /// In uz, this message translates to:
-  /// **'Elektrga o\'tish →'**
-  String get interiorGoToElectrical;
-
   /// Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library.
   ///
   /// In uz, this message translates to:
@@ -2151,66 +1935,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Hali oboy yo\'q — birinchi bo\'lib rasm yuklang'**
   String get interiorNoWallpapers;
-
-  /// D8 electrical summary: app bar title ('Wire routing').
-  ///
-  /// In uz, this message translates to:
-  /// **'Sim yo\'nalishi'**
-  String get electricalWireRouting;
-
-  /// D8 electrical summary: view-toggle chip for the 2D plan.
-  ///
-  /// In uz, this message translates to:
-  /// **'2D reja'**
-  String get electricalView2d;
-
-  /// D8 electrical summary: view-toggle chip for the 3D view.
-  ///
-  /// In uz, this message translates to:
-  /// **'3D'**
-  String get electricalView3d;
-
-  /// D8 electrical summary: view-toggle chip showing both 2D and 3D ('Both').
-  ///
-  /// In uz, this message translates to:
-  /// **'Ikkalasi'**
-  String get electricalViewBoth;
-
-  /// D8 electrical summary: button to recompute the wire routing.
-  ///
-  /// In uz, this message translates to:
-  /// **'Trassani qayta hisoblash'**
-  String get electricalRecomputeRoute;
-
-  /// D8 electrical summary: primary button advancing to the electrical result (D9).
-  ///
-  /// In uz, this message translates to:
-  /// **'Keyingi →'**
-  String get electricalNext;
-
-  /// D9 electrical result: app bar title ('Electrical result').
-  ///
-  /// In uz, this message translates to:
-  /// **'Elektr natijasi'**
-  String get electricalResult;
-
-  /// D9 electrical result: primary button finishing the electrical flow (to D10).
-  ///
-  /// In uz, this message translates to:
-  /// **'Yakunlash →'**
-  String get electricalFinish;
-
-  /// D10 final confirmation: success title ('Your project is ready').
-  ///
-  /// In uz, this message translates to:
-  /// **'Loyihangiz tayyor'**
-  String get electricalProjectReady;
-
-  /// D10 final confirmation: primary button opening the cost estimate (E1).
-  ///
-  /// In uz, this message translates to:
-  /// **'Smetani ko\'rish →'**
-  String get electricalViewEstimate;
 
   /// E1 estimation: app bar title prefix, followed by the room name and dimensions ('Renovation estimate').
   ///
@@ -2470,6 +2194,12 @@ abstract class AppLocalizations {
   /// **'Studio ochish uchun tizimga kiring.'**
   String get studioLoginRequired;
 
+  /// Studio WebView: line under the spinner while the studio page loads, before its first paint ('Loading the Studio…').
+  ///
+  /// In uz, this message translates to:
+  /// **'Studio yuklanmoqda…'**
+  String get studioLoading;
+
   /// Studio WebView: error shown when the studio page fails to load.
   ///
   /// In uz, this message translates to:
@@ -2481,12 +2211,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'3D Studio'**
   String get studioWebViewTitle;
-
-  /// Generic 'Add' button label used in the add-room dialog.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qo\'shish'**
-  String get actionAdd;
 
   /// Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation.
   ///
@@ -2523,174 +2247,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Uzunlik'**
   String get measureLength;
-
-  /// Furniture edit card: button that removes the furniture item.
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'chirish'**
-  String get furnitureDelete;
-
-  /// Furniture edit card: button that rotates the furniture item 90 degrees.
-  ///
-  /// In uz, this message translates to:
-  /// **'Aylantirish'**
-  String get furnitureRotate;
-
-  /// Electrical totals card heading ('Electrical computed').
-  ///
-  /// In uz, this message translates to:
-  /// **'Elektr hisoblandi'**
-  String get electricalTotalsTitle;
-
-  /// Electrical totals card stat label: total wire length.
-  ///
-  /// In uz, this message translates to:
-  /// **'jami sim'**
-  String get electricalTotalsWireLabel;
-
-  /// Electrical totals card stat label: device count.
-  ///
-  /// In uz, this message translates to:
-  /// **'ta qurilma'**
-  String get electricalTotalsDeviceLabel;
-
-  /// Electrical totals chip: socket wire length in metres.
-  ///
-  /// In uz, this message translates to:
-  /// **'Rozetka simlari {meters} m'**
-  String electricalTotalsSocketWires(String meters);
-
-  /// Electrical totals chip: switch wire length in metres.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kalit simlari {meters} m'**
-  String electricalTotalsSwitchWires(String meters);
-
-  /// Electrical totals chip summarising switch and light counts.
-  ///
-  /// In uz, this message translates to:
-  /// **'{switches} kalit · {lights} yoritish'**
-  String electricalTotalsSwitchLightSummary(int switches, int lights);
-
-  /// Electrical totals table column header: device.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qurilma'**
-  String get electricalTotalsColDevice;
-
-  /// Electrical totals table column header: wall.
-  ///
-  /// In uz, this message translates to:
-  /// **'Devor'**
-  String get electricalTotalsColWall;
-
-  /// Electrical totals table column header: height.
-  ///
-  /// In uz, this message translates to:
-  /// **'Balandlik'**
-  String get electricalTotalsColHeight;
-
-  /// Dimensions-entry screen app bar title ('Room dimensions').
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona o\'lchamlari'**
-  String get dimensionsTitle;
-
-  /// Dimensions-entry segmented tab: manual entry.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qo\'lda kiritish'**
-  String get dimensionsTabManual;
-
-  /// Dimensions-entry segmented tab: floorplan upload.
-  ///
-  /// In uz, this message translates to:
-  /// **'Plan yuklash'**
-  String get dimensionsTabUpload;
-
-  /// Dimensions-entry footer summarising total rooms and area.
-  ///
-  /// In uz, this message translates to:
-  /// **'Jami: {count} xona · {area} m²'**
-  String dimensionsTotalSummary(int count, String area);
-
-  /// Dimensions-entry primary CTA in manual mode ('Next: measure walls').
-  ///
-  /// In uz, this message translates to:
-  /// **'Keyingi: devorlarni o\'lchash'**
-  String get dimensionsNextMeasure;
-
-  /// Dimensions-entry primary CTA in upload mode ('Convert to 3D').
-  ///
-  /// In uz, this message translates to:
-  /// **'3D ga aylantirish'**
-  String get dimensionsConvert3d;
-
-  /// Dimensions-entry add-room tile label.
-  ///
-  /// In uz, this message translates to:
-  /// **'+ Xona qo\'shish'**
-  String get dimensionsAddRoom;
-
-  /// Default pre-filled name for a newly added room in the dimensions dialog.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona {number}'**
-  String dimensionsRoomDefaultName(int number);
-
-  /// Add-room dialog: room name field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona nomi'**
-  String get dimensionsRoomNameLabel;
-
-  /// Add-room dialog: length field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Uzunlik (m)'**
-  String get dimensionsLengthLabel;
-
-  /// Add-room dialog: width field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kenglik (m)'**
-  String get dimensionsWidthLabel;
-
-  /// Add-room dialog: height field label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Balandlik (m)'**
-  String get dimensionsHeightLabel;
-
-  /// Floorplan upload tab: upload area heading.
-  ///
-  /// In uz, this message translates to:
-  /// **'Floorplan rasmini yuklang'**
-  String get dimensionsUploadTitle;
-
-  /// Floorplan upload tab: file-format and drag hint.
-  ///
-  /// In uz, this message translates to:
-  /// **'PNG yoki JPG · maksimal 10 MB\nYoki bu yerga sudrab tashlang'**
-  String get dimensionsUploadHint;
-
-  /// Floorplan upload tab: choose-file button.
-  ///
-  /// In uz, this message translates to:
-  /// **'Fayl tanlash'**
-  String get dimensionsChooseFile;
-
-  /// Floorplan upload tab: note advising a dimensioned plan for accuracy.
-  ///
-  /// In uz, this message translates to:
-  /// **'Aniq natija uchun o\'lchamlar ko\'rsatilgan plan yuklang'**
-  String get dimensionsUploadNote;
-
-  /// Door/window sheet title and the wall-measurement add-opening button ('Add door/window').
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik/Deraza qo\'shish'**
-  String get openingAddTitle;
 
   /// Add door/window button label on the 3D wizard wall step (spaced variant).
   ///
@@ -2776,18 +2332,6 @@ abstract class AppLocalizations {
   /// **'Xonani LiDAR bilan skanerlang'**
   String get newProjectLidarCaption;
 
-  /// New-project entry and unsupported-LiDAR fallback: 360° photo scan title.
-  ///
-  /// In uz, this message translates to:
-  /// **'360° Foto skan'**
-  String get newProjectPhotoTitle;
-
-  /// New-project entry: 360° photo scan description.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonani 360° rasmga oling — ilova nuqtalarni o\'zi belgilaydi'**
-  String get newProjectPhotoDesc;
-
   /// New-project entry and unsupported-LiDAR fallback: draw-it-yourself title.
   ///
   /// In uz, this message translates to:
@@ -2800,53 +2344,11 @@ abstract class AppLocalizations {
   /// **'Xonani barmoq bilan chizing'**
   String get newProjectDrawCaption;
 
-  /// Room summary / wizard summary celebratory heading ('Dimensions saved!').
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'lchamlar saqlandi!'**
-  String get summarySavedTitle;
-
-  /// Room summary stat card label: floor area.
-  ///
-  /// In uz, this message translates to:
-  /// **'pol'**
-  String get summaryStatFloor;
-
-  /// Room summary stat card label: net wall area.
-  ///
-  /// In uz, this message translates to:
-  /// **'devor (netto)'**
-  String get summaryStatWallNet;
-
-  /// Room summary stat card label: perimeter.
-  ///
-  /// In uz, this message translates to:
-  /// **'perimetr'**
-  String get summaryStatPerimeter;
-
-  /// Room summary stat card label: openings (doors/windows).
-  ///
-  /// In uz, this message translates to:
-  /// **'eshik/deraza'**
-  String get summaryStatOpenings;
-
   /// Room summary / wizard openings count value (e.g. '3 ta').
   ///
   /// In uz, this message translates to:
   /// **'{count} ta'**
   String summaryOpeningsCount(int count);
-
-  /// Room summary note explaining openings are auto-subtracted (net).
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik/derazalar avtomatik ayirilgan (netto)'**
-  String get summaryOpeningsNote;
-
-  /// Room summary: secondary action to add another room.
-  ///
-  /// In uz, this message translates to:
-  /// **'+ Yangi xona qo\'shish'**
-  String get summaryAddRoom;
 
   /// Default name given to a newly measured room/project, used until the user renames it.
   ///
@@ -2980,18 +2482,6 @@ abstract class AppLocalizations {
   /// **'Bezashni boshlash'**
   String get wizardStartDesign;
 
-  /// Wall-measurement screen: openings list section label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik / derazalar'**
-  String get measureOpenings;
-
-  /// Wall-measurement opening row: offset from the wall's left edge.
-  ///
-  /// In uz, this message translates to:
-  /// **'Chapdan {offset} m'**
-  String measureFromLeft(String offset);
-
   /// LiDAR scanning screen: 'Scanning...' status.
   ///
   /// In uz, this message translates to:
@@ -3021,24 +2511,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'deraza'**
   String get lidarLabelWindow;
-
-  /// 360° photo scan: captured / total points counter.
-  ///
-  /// In uz, this message translates to:
-  /// **'{captured}/{total} nuqta'**
-  String photoPointsCount(int captured, int total);
-
-  /// 360° photo scan hint: 'Turn the phone to the next point'.
-  ///
-  /// In uz, this message translates to:
-  /// **'Telefonni keyingi nuqtaga burang'**
-  String get photoTurnHint;
-
-  /// 360° photo scan: capture button ('Take photo').
-  ///
-  /// In uz, this message translates to:
-  /// **'Suratga olish'**
-  String get photoCapture;
 
   /// Room-scan review page app bar title ('Scan result').
   ///
@@ -3136,11 +2608,59 @@ abstract class AppLocalizations {
   /// **'Yaqinroqdan, sekinroq qayta skanerlang.'**
   String get scanReviewSummaryRescanHint;
 
+  /// Room-scan review: heading above the scanned plan asking whether the scan missed a door or window (e.g. a flush door RoomPlan cannot see).
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik yoki deraza qolib ketdimi?'**
+  String get scanReviewMissedOpeningTitle;
+
+  /// Room-scan review: under the missed-opening heading; tapping a wall on the plan opens the door/window sheet at that spot.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rejada devorni bosing — o\'sha joyga eshik yoki deraza qo\'shasiz.'**
+  String get scanReviewMissedOpeningTap;
+
+  /// Multi-room scan review: under the missed-opening heading; points to the per-room doors-and-windows button.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona ostidagi «Eshik va derazalar» tugmasini bosing va qo\'shing.'**
+  String get flatReviewMissedOpeningHint;
+
+  /// Multi-room scan review: button under a room's name that opens its plan and door/window list; count = doors and windows in that room.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik va derazalar: {count}'**
+  String flatReviewRoomOpenings(int count);
+
+  /// Multi-room scan review: closes one room's doors-and-windows sheet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor'**
+  String get flatReviewRoomOpeningsDone;
+
+  /// Snackbar after saving a scanned room when the user's review edits could not be written back over the server's scan conversion.
+  ///
+  /// In uz, this message translates to:
+  /// **'Skan natijasidagi o\'zgarishlar (eshik, deraza, shift balandligi) saqlanmadi — Studiyada tuzating.'**
+  String get scanReviewEditsNotSaved;
+
   /// Room-scan review: snackbar when the room could not be saved.
   ///
   /// In uz, this message translates to:
   /// **'Xonani saqlab bo\'lmadi. Internetni tekshiring.'**
   String get scanReviewSaveFailed;
+
+  /// Room-scan review: snackbar when the server refused the scanned room (HTTP 400/422). The scan stays on the phone for a retry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Server xonani qabul qilmadi. Skan telefonda saqlandi — qayta urinib ko\'ring.'**
+  String get scanReviewSaveRejected;
+
+  /// Room-scan review: snackbar when saving the scanned room failed on the server (5xx or unexpected). The scan stays on the phone for a retry.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonani saqlashda xatolik yuz berdi. Skan telefonda saqlandi — birozdan so\'ng qayta urinib ko\'ring.'**
+  String get scanReviewSaveServerError;
 
   /// Room-scan review: snackbar shown in the studio when the scan artifact (mesh/USDZ) upload failed; the room itself was still created.
   ///
@@ -4522,6 +4042,36 @@ abstract class AppLocalizations {
   /// **'Xona turi'**
   String get scanReviewRoomType;
 
+  /// Room type: hallway / entrance hall
+  ///
+  /// In uz, this message translates to:
+  /// **'Dahliz'**
+  String get roomDahliz;
+
+  /// Room type: office (a workplace, not a home study)
+  ///
+  /// In uz, this message translates to:
+  /// **'Ofis'**
+  String get roomOfis;
+
+  /// Room type: classroom, training or computer class
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'quv xonasi'**
+  String get roomSinf;
+
+  /// Scan review: shown above the room type chips when the LiDAR scan could not tell the room type
+  ///
+  /// In uz, this message translates to:
+  /// **'Skaner xona turini aniqlay olmadi. Qanday xona ekanini tanlang.'**
+  String get scanReviewRoomTypeUnknown;
+
+  /// Scan review: error when Continue is tapped with no room type picked
+  ///
+  /// In uz, this message translates to:
+  /// **'Avval xona turini tanlang'**
+  String get scanReviewRoomTypeRequired;
+
   /// No description provided for @placementPol.
   ///
   /// In uz, this message translates to:
@@ -5308,12 +4858,6 @@ abstract class AppLocalizations {
   /// **'Pol mahsuloti tanlanmagan — narx do\'kondagi o\'rtacha poldan olindi (taxminiy).'**
   String get estimateFloorStandIn;
 
-  /// Scan screen: title of the sheet choosing one room or several rooms (iPhones that support it).
-  ///
-  /// In uz, this message translates to:
-  /// **'Nimani skanerlaymiz?'**
-  String get scanChoiceTitle;
-
   /// Scan choice sheet: option to scan a single room.
   ///
   /// In uz, this message translates to:
@@ -5331,6 +4875,54 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Xonalarni ketma-ket skanerlang — ular rejada o\'z joyiga tushadi'**
   String get scanChoiceFlatHint;
+
+  /// Scan screen: title of the sheet where the user chooses the scan type before a LiDAR scan (Oddiy or Real).
+  ///
+  /// In uz, this message translates to:
+  /// **'Skaner turi'**
+  String get scanModeTitle;
+
+  /// Scan type card: the simple scan (geometry only, no photos, no AI).
+  ///
+  /// In uz, this message translates to:
+  /// **'Oddiy'**
+  String get scanModeSimpleTitle;
+
+  /// Scan type card: what the simple scan gives.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona o\'lchami, deraza va eshik'**
+  String get scanModeSimpleBody;
+
+  /// Scan type card: small note under the simple scan's description.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tezroq: rasm olinmaydi'**
+  String get scanModeSimpleNote;
+
+  /// Scan type card: the real scan (photos of walls, floor and ceiling read by AI).
+  ///
+  /// In uz, this message translates to:
+  /// **'Real'**
+  String get scanModeRealTitle;
+
+  /// Scan type card: what the real scan gives.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonaning haqiqiy ranglari va jihozlari, 3D\'da real ko\'rinish'**
+  String get scanModeRealBody;
+
+  /// Scan type card: small note under the real scan's description (it asks the user to look at walls, floor, ceiling).
+  ///
+  /// In uz, this message translates to:
+  /// **'Devor, pol va shipni ham suratga oladi'**
+  String get scanModeRealNote;
+
+  /// Scan type sheet: button that starts the scan (iPhones that scan one room at a time).
+  ///
+  /// In uz, this message translates to:
+  /// **'Skanerni boshlash'**
+  String get scanModeStart;
 
   /// Multi-room scanner button: finish this room and start the next.
   ///
@@ -5643,6 +5235,78 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Skanerlashda davom eting'**
   String get scanCoachKeepGoing;
+
+  /// LiDAR scanner: one short line under the top bar saying the app also takes wall photos to detect each wall's current colour or finish.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devorlar rangini ham olyapmiz'**
+  String get scanFinishHint;
+
+  /// LiDAR scanner: live count of the walls that already have a photo for detecting their colour/finish, e.g. 3/7. {done} and {total} are numbers filled in by the native scanner.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devor rangi: {done}/{total}'**
+  String scanWallCoverage(String done, String total);
+
+  /// LiDAR scanner, optional step after Finish: asks the user to point the phone at the walls that still have no colour photo for about 2 seconds each.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu devorlarga 2 soniya qarating'**
+  String get scanGuideTitle;
+
+  /// LiDAR scanner guide step: the next wall without a photo is to the left; turn left.
+  ///
+  /// In uz, this message translates to:
+  /// **'← Chapga buriling'**
+  String get scanGuideLeft;
+
+  /// LiDAR scanner guide step: the next wall without a photo is to the right; turn right.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'ngga buriling →'**
+  String get scanGuideRight;
+
+  /// LiDAR scanner guide step: the next wall without a photo is behind the user; turn around.
+  ///
+  /// In uz, this message translates to:
+  /// **'↻ Orqaga o\'giriling'**
+  String get scanGuideBehind;
+
+  /// LiDAR scanner guide step: the wall is in front but no good photo yet; face it square-on from 1–3 m and keep the phone still.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devorga 1–3 m dan to\'g\'ri qarab, qimirlamay turing'**
+  String get scanGuideAhead;
+
+  /// LiDAR scanner guide step: button to skip the optional wall-photo step and finish the scan now.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'tkazib yuborish'**
+  String get scanGuideSkip;
+
+  /// LiDAR scanner guide step after the walls: asks the user to look at the floor for about 2 seconds so the app gets a floor photo (floor type and colour).
+  ///
+  /// In uz, this message translates to:
+  /// **'Polga 2 soniya qarating'**
+  String get scanGuideFloorTitle;
+
+  /// LiDAR scanner guide step: tilt the phone down to point at the floor, about 1–2 m ahead, and hold still.
+  ///
+  /// In uz, this message translates to:
+  /// **'↓ Telefonni pastga, polga qarating'**
+  String get scanGuideFloor;
+
+  /// LiDAR scanner guide step after the floor: asks the user to look at the ceiling for about 2 seconds so the app gets a ceiling photo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shipga 2 soniya qarating'**
+  String get scanGuideCeilingTitle;
+
+  /// LiDAR scanner guide step: tilt the phone up to point at the ceiling and hold still.
+  ///
+  /// In uz, this message translates to:
+  /// **'↑ Telefonni yuqoriga, shipga qarating'**
+  String get scanGuideCeiling;
 
   /// Error message: the device has no network connection
   ///
@@ -6118,18 +5782,6 @@ abstract class AppLocalizations {
   /// **'Yordamga yozish'**
   String get forgotPasswordContactSupport;
 
-  /// Android ARCore floor-plan scanner: hint on the doors-and-windows step
-  ///
-  /// In uz, this message translates to:
-  /// **'Eshik yoki derazaning chap va o\'ng cheti tagiga nishonni qo\'yib, «Chet qo\'shish»ni bosing'**
-  String get arScanOpeningsHint;
-
-  /// Android ARCore floor-plan scanner: main button on the doors-and-windows step: marks one edge of an opening
-  ///
-  /// In uz, this message translates to:
-  /// **'Chet qo\'shish'**
-  String get arScanAddEdge;
-
   /// Android ARCore floor-plan scanner: opening type toggle: door
   ///
   /// In uz, this message translates to:
@@ -6142,16 +5794,10 @@ abstract class AppLocalizations {
   /// **'Deraza'**
   String get arScanWindow;
 
-  /// Android ARCore floor-plan scanner: notice: the two edges were on different walls
-  ///
-  /// In uz, this message translates to:
-  /// **'Ikkala chet bitta devorda bo\'lsin'**
-  String get arScanOpeningOtherWall;
-
   /// Android ARCore floor-plan scanner: notice: the opening is narrower than 30 cm
   ///
   /// In uz, this message translates to:
-  /// **'Juda tor — chetlarni qayta belgilang'**
+  /// **'Juda tor — burchakni kengroq torting'**
   String get arScanOpeningTooNarrow;
 
   /// Android ARCore floor-plan scanner: notice: the opening overlaps another one
@@ -6160,10 +5806,10 @@ abstract class AppLocalizations {
   /// **'Bu joyda allaqachon eshik yoki deraza bor'**
   String get arScanOpeningOverlap;
 
-  /// Android ARCore floor-plan scanner: hint: the target is not near any wall of the outline
+  /// Android ARCore floor-plan scanner: hint: aiming a door's first point, the target is not near the foot of any wall
   ///
   /// In uz, this message translates to:
-  /// **'Nishonni devor tagiga olib boring'**
+  /// **'Nishonni eshik ostidagi polga, devor tagiga olib boring'**
   String get arScanAimWallBase;
 
   /// Android ARCore scanner: pill in the finished room that starts marking doors and windows
@@ -6177,6 +5823,162 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Tayyor'**
   String get arScanOpeningsDone;
+
+  /// Android ARCore floor-plan scanner: main button on the doors-and-windows step: places the first corner of a door or window
+  ///
+  /// In uz, this message translates to:
+  /// **'Nuqta qo\'yish'**
+  String get arScanPlacePoint;
+
+  /// Android ARCore floor-plan scanner: hint: a door's first point goes on the floor at the foot of the wall
+  ///
+  /// In uz, this message translates to:
+  /// **'Nishonni eshikning bir chetidagi polga, devor tagiga qo\'ying'**
+  String get arScanDoorStartHint;
+
+  /// Android ARCore floor-plan scanner: hint: a window's first point goes on the wall, at one of its corners
+  ///
+  /// In uz, this message translates to:
+  /// **'Nishonni derazaning bir burchagiga qo\'ying'**
+  String get arScanWindowStartHint;
+
+  /// Android ARCore floor-plan scanner: hint while the door/window rectangle stretches after the phone
+  ///
+  /// In uz, this message translates to:
+  /// **'Telefonni qarama-qarshi burchakka buring, so\'ng «Tasdiqlash»ni bosing'**
+  String get arScanStretchHint;
+
+  /// Android ARCore floor-plan scanner: hint: aiming a window's first point, the target is not on any wall
+  ///
+  /// In uz, this message translates to:
+  /// **'Nishonni devorga qarating'**
+  String get arScanAimWall;
+
+  /// Android ARCore floor-plan scanner: notice: the door is under 1 m or the window under 20 cm tall
+  ///
+  /// In uz, this message translates to:
+  /// **'Juda past — burchakni balandroq torting'**
+  String get arScanOpeningTooShort;
+
+  /// Android ARCore floor-plan scanner: hint while the door type list is up
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik turini tanlang'**
+  String get arScanChooseDoorType;
+
+  /// Android ARCore floor-plan scanner: title of the door type list
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik turi'**
+  String get arScanDoorTypeTitle;
+
+  /// Android ARCore floor-plan scanner: title of the door orientation list
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik qayerga ochiladi'**
+  String get arScanDoorOrientationTitle;
+
+  /// Android ARCore floor-plan scanner: caption under the door orientation sheet title: the pictures show the door as the user sees it standing inside the room (so left/right are the user's)
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona ichidan eshikka qaraganingizdek'**
+  String get arScanDoorPictureHint;
+
+  /// Android ARCore floor-plan scanner: door type: a doorway with no leaf
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshiksiz o\'tish joyi'**
+  String get arScanDoorKindOpening;
+
+  /// Android ARCore floor-plan scanner: door type: one hinged leaf
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir tabaqali'**
+  String get arScanDoorKindHinged;
+
+  /// Android ARCore floor-plan scanner: door type: two hinged leaves
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tabaqali'**
+  String get arScanDoorKindDoubleHinged;
+
+  /// Android ARCore floor-plan scanner: door type: one sliding leaf
+  ///
+  /// In uz, this message translates to:
+  /// **'Surma'**
+  String get arScanDoorKindSliding;
+
+  /// Android ARCore floor-plan scanner: door type: two sliding leaves
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tabaqali surma'**
+  String get arScanDoorKindDoubleSliding;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi chapda, xonaga ochiladi'**
+  String get arScanDoorLeftIn;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi o\'ngda, xonaga ochiladi'**
+  String get arScanDoorRightIn;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi chapda, tashqariga ochiladi'**
+  String get arScanDoorLeftOut;
+
+  /// Android ARCore floor-plan scanner: door orientation, as seen from inside the room
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi o\'ngda, tashqariga ochiladi'**
+  String get arScanDoorRightOut;
+
+  /// Android ARCore floor-plan scanner: door orientation: a swing door, hinge on the left, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi chapda, ikki tomonga'**
+  String get arScanDoorRotationLeft;
+
+  /// Android ARCore floor-plan scanner: door orientation: a swing door, hinge on the right, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilgagi o\'ngda, ikki tomonga'**
+  String get arScanDoorRotationRight;
+
+  /// Android ARCore floor-plan scanner: double door orientation
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonaga ochiladi'**
+  String get arScanDoorInside;
+
+  /// Android ARCore floor-plan scanner: double door orientation
+  ///
+  /// In uz, this message translates to:
+  /// **'Tashqariga ochiladi'**
+  String get arScanDoorOutside;
+
+  /// Android ARCore floor-plan scanner: double door orientation
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tomonga ochiladi'**
+  String get arScanDoorBothWays;
+
+  /// Android ARCore floor-plan scanner: sliding door: the side it opens toward, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'Chapga suriladi'**
+  String get arScanDoorSlideLeft;
+
+  /// Android ARCore floor-plan scanner: sliding door: the side it opens toward, as seen from inside
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'ngga suriladi'**
+  String get arScanDoorSlideRight;
 
   /// Subtitle of the new project sheet: how to enter the room
   ///
@@ -6789,6 +6591,36 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Rejimni almashtirish'**
   String get appModeSwitcherTooltip;
+
+  /// Scan review, under a window shaped like a TV that was left out of the plan (shown greyed and struck through).
+  ///
+  /// In uz, this message translates to:
+  /// **'Televizorga o\'xshaydi, qo\'shilmadi'**
+  String get scanReviewScreenSetAside;
+
+  /// Scan review, note above the doors/windows list: the scanner takes TVs for windows, so windows shaped like a TV start out of the plan; the button «Bu deraza» (scanReviewKeepWindow) puts one back.
+  ///
+  /// In uz, this message translates to:
+  /// **'Televizorga o\'xshash {count} ta deraza rejaga qo\'shilmadi. Haqiqiy deraza bo\'lsa, «Bu deraza» ni bosing.'**
+  String scanReviewScreensNote(int count);
+
+  /// Scan review, button on a window left out because it looks like a TV: keep it, it is a real window.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu deraza'**
+  String get scanReviewKeepWindow;
+
+  /// Scan review, the first ceiling-height choice: the height the scanner measured, e.g. «Skan: 4.41 m».
+  ///
+  /// In uz, this message translates to:
+  /// **'Skan: {value}'**
+  String scanReviewCeilingScanned(String value);
+
+  /// Scan review, the scanned room's floor area at the top of the plan card, e.g. «60.5 m²».
+  ///
+  /// In uz, this message translates to:
+  /// **'{area} m²'**
+  String scanReviewArea(String area);
 }
 
 class _AppLocalizationsDelegate

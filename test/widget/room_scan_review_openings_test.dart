@@ -15,6 +15,7 @@ import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart
 import 'package:tamir_uy_mobile_flutter/providers/room_provider.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/scan_openings_editor.dart';
+import '../fixtures/typed_plan.dart';
 
 final l10n = AppLocalizationsUz();
 
@@ -34,17 +35,21 @@ class _QuietScanService implements RoomScanService {
   @override
   Future<ScanSupport> checkSupport() async => const ScanSupport(true, null);
   @override
-  Future<ScanResult?> scan({required Map<String, String> labels}) async => null;
+  Future<ScanResult?> scan({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
   @override
   Future<String?> scanObject() async => null;
   @override
   Future<Map<String, dynamic>> uploadObject(String roomId, int objectIndex, String usdzPath) async => {};
   @override
-  Future<MultiScanResult?> scanRooms({required Map<String, String> labels}) async => null;
+  Future<MultiScanResult?> scanRooms({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
   @override
   Future<Map<String, dynamic>> upload(String roomId, ScanResult scan, {String? scanGroup}) async => {};
   @override
   Future<Map<String, dynamic>> uploadThumbnail(String roomId, Uint8List png) async => {};
+  @override
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async => false;
+  @override
+  Future<void> discardWallFrames(ScanResult scan) async {}
 }
 
 RoomPlan _plan() {
@@ -57,14 +62,14 @@ RoomPlan _plan() {
   return withWallOpenings(base, 0, const [door]);
 }
 
-Future<ProviderContainer> _pump(WidgetTester tester) async {
+Future<ProviderContainer> _pump(WidgetTester tester, {RoomPlan? plan}) async {
   final router = GoRouter(
     initialLocation: '/review',
     routes: [
       GoRoute(
         path: '/review',
         builder: (_, _) => RoomScanReviewPage(
-          args: RoomScanReviewArgs(draft: RoomScanDraft(plan: _plan(), objects: const []), scan: null),
+          args: RoomScanReviewArgs(draft: RoomScanDraft(plan: plan ?? _plan(), objects: const []), scan: null),
         ),
       ),
       GoRoute(path: '/studio/:roomId', builder: (_, s) => Text('studio ${s.pathParameters['roomId']}')),
@@ -106,6 +111,17 @@ void main() {
     expect(q.corners, p.corners);
     expect([q.ceilingHeightM, q.source, q.name], [p.ceilingHeightM, p.source, p.name]);
     expect([for (final x in q.walls) x.lengthM], [for (final x in p.walls) x.lengthM]);
+  });
+
+  test('editing a scanned door keeps its kind, hinge and swing unless it becomes a window', () {
+    const was = RoomOpening(type: 'door', width: 0.9, height: 2.05, position: 0.3,
+        doorKind: 'sliding', hinge: 'end');
+    const asDoor = RoomOpening(type: 'door', width: 0.8, height: 2.0, position: 0.3);
+    final kept = keepDoorDetails(was, asDoor);
+    expect([kept.width, kept.height, kept.doorKind, kept.hinge, kept.swing], [0.8, 2.0, 'sliding', 'end', null]);
+    const asWindow = RoomOpening(type: 'window', width: 0.8, height: 1.2, position: 0.3, sillHeight: 0.9);
+    final window = keepDoorDetails(was, asWindow);
+    expect([window.type, window.doorKind, window.hinge, window.sillHeight], ['window', null, null, 0.9]);
   });
 
   testWidgets('lists openings with their wall and size', (tester) async {
@@ -151,7 +167,7 @@ void main() {
   });
 
   testWidgets('continue saves the edited openings', (tester) async {
-    final container = await _pump(tester);
+    final container = await _pump(tester, plan: typedPlan(_plan()));
     await _tapVisible(tester, _row);
     await tester.enterText(find.byKey(const Key('opening-width')), '90');
     await tester.pump();
@@ -189,5 +205,65 @@ void main() {
     expect(saved.roomType, 'hammom');
     expect([for (final w in saved.walls) w.lengthM], [for (final w in _plan().walls) w.lengthM]);
     expect(saved.walls[0].openings.single.type, 'door');
+  });
+
+  testWidgets('the room type RoomPlan recognised starts picked', (tester) async {
+    final p = _plan();
+    await _pump(tester, plan: RoomPlan(
+      corners: p.corners, walls: p.walls, ceilingHeightM: p.ceilingHeightM,
+      source: RoomSource.lidar, roomType: 'oshxona'));
+    final chip = find.byKey(const ValueKey('roomType_oshxona'));
+    await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).first);
+    ChoiceChip chipOf(String type) => tester.widget<ChoiceChip>(
+        find.descendant(of: find.byKey(ValueKey('roomType_$type')), matching: find.byType(ChoiceChip)));
+    expect(chipOf('oshxona').selected, isTrue);
+    expect(chipOf('hammom').selected, isFalse);
+  });
+
+  testWidgets('after a scan the screen asks about a missed door or window', (tester) async {
+    await _pump(tester);
+    expect(find.textContaining(l10n.scanReviewMissedOpeningTitle, findRichText: true), findsOneWidget);
+    expect(find.textContaining(l10n.scanReviewMissedOpeningTap, findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('tapping a wall in the plan adds a door where it was tapped', (tester) async {
+    await _pump(tester);
+    final plan = find.byKey(const Key('scan-plan'));
+    await tester.ensureVisible(plan);
+    await tester.pumpAndSettle();
+    final box = tester.getRect(plan);
+    // Wall 1 of the 4 × 3 m room is its right edge, (4,0)→(4,3); tap it
+    // two-thirds of the way up (2 m from its start).
+    final frame = ScanPlanFrame(_plan().corners, box.size);
+    final at = frame.toScreen(const Vec2(4, 2));
+    await tester.tapAt(box.topLeft + at);
+    await tester.pumpAndSettle();
+
+    // The door sheet opens with the position under the finger: the door's
+    // centre at 2 m, so its left edge 2 − 0.45 m from the wall's start.
+    expect(find.text(l10n.openingAddToWall), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byKey(const Key('opening-offset'))).controller!.text,
+      '155',
+    );
+    await tester.ensureVisible(find.text(l10n.openingAddToWall));
+    await tester.tap(find.text(l10n.openingAddToWall));
+    await tester.pumpAndSettle();
+
+    final row = find.byKey(const Key('scan-opening-1-0'));
+    await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.descendant(of: row, matching: find.text(l10n.scanReviewWall(2))), findsOneWidget);
+    expect(find.descendant(of: row, matching: find.text('${l10n.openingTypeDoor} · 0.90 × 2.05 m')),
+        findsOneWidget);
+  });
+
+  testWidgets('a tap inside the room adds nothing', (tester) async {
+    await _pump(tester);
+    final plan = find.byKey(const Key('scan-plan'));
+    await tester.ensureVisible(plan);
+    await tester.pumpAndSettle();
+    await tester.tapAt(tester.getCenter(plan));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.openingAddToWall), findsNothing);
   });
 }

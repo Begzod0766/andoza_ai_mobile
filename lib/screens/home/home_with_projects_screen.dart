@@ -50,7 +50,11 @@ class HomeWithProjectsScreen extends ConsumerWidget {
       ),
       data: (projects) {
         // Pull down to pick up projects made elsewhere (web, another phone).
-        Future<void> refresh() => ref.refresh(apartmentsProvider.future);
+        // Pulling is also the way to re-price the cards on demand.
+        Future<void> refresh() {
+          ref.invalidate(roomEstimateProvider);
+          return ref.refresh(apartmentsProvider.future);
+        }
         if (projects.isEmpty) {
           return HomeTourLauncher(
             hasProjects: false,
@@ -596,9 +600,9 @@ class _EstimateChip extends ConsumerWidget {
     if (!active || project.roomIds.isEmpty) {
       return _StatChip(value: l10n.homeStatDash, label: l10n.homeStatEstimateLabel);
     }
-    final estimate = ref.watch(
-      projectEstimateTotalProvider(projectEstimateKey(project.roomIds)),
-    );
+    final estimate = ref.watch(projectEstimateTotalProvider(projectEstimateKey({
+      for (final id in project.roomIds) id: project.roomVersions[id] ?? 0,
+    })));
     final value = estimate.when(
       data: (total) => l10n.homeEstimateMln((total / 1000000).toStringAsFixed(1)),
       loading: () => '…',

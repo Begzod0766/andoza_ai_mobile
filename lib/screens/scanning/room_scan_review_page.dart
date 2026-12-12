@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -13,6 +13,11 @@ import '../../features/room_scan/models/captured_room.dart';
 import '../../features/room_scan/pending_scan_store.dart';
 import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
+import '../../features/room_scan/scan_review_edits.dart';
+import '../../features/room_scan/scan_save_error.dart';
+import '../../features/room_scan/screen_window.dart';
+import '../../providers/apartment_provider.dart';
+import '../../providers/room_persistence_provider.dart';
 import '../../geometry/room_geometry.dart';
 import '../../models/room_plan.dart';
 import '../../services/room_plan_handoff.dart';
@@ -32,10 +37,21 @@ class RoomScanReviewArgs {
 
 const List<double> _ceilingChips = [2.5, 2.7, 2.8, 3.0, 3.2];
 
-/// Review + confirm a LiDAR-scanned room before creating the project: a 2-D
-/// top-down preview, an editable ceiling height and per-wall lengths.
-/// "Davom etish" persists the room (same handoff as the manual flow),
-/// uploads the scan artifacts, then opens the studio.
+/// Review + confirm a LiDAR-scanned room before creating the project: the
+/// plan with what was found, the doors and windows, the room type, the
+/// ceiling height and the wall lengths. "Davom etish" persists the room (same
+/// handoff as the manual flow), uploads the scan artifacts, then opens the
+/// studio; the estimate lives there, so this screen has no smeta button
+/// (redesign 2026-12-11).
+///
+/// The room type is required. When the scan could not tell it (RoomPlan has
+/// no office or classroom; a computer classroom came back `unidentified` and
+/// was saved untyped, 2026-12-12) the question comes first, above the plan,
+/// and «Davom etish» waits for an answer. A type RoomPlan knew starts picked
+/// further down, where it can still be changed.
+///
+/// Windows shaped like a TV start out of the plan ([setAsideScreens]): the
+/// office TVs were saved as windows even when flagged (re-scan 2026-12-11).
 class RoomScanReviewPage extends ConsumerStatefulWidget {
   const RoomScanReviewPage({required this.args, super.key});
 
@@ -51,17 +67,43 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
   bool _busy = false;
 
   // The scanned plan, with the user's door/window edits.
-  late RoomPlan _plan = widget.args.draft.plan;
+  late RoomPlan _plan;
+
+  /// TV-shaped windows kept out of [_plan] until the user says «Bu deraza».
+  late List<SetAsideScreen> _screens;
+
+  /// The scan gave no room type: ask for it at the top of the screen.
+  late final bool _askType = widget.args.draft.plan.roomType == null;
+
+  /// «Davom etish» was tapped with no type picked: the question says so.
+  bool _typeMissing = false;
+  final _askKey = GlobalKey();
 
   @override
   void initState() {
     super.initState();
+    final r = setAsideScreens(widget.args.draft.plan);
+    _plan = r.plan;
+    _screens = r.screens;
     _ceiling = _plan.ceilingHeightM;
   }
 
-  /// Saves the scanned room, then opens the Studio — or, with [toSmeta],
-  /// the estimate of the room just saved (E1 reads the active room).
-  Future<void> _continue({bool toSmeta = false}) async {
+  void _keepScreen(SetAsideScreen s) => setState(() {
+        _plan = keepScreenAsWindow(_plan, s);
+        _screens = [..._screens]..remove(s);
+      });
+
+  /// Saves the scanned room, then opens the Studio.
+  Future<void> _continue() async {
+    if (_plan.roomType == null) {
+      setState(() => _typeMissing = true);
+      // The list may be scrolled to the walls: bring the question back.
+      final ask = _askKey.currentContext;
+      if (ask != null) {
+        unawaited(Scrollable.ensureVisible(ask, duration: const Duration(milliseconds: 250)));
+      }
+      return;
+    }
     setState(() => _busy = true);
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
@@ -74,12 +116,21 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       source: _plan.source,
       name: _plan.name,
       roomType: _plan.roomType,
+      floorPolygon: _plan.floorPolygon,
     );
     try {
       final roomId = await handoffRoomPlan(ref, plan);
       if (roomId == null) {
+        // The persistence provider keeps the save's error; say what it was
+        // (a refused room is not "check your internet"). The scan stays in
+        // PendingScanStore and on this screen for another try.
         messenger.showSnackBar(
-          SnackBar(content: Text(l10n.scanReviewSaveFailed)),
+          SnackBar(
+            content: Text(scanSaveFailedMessage(
+              l10n,
+              ref.read(roomPersistenceProvider).error,
+            )),
+          ),
         );
         if (mounted) setState(() => _busy = false);
         return;
@@ -97,13 +148,30 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       // Phase 4 endpoint exists; a failure here must not block the studio since
       // the room itself is already created from the parametric data.
       String? uploadError;
+      var editsLost = false;
       final scan = widget.args.scan;
       if (scan != null) {
+        final svc = ref.read(roomScanServiceProvider);
         try {
-          await ref.read(roomScanServiceProvider).upload(roomId, scan);
+          await svc.upload(roomId, scan);
+          // The upload re-converted RoomPlan's own JSON over the room: put
+          // back the doors, windows and ceiling the user fixed here.
+          if (scanReviewEdited(widget.args.draft.plan, plan)) {
+            try {
+              await restoreScanReviewEdits(ref.read(apartmentRepositoryProvider), roomId, plan);
+            } catch (e) {
+              _logger.w('roomscan review edits write-back failed: $e');
+              editsLost = true;
+            }
+          }
+          // The wall photos go last: the server ties each one to a wall id of
+          // the room's geometry as it stands when it reads them, so that must
+          // already be the final one. The Studio does not wait for the analysis.
+          unawaited(svc.uploadWallFrames(roomId, scan));
         } catch (e) {
           _logger.w('roomscan artifact upload failed (Phase 4 endpoint?): $e');
           uploadError = mapErrorToMessage(e);
+          unawaited(svc.discardWallFrames(scan));
         }
       }
       // Best-effort: give the room a preview of its own shape, so it does not
@@ -122,11 +190,7 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
       }
       // Straight after a scan the user wants THAT room, not the flat's earlier
       // scans stacked around it.
-      if (toSmeta) {
-        router.go('/estimation/e1');
-      } else {
-        router.pushReplacement('/studio/$roomId?focus=1');
-      }
+      router.pushReplacement('/studio/$roomId?focus=1');
       // Non-blocking: the user is already in the studio; the root
       // ScaffoldMessenger keeps this snackbar visible across the transition so
       // a silently lost mesh is at least noticed.
@@ -140,6 +204,9 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
           SnackBar(content: Text(l10n.scanReviewThumbnailFailed(thumbnailError))),
         );
       }
+      if (editsLost) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.scanReviewEditsNotSaved)));
+      }
     } catch (e) {
       _logger.e('roomscan continue failed', error: e);
       messenger.showSnackBar(SnackBar(content: Text(mapErrorToMessage(e))));
@@ -147,143 +214,319 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
     }
   }
 
+  void _setRoomType(String? t) => setState(() => _plan = RoomPlan(
+        corners: _plan.corners,
+        walls: _plan.walls,
+        ceilingHeightM: _plan.ceilingHeightM,
+        source: _plan.source,
+        name: _plan.name,
+        roomType: t,
+        floorPolygon: _plan.floorPolygon,
+      ));
+
+  /// The room type chips under their label; when the scan could not tell the
+  /// type, framed and with a line saying so (red once Continue was tried).
+  Widget _roomTypeSection(AppLocalizations l10n) {
+    final picker = RoomTypePicker(value: _plan.roomType, onChanged: _setRoomType, compact: true);
+    if (!_askType) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.scanReviewRoomType, style: DesignTokens.subtitle2),
+          const SizedBox(height: DesignTokens.spacingSm),
+          picker,
+        ],
+      );
+    }
+    final missing = _typeMissing && _plan.roomType == null;
+    return Container(
+      key: const Key('scan-room-type-ask'),
+      padding: const EdgeInsets.all(DesignTokens.spacingMd),
+      decoration: BoxDecoration(
+        color: DesignTokens.white,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+        border: Border.all(
+          color: missing ? DesignTokens.errorRed : DesignTokens.primaryBlue,
+          width: missing ? 1.5 : 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.wizardRoomTypeQuestion, style: DesignTokens.subtitle2),
+          const SizedBox(height: DesignTokens.spacingXs),
+          Text(
+            missing ? l10n.scanReviewRoomTypeRequired : l10n.scanReviewRoomTypeUnknown,
+            style: DesignTokens.body2.copyWith(
+              color: missing ? DesignTokens.errorText : DesignTokens.textGray,
+            ),
+          ),
+          const SizedBox(height: DesignTokens.spacingSm),
+          picker,
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final corners = _plan.corners;
+    final scan = widget.args.scan;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.scanReviewTitle)),
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
-          children: [
-            // "What we detected" summary — lets the user judge the scan (and
-            // rescan) before committing, instead of discovering a missed door
-            // later in the studio.
-            if (widget.args.scan case final scan?)
-              ScanDetectionSummary(plan: _plan, room: scan.room),
-            // A camera measurement is only as good as ARCore's tracking — say so.
-            if (_plan.source == RoomSource.arcore)
-              Text(
-                l10n.scanReviewArcoreAccuracy,
-                style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                DesignTokens.screenPaddingHorizontal,
+                DesignTokens.spacingSm,
+                DesignTokens.screenPaddingHorizontal,
+                DesignTokens.spacingLg,
               ),
-            const SizedBox(height: DesignTokens.spacingLg),
-
-            // 2-D top-down preview.
-            AspectRatio(
-              aspectRatio: 1,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF7F8FA),
-                  borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
-                  border: Border.all(color: DesignTokens.borderGray),
-                ),
-                child: CustomPaint(
-                  painter: RoomScanPainter(
-                    corners: corners,
-                    walls: _plan.walls,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: DesignTokens.spacingLg),
-
-            // Doors and windows: fix what the scan got wrong or missed.
-            ScanOpeningsEditor(plan: _plan, onChanged: (p) => setState(() => _plan = p)),
-            const SizedBox(height: DesignTokens.spacingLg),
-
-            // Room type: sent with the room; a scan's walls stay as measured.
-            Text(l10n.scanReviewRoomType, style: DesignTokens.subtitle2),
-            const SizedBox(height: DesignTokens.spacingSm),
-            RoomTypePicker(
-              value: _plan.roomType,
-              onChanged: (t) => setState(() => _plan = RoomPlan(
-                    corners: _plan.corners,
-                    walls: _plan.walls,
-                    ceilingHeightM: _plan.ceilingHeightM,
-                    source: _plan.source,
-                    name: _plan.name,
-                    roomType: t,
-                  )),
-            ),
-            const SizedBox(height: DesignTokens.spacingLg),
-
-            // Ceiling height override.
-            Text(l10n.ceilingHeightLabel, style: DesignTokens.subtitle2),
-            const SizedBox(height: DesignTokens.spacingXs),
-            Text(l10n.scanReviewDetected(formatLength(_plan.ceilingHeightM)),
-                style: DesignTokens.caption.copyWith(color: DesignTokens.textGray)),
-            const SizedBox(height: DesignTokens.spacingSm),
-            Wrap(
-              spacing: DesignTokens.spacingSm,
               children: [
-                for (final h in _ceilingChips)
-                  ChoiceChip(
-                    label: Text(l10n.scanReviewCeilingHeightValue(h.toString())),
-                    selected: (_ceiling - h).abs() < 0.001,
-                    onSelected: (_) => setState(() => _ceiling = h),
+                // An unknown type is the one thing the person must answer.
+                if (_askType) ...[
+                  KeyedSubtree(key: _askKey, child: _roomTypeSection(l10n)),
+                  const SizedBox(height: DesignTokens.spacingLg),
+                ],
+                // The plan is the screen's subject: what was found sits on it,
+                // and a tap on a wall adds a door or window the scan missed.
+                Container(
+                  padding: const EdgeInsets.all(DesignTokens.spacingMd),
+                  decoration: BoxDecoration(
+                    color: DesignTokens.white,
+                    borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+                    border: Border.all(color: DesignTokens.borderGray),
                   ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (scan != null)
+                        ScanDetectionSummary(plan: _plan, room: scan.room)
+                      // A camera measurement is only as good as ARCore's tracking — say so.
+                      else if (_plan.source == RoomSource.arcore)
+                        Text(
+                          l10n.scanReviewArcoreAccuracy,
+                          style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
+                        ),
+                      const SizedBox(height: DesignTokens.spacingMd),
+                      ScanOpeningsPlan(plan: _plan, onChanged: (p) => setState(() => _plan = p)),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: DesignTokens.spacingLg),
+
+                // Doors and windows: fix what the scan got wrong or missed.
+                ScanOpeningsEditor(
+                  plan: _plan,
+                  onChanged: (p) => setState(() => _plan = p),
+                  screens: _screens,
+                  onKeepScreen: _keepScreen,
+                ),
+                const SizedBox(height: DesignTokens.spacingLg),
+
+                // Room type: sent with the room; a scan's walls stay as measured.
+                if (!_askType) ...[
+                  _roomTypeSection(l10n),
+                  const SizedBox(height: DesignTokens.spacingLg),
+                ],
+
+                ScanCeilingPicker(
+                  scannedM: _plan.ceilingHeightM,
+                  value: _ceiling,
+                  onChanged: (h) => setState(() => _ceiling = h),
+                ),
+                const SizedBox(height: DesignTokens.spacingLg),
+
+                ScanWallLengths(walls: _plan.walls),
               ],
             ),
-            const SizedBox(height: DesignTokens.spacingLg),
+          ),
+          _ReviewActions(
+            busy: _busy,
+            onRescan: () => context.pushReplacement('/scanning/roomplan'),
+            onContinue: _continue,
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-            // Per-wall lengths.
-            Text(l10n.scanReviewWalls(_plan.walls.length),
-                style: DesignTokens.subtitle2),
-            const SizedBox(height: DesignTokens.spacingXs),
-            for (var i = 0; i < _plan.walls.length; i++)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(l10n.scanReviewWall(i + 1), style: DesignTokens.body2),
-                    Text(formatLength(_plan.walls[i].lengthM),
-                        style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
-                  ],
-                ),
-              ),
-            const SizedBox(height: DesignTokens.spacingXl),
+/// The two actions, pinned under the list: rescan (secondary), continue.
+class _ReviewActions extends StatelessWidget {
+  const _ReviewActions({required this.busy, required this.onRescan, required this.onContinue});
 
-            // Actions. The smeta first: the estimate path comes first (founder
-            // review, 2026-12-04).
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(
-                onPressed: _busy ? null : () => _continue(toSmeta: true),
-                child: Text(l10n.quickRoomViewSmeta),
-              ),
-            ),
-            const SizedBox(height: DesignTokens.spacingSm),
-            Row(
-              children: [
-                Expanded(
+  final bool busy;
+  final VoidCallback onRescan;
+  final VoidCallback onContinue;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: DesignTokens.white,
+        border: Border(top: BorderSide(color: DesignTokens.borderGray)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(
+            DesignTokens.screenPaddingHorizontal,
+            DesignTokens.spacing12,
+            DesignTokens.screenPaddingHorizontal,
+            DesignTokens.spacing12,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: SizedBox(
+                  height: DesignTokens.buttonHeightMedium,
                   child: OutlinedButton(
-                    onPressed: _busy
-                        ? null
-                        : () => context.pushReplacement('/scanning/roomplan'),
-                    child: Text(l10n.scanReviewRescan),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacing12),
+                    ),
+                    onPressed: busy ? null : onRescan,
+                    child: Text(l10n.scanReviewRescan, maxLines: 1, overflow: TextOverflow.ellipsis),
                   ),
                 ),
-                const SizedBox(width: DesignTokens.spacingMd),
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: _busy ? null : _continue,
-                    child: _busy
+              ),
+              const SizedBox(width: DesignTokens.spacing12),
+              Expanded(
+                child: SizedBox(
+                  height: DesignTokens.buttonHeightMedium,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacing12),
+                    ),
+                    onPressed: busy ? null : onContinue,
+                    child: busy
                         ? const SizedBox(
                             width: 18,
                             height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: CircularProgressIndicator(strokeWidth: 2, color: DesignTokens.white),
                           )
                         : Text(l10n.actionContinue),
                   ),
                 ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+/// The ceiling height: what the scanner measured, picked by default, or one
+/// of the usual heights — one line of small chips, the value on the right.
+class ScanCeilingPicker extends StatelessWidget {
+  const ScanCeilingPicker({
+    required this.scannedM,
+    required this.value,
+    required this.onChanged,
+    super.key,
+  });
+
+  final double scannedM;
+  final double value;
+  final ValueChanged<double> onChanged;
+
+  static bool _same(double a, double b) => (a - b).abs() < 0.001;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final presets = [for (final h in _ceilingChips) if (!_same(h, scannedM)) h];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(l10n.ceilingHeightLabel, style: DesignTokens.subtitle2)),
+            Text(formatLength(value), style: DesignTokens.subtitle2.copyWith(color: DesignTokens.primaryBlue)),
+          ],
+        ),
+        const SizedBox(height: DesignTokens.spacingSm),
+        CompactChipRow(
+          children: [
+            CompactChoiceChip(
+              key: const Key('ceiling-scanned'),
+              label: l10n.scanReviewCeilingScanned(formatLength(scannedM)),
+              selected: _same(value, scannedM),
+              onTap: () => onChanged(scannedM),
+            ),
+            for (final h in presets)
+              CompactChoiceChip(
+                key: Key('ceiling-$h'),
+                label: l10n.scanReviewCeilingHeightValue(h.toString()),
+                selected: _same(value, h),
+                onTap: () => onChanged(h),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// The walls' lengths as a compact grid, four to a row, numbered as on the
+/// plan; walls under 0.8 m (jogs, door returns) are muted.
+class ScanWallLengths extends StatelessWidget {
+  const ScanWallLengths({required this.walls, super.key});
+
+  final List<RoomWall> walls;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.scanReviewWalls(walls.length), style: DesignTokens.subtitle2),
+        const SizedBox(height: DesignTokens.spacingSm),
+        LayoutBuilder(builder: (context, box) {
+          const gap = DesignTokens.spacingSm;
+          final w = (box.maxWidth - 3 * gap) / 4;
+          return Wrap(
+            spacing: gap,
+            runSpacing: gap,
+            children: [
+              for (var i = 0; i < walls.length; i++)
+                Semantics(
+                  label: '${l10n.scanReviewWall(i + 1)}, ${formatLength(walls[i].lengthM)}',
+                  excludeSemantics: true,
+                  child: Container(
+                    key: Key('scan-wall-$i'),
+                    width: w,
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: DesignTokens.spacingSm + 2, vertical: DesignTokens.spacingSm),
+                    decoration: BoxDecoration(
+                      color: DesignTokens.white,
+                      borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
+                      border: Border.all(color: DesignTokens.borderGray),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('${i + 1}', style: DesignTokens.caption.copyWith(color: DesignTokens.textGray)),
+                        Text(
+                          formatLength(walls[i].lengthM),
+                          style: DesignTokens.body2.copyWith(
+                            fontWeight: FontWeight.w600,
+                            color: walls[i].lengthM < 0.8 ? DesignTokens.textGray : DesignTokens.textDark,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          );
+        }),
+      ],
     );
   }
 }
@@ -341,16 +584,13 @@ class ScanDetectionSummary extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final low = _lowConfidence;
     final missingOpenings = _doors == 0 || _windows == 0;
-    return Container(
-      padding: const EdgeInsets.all(DesignTokens.spacingMd),
-      decoration: BoxDecoration(
-        color: DesignTokens.primaryTint,
-        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-      ),
+    return Semantics(
+      container: true,
+      label: l10n.scanReviewSummaryTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.scanReviewSummaryTitle, style: DesignTokens.subtitle2),
+          Text(l10n.scanReviewArea(plan.areaM2.toStringAsFixed(1)), style: DesignTokens.heading2),
           const SizedBox(height: DesignTokens.spacingSm),
           Wrap(
             spacing: DesignTokens.spacingSm,
@@ -401,10 +641,10 @@ class _Count extends StatelessWidget {
         vertical: DesignTokens.spacingXs,
       ),
       decoration: BoxDecoration(
-        color: DesignTokens.white,
+        color: zero ? DesignTokens.white : DesignTokens.primaryTint,
         borderRadius: BorderRadius.circular(DesignTokens.radiusFull),
         border: Border.all(
-          color: zero ? DesignTokens.warningYellow : DesignTokens.borderGray,
+          color: zero ? DesignTokens.warningYellow : DesignTokens.primaryTint,
         ),
       ),
       child: Text(
@@ -417,6 +657,82 @@ class _Count extends StatelessWidget {
   }
 }
 
+/// The scanned room's plan, asking about a door or window the scan missed:
+/// a tap on a wall opens the door/window sheet with the position under the
+/// finger ([addScanOpening]). RoomPlan cannot be made to see a flush door, so
+/// adding it here is the fix (office scan 2026-12-11).
+class ScanOpeningsPlan extends StatelessWidget {
+  const ScanOpeningsPlan({required this.plan, required this.onChanged, super.key});
+
+  final RoomPlan plan;
+  final ValueChanged<RoomPlan> onChanged;
+
+  void _tap(BuildContext context, Size size, Offset at) {
+    final hit = ScanPlanFrame(plan.corners, size).wallAt(at);
+    if (hit == null || hit.wall >= plan.walls.length) return;
+    addScanOpening(context, plan, hit.wall, onChanged,
+        atM: hit.t * plan.walls[hit.wall].lengthM);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final hint = Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Icon(Icons.touch_app_outlined, size: DesignTokens.iconSm, color: DesignTokens.primaryBlue),
+        const SizedBox(width: DesignTokens.spacingSm),
+        Expanded(
+          child: Text.rich(
+            TextSpan(children: [
+              TextSpan(
+                text: '${l10n.scanReviewMissedOpeningTitle} ',
+                style: DesignTokens.caption.copyWith(color: DesignTokens.textDark, fontWeight: FontWeight.w600),
+              ),
+              TextSpan(text: l10n.scanReviewMissedOpeningTap),
+            ]),
+            style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
+          ),
+        ),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AspectRatio(
+          aspectRatio: 1,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final size = box.biggest;
+              return GestureDetector(
+                key: const Key('scan-plan'),
+                behavior: HitTestBehavior.opaque,
+                onTapUp: (d) => _tap(context, size, d.localPosition),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF7F8FA),
+                    borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                  ),
+                  child: CustomPaint(
+                    size: size,
+                    painter: RoomScanPainter(
+                      corners: plan.corners,
+                      walls: plan.walls,
+                      wallNumbers: true,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: DesignTokens.spacing12),
+        hint,
+      ],
+    );
+  }
+}
+
 /// Draws a top-down floor plan of the scanned room: floor polygon, walls and
 /// openings (door = green, window = blue). Furniture is deliberately not
 /// drawn — a LiDAR scan covers the room's own shape, not what's in it.
@@ -424,36 +740,23 @@ class RoomScanPainter extends CustomPainter {
   RoomScanPainter({
     required this.corners,
     required this.walls,
+    this.wallNumbers = false,
   });
 
   final List<Vec2> corners;
   final List<RoomWall> walls;
+
+  /// Numbers each wall as the openings list names it («Devor 2»), so a row
+  /// can be found on the plan. Off for the project-card thumbnail.
+  final bool wallNumbers;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (corners.length < 3) return;
 
     // Fit the room (metres) into the canvas with padding, Y-up (north up).
-    const pad = 16.0;
-    var minX = corners.first.x, maxX = corners.first.x;
-    var minY = corners.first.y, maxY = corners.first.y;
-    for (final c in corners) {
-      minX = math.min(minX, c.x);
-      maxX = math.max(maxX, c.x);
-      minY = math.min(minY, c.y);
-      maxY = math.max(maxY, c.y);
-    }
-    final spanX = math.max(maxX - minX, 0.01);
-    final spanY = math.max(maxY - minY, 0.01);
-    final scale = math.min((size.width - 2 * pad) / spanX, (size.height - 2 * pad) / spanY);
-    // Centre the drawing.
-    final offX = (size.width - spanX * scale) / 2;
-    final offY = (size.height - spanY * scale) / 2;
-    Offset p(Vec2 v) => Offset(
-          offX + (v.x - minX) * scale,
-          // flip Y so +y (room length) points up on screen
-          size.height - (offY + (v.y - minY) * scale),
-        );
+    final frame = ScanPlanFrame(corners, size);
+    Offset p(Vec2 v) => frame.toScreen(v);
 
     // Floor fill.
     final path = Path()..moveTo(p(corners.first).dx, p(corners.first).dy);
@@ -496,11 +799,36 @@ class RoomScanPainter extends CustomPainter {
         canvas.drawLine(p(s0), p(s1), paint);
       }
     }
+
+    if (wallNumbers) _paintWallNumbers(canvas, p);
+  }
+
+  /// Each wall's number just inside the room, at the wall's middle.
+  void _paintWallNumbers(Canvas canvas, Offset Function(Vec2) p) {
+    var sum = Offset.zero;
+    for (final c in corners) {
+      sum += p(c);
+    }
+    final centre = sum / corners.length.toDouble();
+    final n = corners.length;
+    for (var i = 0; i < n; i++) {
+      final mid = (p(corners[i]) + p(corners[(i + 1) % n])) / 2;
+      final inward = centre - mid;
+      final at = inward.distance < 1 ? mid : mid + inward / inward.distance * 14;
+      final label = TextPainter(
+        text: TextSpan(
+          text: '${i + 1}',
+          style: DesignTokens.caption.copyWith(color: DesignTokens.textGray),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      label.paint(canvas, at - Offset(label.width / 2, label.height / 2));
+    }
   }
 
   @override
   bool shouldRepaint(covariant RoomScanPainter old) =>
-      old.corners != corners || old.walls != walls;
+      old.corners != corners || old.walls != walls || old.wallNumbers != wallNumbers;
 }
 
 /// Renders the same top-down plan the review screen shows into a square PNG,

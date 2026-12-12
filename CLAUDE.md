@@ -5,7 +5,7 @@ the separate `andoza_ai` repo (FastAPI + React); this app calls that backend and
 embeds the Studio in a WebView.
 
 Read first:
-- `docs/ARCHITECTURE.md` — stack, `lib/` layout, the 59 routes, the Studio WebView
+- `docs/ARCHITECTURE.md` — stack, `lib/` layout, the routes, the Studio WebView
   bridge, the LiDAR/RoomPlan flow.
 - `docs/API.md` — every backend endpoint the app calls, tokens and refresh.
 - `docs/BUILD_AND_RELEASE.md` — `--dart-define` config, ids, signing, CI, tests.
@@ -38,9 +38,13 @@ The defaults (`10.0.2.2`) only reach a backend on the host from the Android emul
   under the nav bar, which then swallowed their taps.
 - **Impeller is off on Android only** (`EnableImpeller=false` in the manifest; it
   crashed emulators). Do not copy that flag to iOS.
-- **The Studio is web.** 3D editing, design and electrical screens are thin
-  redirects to `/studio/:roomId`; change Studio behaviour in the `andoza_ai`
-  frontend, not here.
+- **The Studio is web.** 3D editing, design and electrical happen only in
+  `/studio/:roomId`; change Studio behaviour in the `andoza_ai` frontend, not
+  here. The old native `/design/*`, `/interior/*`, `/electrical/*` screens were
+  deleted (UX audit 2026-12-10, D1/D6).
+- **No invented room sizes.** Without LiDAR the scanner offers only the quick
+  room form and drawing; the fake «360° Foto skan» (fixed 3.2×4.5 m box) was
+  removed (audit F1). Do not bring back a path that guesses dimensions.
 - **Tokens only in `flutter_secure_storage`**; never log request or response bodies.
 
 ## Conventions

@@ -23,7 +23,8 @@ enum WallElementType {
 }
 
 /// A door/window opening on a wall, in the create-room request shape.
-/// Backend bounds: width 0.3–5.0, height 0.3–3.5, sillHeight 0.0–2.5,
+/// Backend bounds: width 0.3–5.0, height 0.3–3.5, sillHeight 0.0–6.0 (and
+/// height + sill within the room's ceiling; up to 2.5 before andoza_ai#530),
 /// position 0.0–1.0 (fraction along the wall).
 @freezed
 abstract class WallElementCreate with _$WallElementCreate {
@@ -34,6 +35,12 @@ abstract class WallElementCreate with _$WallElementCreate {
     required double height,
     @JsonKey(name: 'sill_height') @Default(0.0) double sillHeight,
     @Default(0.5) double position,
+    // Door details from the Android scanner. Sent only when known; the
+    // backend ignores them until the Studio stores them (see
+    // docs/superpowers/specs/2026-12-09-android-opening-stretch-design.md).
+    @JsonKey(name: 'door_kind', includeIfNull: false) String? doorKind,
+    @JsonKey(includeIfNull: false) String? hinge,
+    @JsonKey(includeIfNull: false) String? swing,
   }) = _WallElementCreate;
 
   factory WallElementCreate.fromJson(Map<String, dynamic> json) =>
@@ -64,6 +71,10 @@ abstract class RoomGeometryCreate with _$RoomGeometryCreate {
     required List<WallCreate> walls,
     @JsonKey(name: 'vertices', includeIfNull: false)
     List<List<double>>? vertices,
+    /// A LiDAR scan's floor outline (metres, the frame of [vertices]); the
+    /// backend takes the floor area from it. Omitted when there is none.
+    @JsonKey(name: 'floor_polygon', includeIfNull: false)
+    List<List<double>>? floorPolygon,
   }) = _RoomGeometryCreate;
 
   factory RoomGeometryCreate.fromJson(Map<String, dynamic> json) =>

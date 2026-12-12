@@ -40,6 +40,10 @@ class ProjectItem {
   /// room's server smeta (the Studio's figure); empty for a local project.
   final List<String> roomIds;
 
+  /// Each server room's `updated_at` in microseconds, by room id: the version
+  /// the card's cached smeta is keyed by (see `roomEstimateProvider`).
+  final Map<String, int> roomVersions;
+
   /// The stored `apartment.renovation_stage` as the server sends it (1-based,
   /// unclamped). The card reads it against [studioStages] (QA K3).
   final int renovationStageNumber;
@@ -61,6 +65,7 @@ class ProjectItem {
     this.floorArea,
     this.furnitureCount,
     this.roomIds = const [],
+    this.roomVersions = const {},
     this.renovationStageNumber = 1,
     this.studioRoomType,
   });

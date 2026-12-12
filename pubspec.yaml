@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.7+41
+version: 1.0.8+42
 
 environment:
   sdk: ^3.13.0
@@ -72,6 +72,8 @@ dependencies:
   webview_flutter: ^4.10.0
   # Android file chooser for the Studio's image uploads (AndroidWebViewController).
   webview_flutter_android: ^4.13.0
+  # The native WKWebView id, to add the Studio's document-start auth script.
+  webview_flutter_wkwebview: ^3.26.0
 
   # Image picking for wallpaper uploads to the shared library
   image_picker: ^1.1.2

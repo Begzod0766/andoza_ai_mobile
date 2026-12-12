@@ -13,6 +13,7 @@ import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 
 import '../fixtures/scanned_room.dart';
+import '../fixtures/typed_plan.dart';
 
 /// The real measured scan (5 walls, one door, one window, 16 objects).
 CapturedRoom _room() => CapturedRoom(
@@ -52,7 +53,7 @@ class _ThumbnailFailingScanService implements RoomScanService {
   Future<ScanSupport> checkSupport() async => const ScanSupport(true, null);
 
   @override
-  Future<ScanResult?> scan({required Map<String, String> labels}) async => null;
+  Future<ScanResult?> scan({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
 
   @override
   Future<String?> scanObject() async => null;
@@ -63,7 +64,7 @@ class _ThumbnailFailingScanService implements RoomScanService {
       const {};
 
   @override
-  Future<MultiScanResult?> scanRooms({required Map<String, String> labels}) async => null;
+  Future<MultiScanResult?> scanRooms({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
 
   @override
   Future<Map<String, dynamic>> upload(String roomId, ScanResult scan, {String? scanGroup}) async =>
@@ -75,6 +76,16 @@ class _ThumbnailFailingScanService implements RoomScanService {
     lastPng = png;
     throw const RoomScanException('upload_failed', 'HTTP 500');
   }
+  @override
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async => false;
+  @override
+  Future<void> discardWallFrames(ScanResult scan) async {}
+}
+
+/// The converted scan, typed: the review asks for a type before it saves.
+RoomScanDraft _typedDraft() {
+  final d = RoomScanConverter.toRoomDraft(_room());
+  return RoomScanDraft(plan: typedPlan(d.plan), objects: d.objects);
 }
 
 void main() {
@@ -115,7 +126,7 @@ void main() {
           path: '/review',
           builder: (_, _) => RoomScanReviewPage(
             args: RoomScanReviewArgs(
-              draft: RoomScanConverter.toRoomDraft(_room()),
+              draft: _typedDraft(),
               scan: ScanResult(
                 room: _room(),
                 rawJson: '{}',

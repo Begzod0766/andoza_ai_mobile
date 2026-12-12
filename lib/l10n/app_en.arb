@@ -80,22 +80,6 @@
   "@loginEmptyFields": {
     "description": "Login screen: snackbar shown when the user submits with an empty email or password."
   },
-  "b1Question": "What condition is your room in right now?",
-  "@b1Question": {
-    "description": "B1 room-condition step: the single question asking the room's current baseline surface condition."
-  },
-  "b1DontKnowDifference": "Not sure of the difference? →",
-  "@b1DontKnowDifference": {
-    "description": "B1 room-condition step: link opening the floor/ceiling help sheet for users unsure of the difference."
-  },
-  "b1FloorCeilingDifferent": "If the floor or ceiling differs →",
-  "@b1FloorCeilingDifferent": {
-    "description": "B1 room-condition step: link to override floor/ceiling condition when they differ from the walls."
-  },
-  "b1EnterRoom": "Enter room",
-  "@b1EnterRoom": {
-    "description": "B1 room-condition step: primary button that saves the condition and enters the room designer."
-  },
   "brandName": "AndozaAI",
   "@brandName": {
     "description": "Brand wordmark (no space). Shown on the splash screen and the Home status pill."
@@ -616,15 +600,15 @@
   "@shopCheckout": {
     "description": "S5 cart: primary button proceeding to checkout ('Place order')."
   },
-  "shopCheckoutTitle": "Payment",
+  "shopCheckoutTitle": "Checkout",
   "@shopCheckoutTitle": {
-    "description": "S6 checkout: app bar title ('Payment')."
+    "description": "S6 checkout: app bar title ('Checkout'). Not 'Payment': nothing is paid in the app."
   },
   "shopDeliveryAddress": "Delivery address",
   "@shopDeliveryAddress": {
     "description": "S6 checkout: section title above the delivery-address fields."
   },
-  "shopAddressHint": "Address",
+  "shopAddressHint": "City, district, street, building",
   "@shopAddressHint": {
     "description": "S6 checkout: hint text in the address field."
   },
@@ -636,17 +620,12 @@
   "@shopPaymentMethod": {
     "description": "S6 checkout: section title above the payment-method tiles."
   },
+  "shopPaymentCashTitle": "Cash / by agreement",
+  "shopPaymentCashHint": "Nothing is charged in the app. The seller will contact you to agree on payment: cash on delivery or as agreed.",
+  "shopPlaceOrder": "Place order",
   "shopOrderSummary": "Order summary",
   "@shopOrderSummary": {
     "description": "S6 checkout: section title above the order summary."
-  },
-  "shopAmountDue": "Amount due",
-  "@shopAmountDue": {
-    "description": "S6 checkout: label for the total amount due in the sticky footer."
-  },
-  "shopPay": "Pay",
-  "@shopPay": {
-    "description": "S6 checkout: primary button that places the order ('Pay')."
   },
   "shopOrderSaveError": "Error saving order to server: {error}",
   "@shopOrderSaveError": {
@@ -1098,143 +1077,6 @@
   "@onboardingDemoTryMyself": {
     "description": "E8 tutorial: button to try the app directly ('I'll try it myself')."
   },
-  "commonBackTo3d": "Back to 3D",
-  "@commonBackTo3d": {
-    "description": "Secondary button returning to the 3D view (C9 decoration-complete and D10 final-confirmation)."
-  },
-  "designSurfaceFloorHeading": "Floor",
-  "@designSurfaceFloorHeading": {
-    "description": "B1-alt surface sheet: heading above the floor condition options."
-  },
-  "designSurfaceCeilingHeading": "Ceiling",
-  "@designSurfaceCeilingHeading": {
-    "description": "B1-alt surface sheet: heading above the ceiling condition options."
-  },
-  "designFloorRaw": "Raw concrete",
-  "@designFloorRaw": {
-    "description": "B1-alt surface sheet: floor option for raw concrete."
-  },
-  "designFloorPlastered": "Screed",
-  "@designFloorPlastered": {
-    "description": "B1-alt surface sheet: floor option for screed (styajka)."
-  },
-  "designFloorPuttied": "Covering exists",
-  "@designFloorPuttied": {
-    "description": "B1-alt surface sheet: floor option meaning a covering already exists."
-  },
-  "designCeilingRaw": "Raw",
-  "@designCeilingRaw": {
-    "description": "B1-alt surface sheet: ceiling option for raw/bare."
-  },
-  "designCeilingPlastered": "Plastered",
-  "@designCeilingPlastered": {
-    "description": "B1-alt surface sheet: ceiling option for plastered (suvoq)."
-  },
-  "designCeilingPuttied": "Finished",
-  "@designCeilingPuttied": {
-    "description": "B1-alt surface sheet: ceiling option for finished/ready."
-  },
-  "designRoomEntryIntro": "Your room is in this condition — {condition}. Now let's decorate it step by step.",
-  "@designRoomEntryIntro": {
-    "description": "B2 room entry: intro card stating the room's current baseline condition and that decoration proceeds step by step.",
-    "placeholders": {
-      "condition": {
-        "type": "String"
-      }
-    }
-  },
-  "designConditionRaw": "in shell condition",
-  "@designConditionRaw": {
-    "description": "B2 room entry: wall condition label for the raw/bare-shell state, used inside designRoomEntryIntro."
-  },
-  "designConditionPlastered": "plastered",
-  "@designConditionPlastered": {
-    "description": "B2 room entry: wall condition label for the plastered state, used inside designRoomEntryIntro."
-  },
-  "designConditionPuttied": "puttied",
-  "@designConditionPuttied": {
-    "description": "B2 room entry: wall condition label for the puttied state, used inside designRoomEntryIntro."
-  },
-  "designToastShpaklovkaAdded": "✓ Putty added",
-  "@designToastShpaklovkaAdded": {
-    "description": "B3 decoration rail: success toast after applying a paint/putty swatch to the wall."
-  },
-  "designStageBoyoqOboi": "Paint/wallpaper stage",
-  "@designStageBoyoqOboi": {
-    "description": "B3 decoration rail: stage-progress label for the paint/wallpaper stage."
-  },
-  "designRailTabBoyoq": "Paint",
-  "@designRailTabBoyoq": {
-    "description": "B3 decoration rail: rail tab label for paint swatches."
-  },
-  "designDragHint": "Drag the material onto the wall with your finger",
-  "@designDragHint": {
-    "description": "B3 decoration rail: one-time onboarding hint to drag a material onto the wall with your finger."
-  },
-  "designNextStage": "Next stage →",
-  "@designNextStage": {
-    "description": "Decoration flow: primary button advancing to the next renovation stage (B3, C4, C5)."
-  },
-  "interiorToastFloorApplied": "✓ Applied to floor",
-  "@interiorToastFloorApplied": {
-    "description": "C4 floor selection: success toast after applying a floor material."
-  },
-  "interiorStagePol": "Flooring stage",
-  "@interiorStagePol": {
-    "description": "C4 floor selection: stage-progress label for the flooring stage."
-  },
-  "interiorRailTabKafel": "Tile",
-  "@interiorRailTabKafel": {
-    "description": "C4 floor selection: rail tab label for tile (kafel) floors."
-  },
-  "interiorRailTabLaminat": "Laminate",
-  "@interiorRailTabLaminat": {
-    "description": "C4 floor selection: rail tab label for laminate floors."
-  },
-  "interiorRailTabParket": "Parquet",
-  "@interiorRailTabParket": {
-    "description": "C4 floor selection: rail tab label for parquet floors."
-  },
-  "interiorRailTabBeton": "Concrete",
-  "@interiorRailTabBeton": {
-    "description": "C4 floor selection: rail tab label for concrete (beton) floors."
-  },
-  "interiorStageMebel": "Furniture stage",
-  "@interiorStageMebel": {
-    "description": "C5 furniture placement: stage label for the furniture stage."
-  },
-  "interiorRailTabMehmonxona": "Living room",
-  "@interiorRailTabMehmonxona": {
-    "description": "C5 furniture placement: room rail tab for the living room."
-  },
-  "interiorRailTabOshxona": "Kitchen",
-  "@interiorRailTabOshxona": {
-    "description": "C5 furniture placement: room rail tab for the kitchen."
-  },
-  "interiorRailTabYotoqxona": "Bedroom",
-  "@interiorRailTabYotoqxona": {
-    "description": "C5 furniture placement: room rail tab for the bedroom."
-  },
-  "interiorRailTabVanna": "Bathroom",
-  "@interiorRailTabVanna": {
-    "description": "C5 furniture placement: room rail tab for the bathroom."
-  },
-  "interiorWalkthroughHint": "You can walk on the floor — drag with your finger",
-  "@interiorWalkthroughHint": {
-    "description": "C7 walkthrough: hint pill explaining you can walk on the floor by dragging with a finger."
-  },
-  "interiorGoToPlan": "Go to plan →",
-  "@interiorGoToPlan": {
-    "description": "C7 walkthrough: button switching to the top-down plan view."
-  },
-  "interiorDecorationComplete": "Decoration finished",
-  "@interiorDecorationComplete": {
-    "description": "C9 decoration complete: success title ('Decoration finished')."
-  },
-  "interiorGoToElectrical": "Go to electrical →",
-  "@interiorGoToElectrical": {
-    "description": "C9 decoration complete: primary button moving on to the electrical stage."
-  },
   "interiorWallpaperAdded": "✓ Wallpaper added to library",
   "@interiorWallpaperAdded": {
     "description": "Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library."
@@ -1263,46 +1105,6 @@
   "interiorNoWallpapers": "No wallpaper yet — upload the first image",
   "@interiorNoWallpapers": {
     "description": "Wallpaper library sheet: empty-state message inviting the user to upload the first wallpaper."
-  },
-  "electricalWireRouting": "Wire routing",
-  "@electricalWireRouting": {
-    "description": "D8 electrical summary: app bar title ('Wire routing')."
-  },
-  "electricalView2d": "2D plan",
-  "@electricalView2d": {
-    "description": "D8 electrical summary: view-toggle chip for the 2D plan."
-  },
-  "electricalView3d": "3D",
-  "@electricalView3d": {
-    "description": "D8 electrical summary: view-toggle chip for the 3D view."
-  },
-  "electricalViewBoth": "Both",
-  "@electricalViewBoth": {
-    "description": "D8 electrical summary: view-toggle chip showing both 2D and 3D ('Both')."
-  },
-  "electricalRecomputeRoute": "Recompute route",
-  "@electricalRecomputeRoute": {
-    "description": "D8 electrical summary: button to recompute the wire routing."
-  },
-  "electricalNext": "Next →",
-  "@electricalNext": {
-    "description": "D8 electrical summary: primary button advancing to the electrical result (D9)."
-  },
-  "electricalResult": "Electrical result",
-  "@electricalResult": {
-    "description": "D9 electrical result: app bar title ('Electrical result')."
-  },
-  "electricalFinish": "Finish →",
-  "@electricalFinish": {
-    "description": "D9 electrical result: primary button finishing the electrical flow (to D10)."
-  },
-  "electricalProjectReady": "Your project is ready",
-  "@electricalProjectReady": {
-    "description": "D10 final confirmation: success title ('Your project is ready')."
-  },
-  "electricalViewEstimate": "View estimate →",
-  "@electricalViewEstimate": {
-    "description": "D10 final confirmation: primary button opening the cost estimate (E1)."
   },
   "estimateTitlePrefix": "Renovation estimate",
   "@estimateTitlePrefix": {
@@ -1530,6 +1332,7 @@
   "@studioLoginRequired": {
     "description": "Studio WebView: error shown when opening the studio while unauthenticated ('Log in to open the studio')."
   },
+  "studioLoading": "Loading the Studio…",
   "studioLoadFailed": "Studio failed to load: {error}",
   "@studioLoadFailed": {
     "description": "Studio WebView: error shown when the studio page fails to load.",
@@ -1542,10 +1345,6 @@
   "studioWebViewTitle": "3D Studio",
   "@studioWebViewTitle": {
     "description": "Studio WebView: default app-bar title when no room-specific title is given."
-  },
-  "actionAdd": "Add",
-  "@actionAdd": {
-    "description": "Generic 'Add' button label used in the add-room dialog."
   },
   "actionPrev": "Previous",
   "@actionPrev": {
@@ -1570,149 +1369,6 @@
   "measureLength": "Length",
   "@measureLength": {
     "description": "Label for the wall-length value/slider on the wall-measurement and 3D wizard steps."
-  },
-  "furnitureDelete": "Delete",
-  "@furnitureDelete": {
-    "description": "Furniture edit card: button that removes the furniture item."
-  },
-  "furnitureRotate": "Rotate",
-  "@furnitureRotate": {
-    "description": "Furniture edit card: button that rotates the furniture item 90 degrees."
-  },
-  "electricalTotalsTitle": "Electrical calculated",
-  "@electricalTotalsTitle": {
-    "description": "Electrical totals card heading ('Electrical computed')."
-  },
-  "electricalTotalsWireLabel": "total wire",
-  "@electricalTotalsWireLabel": {
-    "description": "Electrical totals card stat label: total wire length."
-  },
-  "electricalTotalsDeviceLabel": "devices",
-  "@electricalTotalsDeviceLabel": {
-    "description": "Electrical totals card stat label: device count."
-  },
-  "electricalTotalsSocketWires": "Socket wires {meters} m",
-  "@electricalTotalsSocketWires": {
-    "description": "Electrical totals chip: socket wire length in metres.",
-    "placeholders": {
-      "meters": {
-        "type": "String"
-      }
-    }
-  },
-  "electricalTotalsSwitchWires": "Switch wires {meters} m",
-  "@electricalTotalsSwitchWires": {
-    "description": "Electrical totals chip: switch wire length in metres.",
-    "placeholders": {
-      "meters": {
-        "type": "String"
-      }
-    }
-  },
-  "electricalTotalsSwitchLightSummary": "{switches} switches · {lights} lights",
-  "@electricalTotalsSwitchLightSummary": {
-    "description": "Electrical totals chip summarising switch and light counts.",
-    "placeholders": {
-      "switches": {
-        "type": "int"
-      },
-      "lights": {
-        "type": "int"
-      }
-    }
-  },
-  "electricalTotalsColDevice": "Device",
-  "@electricalTotalsColDevice": {
-    "description": "Electrical totals table column header: device."
-  },
-  "electricalTotalsColWall": "Wall",
-  "@electricalTotalsColWall": {
-    "description": "Electrical totals table column header: wall."
-  },
-  "electricalTotalsColHeight": "Height",
-  "@electricalTotalsColHeight": {
-    "description": "Electrical totals table column header: height."
-  },
-  "dimensionsTitle": "Room dimensions",
-  "@dimensionsTitle": {
-    "description": "Dimensions-entry screen app bar title ('Room dimensions')."
-  },
-  "dimensionsTabManual": "Manual entry",
-  "@dimensionsTabManual": {
-    "description": "Dimensions-entry segmented tab: manual entry."
-  },
-  "dimensionsTabUpload": "Upload plan",
-  "@dimensionsTabUpload": {
-    "description": "Dimensions-entry segmented tab: floorplan upload."
-  },
-  "dimensionsTotalSummary": "Total: {count} rooms · {area} m²",
-  "@dimensionsTotalSummary": {
-    "description": "Dimensions-entry footer summarising total rooms and area.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "area": {
-        "type": "String"
-      }
-    }
-  },
-  "dimensionsNextMeasure": "Next: measure walls",
-  "@dimensionsNextMeasure": {
-    "description": "Dimensions-entry primary CTA in manual mode ('Next: measure walls')."
-  },
-  "dimensionsConvert3d": "Convert to 3D",
-  "@dimensionsConvert3d": {
-    "description": "Dimensions-entry primary CTA in upload mode ('Convert to 3D')."
-  },
-  "dimensionsAddRoom": "+ Add room",
-  "@dimensionsAddRoom": {
-    "description": "Dimensions-entry add-room tile label."
-  },
-  "dimensionsRoomDefaultName": "Room {number}",
-  "@dimensionsRoomDefaultName": {
-    "description": "Default pre-filled name for a newly added room in the dimensions dialog.",
-    "placeholders": {
-      "number": {
-        "type": "int"
-      }
-    }
-  },
-  "dimensionsRoomNameLabel": "Room name",
-  "@dimensionsRoomNameLabel": {
-    "description": "Add-room dialog: room name field label."
-  },
-  "dimensionsLengthLabel": "Length (m)",
-  "@dimensionsLengthLabel": {
-    "description": "Add-room dialog: length field label."
-  },
-  "dimensionsWidthLabel": "Width (m)",
-  "@dimensionsWidthLabel": {
-    "description": "Add-room dialog: width field label."
-  },
-  "dimensionsHeightLabel": "Height (m)",
-  "@dimensionsHeightLabel": {
-    "description": "Add-room dialog: height field label."
-  },
-  "dimensionsUploadTitle": "Upload a floorplan image",
-  "@dimensionsUploadTitle": {
-    "description": "Floorplan upload tab: upload area heading."
-  },
-  "dimensionsUploadHint": "PNG or JPG · max 10 MB\nOr drag and drop here",
-  "@dimensionsUploadHint": {
-    "description": "Floorplan upload tab: file-format and drag hint."
-  },
-  "dimensionsChooseFile": "Choose file",
-  "@dimensionsChooseFile": {
-    "description": "Floorplan upload tab: choose-file button."
-  },
-  "dimensionsUploadNote": "For accurate results, upload a plan with dimensions shown",
-  "@dimensionsUploadNote": {
-    "description": "Floorplan upload tab: note advising a dimensioned plan for accuracy."
-  },
-  "openingAddTitle": "Add door/window",
-  "@openingAddTitle": {
-    "description": "Door/window sheet title and the wall-measurement add-opening button ('Add door/window')."
   },
   "openingAddSpaced": "Add Door / Window",
   "@openingAddSpaced": {
@@ -1770,14 +1426,6 @@
   "@newProjectLidarCaption": {
     "description": "New-project card: LiDAR scanner caption (3-5 words, read by screen readers too)."
   },
-  "newProjectPhotoTitle": "360° Photo scan",
-  "@newProjectPhotoTitle": {
-    "description": "New-project entry and unsupported-LiDAR fallback: 360° photo scan title."
-  },
-  "newProjectPhotoDesc": "Take a 360° photo of the room — the app detects the points automatically",
-  "@newProjectPhotoDesc": {
-    "description": "New-project entry: 360° photo scan description."
-  },
   "newProjectDrawTitle": "Draw it yourself",
   "@newProjectDrawTitle": {
     "description": "New-project entry and unsupported-LiDAR fallback: draw-it-yourself title."
@@ -1785,26 +1433,6 @@
   "newProjectDrawCaption": "Draw the room with a finger",
   "@newProjectDrawCaption": {
     "description": "New-project card: draw-it-yourself caption (3-5 words, read by screen readers too)."
-  },
-  "summarySavedTitle": "Dimensions saved!",
-  "@summarySavedTitle": {
-    "description": "Room summary / wizard summary celebratory heading ('Dimensions saved!')."
-  },
-  "summaryStatFloor": "floor",
-  "@summaryStatFloor": {
-    "description": "Room summary stat card label: floor area."
-  },
-  "summaryStatWallNet": "wall (net)",
-  "@summaryStatWallNet": {
-    "description": "Room summary stat card label: net wall area."
-  },
-  "summaryStatPerimeter": "perimeter",
-  "@summaryStatPerimeter": {
-    "description": "Room summary stat card label: perimeter."
-  },
-  "summaryStatOpenings": "door/window",
-  "@summaryStatOpenings": {
-    "description": "Room summary stat card label: openings (doors/windows)."
   },
   "summaryOpeningsCount": "{count}",
   "@summaryOpeningsCount": {
@@ -1814,14 +1442,6 @@
         "type": "int"
       }
     }
-  },
-  "summaryOpeningsNote": "Doors/windows automatically subtracted (net)",
-  "@summaryOpeningsNote": {
-    "description": "Room summary note explaining openings are auto-subtracted (net)."
-  },
-  "summaryAddRoom": "+ Add new room",
-  "@summaryAddRoom": {
-    "description": "Room summary: secondary action to add another room."
   },
   "roomSetupDefaultProjectName": "Living room renovation",
   "@roomSetupDefaultProjectName": {
@@ -1910,19 +1530,6 @@
   "@wizardStartDesign": {
     "description": "3D wizard summary secondary CTA ('Start decorating')."
   },
-  "measureOpenings": "Doors / windows",
-  "@measureOpenings": {
-    "description": "Wall-measurement screen: openings list section label."
-  },
-  "measureFromLeft": "{offset} m from left",
-  "@measureFromLeft": {
-    "description": "Wall-measurement opening row: offset from the wall's left edge.",
-    "placeholders": {
-      "offset": {
-        "type": "String"
-      }
-    }
-  },
   "lidarScanning": "Scanning...",
   "@lidarScanning": {
     "description": "LiDAR scanning screen: 'Scanning...' status."
@@ -1942,26 +1549,6 @@
   "lidarLabelWindow": "window",
   "@lidarLabelWindow": {
     "description": "LiDAR scanning found-stat label: window."
-  },
-  "photoPointsCount": "{captured}/{total} points",
-  "@photoPointsCount": {
-    "description": "360° photo scan: captured / total points counter.",
-    "placeholders": {
-      "captured": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "photoTurnHint": "Turn your phone to the next point",
-  "@photoTurnHint": {
-    "description": "360° photo scan hint: 'Turn the phone to the next point'."
-  },
-  "photoCapture": "Capture",
-  "@photoCapture": {
-    "description": "360° photo scan: capture button ('Take photo')."
   },
   "scanReviewTitle": "Scan result",
   "@scanReviewTitle": {
@@ -2049,10 +1636,18 @@
   "@scanReviewSummaryRescanHint": {
     "description": "Room-scan review summary hint: second line telling the user how to improve the scan."
   },
+  "scanReviewMissedOpeningTitle": "Missed a door or window?",
+  "scanReviewMissedOpeningTap": "Tap a wall on the plan to add a door or window right there.",
+  "flatReviewMissedOpeningHint": "Tap «Doors and windows» under a room to add one.",
+  "flatReviewRoomOpenings": "Doors and windows: {count}",
+  "flatReviewRoomOpeningsDone": "Done",
+  "scanReviewEditsNotSaved": "Your scan fixes (doors, windows, ceiling height) were not saved — fix them in the Studio.",
   "scanReviewSaveFailed": "Couldn't save the room. Check your internet connection.",
   "@scanReviewSaveFailed": {
     "description": "Room-scan review: snackbar when the room could not be saved."
   },
+  "scanReviewSaveRejected": "The server did not accept the room. The scan is kept on your phone — please try again.",
+  "scanReviewSaveServerError": "Something went wrong saving the room. The scan is kept on your phone — try again in a moment.",
   "scanReviewUploadFailed": "Scan files failed to upload: {error} The room was saved; you can rescan later.",
   "@scanReviewUploadFailed": {
     "description": "Room-scan review: snackbar shown in the studio when the scan artifact (mesh/USDZ) upload failed; the room itself was still created.",
@@ -2659,6 +2254,11 @@
   "wizardRoomTypeQuestion": "What room is it?",
   "wizardRoomTypeHint": "Pick a type and the walls start at that room's usual size",
   "scanReviewRoomType": "Room type",
+  "roomDahliz": "Hallway",
+  "roomOfis": "Office",
+  "roomSinf": "Classroom",
+  "scanReviewRoomTypeUnknown": "The scan couldn't tell the room type. Pick what room this is.",
+  "scanReviewRoomTypeRequired": "Pick the room type first",
   "placementPol": "Floor",
   "placementDevor": "Wall",
   "placementShift": "Ceiling",
@@ -2799,10 +2399,17 @@
   "furnitureStyleLoft": "Loft",
   "furnitureStyleMilliy": "National",
   "estimateFloorStandIn": "No floor product is chosen, so the price is the shops' median floor (approximate).",
-  "scanChoiceTitle": "What are we scanning?",
   "scanChoiceOneRoom": "One room",
   "scanChoiceFlat": "Several rooms (apartment)",
   "scanChoiceFlatHint": "Scan the rooms one after another — they land in place on the plan",
+  "scanModeTitle": "Scan type",
+  "scanModeSimpleTitle": "Simple",
+  "scanModeSimpleBody": "Room size, windows and doors",
+  "scanModeSimpleNote": "Quicker: no photos taken",
+  "scanModeRealTitle": "Real",
+  "scanModeRealBody": "The room's real colours and equipment, a true-to-life 3D view",
+  "scanModeRealNote": "Also photographs the walls, floor and ceiling",
+  "scanModeStart": "Start scanning",
   "scanNextRoom": "Next room",
   "scanFinish": "Finish",
   "scanRoomN": "Room {n}",
@@ -2869,6 +2476,18 @@
   "scanCoachLowTexture": "This surface is too plain — point the camera elsewhere",
   "scanCoachGood": "Going well — keep walking around the room at this pace",
   "scanCoachKeepGoing": "Keep scanning",
+  "scanFinishHint": "We're picking up the wall colours too",
+  "scanWallCoverage": "Wall colours: {done}/{total}",
+  "scanGuideTitle": "Point the camera at these walls for 2 seconds",
+  "scanGuideLeft": "← Turn left",
+  "scanGuideRight": "Turn right →",
+  "scanGuideBehind": "↻ Turn around",
+  "scanGuideAhead": "Face the wall from 1–3 m and hold still",
+  "scanGuideSkip": "Skip",
+  "scanGuideFloorTitle": "Look at the floor for 2 seconds",
+  "scanGuideFloor": "↓ Tilt the phone down at the floor",
+  "scanGuideCeilingTitle": "Look at the ceiling for 2 seconds",
+  "scanGuideCeiling": "↑ Tilt the phone up at the ceiling",
   "errorNoInternet": "No internet connection. Check your connection.",
   "errorTimeout": "The server didn't respond. Try again.",
   "errorValidation": "Some of the details are invalid. Check them and try again.",
@@ -3051,16 +2670,39 @@
   "forgotPasswordUnavailable": "Password reset isn't available in the app yet.",
   "forgotPasswordUseSocial": "If you created your account with Google or Apple, sign in with that button.",
   "forgotPasswordContactSupport": "Contact support",
-  "arScanOpeningsHint": "Put the target under the left and right edge of a door or window and tap “Add edge”",
-  "arScanAddEdge": "Add edge",
   "arScanDoor": "Door",
   "arScanWindow": "Window",
-  "arScanOpeningOtherWall": "Both edges must be on the same wall",
-  "arScanOpeningTooNarrow": "Too narrow — mark the edges again",
+  "arScanOpeningTooNarrow": "Too narrow — stretch it wider",
   "arScanOpeningOverlap": "There is already a door or window here",
-  "arScanAimWallBase": "Move the target to the bottom of a wall",
+  "arScanAimWallBase": "Move the target to the floor by the wall, under the door",
   "arScanAddOpenings": "Add doors and windows",
   "arScanOpeningsDone": "Done",
+  "arScanPlacePoint": "Place point",
+  "arScanDoorStartHint": "Put the target on the floor at one edge of the door, right by the wall",
+  "arScanWindowStartHint": "Put the target on one corner of the window",
+  "arScanStretchHint": "Turn the phone to the opposite corner, then tap “Confirm”",
+  "arScanAimWall": "Aim the target at a wall",
+  "arScanOpeningTooShort": "Too low — stretch it higher",
+  "arScanChooseDoorType": "Choose the door type",
+  "arScanDoorTypeTitle": "Door type",
+  "arScanDoorOrientationTitle": "Which way the door opens",
+  "arScanDoorPictureHint": "As you see the door from inside the room",
+  "arScanDoorKindOpening": "Doorway (no door)",
+  "arScanDoorKindHinged": "Single door",
+  "arScanDoorKindDoubleHinged": "Double door",
+  "arScanDoorKindSliding": "Sliding door",
+  "arScanDoorKindDoubleSliding": "Double sliding door",
+  "arScanDoorLeftIn": "Hinge left, opens into the room",
+  "arScanDoorRightIn": "Hinge right, opens into the room",
+  "arScanDoorLeftOut": "Hinge left, opens out",
+  "arScanDoorRightOut": "Hinge right, opens out",
+  "arScanDoorRotationLeft": "Hinge left, swings both ways",
+  "arScanDoorRotationRight": "Hinge right, swings both ways",
+  "arScanDoorInside": "Opens into the room",
+  "arScanDoorOutside": "Opens out",
+  "arScanDoorBothWays": "Swings both ways",
+  "arScanDoorSlideLeft": "Slides to the left",
+  "arScanDoorSlideRight": "Slides to the right",
   "newProjectTaskSubtitle": "How shall we add your room?",
   "newProjectSelfTitle": "I'll enter my room myself",
   "newProjectSelfCaption": "You type its width, length and height",
@@ -3189,5 +2831,10 @@
   "appModeSeller": "Seller",
   "appModeUsta": "Master",
   "appModeSheetTitle": "Choose a mode",
-  "appModeSwitcherTooltip": "Switch mode"
+  "appModeSwitcherTooltip": "Switch mode",
+  "scanReviewScreenSetAside": "Looks like a TV, not added",
+  "scanReviewScreensNote": "{count} windows that look like a TV were left out of the plan. If one is a real window, tap «It's a window».",
+  "scanReviewKeepWindow": "It's a window",
+  "scanReviewCeilingScanned": "Scan: {value}",
+  "scanReviewArea": "{area} m²"
 }

@@ -49,22 +49,42 @@ class ArScanRaw {
 
 /// A door/window as the scanner marked it: the stretch [t0]..[t1] (fractions)
 /// of outline edge [edge], i.e. corner `edge` → `edge + 1` of the loop with a
-/// closed outline's closing tap dropped.
+/// closed outline's closing tap dropped; [bottom]..[top] metres above the
+/// floor (null from a scanner that didn't measure them). Doors also carry
+/// [doorKind], [hinge] (`start`/`end` of the edge) and [swing].
 class ArRawOpening {
-  const ArRawOpening(this.type, this.edge, this.t0, this.t1);
+  const ArRawOpening(this.type, this.edge, this.t0, this.t1,
+      {this.bottom, this.top, this.doorKind, this.hinge, this.swing});
 
   /// `'door'` or `'window'`.
   final String type;
   final int edge;
   final double t0;
   final double t1;
+  final double? bottom;
+  final double? top;
+  final String? doorKind;
+  final String? hinge;
+  final String? swing;
 
-  factory ArRawOpening.fromMap(Map<String, dynamic> m) => ArRawOpening(
-        m['type'] == 'window' ? 'window' : 'door',
-        (m['edge'] as num).toInt(),
-        (m['t0'] as num).toDouble(),
-        (m['t1'] as num).toDouble(),
-      );
+  static const doorKinds = {'opening', 'hinged', 'double_hinged', 'sliding', 'double_sliding'};
+  static const hinges = {'start', 'end'};
+  static const swings = {'in', 'out', 'both'};
+
+  factory ArRawOpening.fromMap(Map<String, dynamic> m) {
+    String? oneOf(Object? v, Set<String> allowed) => v is String && allowed.contains(v) ? v : null;
+    return ArRawOpening(
+      m['type'] == 'window' ? 'window' : 'door',
+      (m['edge'] as num).toInt(),
+      (m['t0'] as num).toDouble(),
+      (m['t1'] as num).toDouble(),
+      bottom: (m['bottom'] as num?)?.toDouble(),
+      top: (m['top'] as num?)?.toDouble(),
+      doorKind: oneOf(m['doorKind'], doorKinds),
+      hinge: oneOf(m['hinge'], hinges),
+      swing: oneOf(m['swing'], swings),
+    );
+  }
 }
 
 sealed class ArPlanResult {
@@ -166,15 +186,28 @@ List<List<RoomOpening>> _placeOpenings(
       final width = math.min((o.t1 - o.t0) * edgeLen * scale, finalLen);
       final left = ((before + o.t0 * edgeLen) * scale).clamp(0.0, finalLen - width);
       final window = o.type == 'window';
-      var height = window ? _windowHeightM : _doorHeightM;
-      final sill = window ? _windowSillM : 0.0;
-      if (raw.heightMeasured) height = math.min(height, raw.height - _ceilingGapM - sill);
+      final measured = o.bottom != null && o.top != null && o.top! > o.bottom!;
+      double height;
+      double sill;
+      if (measured) {
+        // Stretched on the wall: as measured, kept under the ceiling.
+        sill = window ? o.bottom!.clamp(0.0, raw.height) : 0.0;
+        height = math.min(o.top! - sill, raw.height - sill);
+      } else {
+        // An older scanner marked only the width: the usual sizes.
+        sill = window ? _windowSillM : 0.0;
+        height = window ? _windowHeightM : _doorHeightM;
+        if (raw.heightMeasured) height = math.min(height, raw.height - _ceilingGapM - sill);
+      }
       out[j].add(RoomOpening(
         type: window ? 'window' : 'door',
         width: _cm(width),
         height: _cm(height),
         position: leftEdgeToCentreFraction(offsetM: left, wallLengthM: finalLen, widthM: width),
-        sillHeight: sill,
+        sillHeight: _cm(sill),
+        doorKind: window ? null : o.doorKind,
+        hinge: window ? null : o.hinge,
+        swing: window ? null : o.swing,
       ));
       break;
     }

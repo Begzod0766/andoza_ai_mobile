@@ -44,6 +44,8 @@ Future<List<String>> handoffScannedFlat(
         ceilingHeightM: ceilings[i],
         source: p.source,
         name: names[i],
+        roomType: p.roomType,
+        floorPolygon: p.floorPolygon,
       );
       if (i == 0) {
         final first = await handoffRoomPlan(ref, plan);

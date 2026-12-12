@@ -21,14 +21,27 @@ final class RoomScanViewController: UIViewController {
   private let completion: (RoomScanOutcome) -> Void
   private let labels: RoomScanLabels
   private var roomCaptureView: RoomCaptureView!
+  /// Hides RoomPlan's own system-language coaching text ([AppleCoachingText]).
+  private var appleTextTimer: Timer?
   private let captureConfig = RoomCaptureSession.Configuration()
   private var didFinish = false
   private var didStop = false
 
   private let hintLabel = UILabel()
+  private let finishHintLabel = UILabel()
+  /// Wall photos for the backend's existing-finish analysis.
+  private var frameRecorder: WallFrameRecorder?
+  /// Live wall-colour count and the optional look-at-the-missing-walls step.
+  private let wallGuide: WallGuide
+  /// False for the «Oddiy» scan: no photos, no wall/floor/ceiling look steps,
+  /// no «Devorlar rangini ham olyapmiz» line. The geometry is RoomPlan's alone.
+  private let captureFrames: Bool
 
-  init(labels: RoomScanLabels, completion: @escaping (RoomScanOutcome) -> Void) {
+  init(labels: RoomScanLabels, captureFrames: Bool = true,
+       completion: @escaping (RoomScanOutcome) -> Void) {
     self.labels = labels
+    self.captureFrames = captureFrames
+    self.wallGuide = WallGuide(labels: labels)
     self.completion = completion
     super.init(nibName: nil, bundle: nil)
   }
@@ -43,6 +56,9 @@ final class RoomScanViewController: UIViewController {
     view.backgroundColor = .black
     setUpCaptureView()
     setUpChrome()
+    if let recorder = frameRecorder {
+      wallGuide.install(in: view, below: finishHintLabel, above: hintLabel, recorder: recorder)
+    }
     NotificationCenter.default.addObserver(
       self, selector: #selector(appDidEnterBackground),
       name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -51,6 +67,7 @@ final class RoomScanViewController: UIViewController {
 
   override func viewDidAppear(_ animated: Bool) {
     super.viewDidAppear(animated)
+    startHidingAppleText()
     startSession()
   }
 
@@ -60,6 +77,9 @@ final class RoomScanViewController: UIViewController {
     roomCaptureView.delegate = self
     roomCaptureView.captureSession.delegate = self
     view.addSubview(roomCaptureView)
+    if captureFrames {
+      frameRecorder = WallFrameRecorder(arSession: roomCaptureView.captureSession.arSession)
+    }
   }
 
   private func setUpChrome() {
@@ -98,6 +118,15 @@ final class RoomScanViewController: UIViewController {
     hintLabel.layer.masksToBounds = true
     view.addSubview(hintLabel)
 
+    // One short line: the wall colours are picked up too.
+    finishHintLabel.translatesAutoresizingMaskIntoConstraints = false
+    finishHintLabel.textColor = UIColor.white.withAlphaComponent(0.9)
+    finishHintLabel.font = .systemFont(ofSize: 13, weight: .medium)
+    finishHintLabel.textAlignment = .center
+    finishHintLabel.text = labels.finishHint
+    finishHintLabel.isHidden = !captureFrames
+    view.addSubview(finishHintLabel)
+
     let guide = view.safeAreaLayoutGuide
     NSLayoutConstraint.activate([
       topBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -114,6 +143,10 @@ final class RoomScanViewController: UIViewController {
       hintLabel.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -24),
       hintLabel.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -24),
       hintLabel.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
+
+      finishHintLabel.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 16),
+      finishHintLabel.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
+      finishHintLabel.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 8),
     ])
   }
 
@@ -121,12 +154,15 @@ final class RoomScanViewController: UIViewController {
 
   private func startSession() {
     roomCaptureView.captureSession.run(configuration: captureConfig)
+    frameRecorder?.start()
     os_log("capture session started", log: Self.log, type: .info)
   }
 
   private func stopSession() {
     guard !didStop else { return }
     didStop = true
+    wallGuide.cancel()
+    frameRecorder?.stop()
     roomCaptureView.captureSession.stop()
     os_log("capture session stopped", log: Self.log, type: .info)
   }
@@ -134,20 +170,26 @@ final class RoomScanViewController: UIViewController {
   @objc private func cancelTapped() {
     os_log("cancel tapped", log: Self.log, type: .info)
     stopSession()
+    frameRecorder?.discardAll()
     finish(.cancelled)
   }
 
   @objc private func doneTapped() {
-    os_log("done tapped — stopping session, awaiting processing", log: Self.log, type: .info)
-    // Stopping triggers RoomCaptureView processing; results arrive in
+    guard !didStop else { return }
+    // First the walls with no photo yet (optional, skippable), then stop:
+    // stopping triggers RoomCaptureView processing; results arrive in
     // captureView(didPresent:error:).
-    stopSession()
+    wallGuide.run { [weak self] in
+      os_log("done — stopping session, awaiting processing", log: Self.log, type: .info)
+      self?.stopSession()
+    }
   }
 
   @objc private func appDidEnterBackground() {
     guard !didFinish else { return }
     os_log("app backgrounded mid-scan — cancelling", log: Self.log, type: .error)
     stopSession()
+    frameRecorder?.discardAll()
     finish(.cancelled)
   }
 
@@ -167,7 +209,18 @@ final class RoomScanViewController: UIViewController {
     return url
   }
 
+  private func startHidingAppleText() {
+    guard appleTextTimer == nil else { return }
+    let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+      guard let view = self?.roomCaptureView else { return }
+      AppleCoachingText.hide(in: view)
+    }
+    RunLoop.main.add(t, forMode: .common)
+    appleTextTimer = t
+  }
+
   deinit {
+    appleTextTimer?.invalidate()
     NotificationCenter.default.removeObserver(self)
     os_log("deinit", log: Self.log, type: .info)
   }
@@ -189,12 +242,13 @@ extension RoomScanViewController: RoomCaptureViewDelegate {
   func captureView(didPresent processedResult: CapturedRoom, error: Error?) {
     if let error = error {
       os_log("didPresent error: %{public}@", log: Self.log, type: .error, error.localizedDescription)
+      frameRecorder?.discardAll()
       finish(.failed(error.localizedDescription))
       return
     }
     do {
       let usdzURL = try exportUSDZ(processedResult)
-      let jsonData = try JSONEncoder().encode(processedResult)
+      let jsonData = RoomScanExtras.augment(try JSONEncoder().encode(processedResult), room: processedResult)
       guard let jsonString = String(data: jsonData, encoding: .utf8) else {
         finish(.failed("CapturedRoom JSON kodlashda xato"))
         return
@@ -204,6 +258,8 @@ extension RoomScanViewController: RoomCaptureViewDelegate {
         "json": jsonString,
         "usdzPath": usdzURL.path,
         "version": "roomplan-1",
+        // Wall photos + camera poses; Dart matches them to the walls above.
+        "frames": frameRecorder?.takeFrames() ?? [],
       ]))
     } catch {
       os_log("export/encode failed: %{public}@", log: Self.log, type: .error, error.localizedDescription)
@@ -221,7 +277,12 @@ extension RoomScanViewController: RoomCaptureSessionDelegate {
     os_log("instruction: %{public}@", log: Self.log, type: .info, String(describing: instruction))
     DispatchQueue.main.async { [weak self] in
       self?.hintLabel.text = text
+      if let view = self?.roomCaptureView { AppleCoachingText.hide(in: view) }
     }
+  }
+
+  func captureSession(_ session: RoomCaptureSession, didUpdate room: CapturedRoom) {
+    frameRecorder?.update(room: room)
   }
 
   func captureSession(_ session: RoomCaptureSession, didStartWith configuration: RoomCaptureSession.Configuration) {

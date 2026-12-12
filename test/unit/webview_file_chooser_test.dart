@@ -39,9 +39,9 @@ void main() {
       expect(picked, [(ImageSource.gallery, false)]);
     });
 
-    test('capture goes straight to the camera', () async {
+    test('capture still offers the gallery, with several images', () async {
       var asked = false;
-      await answerFileSelector(
+      final uris = await answerFileSelector(
         acceptTypes: const ['image/*'],
         multiple: true,
         capture: true,
@@ -51,8 +51,19 @@ void main() {
         },
         pick: fakePick,
       );
-      expect(asked, isFalse);
-      // The camera takes one photo even for a multiple input.
+      expect(asked, isTrue);
+      expect(picked, [(ImageSource.gallery, true)]);
+      expect(uris, ['file:///tmp/room.jpg', 'file:///tmp/two.jpg']);
+    });
+
+    test('the camera takes one photo even for a multiple input', () async {
+      await answerFileSelector(
+        acceptTypes: const ['image/*'],
+        multiple: true,
+        capture: false,
+        chooseSource: () async => ImageSource.camera,
+        pick: fakePick,
+      );
       expect(picked, [(ImageSource.camera, false)]);
     });
 

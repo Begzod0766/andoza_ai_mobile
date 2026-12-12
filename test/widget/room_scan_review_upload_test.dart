@@ -14,6 +14,7 @@ import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 import 'package:tamir_uy_mobile_flutter/utils/error_mapper.dart';
+import '../fixtures/typed_plan.dart';
 
 /// Persists nothing but reports a server room id, so the review page's handoff
 /// succeeds and the flow reaches the artifact upload.
@@ -52,7 +53,7 @@ class _FailingScanService implements RoomScanService {
   Future<ScanSupport> checkSupport() async => const ScanSupport(true, null);
 
   @override
-  Future<ScanResult?> scan({required Map<String, String> labels}) async => null;
+  Future<ScanResult?> scan({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
 
   @override
   Future<String?> scanObject() async => null;
@@ -63,7 +64,7 @@ class _FailingScanService implements RoomScanService {
       throw const RoomScanException('upload_failed', 'boom');
 
   @override
-  Future<MultiScanResult?> scanRooms({required Map<String, String> labels}) async => null;
+  Future<MultiScanResult?> scanRooms({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
 
   @override
   Future<Map<String, dynamic>> upload(String roomId, ScanResult scan, {String? scanGroup}) async =>
@@ -72,6 +73,18 @@ class _FailingScanService implements RoomScanService {
   @override
   Future<Map<String, dynamic>> uploadThumbnail(String roomId, Uint8List png) async =>
       throw const RoomScanException('upload_failed', 'HTTP 500');
+
+  int framesSent = 0;
+  int framesDiscarded = 0;
+
+  @override
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async {
+    framesSent++;
+    return false;
+  }
+
+  @override
+  Future<void> discardWallFrames(ScanResult scan) async => framesDiscarded++;
 }
 
 RoomScanReviewArgs _args() {
@@ -81,7 +94,7 @@ RoomScanReviewArgs _args() {
     source: RoomSource.lidar,
   );
   return RoomScanReviewArgs(
-    draft: RoomScanDraft(plan: plan, objects: const []),
+    draft: RoomScanDraft(plan: typedPlan(plan), objects: const []),
     scan: const ScanResult(
       room: CapturedRoom(),
       rawJson: '{}',
@@ -95,6 +108,7 @@ void main() {
   testWidgets(
     'a failed artifact upload still opens the studio but warns the user',
     (tester) async {
+      final service = _FailingScanService();
       final router = GoRouter(
         initialLocation: '/review',
         routes: [
@@ -115,7 +129,7 @@ void main() {
         ProviderScope(
           overrides: [
             roomPersistenceProvider.overrideWith((r) => _FakePersistence(r)),
-            roomScanServiceProvider.overrideWithValue(_FailingScanService()),
+            roomScanServiceProvider.overrideWithValue(service),
           ],
           child: MaterialApp.router(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -146,6 +160,9 @@ void main() {
         findsOneWidget,
       );
       expect(find.textContaining(errorGeneric), findsOneWidget);
+      // The room scan was not stored: its wall photos are dropped, not sent.
+      expect(service.framesSent, 0);
+      expect(service.framesDiscarded, 1);
     },
   );
 
@@ -178,43 +195,20 @@ void main() {
     expect(find.text(errorGeneric), findsOneWidget);
   });
 
-  testWidgets('"Smetani ko\'rish" saves the scan and opens the estimate', (
-    tester,
-  ) async {
-    final router = GoRouter(
-      initialLocation: '/review',
-      routes: [
-        GoRoute(
-          path: '/review',
-          builder: (_, _) => RoomScanReviewPage(args: _args()),
+  testWidgets('the estimate lives in the Studio: no smeta button on the review', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('uz'),
+          home: RoomScanReviewPage(args: _args()),
         ),
-        GoRoute(
-          path: '/estimation/e1',
-          builder: (_, _) => const Scaffold(body: Text('E1')),
-        ),
-      ],
-    );
-    await tester.pumpWidget(ProviderScope(
-      overrides: [
-        roomPersistenceProvider.overrideWith((r) => _FakePersistence(r)),
-        roomScanServiceProvider.overrideWithValue(_FailingScanService()),
-      ],
-      child: MaterialApp.router(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: const Locale('uz'),
-        routerConfig: router,
       ),
-    ));
+    );
     await tester.pumpAndSettle();
-    final smeta = find.text("Smetani ko'rish");
-    await tester.scrollUntilVisible(smeta, 300);
-    await tester.pumpAndSettle();
-    await tester.runAsync(() async {
-      await tester.tap(smeta);
-      await Future<void>.delayed(const Duration(milliseconds: 500));
-    });
-    await tester.pumpAndSettle();
-    expect(find.text('E1'), findsOneWidget);
+    expect(find.text("Smetani ko'rish"), findsNothing);
+    expect(find.text('Davom etish'), findsOneWidget);
+    expect(find.text('Qayta skanerlash'), findsOneWidget);
   });
 }

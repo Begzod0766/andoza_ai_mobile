@@ -12,13 +12,15 @@ import '../../features/room_scan/room_scan_converter.dart';
 import '../../features/room_scan/room_scan_service.dart';
 import 'flat_scan_review_page.dart';
 import 'room_scan_review_page.dart';
+import 'scan_mode_sheet.dart';
 
 /// Drives the RoomPlan (LiDAR) capture: probe support → present the native
 /// scanner → convert → hand off to [RoomScanReviewPage]. Reached from the
 /// "LiDAR skaner" entry in the "Yangi loyiha" sheet (route `/scanning/roomplan`).
 ///
-/// On an unsupported device (Android, non-Pro iPhone, iOS < 16) it explains the
-/// requirement and offers the Photo / Draw fallbacks, then leaves.
+/// On an unsupported device (non-Pro iPhone, iOS < 16) it explains the
+/// requirement and offers the quick-room form or drawing the room instead —
+/// both ask the user for real sizes; nothing is guessed. Android goes to ARCore.
 class RoomScanScreen extends ConsumerStatefulWidget {
   const RoomScanScreen({super.key});
 
@@ -30,6 +32,16 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
   static final Logger _logger = Logger();
   bool _busy = true;
   String? _error;
+
+  /// The scanner has really started (not just the support probe), so
+  /// "Xona skanerlanmoqda…" is true.
+  bool _scanning = false;
+
+  /// No LiDAR: the fallback sheet is up, nothing is being scanned.
+  bool _unsupported = false;
+
+  /// The scan type chosen in «Skaner turi» (kept for «Qayta urinish»).
+  ScanMode _mode = ScanMode.real;
 
   @override
   void initState() {
@@ -48,11 +60,15 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
     if (!mounted) return;
     _logger.i('roomscan support: ${support.supported} (${support.reason})');
     if (!support.supported) {
+      setState(() {
+        _busy = false;
+        _unsupported = true;
+      });
       final choice = await _showUnsupportedSheet();
       if (!mounted) return;
       switch (choice) {
-        case 'photo':
-          context.pushReplacement('/scanning/photo');
+        case 'quick':
+          context.pushReplacement('/setup/quick');
         case 'draw':
           context.pushReplacement('/setup/draw');
         default:
@@ -60,32 +76,32 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
       }
       return;
     }
-    // Several rooms in one go only where RoomPlan can merge them (iOS 17+);
-    // everywhere else the single-room scan, with no choice to make.
-    if (support.multiRoom) {
-      final choice = await _showChoiceSheet();
-      if (!mounted) return;
-      switch (choice) {
-        case 'one':
-          await _scan(svc);
-        case 'flat':
-          await _scanFlat(svc);
-        default:
-          context.pop();
-      }
+    // «Skaner turi» (Oddiy / Real) before every scan; several rooms in one
+    // go only where RoomPlan can merge them (iOS 17+).
+    final choice = await showScanModeSheet(context, multiRoom: support.multiRoom);
+    if (!mounted) return;
+    if (choice == null) {
+      context.pop();
       return;
     }
-    await _scan(svc);
+    _mode = choice.mode;
+    _logger.i('roomscan mode=${_mode.name} flat=${choice.flat}');
+    if (choice.flat) {
+      await _scanFlat(svc);
+    } else {
+      await _scan(svc);
+    }
   }
 
   Future<void> _scanFlat(RoomScanService svc) async {
     final l10n = AppLocalizations.of(context)!;
     setState(() {
       _busy = true;
+      _scanning = true;
       _error = null;
     });
     try {
-      final result = await svc.scanRooms(labels: roomScanLabels(l10n));
+      final result = await svc.scanRooms(labels: roomScanLabels(l10n), mode: _mode);
       if (!mounted) return;
       if (result == null) {
         context.pop();
@@ -127,53 +143,15 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
     }
   }
 
-  Future<String?> _showChoiceSheet() {
-    final l10n = AppLocalizations.of(context)!;
-    return showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: DesignTokens.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(DesignTokens.radiusSheet)),
-      ),
-      builder: (sheetCtx) => SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            DesignTokens.screenPaddingHorizontal,
-            DesignTokens.spacingLg,
-            DesignTokens.screenPaddingHorizontal,
-            DesignTokens.spacingLg,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(l10n.scanChoiceTitle, style: DesignTokens.heading3),
-              const SizedBox(height: DesignTokens.spacingMd),
-              ListTile(
-                leading: const Icon(Icons.crop_square),
-                title: Text(l10n.scanChoiceOneRoom),
-                onTap: () => Navigator.of(sheetCtx).pop('one'),
-              ),
-              ListTile(
-                leading: const Icon(Icons.dashboard_outlined),
-                title: Text(l10n.scanChoiceFlat),
-                subtitle: Text(l10n.scanChoiceFlatHint),
-                onTap: () => Navigator.of(sheetCtx).pop('flat'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   Future<void> _scan(RoomScanService svc) async {
     setState(() {
       _busy = true;
+      _scanning = true;
       _error = null;
     });
     try {
-      final result = await svc.scan(labels: roomScanLabels(AppLocalizations.of(context)!));
+      final result =
+          await svc.scan(labels: roomScanLabels(AppLocalizations.of(context)!), mode: _mode);
       if (!mounted) return;
       if (result == null) {
         _logger.i('roomscan cancelled by user');
@@ -258,9 +236,9 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
             SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
-                onPressed: () => Navigator.of(sheetCtx).pop('photo'),
-                icon: const Icon(Icons.camera_alt_outlined),
-                label: Text(l10n.newProjectPhotoTitle),
+                onPressed: () => Navigator.of(sheetCtx).pop('quick'),
+                icon: const Icon(Icons.straighten),
+                label: Text(l10n.newProjectSelfTitle),
               ),
             ),
             const SizedBox(height: DesignTokens.spacingSm),
@@ -309,9 +287,14 @@ class _RoomScanScreenState extends ConsumerState<RoomScanScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (_busy) const CircularProgressIndicator(),
-                  const SizedBox(height: DesignTokens.spacingMd),
-                  Text(l10n.scanInProgress,
-                      style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                  if (_unsupported)
+                    Text(l10n.scanLidarUnavailableTitle,
+                        style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                  if (_scanning) ...[
+                    const SizedBox(height: DesignTokens.spacingMd),
+                    Text(l10n.scanInProgress,
+                        style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                  ],
                 ],
               ),
       ),

@@ -92,7 +92,7 @@ menyuda o'yiq bilan; boshqa element tanlansa doira 300 ms da siljiydi.
 "+" oynasi (`room_setup/new_project_sheet_layer.dart`) body ichida, menyu ustida
 to'liq balandlikda ochiladi; holati `newProjectSheetOpenProvider`
 (`features/new_project/`), yagona kirish — `showNewProjectSheet(context)`
-(shell tashqarisidan — masalan `/setup/summary` — chaqirilsa, o'sha mazmun
+(shell tashqarisidan — masalan `/wizard` — chaqirilsa, o'sha mazmun
 modal oyna bo'lib ochiladi va «Orqaga» o'sha ekranga qaytaradi). Tugallanmagan skaner
 bo'lsa, menyu uni davom ettirishni taklif qiladi.
 
@@ -136,11 +136,11 @@ xona yangi loyihaga tushadi. Har yo'l «Smetani ko'rish» bilan tugaydi.
 |---|---|---|
 | Kirish | `/splash`, `/login`, `/signup` (mehmon uchun, root navigator) | Standart holatda login va parol bilan kirish va ro'yxatdan o'tish. SMS kod bilan kirish `SMS_LOGIN_ENABLED=true` bilan yoqiladi. |
 | Uy va loyihalar | `/`, `/profile/e5`, `/profile/e11` | Loyihalar ro'yxati, saqlangan dizaynlar |
-| Xonani kiritish | `/setup/quick`, `/setup/templates`, `/setup/template-estimate`, `/wizard`, `/setup/draw`, `/setup/dimensions`, `/setup/wall-measurements`, `/setup/summary` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
-| Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/photo` | LiDAR skaner (iPhone Pro), natijani ko'rish, foto rejimi |
-| 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. `/design/*`, `/interior/*`, `/electrical/*` — studiyaga yo'naltiradigan eski yo'llar. |
+| Xonani kiritish | `/setup/quick`, `/setup/templates`, `/setup/template-estimate`, `/wizard`, `/setup/draw` | Native o'lchash ustasi (1-qadam: xona turi va shift balandligi; tur tanlansa, tegilmagan xona turning odatiy o'lchamini oladi — `utils/room_type_size.dart`, saytdagi jadval bilan bir xil), xonani chizish, qo'lda o'lchamlar. Tur `room_type` bo'lib yaratishda yuboriladi; skaner natijasida ham tanlanadi, devorlar o'zgarmaydi |
+| Skaner | `/scanning/roomplan`, `/scanning/roomplan/review`, `/scanning/roomplan/review-flat`, `/scanning/arcore` | LiDAR skaner (iPhone Pro), Android'da ARCore, natijani ko'rish. LiDAR yo'q iPhone'da varaq faqat «Xonamni o'zim chizaman» (`/setup/quick`) va «O'zingiz chizing» (`/setup/draw`) ni taklif qiladi — o'lcham o'ylab topilmaydi |
+| 3D studiya | `/studio/:roomId` | WebView, pastda batafsil. Eski native `/design/*`, `/interior/*`, `/electrical/*` ekranlari o'chirilgan. |
 | Smeta | `/estimation/e1`, `/e2`, `/e3` | Jami, bosqichlar bo'yicha, sifat darajalari |
-| Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish, buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
+| Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish (ilovada to'lov yo'q: Payme/Click ulanmaguncha yagona usul «Naqd / kelishuv», `payment_method: "cash"`, tugma «Buyurtma berish», manzil bo'sh boshlanadi), buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
 | Buyurtmalar | `/profile/e6`, `/history` | Buyurtmalar tarixi |
 | Ustalar | `/masters/u1`, `/u3`, `/u4`, `/u5` | Xarita, qidiruv ro'yxati (ism, kasb 3 tilda, tuman; «Xaritada» natijalarni xaritaga qaytaradi), profil, ustaga smeta yuborish |
 | Profil | `/profile`, `/profile/settings`, `/onboarding/e7`, `/onboarding/e8` | Til, versiya, maxfiylik, hisobni o'chirish |
@@ -163,9 +163,21 @@ tilda ochiladi va uni akkauntga saqlaydi.
    qilganda server HttpOnly cookie qo'yadi (prod `ENVIRONMENT=development` —
    `Secure`siz), WebKit esa ilovaning cookie'si bilan uni almashtirmaydi; eski
    refresh token o'lsa Studio `/login` ga tushardi (QA 2026-12-03, J2).
-2. Studiya origin'ining ildizi ochiladi va JS bilan `localStorage['uy-tamir-auth']`
-   to'ldiriladi (frontend login holatini shu yerdan o'qiydi).
-3. Keyin kerakli studiya sahifasiga o'tiladi.
+2. `localStorage['uy-tamir-auth']` (frontend login holatini shu yerdan o'qiydi)
+   document-start skript bilan yoziladi: `andoza/studio_webview` kanali
+   (iOS `AppDelegate.swift` → `WKUserScript`, Android
+   `StudioWebViewScriptChannel.kt` → `WebViewCompat.addDocumentStartJavaScript`)
+   skriptni WebView'ga sahifa skriptlaridan oldin qo'yadi. Skript faqat studiya
+   host'ida va bitta WebView tab'ida bir marta yozadi (`sessionStorage` belgisi),
+   token'siz. Cookie'lar bilan bir vaqtda qo'yiladi
+   (`screens/studio/studio_direct_load.dart`).
+3. Studiya sahifasi to'g'ridan-to'g'ri ochiladi — bitta navigatsiya. Skript
+   qo'yilmasa (eski Android WebView, kanal yo'q), avvalgidek statik
+   `/favicon.svg` ochiladi, uning `onPageFinished`ida flag JS bilan yoziladi,
+   keyin studiya sahifasiga o'tiladi.
+4. Uy ekrani ilova ishga tushgach bir marta yashirin WebView'da `/favicon.svg`
+   ni yuklab, darhol tashlaydi (`studio_prewarm.dart`): WebKit jarayonlari,
+   cookie store, DNS va TLS birinchi xona ochilishidan oldin tayyor bo'ladi.
 
 **Qoidalar:**
 - Boshqa domenlarga o'tish bloklanadi.
@@ -215,28 +227,148 @@ Pinterest ilovasida pin ulashilganda (masalan `"Check out this Pin! https://pin.
 **Kanal:** `andoza/roomscan` (`ios/Runner/RoomScan/RoomScanPlugin.swift`).
 Metodlar:
 - `isSupported` → `{supported, reason, multiRoom}`, `reason` qiymati `no_lidar` yoki `ios_too_old`; `multiRoom` faqat LiDAR va iOS 17+ da `true`;
-- `scanRoom` → `{json, usdzPath, version: "roomplan-1"}`, bekor qilinsa `null`;
-- `scanRooms` (iOS 17+, argument `{labels}`) → `{rooms: [{json, usdzPath}], version, partial}`, bekor qilinsa `null` (`MultiRoomScanViewController.swift`);
+- `scanRoom` → `{json, usdzPath, version: "roomplan-1", frames}`, bekor qilinsa `null`;
+- `scanRooms` (iOS 17+, argument `{labels}`) → `{rooms: [{json, usdzPath, frames}], version, partial}`, bekor qilinsa `null` (`MultiRoomScanViewController.swift`);
+- `frames` — devor, pol va ship rasmlari: `[{path, camera, surface?}]`, `camera` — kamera holati (16 son, column-major);
+  `surface` faqat pol (`"floor"`) va ship (`"ceiling"`) rasmlarida bor.
 - `scanObject` → `{usdzPath}` (iOS 17 Object Capture, hozircha hech qaysi ekran chaqirmaydi).
 
 **Oqim:**
-1. `/scanning/roomplan` qurilmani tekshiradi. LiDAR bo'lmasa, foto rejimi yoki xonani chizishni taklif qiladi.
+1. `/scanning/roomplan` qurilmani tekshiradi. LiDAR bo'lmasa, tez xona formasi yoki xonani chizishni taklif qiladi.
+   LiDAR bo'lsa, «Skaner turi» varag'i (`screens/scanning/scan_mode_sheet.dart`, 2026-12-12) ikki karta
+   ko'rsatadi: **Oddiy** (o'lcham, deraza, eshik) va **Real** (haqiqiy ranglar va jihozlar; tanlangan).
+   iOS 17+ da pastida «Bitta xona» / «Bir nechta xona». `ScanMode.simple` da native'ga `captureFrames: false`
+   ketadi: `WallFrameRecorder` yaratilmaydi, `WallGuide` (devor/pol/ship qadamlari va «Devor rangi N/M»)
+   o'rnatilmaydi, «Devorlar rangini ham olyapmiz» yashiriladi; `uploadWallFrames` hech narsa yubormaydi;
+   `/room-scan` ga `scan_mode=simple` ketadi (server `room_scan.mode` va `room_scan_usage` ga yozadi,
+   kadr tahlilini rad etadi). Geometriya ikkala rejimda bir xil — RoomPlan'dan. Tur `PendingScanStore` da saqlanadi.
+   Android ARCore skaneri kadr yubormaydi, AI chaqirmaydi — u yerda tanlov yo'q.
 2. Skaner tugagach, natija `PendingScanStore` ga saqlanadi: USDZ fayl Documents'ga, JSON `SharedPreferences` ga. Ilova yopilib qolsa ham skaner yo'qolmaydi.
 3. Ko'rish sahifasida `handoffRoomPlan` (`services/room_plan_handoff.dart`) ishlaydi:
    - kvartira yo'q bo'lsa, ilova tilidagi standart nom bilan loyiha yaratiladi ("Mening uyim"; band bo'lsa "Mening uyim 2");
    - `POST /apartments/{id}/rooms` bilan xona yaratiladi.
 4. Tugallanmagan skaner o'chiriladi.
 5. `POST /rooms/{id}/room-scan` (`usdz` va `room_json`) va `POST /rooms/{id}/thumbnail` yuboriladi. Bu qadam xato bersa ham oqim to'xtamaydi.
+   Skan saqlangach devor rasmlari `POST /rooms/{id}/room-scan/frames` ga yuboriladi (javobi kutilmaydi, xatosi ko'rsatilmaydi), keyin fayllar o'chiriladi.
+   Server `room_json` ni qayta o'girib xona geometriyasi va shiftini **ustidan yozadi**, shuning uchun
+   ko'rish sahifasida eshik/deraza yoki shift o'zgartirilgan bo'lsa (`scanReviewEdited`), yuklashdan keyin
+   tahrirlangan reja `PATCH /rooms/{id}` (`geometry` + `ceiling_h`) bilan qaytarib yoziladi
+   (`features/room_scan/scan_review_edits.dart`); xato bo'lsa studiya baribir ochiladi va «saqlanmadi» xabari chiqadi.
 6. Xona 3D studiyada ochiladi: `/studio/{id}?focus=1`.
 
 Server skanerni o'zi qayta o'giradi va xona geometriyasini yangilaydi.
 Xuddi shu xona 30 daqiqa ichida qayta skanerlansa, server oldingi tegilmagan
 nusxani olib tashlaydi (`andoza_ai` backend, `room_scan_dedupe`).
 
+**Qolib ketgan eshik/deraza:** RoomPlan devor bilan bir tekis (flush) eshikni ko'pincha ko'rmaydi. Ko'rish sahifasi
+rejaning tepasida «Eshik yoki deraza qolib ketdimi?» deb so'raydi; rejada devorni bosish (`ScanPlanFrame.wallAt`,
+≤ 24 px) eshik/deraza varag'ini (`DoorWindowModal`, `initialOffset`) barmoq turgan joyda ochadi. Rejada devor
+raqamlari ro'yxatdagi «Devor N» bilan bir xil.
+
+**Mebel soni:** ilova va backend RoomPlan obyektlarini birlashtirmaydi va tashlamaydi (backend `room_scan.objects` ga
+hammasini yozadi, `television` ham). Yonma-yon turgan stollarni RoomPlan o'zi bitta `table` qilib beradi; devordagi
+televizor, monitor va konditsioner uchun uning turi yo'q yoki ishonchsiz. Soxta obyekt qo'shilmaydi.
+
+**Xona turi va mebel turi (iOS 17+, 2026-12-11):** `RoomScanExtras.swift` RoomPlan JSON'iga ikki narsa qo'shadi
+(Apple'ning o'z kalitlari o'zgarmaydi; iOS 15–16 da hech narsa qo'shilmaydi): yuqorida `roomSections`
+(`[{label, center, story}]`, `label` — `livingRoom`, `bedroom`, `kitchen`, `bathroom`, `diningRoom`, `unidentified`)
+va har obyektda `attributeValues` (`["TableShapeType.circularElliptic", "SofaType.lShaped", …]`, obyekt
+`identifier` bo'yicha). Dart'da `room_sections.dart` belgini xona turiga o'giradi (oshxona, yotoqxona, hammom,
+mehmonxona; `diningRoom` → mehmonxona, `unidentified` → tur yo'q): markazi xona devorlari ichida bo'lgan bo'lim
+olinadi, ichida hech biri bo'lmasa — yagona bo'lim. Bitta xonali ko'rish sahifasida tur chipi oldindan tanlangan
+bo'ladi; ko'p xonalida nom maydoni turdan boshlanadi («Oshxona», takrorlansa «Yotoqxona 1/2»), foydalanuvchi nomni
+o'zgartirsa tur yuborilmaydi. Mebel atributlarini backend o'qiydi (`room_scan.objects[i].subtype`) va Studio
+«Skanerda topildi» varag'ida katalogdan shu turdagi modelni birinchi taklif qiladi («Dumaloq stol», «Burchakli divan»).
+
+**Pol konturi (iOS 17+, 2026-12-11):** `RoomScanExtras.swift` RoomPlan JSON'iga `floorPolygons` qo'shadi —
+har `CapturedRoom.floors` ning `polygonCorners` i dunyo `[x, z]` metrda (transform × burchak, devorlar kabi).
+`RoomScanConverter` eng kattasini devorlar bilan bir xil boshlang'ich nuqtaga suradi, devorlar kabi tekislaydi
+(±3°, 5 sm) va `RoomPlan.floorPolygon` ga qo'yadi — faqat oddiy (kesishmaydigan), 3–64 burchakli, 1–400 m²
+va chegaralari devorlarnikidan ≤ 0,5 m farq qilsa (`floor_polygon.dart`). Bo'lsa: `areaM2` (smeta) undan
+hisoblanadi, ko'pburchak xona `geometry.floor_polygon` bilan yaratiladi, #124 PATCH ham uni yuboradi. Server
+skanerni qayta o'girganda o'zi ham xuddi shunday hisoblaydi (`floor_area` — shift maydoni ham shu), Studio pol
+va shiftni shu konturdan chizadi (devorlar `vertices` dan). iOS 15–16 da va `floors` siz skanerda hech narsa
+o'zgarmaydi. Devorlar egri (`polygonCorners` devorlarda) va qavatlar (`story`) hali ishlatilmaydi.
+
+**Devor rasmlari (hozirgi qoplama):** skaner paytida `WallFrameRecorder` ARSession'ning
+`currentFrame` ini sekundiga ~3 marta oladi; `WallFrameSelector` (sof geometriya,
+`RunnerTests/WallFrameSelectorTests.swift`) har devorga 1–2 ta yaxshi kadrni qoldiradi:
+markaziy nur devorning o'rta 80 % iga tushadi, kamera devorga ≤ 45° qiyshiq, 0.7–5 m,
+nur bo'ylab 0.25 m ichida boshqa devor yo'q (matcher burchak kadri deb tashlaydigan holat),
+telefon tez qimirlamaydi (≤ 0.6 rad/s, ≤ 0.5 m/s). (2026-12-10 gacha 35° va 1–4 m edi;
+haqiqiy skanda faqat 3 devorga rang chiqqani uchun yumshatildi.) Qaysi 2 tasi qoladi
+(2026-12-12, sinfxona skanida ikkala kadr devorning bir qismini ko'rsatib, konditsioner,
+proyektor va devor rasmi tushib qolgani uchun): 4 m dan uzun devorga — har yarmiga (devor
+markazining chap/o'ng tomoni, nur tekkan nuqta bo'yicha) bittadan eng yaxshisi; ≤ 4 m devorga —
+kamida 0.6 m oraliqdagi eng yaxshi juftlik (uzoqroq juftlikka kichik ustunlik). Ballda devorni
+poldan shiftgacha, avvalo ship chizig'ini ko'rsatgan kadr ustun (`WallFrameGeometry.heightFit`,
+vertikal FOV kamera intrinsics'idan); bunday kadr bo'lmasa ham eng yaxshisi qoladi. 0.5 m dan
+tor devorga kadr olinmaydi (backend ularni tashlaydi, andoza_ai#546; Dart matcher ham). Kadr darhol ≤ 1280 px JPEG qilib
+`tmp/roomscan-frames/` ga yoziladi. Dart'da `wall_frame_matcher.dart` kamera nurini
+yuklangan `CapturedRoom` devorlariga (`dimensions` borlari, backend kabi) tushiradi va
+devor indeksini topadi; burchakka tushgan yoki ishonchsiz kadr tashlanadi. Ko'p xonali
+skanerda har xona o'z kadrlari va o'z `CapturedRoom` i bilan. Skaner ekranida
+«Devorlar rangini ham olyapmiz» qatori (`scanFinishHint`) va jonli hisoblagich
+«Devor rangi: 3/7» (`scanWallCoverage`; ≥ 0.8 m devorlar sanaladi, `WallCoverage`).
+«Tugatish»/«Tayyor»/«Keyingi xona» bosilganda rasmsiz devor qolsa, `WallGuide` (`WallGuide.swift`)
+xonani darhol tugatmaydi: skan davom etadi va karta «Bu devorlarga 2 soniya qarating»
+(`scanGuideTitle`) eng yaqin rasmsiz devor tomonga yo'l ko'rsatadi (chapga/o'ngga/orqaga/
+to'g'ri qarang). Hamma devor rasmli bo'lsa, «O'tkazib yuborish» yoki tugma qayta bosilsa —
+xona tugaydi; foydalanuvchi hech qachon to'xtab qolmaydi. Dart log'i yuborilgan rasmlar
+qoplamasini `walls=N/M` deb yozadi (`photoCoverage`).
+
+**Pol va ship rasmlari (2026-12-11):** xuddi shu tikda `SurfaceFrameSelector` (sof geometriya,
+`SurfaceFrameSelectorTests`) kamera ≥ 40° pastga (pol) yoki yuqoriga (ship) qaraganda nurni
+RoomPlan devorlarining eng past/eng baland chetidagi tekislikka tushiradi: pol 0.7–5 m, ship 0.7–6.5 m,
+xona qutisi ichida, devorlardan ≥ 0.3 m, yo'lda devor yo'q (L shaklli xonaning burchagi), telefon tez
+qimirlamaydi; har turdan 2 ta, bir-biridan ≥ 1 m. Nur avval devorga tegsa — bu devor rasmi, polga
+tushmaydi, shuning uchun bitta kadr ikkalasiga tushmaydi. «Devor rangi» hisoblagichi faqat devor
+rasmlarini sanaydi. Devorlarni aylanib skanerlayotgan odam telefonni deyarli egmaydi, shuning uchun
+`WallGuide` devorlardan keyin «Polga 2 soniya qarating» (`scanGuideFloorTitle`), so'ng «Shipga 2 soniya
+qarating» (`scanGuideCeilingTitle`) deb so'raydi — tartib `ScanGuideStep` da; «O'tkazib yuborish»
+hammasini o'tkazadi. Kartada halqa to'ladi: telefon kerakli tomonga ≥ 30° qarab, qimirlamay turgan
+vaqt (`SurfaceHold`, kuzatuv sifati tekshirilmaydi). 2 soniyada kadr tekshiruvlarsiz olinadi
+(`forceKeep`, ball 0 — keyin yaxshirog'i uni almashtiradi) va karta keyingi qadamga o'tadi, ya'ni qadam
+doim tugaydi. Chegara 50° edi: tik turib 1.5 m oldidagi polga qarash ~43°, ofis qayta skanida
+(2026-12-11) pol qadami hech tugamadi va bitta ham pol/ship kadri yuborilmadi. Dart'da ular devorga
+moslanmaydi (`pickSurfaceFrames`) va `surface_frames` + `surfaces` (`["floor","ceiling"]`) bo'lib
+yuboriladi.
+
+**Skaner matnlari tili:** tugmalar, maslahat qatori va yo'l ko'rsatuvchi karta ilova tilida keladi
+(`RoomScanLabels`, Dart `labels`). RoomPlan'ning o'z `RoomCaptureView` i esa maslahatlarini («Move closer
+to the wall»…) iPhone tizim tilida chizadi va buni o'zgartirish yoki o'chirish API'si yo'q; ruscha iPhone
+va o'zbekcha ilovada ikkala til aralashib chiqdi (2026-12-11). Shuning uchun skanerlar Apple matnini
+yashiradi (`AppleCoachingText`: capture view ichidagi har `UILabel` va nomida coaching/instruction bor
+ko'rinishlar, har 0.5 s va har yangi ko'rsatmada) — o'sha ko'rsatmani bizning pastki qatorimiz ilova
+tilida aytadi. Bu Apple'ning yopiq ko'rinishlariga tayanadi (best effort).
+
+**Televizorga o'xshash deraza (2026-12-11):** RoomPlan televizorlarni ham deraza deb beradi.
+LiDAR derazasi ekranga o'xshasa (`mayBeScreen`: eni bo'yidan 1.5–2.3 marta katta, bo'yi ≤ 1.4 m,
+tagi poldan 0.6–2.2 m) ko'rish sahifasi uni boshidanoq rejadan chiqarib qo'yadi (`setAsideScreens`,
+bitta xona va kvartira ko'rishida): ro'yxatda kulrang, ustidan chizilgan, «Bu deraza» tugmasi bilan
+(`keepScreenAsWindow`). Chiqarilgani reja o'zgarishi hisoblanadi va yuklashdan keyin PATCH bilan
+yoziladi (server RoomPlan JSON'idan uni yana deraza qilib oladi). Faqat belgilash yetmadi: ofis qayta
+skanida ikkala TV ham deraza bo'lib saqlandi.
+
+**«Skan natijasi» sahifasi (qayta dizayn, 2026-12-11):** tepada reja kartasi (maydon m², devor/eshik/
+deraza soni, reja, «devorni bosing» maslahati), keyin eshik va derazalar («+ Qo'shish» sarlavha
+yonida), xona turi va shift balandligi — bir qatorli kichik chiplar (`RoomTypePicker(compact: true)`,
+`ScanCeilingPicker`: skan o'lchagan balandlik birinchi va tanlangan), devorlar 4 ustunli to'r
+(`ScanWallLengths`, 0.8 m dan qisqalari xira). Pastda doim ko'rinadigan «Qayta skanerlash» va
+«Davom etish». «Smetani ko'rish» olib tashlandi: smeta 3D Studiyada.
+
+**Xona turi majburiy (2026-12-12):** RoomPlan faqat yotoqxona, oshxona, mehmonxona, hammom va ovqat xonasini
+taniydi; kompyuter sinfi `unidentified` bo'lib, xona turisiz saqlangan edi. Endi skan turi aniqlanmasa (yoki
+ARCore o'lchovida), «Qanday xona?» kartasi rejadan ham tepada chiqadi («Skaner xona turini aniqlay olmadi…»),
+tur tanlanmaguncha «Davom etish» saqlamaydi — karta qizaradi va ko'rinadigan joyga suriladi. RoomPlan bilgan tur
+oldindan tanlanadi va pastdagi oddiy chip qatorida turadi. Turlar (`kRoomTypes`, backend `ROOM_TYPES` bilan bir
+tartibda): eski yettitasi + `dahliz` (Dahliz/Прихожая/Hallway), `ofis` (Ofis/Офис/Office), `sinf` (O'quv
+xonasi/Учебный класс/Classroom). Yangilarida santexnika bosqichlari yo'q (8 bosqich).
+
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).
 2. Har bir xona odatdagidek o'giriladi; `RoomScanDraft.worldOrigin` xonaning dunyodagi o'rnini saqlaydi, `flatLayoutPositions` (`features/room_scan/flat_layout.dart`) undan `state.layoutPos` ni (xona markazi, metr) hisoblaydi — web studiya xonalarni shu bo'yicha joylaydi.
-3. Natija `PendingScanStore.saveFlat` ga saqlanadi va `/scanning/roomplan/review-flat` (`FlatScanReviewPage`) ochiladi: xonalar rejada, har biriga nom.
+3. Natija `PendingScanStore.saveFlat` ga saqlanadi va `/scanning/roomplan/review-flat` (`FlatScanReviewPage`) ochiladi: xonalar rejada, har biriga nom. Har xona ostida «Eshik va derazalar: N» — xona rejasi va eshik/derazalari pastdan chiqadigan varaqda tahrirlanadi; tahrir yuklashdan keyin xuddi bitta xonadagidek qaytarib yoziladi.
 4. `handoffScannedFlat` (`services/flat_scan_handoff.dart`) hamma xonani bitta kvartirada yaratadi va `layoutPos` ni yozadi; skanerlar bitta `scan_group` bilan yuklanadi (backend ularni bir-birining nusxasi deb o'chirmaydi); studiya butun kvartira bilan ochiladi (`/studio/{birinchi id}`, `focus` siz).
 
 **Android (ARCore):** `andoza/roomscan` u yerda yo'q, uning o'rnida `andoza/arscan`
@@ -244,17 +376,32 @@ kanali (`arscan/ArScanChannel.kt` → `ArScanActivity`) ishlaydi. Qadamlar: pol 
 devor bilan pol tutashgan joyga bazaviy nuqta → balandlik yuqoriga tortiladi (yoki
 2.5–3.0 m chiplaridan biri) → burchaklar qo'shiladi, har birida yarim shaffof 3D devor
 o'sadi → "Xonani yopish" yoki birinchi burchakka yaqinlashish → perimetr, maydon, hajm →
-ixtiyoriy "Eshik/deraza qo'shish": Eshik/Deraza tanlanadi, nishon eng yaqin devor tagiga
-yopishadi (≤ 30 sm), chap va o'ng chet "Chet qo'shish" bilan belgilanadi (`OpeningCapture`),
-devorda rangli panel chiqadi; ↶ avval eshik/derazalarni, keyin xonani qaytaradi.
+ixtiyoriy "Eshik/deraza qo'shish" (nuqta qo'yib cho'zish, `OpeningCapture`): eshikning
+birinchi nuqtasi polda, devor tagida (nishon ≤ 30 sm ichida devorga yopishadi), derazaniki
+devorda (kamera nuri devor tekisligiga, `WallRay`); so'ng qarama-qarshi burchak telefon
+ortidan devor tekisligida cho'ziladi, eni/bo'yi sm'da ko'rinadi, "Tasdiqlash" o'lchamni
+qotiradi. Eshikdan keyin tur (o'tish joyi / bir tabaqali / ikki tabaqali / surma / ikki
+tabaqali surma) va ochilish tomoni so'raladi — pastdan chiqadigan rasmli kartochkalar
+(`DoorPickerSheet`; rasm — xona ichidan eshikka qaragandagi old ko'rinish, yengil
+perspektivada: xonaga ochiladigan tabaqa ko'ruvchiga chiqadi, tashqariga ochiladigani
+eshik o'rni ichida ko'rinadi, ochilish yo'li polda punktir; `DoorPicture` geometriyasi
+`DoorPictureView`da Canvas bilan chiziladi, ranglar `DoorPalette` — telefonning yorug'/tungi
+mavzusiga qarab; matnlar Flutter'dan `arScan*` kalitlari bilan keladi); ilgak tomoni kamera joyidan devorning boshi/oxiriga aylantiriladi.
+Kotlin testlari (`android/app/src/test`, Robolectric) CI'da ishlamaydi:
+`cd android && ./gradlew :app:testDebugUnitTest`; picker skrinshotlari
+`build/door-picker-screenshots/` ga tushadi. ↶ avval eshik/derazalarni, keyin xonani qaytaradi.
 Nishon cheksiz pol tekisligiga tushadi (`FloorRay`), shuning uchun devor yonida va
 mebel ortida ham ishlaydi. Mantiq ARCore'siz bo'laklarda va JVM testlari bilan:
 `ScanFlow` (qadamlar), `FloorPlanCapture` (burchaklar, balandlik, yakun), `FloorRay`,
-`WallGeometry` (proyeksiya va near-plane kesish); `ArOverlayView` faqat chizadi.
-Natija (`corners`, `height`, `openings: [{type, edge, t0, t1}]`, …)
+`WallGeometry` (proyeksiya va near-plane kesish), `WallRay`; `ArOverlayView` faqat chizadi.
+Natija (`corners`, `height`, `openings: [{type, edge, t0, t1, bottom, top, doorKind?,
+hinge?, swing?}]`, …)
 `features/ar_scan/arcore_plan.dart` da tozalanadi (eshik/derazalar to'g'rilangan devorga
-joylanadi) va odatdagi review sahifasiga boradi, u yerda ularni tahrirlash mumkin
-(`ScanOpeningsEditor`). ARCore yo'q qurilmada foto rejimi yoki xonani
+joylanadi, o'lchangan tokcha va balandlik saqlanadi) va odatdagi review sahifasiga
+boradi, u yerda ularni tahrirlash mumkin (`ScanOpeningsEditor`). ARCore xonasi
+to'rtburchak bo'lsa ham polygon sifatida saqlanadi (`persistsAsPolygon`), eshik tafsilotlari
+`door_kind`/`hinge`/`swing` bo'lib ketadi (backend hozircha e'tiborsiz qoldiradi; spec:
+`docs/superpowers/specs/2026-12-09-android-opening-stretch-design.md`). ARCore yo'q qurilmada foto rejimi yoki xonani
 chizish taklif qilinadi.
 
 **Eski kod:** `com.tamir_uy/lidar` kanali (`LidarMethodChannel.swift`, Android

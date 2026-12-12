@@ -32,6 +32,12 @@
 		A2000000000000000000B0DE /* RoomScanViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000C0DE /* RoomScanViewController.swift */; };
 		A2000000000000000000B0DF /* MultiRoomScanViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000C0DF /* MultiRoomScanViewController.swift */; };
 		A3000000000000000000B0DE /* ObjectScanViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3000000000000000000C0DE /* ObjectScanViewController.swift */; };
+		A5000000000000000000B0E1 /* WallFrameSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5000000000000000000C0E1 /* WallFrameSelector.swift */; };
+		A5000000000000000000B0E2 /* WallFrameRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5000000000000000000C0E2 /* WallFrameRecorder.swift */; };
+		A5000000000000000000B0E4 /* WallGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5000000000000000000C0E4 /* WallGuide.swift */; };
+		A5000000000000000000B0E6 /* RoomScanExtras.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5000000000000000000C0E6 /* RoomScanExtras.swift */; };
+		A5000000000000000000B0E7 /* RoomScanExtrasTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5000000000000000000C0E7 /* RoomScanExtrasTests.swift */; };
+		A5000000000000000000B0E3 /* WallFrameSelectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5000000000000000000C0E3 /* WallFrameSelectorTests.swift */; };
 		C50C904BB18A88711DC360B4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 49A5E2075CF014CCA35036E9 /* InfoPlist.strings */; };
 		ECEDD6224CB6E4CDBDB35301 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3A84F5A862E48592A02384EB /* Pods_Runner.framework */; };
 		FB21FEBF783ED75E22D0A1F7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 11504CB6C736B6489D180D63 /* Foundation.framework */; };
@@ -120,6 +126,12 @@
 		A2000000000000000000C0DE /* RoomScanViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/RoomScanViewController.swift; sourceTree = "<group>"; };
 		A2000000000000000000C0DF /* MultiRoomScanViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/MultiRoomScanViewController.swift; sourceTree = "<group>"; };
 		A3000000000000000000C0DE /* ObjectScanViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/ObjectScanViewController.swift; sourceTree = "<group>"; };
+		A5000000000000000000C0E1 /* WallFrameSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/WallFrameSelector.swift; sourceTree = "<group>"; };
+		A5000000000000000000C0E2 /* WallFrameRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/WallFrameRecorder.swift; sourceTree = "<group>"; };
+		A5000000000000000000C0E4 /* WallGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/WallGuide.swift; sourceTree = "<group>"; };
+		A5000000000000000000C0E6 /* RoomScanExtras.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScan/RoomScanExtras.swift; sourceTree = "<group>"; };
+		A5000000000000000000C0E7 /* RoomScanExtrasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomScanExtrasTests.swift; sourceTree = "<group>"; };
+		A5000000000000000000C0E3 /* WallFrameSelectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WallFrameSelectorTests.swift; sourceTree = "<group>"; };
 		C1692B46FC40C947283A4299 /* uz */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = uz; path = uz.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		CCC80626940CB6C56B3BC10F /* Pods-Runner.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.release.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.release.xcconfig"; sourceTree = "<group>"; };
 		D7E78F6A210583F751795846 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
@@ -163,6 +175,8 @@
 				331C807B294A618700263BE5 /* RunnerTests.swift */,
 				DFCBD382C50E0F36A6D66347 /* RoomMeasurerTests.swift */,
 				A4000000000000000000C0DF /* WebViewGesturePolicyTests.swift */,
+				A5000000000000000000C0E3 /* WallFrameSelectorTests.swift */,
+				A5000000000000000000C0E7 /* RoomScanExtrasTests.swift */,
 			);
 			path = RunnerTests;
 			sourceTree = "<group>";
@@ -242,6 +256,10 @@
 				A2000000000000000000C0DE /* RoomScanViewController.swift */,
 				A2000000000000000000C0DF /* MultiRoomScanViewController.swift */,
 				A3000000000000000000C0DE /* ObjectScanViewController.swift */,
+				A5000000000000000000C0E1 /* WallFrameSelector.swift */,
+				A5000000000000000000C0E2 /* WallFrameRecorder.swift */,
+				A5000000000000000000C0E4 /* WallGuide.swift */,
+				A5000000000000000000C0E6 /* RoomScanExtras.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
 				20F32AD942BE54BEB28ED8EB /* LidarMethodChannel.swift */,
 				7A0ED7D36E7CA45458487B0D /* RoomMeasurer.swift */,
@@ -518,6 +536,8 @@
 				331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */,
 				20CCE2E17F2554800687ABB9 /* RoomMeasurerTests.swift in Sources */,
 				A4000000000000000000B0DF /* WebViewGesturePolicyTests.swift in Sources */,
+				A5000000000000000000B0E3 /* WallFrameSelectorTests.swift in Sources */,
+				A5000000000000000000B0E7 /* RoomScanExtrasTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -536,6 +556,10 @@
 				A2000000000000000000B0DE /* RoomScanViewController.swift in Sources */,
 				A2000000000000000000B0DF /* MultiRoomScanViewController.swift in Sources */,
 				A3000000000000000000B0DE /* ObjectScanViewController.swift in Sources */,
+				A5000000000000000000B0E1 /* WallFrameSelector.swift in Sources */,
+				A5000000000000000000B0E2 /* WallFrameRecorder.swift in Sources */,
+				A5000000000000000000B0E4 /* WallGuide.swift in Sources */,
+				A5000000000000000000B0E6 /* RoomScanExtras.swift in Sources */,
 				8B23F7FF5749B9C17DC23A5C /* ShareChannel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

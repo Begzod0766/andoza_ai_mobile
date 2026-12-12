@@ -9,7 +9,13 @@ void main() {
     expect(labels.keys, unorderedEquals([
       'nextRoom', 'finish', 'cancel', 'done', 'roomN', 'start', 'moveCloser',
       'moveAway', 'slowDown', 'turnOnLight', 'lowTexture', 'good', 'keepGoing',
+      'finishHint', 'coverage', 'guideTitle', 'guideLeft', 'guideRight',
+      'guideBehind', 'guideAhead', 'guideSkip', 'guideFloorTitle', 'guideFloor',
+      'guideCeilingTitle', 'guideCeiling',
     ]));
+    expect(labels['guideFloor'], contains('floor'));
+    expect(labels['guideCeiling'], contains('ceiling'));
+    expect(labels['coverage'], allOf(contains('{done}'), contains('{total}')));
     expect(labels['good'], 'Going well — keep walking around the room at this pace');
     expect(labels['roomN'], contains('{n}'));
     expect(labels.values.every((v) => v.isNotEmpty), isTrue);

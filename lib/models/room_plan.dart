@@ -29,12 +29,26 @@ class RoomOpening {
   /// Sill height in metres (distance from the floor to the opening's bottom).
   final double sillHeight;
 
+  /// Doors from the Android scanner: `opening` | `hinged` | `double_hinged` |
+  /// `sliding` | `double_sliding`; null when unknown (other capture flows).
+  final String? doorKind;
+
+  /// Which jamb the hinge is on — for a sliding door, the side it opens
+  /// toward — measured along the wall from its start corner: `start` | `end`.
+  final String? hinge;
+
+  /// `in` (into the room) | `out` | `both`; null when it doesn't swing or is unknown.
+  final String? swing;
+
   const RoomOpening({
     required this.type,
     required this.width,
     required this.height,
     this.position = 0.5,
     this.sillHeight = 0.0,
+    this.doorKind,
+    this.hinge,
+    this.swing,
   });
 }
 
@@ -75,6 +89,12 @@ class RoomPlan {
   /// Studio does not have to guess the type from the name.
   final String? roomType;
 
+  /// The floor's own outline from a LiDAR scan (iOS 17 RoomPlan `floors`), in
+  /// metres in the frame of [corners], or null (every other room, and scans
+  /// without one). When set, the floor area — and so the estimate — comes
+  /// from it, and it is sent as the room's `floor_polygon`.
+  final List<Vec2>? floorPolygon;
+
   const RoomPlan({
     required this.corners,
     required this.walls,
@@ -82,6 +102,7 @@ class RoomPlan {
     required this.source,
     this.name = 'Xona',
     this.roomType,
+    this.floorPolygon,
   });
 
   /// Build a plain axis-aligned rectangle plan from a [width] (walls B/D span)
@@ -89,8 +110,8 @@ class RoomPlan {
   /// line up with [toLegacyRoom]'s A–D mapping — wall index 0 = A, 1 = B, 2 = C,
   /// 3 = D — with A/C running [length] and B/D running [width]. This is the
   /// single rectangle-producing entry point shared by every capture flow whose
-  /// output is a box (the 3D wizard, LiDAR, photo, wall-measurements summary and
-  /// the manual dimensions entry), so they all agree on the same geometry.
+  /// output is a box (the 3D wizard, quick room, LiDAR), so they all agree on
+  /// the same geometry.
   ///
   /// [wallOpenings], when given, must be 4 lists of openings for walls A, B, C,
   /// D respectively.
@@ -150,7 +171,9 @@ class RoomPlan {
     );
   }
 
-  double get areaM2 => shoelaceArea(corners);
+  /// Floor area (m²): the scanned floor outline when there is one, else the
+  /// walls' outline.
+  double get areaM2 => shoelaceArea(floorPolygon ?? corners);
   double get perimeterM => perimeter(corners);
 
   /// Net wall (paintable) area: the full wall band ([perimeterM] × ceiling)

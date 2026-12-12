@@ -9,6 +9,9 @@ import '../../l10n/app_localizations.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/api_client.dart';
 import 'models/captured_room.dart';
+import 'wall_frame_matcher.dart';
+
+export 'wall_frame_matcher.dart' show ScanFrame, ScanSurfaceKind;
 
 /// Result of the native `isSupported` probe.
 class ScanSupport {
@@ -28,6 +31,23 @@ class ScanSupport {
   const ScanSupport(this.supported, this.reason, {this.multiRoom = false});
 }
 
+/// What a LiDAR scan keeps, chosen before it starts (2026-12-12).
+///
+/// [simple] («Oddiy»): the room's size, walls, doors and windows only. The
+/// scanner takes no photos and asks for no floor/ceiling look, nothing is sent
+/// for the AI finish analysis, so it costs no tokens; the room gets default
+/// finishes. [real] («Real»): today's scan, with wall/floor/ceiling photos the
+/// server reads for the room's real colours, patterns and equipment.
+/// The backend stores the mode (`room_scan.mode`) for a later subscription.
+enum ScanMode {
+  simple,
+  real;
+
+  /// The wire value (`scan_mode`); unknown or missing means [real], as apps
+  /// from before the choice always sent photos.
+  static ScanMode parse(String? v) => v == 'simple' ? simple : real;
+}
+
 /// A completed RoomPlan capture handed back from the native side.
 class ScanResult {
   /// The parsed room (walls/doors/windows/openings/objects).
@@ -43,13 +63,28 @@ class ScanResult {
   /// Contract version, e.g. `"roomplan-1"`.
   final String version;
 
+  /// Wall photos taken during the scan, with their camera poses (temp JPEG
+  /// files). Sent to `/room-scan/frames` after the upload, then deleted. Not
+  /// kept by `PendingScanStore`: a resumed scan has none.
+  final List<ScanFrame> frames;
+
+  /// The scan type the user chose before scanning.
+  final ScanMode mode;
+
   const ScanResult({
     required this.room,
     required this.rawJson,
     required this.usdzPath,
     required this.version,
+    this.frames = const [],
+    this.mode = ScanMode.real,
   });
 }
+
+List<ScanFrame> _parseFrames(Object? raw) => [
+      if (raw is List)
+        for (final f in raw) ?ScanFrame.fromMap(f),
+    ];
 
 /// Several rooms captured in one session (`scanRooms`), in one world frame.
 class MultiScanResult {
@@ -91,6 +126,18 @@ Map<String, String> roomScanLabels(AppLocalizations l10n) => {
       'lowTexture': l10n.scanCoachLowTexture,
       'good': l10n.scanCoachGood,
       'keepGoing': l10n.scanCoachKeepGoing,
+      'finishHint': l10n.scanFinishHint,
+      'coverage': l10n.scanWallCoverage('{done}', '{total}'),
+      'guideTitle': l10n.scanGuideTitle,
+      'guideLeft': l10n.scanGuideLeft,
+      'guideRight': l10n.scanGuideRight,
+      'guideBehind': l10n.scanGuideBehind,
+      'guideAhead': l10n.scanGuideAhead,
+      'guideSkip': l10n.scanGuideSkip,
+      'guideFloorTitle': l10n.scanGuideFloorTitle,
+      'guideFloor': l10n.scanGuideFloor,
+      'guideCeilingTitle': l10n.scanGuideCeilingTitle,
+      'guideCeiling': l10n.scanGuideCeiling,
     };
 
 /// Bridges the native RoomPlan module (`MethodChannel("andoza/roomscan")`) and
@@ -132,10 +179,11 @@ class RoomScanService {
   /// [ScanSupport.multiRoom]). [labels] are its texts in the app's language
   /// (see [roomScanLabels]). Returns null when the user cancels; throws
   /// [RoomScanException] on a native error.
-  Future<MultiScanResult?> scanRooms({required Map<String, String> labels}) async {
+  Future<MultiScanResult?> scanRooms(
+      {required Map<String, String> labels, ScanMode mode = ScanMode.real}) async {
     try {
-      final res = await channel.invokeMapMethod<String, dynamic>(
-          'scanRooms', {'labels': labels});
+      final res = await channel.invokeMapMethod<String, dynamic>('scanRooms',
+          {'labels': labels, 'captureFrames': mode == ScanMode.real});
       if (res == null) return null;
       final version = res['version'] as String? ?? 'roomplan-1';
       final rooms = <ScanResult>[];
@@ -151,6 +199,8 @@ class RoomScanService {
           rawJson: rawJson,
           usdzPath: map['usdzPath'] as String? ?? '',
           version: version,
+          frames: _parseFrames(map['frames']),
+          mode: mode,
         ));
       }
       _logger.i('roomscan scanRooms → rooms=${rooms.length} partial=${res['partial']}');
@@ -162,12 +212,15 @@ class RoomScanService {
   }
 
   /// Present the native RoomPlan scanner. [labels] are its texts in the app's
-  /// language (see [roomScanLabels]). Returns null when the user cancels;
+  /// language (see [roomScanLabels]). A [ScanMode.simple] scan tells the
+  /// scanner (`captureFrames: false`) to take no photos and skip the
+  /// wall/floor/ceiling look steps. Returns null when the user cancels;
   /// throws [RoomScanException] on a native error (`busy`, `scan_failed`, …).
-  Future<ScanResult?> scan({required Map<String, String> labels}) async {
+  Future<ScanResult?> scan(
+      {required Map<String, String> labels, ScanMode mode = ScanMode.real}) async {
     try {
-      final res = await channel.invokeMapMethod<String, dynamic>(
-          'scanRoom', {'labels': labels});
+      final res = await channel.invokeMapMethod<String, dynamic>('scanRoom',
+          {'labels': labels, 'captureFrames': mode == ScanMode.real});
       if (res == null) {
         _logger.i('roomscan scanRoom → cancelled');
         return null;
@@ -187,6 +240,8 @@ class RoomScanService {
         rawJson: rawJson,
         usdzPath: usdzPath,
         version: version,
+        frames: _parseFrames(res['frames']),
+        mode: mode,
       );
     } on PlatformException catch (e) {
       _logger.e('roomscan scanRoom failed', error: e);
@@ -273,9 +328,92 @@ class RoomScanService {
       fields: {
         'room_json': scan.rawJson,
         'scan_group': ?scanGroup,
+        'scan_mode': scan.mode.name,
       },
       fromJson: (d) => (d as Map).cast<String, dynamic>(),
     );
+  }
+
+  /// The backend's limit for one wall photo.
+  static const maxFrameBytes = 3 * 1024 * 1024;
+
+  /// Sends the scan's photos to `POST /rooms/{id}/room-scan/frames` for the
+  /// existing-finish analysis, after [upload] has stored the room. Each wall
+  /// photo's wall is found by casting its camera's centre ray against the
+  /// room's walls as uploaded (see [wallIndexForCamera]); a photo that hits
+  /// no wall reliably is left out. Floor and ceiling photos (≤ 2 of each) go
+  /// as `surface_frames` with their kinds in `surfaces` (backend 2026-12-11;
+  /// an older backend ignores them).
+  ///
+  /// Fire and forget: never throws, shows nothing (429 = daily limit, 502 =
+  /// the model failed; the Studio offers photos instead). Deletes every photo
+  /// file afterwards, sent or not. Returns whether the request went through.
+  /// A [ScanMode.simple] scan sends nothing (the server would refuse it).
+  Future<bool> uploadWallFrames(String roomId, ScanResult scan) async {
+    if (scan.mode == ScanMode.simple) {
+      await discardWallFrames(scan);
+      return false;
+    }
+    try {
+      final matched = matchFramesToWalls(scan.room.walls, scan.frames);
+      final files = <(String, List<int>, String, String)>[];
+      final indexes = <int>[];
+      for (var i = 0; i < matched.length; i++) {
+        final file = File(matched[i].frame.path);
+        if (!await file.exists()) continue;
+        final bytes = await file.readAsBytes();
+        if (bytes.isEmpty || bytes.length > maxFrameBytes) continue;
+        files.add(('frames', bytes, 'wall_$i.jpg', 'image/jpeg'));
+        indexes.add(matched[i].wallIndex);
+      }
+      final surfaces = <String>[];
+      final picked = pickSurfaceFrames(scan.frames);
+      for (var i = 0; i < picked.length; i++) {
+        final file = File(picked[i].path);
+        if (!await file.exists()) continue;
+        final bytes = await file.readAsBytes();
+        if (bytes.isEmpty || bytes.length > maxFrameBytes) continue;
+        final kind = picked[i].surface!.name;
+        files.add(('surface_frames', bytes, '${kind}_$i.jpg', 'image/jpeg'));
+        surfaces.add(kind);
+      }
+      final cov = photoCoverage(scan.room.walls, indexes);
+      _logger.i('roomscan frames → room=$roomId taken=${scan.frames.length} '
+          'sent=${files.length} walls=${cov.covered}/${cov.total} '
+          'floor=${surfaces.where((s) => s == 'floor').length} '
+          'ceiling=${surfaces.where((s) => s == 'ceiling').length}');
+      if (files.isEmpty) return false;
+      await _api.uploadFiles<void>(
+        '/rooms/$roomId/room-scan/frames',
+        files: files,
+        fields: {
+          'wall_indexes': jsonEncode(indexes),
+          if (surfaces.isNotEmpty) 'surfaces': jsonEncode(surfaces),
+        },
+        fromJson: (_) {},
+      );
+      return true;
+    } catch (e) {
+      // Status only: never the body.
+      final status = e is ApiException ? e.statusCode : null;
+      _logger.w('roomscan frames not analysed (status=$status)');
+      return false;
+    } finally {
+      await discardWallFrames(scan);
+    }
+  }
+
+  /// Deletes the scan's wall photo files (the room was not stored, or the
+  /// photos were sent).
+  Future<void> discardWallFrames(ScanResult scan) async {
+    for (final f in scan.frames) {
+      try {
+        final file = File(f.path);
+        if (await file.exists()) await file.delete();
+      } catch (_) {
+        // Temp files: iOS clears them in the end.
+      }
+    }
   }
 }
 

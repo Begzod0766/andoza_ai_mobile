@@ -14,7 +14,7 @@ import '../studio/studio_webview_screen.dart';
 import '../../widgets/room/isometric_room_view.dart';
 import '../../widgets/room/room_type_picker.dart';
 import 'door_window_modal.dart';
-import 'wall_measurements_screen.dart';
+import 'wall_elevation.dart';
 import '../../utils/opening_position.dart';
 
 /// The sizes the one-screen form hands to the wizard (see

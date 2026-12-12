@@ -14,7 +14,7 @@ final newProjectSheetOpenProvider = StateProvider<bool>((ref) {
 
 /// Marks the subtree of `AppShell` (menu and tab screens), so a caller can
 /// tell whether the shell — and with it the sheet — is on screen around it.
-/// Root-navigator screens (`/setup/summary`, `/onboarding/e8`, …) are not
+/// Root-navigator screens (`/wizard`, `/onboarding/e8`, …) are not
 /// inside it.
 class AppShellScope extends InheritedWidget {
   const AppShellScope({required super.child, super.key});

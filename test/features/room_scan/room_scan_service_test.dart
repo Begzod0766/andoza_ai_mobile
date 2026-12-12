@@ -74,6 +74,7 @@ void main() {
         // The scanner's texts travel with the call, in the app's language.
         expect(call.arguments, {
           'labels': {'cancel': 'Отмена'},
+          'captureFrames': true,
         });
         return <String, dynamic>{
           'json': sampleJson,
@@ -169,6 +170,71 @@ void main() {
     });
   });
 
+  group('scan mode (Oddiy / Real)', () {
+    final sampleJson = jsonEncode(<String, dynamic>{'walls': <dynamic>[]});
+
+    test('a simple scan asks the scanner not to take photos and keeps its mode', () async {
+      mock((call) async {
+        expect((call.arguments as Map)['captureFrames'], isFalse);
+        return <String, dynamic>{'json': sampleJson, 'usdzPath': '/tmp/s.usdz'};
+      });
+      final r = await service.scan(labels: const {}, mode: ScanMode.simple);
+      expect(r!.mode, ScanMode.simple);
+    });
+
+    test('scanRooms passes the mode to the scanner and to every room', () async {
+      mock((call) async {
+        expect(call.method, 'scanRooms');
+        expect((call.arguments as Map)['captureFrames'], isFalse);
+        return <String, dynamic>{
+          'rooms': [
+            {'json': sampleJson, 'usdzPath': '/tmp/a.usdz'},
+          ],
+        };
+      });
+      final r = await service.scanRooms(labels: const {}, mode: ScanMode.simple);
+      expect(r!.rooms.single.mode, ScanMode.simple);
+    });
+
+    test('real is the default', () async {
+      mock((call) async {
+        expect((call.arguments as Map)['captureFrames'], isTrue);
+        return <String, dynamic>{'json': sampleJson, 'usdzPath': '/tmp/s.usdz'};
+      });
+      expect((await service.scan(labels: const {}))!.mode, ScanMode.real);
+    });
+
+    test('upload sends scan_mode', () async {
+      final api = _RecordingApi();
+      final dir = await Directory.systemTemp.createTemp('scan');
+      final file = File('${dir.path}/a.usdz')..writeAsBytesSync([1]);
+      ScanResult withMode(ScanMode m) => ScanResult(
+          room: parseCapturedRoom(const {}), rawJson: '{}', usdzPath: file.path,
+          version: 'roomplan-1', mode: m);
+      await RoomScanService(apiClient: api).upload('r1', withMode(ScanMode.simple));
+      expect(api.fields?['scan_mode'], 'simple');
+      await RoomScanService(apiClient: api).upload('r1', withMode(ScanMode.real));
+      expect(api.fields?['scan_mode'], 'real');
+    });
+
+    test('a simple scan never sends photos, and its files are deleted', () async {
+      final api = _RecordingApi();
+      final dir = await Directory.systemTemp.createTemp('frames');
+      final file = File('${dir.path}/a.jpg')..writeAsBytesSync([1, 2]);
+      final scan = ScanResult(
+        room: parseCapturedRoom(const {}),
+        rawJson: '{}',
+        usdzPath: '/tmp/x.usdz',
+        version: 'roomplan-1',
+        mode: ScanMode.simple,
+        frames: [ScanFrame(path: file.path, camera: List<double>.filled(16, 0))],
+      );
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', scan), isFalse);
+      expect(api.filesPath, isNull);
+      expect(file.existsSync(), isFalse);
+    });
+  });
+
   group('upload scan_group', () {
     late _RecordingApi api;
     late ScanResult scan;
@@ -194,6 +260,111 @@ void main() {
     test('upload omits scan_group when null', () async {
       await RoomScanService(apiClient: api).upload('r1', scan);
       expect(api.fields!.containsKey('scan_group'), isFalse);
+    });
+  });
+
+  group('uploadWallFrames', () {
+    late Directory dir;
+    late _RecordingApi api;
+
+    // One 4 m wall on z = 0 facing +z; a camera 2 m in front looking at it.
+    final room = parseCapturedRoom({
+      'walls': [
+        {'transform': List<double>.filled(16, 0)}, // no dimensions: not counted
+        {
+          'dimensions': [4, 2.7, 0],
+          'transform': [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1.35, 0, 1],
+        },
+      ],
+    });
+    const facing = <double>[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1.4, 2, 1];
+    const away = <double>[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 1.4, 2, 1];
+
+    ScanResult scanWith(List<ScanFrame> frames) => ScanResult(
+          room: room,
+          rawJson: '{}',
+          usdzPath: '/tmp/x.usdz',
+          version: 'roomplan-1',
+          frames: frames,
+        );
+
+    ScanFrame frame(String name, List<double> cam, {int bytes = 10}) {
+      final file = File('${dir.path}/$name.jpg')..writeAsBytesSync(List.filled(bytes, 1));
+      return ScanFrame(path: file.path, camera: cam);
+    }
+
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('frames');
+      api = _RecordingApi();
+    });
+    tearDown(() => dir.delete(recursive: true));
+
+    test('sends matched frames with their wall indexes, then deletes them', () async {
+      final scan = scanWith([frame('a', facing), frame('b', away), frame('c', facing)]);
+      final sent = await RoomScanService(apiClient: api).uploadWallFrames('r1', scan);
+      expect(sent, isTrue);
+      expect(api.filesPath, '/rooms/r1/room-scan/frames');
+      expect(api.files!.map((f) => f.$1), ['frames', 'frames']);
+      expect(api.files!.every((f) => f.$4 == 'image/jpeg'), isTrue);
+      expect(api.fields?['wall_indexes'], '[0,0]');
+      for (final f in scan.frames) {
+        expect(File(f.path).existsSync(), isFalse);
+      }
+    });
+
+    for (final status in [429, 502]) {
+      test('$status is swallowed and the files still go', () async {
+        api.failWith = ApiException(message: 'x', statusCode: status);
+        final scan = scanWith([frame('a', facing)]);
+        expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', scan), isFalse);
+        expect(File(scan.frames.single.path).existsSync(), isFalse);
+      });
+    }
+
+    test('no matched or no small-enough frame → no request', () async {
+      final scan = scanWith([
+        frame('away', away),
+        frame('big', facing, bytes: RoomScanService.maxFrameBytes + 1),
+      ]);
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', scan), isFalse);
+      expect(api.files, isNull);
+      expect(dir.listSync(), isEmpty);
+    });
+
+    test('floor and ceiling frames go as surface_frames with their kinds', () async {
+      ScanFrame surface(String name, ScanSurfaceKind kind) {
+        final file = File('${dir.path}/$name.jpg')..writeAsBytesSync(List.filled(10, 2));
+        return ScanFrame(path: file.path, camera: facing, surface: kind);
+      }
+
+      final scan = scanWith([
+        frame('a', facing),
+        surface('f', ScanSurfaceKind.floor),
+        surface('c', ScanSurfaceKind.ceiling),
+      ]);
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', scan), isTrue);
+      expect(api.files!.map((f) => f.$1), ['frames', 'surface_frames', 'surface_frames']);
+      expect(api.fields?['wall_indexes'], '[0]');
+      expect(api.fields?['surfaces'], '["floor","ceiling"]');
+      expect(dir.listSync(), isEmpty);
+    });
+
+    test('only floor/ceiling frames are still sent; old-style scans send no surfaces field', () async {
+      final file = File('${dir.path}/f.jpg')..writeAsBytesSync(List.filled(10, 2));
+      final onlyFloor = scanWith([ScanFrame(path: file.path, camera: away, surface: ScanSurfaceKind.floor)]);
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', onlyFloor), isTrue);
+      expect(api.files!.map((f) => f.$1), ['surface_frames']);
+      expect(api.fields?['wall_indexes'], '[]');
+
+      final walls = scanWith([frame('a', facing)]);
+      await RoomScanService(apiClient: api).uploadWallFrames('r1', walls);
+      expect(api.fields!.containsKey('surfaces'), isFalse);
+    });
+
+    test('discardWallFrames deletes the files', () async {
+      final scan = scanWith([frame('a', facing)]);
+      await RoomScanService(apiClient: api).discardWallFrames(scan);
+      expect(dir.listSync(), isEmpty);
     });
   });
 
@@ -236,6 +407,25 @@ class _RecordingApi extends ApiClient {
     required T Function(dynamic) fromJson,
   }) async {
     this.fields = fields;
+    return fromJson(<String, dynamic>{});
+  }
+
+  String? filesPath;
+  List<(String, List<int>, String, String)>? files;
+  Object? failWith;
+
+  @override
+  Future<T> uploadFiles<T>(
+    String path, {
+    required List<(String, List<int>, String, String)> files,
+    Map<String, String> fields = const {},
+    String method = 'POST',
+    required T Function(dynamic) fromJson,
+  }) async {
+    filesPath = path;
+    this.files = files;
+    this.fields = fields;
+    if (failWith != null) throw failWith!;
     return fromJson(<String, dynamic>{});
   }
 }

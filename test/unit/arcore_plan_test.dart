@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tamir_uy_mobile_flutter/features/ar_scan/arcore_plan.dart';
 import 'package:tamir_uy_mobile_flutter/geometry/room_geometry.dart';
 import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
+import 'package:tamir_uy_mobile_flutter/utils/room_geometry_mapper.dart';
 
 ArScanRaw _raw(List<List<double>> pts,
         {bool closed = false, double height = 2.7, List<ArRawOpening> openings = const []}) =>
@@ -292,5 +293,82 @@ void main() {
       expect(only(p, 0).height, closeTo(1.95, 0.001));
       expect(only(p, 1).height, closeTo(1.05, 0.001));
     });
+
+    test('fromMap reads the measured heights and the door details', () {
+      final raw = ArScanRaw.fromMap({
+        'corners': rect,
+        'height': 2.7,
+        'openings': [
+          {'type': 'window', 'edge': 2, 't0': 0.25, 't1': 0.5, 'bottom': 0.85, 'top': 2.25},
+          {
+            'type': 'door', 'edge': 0, 't0': 0.5, 't1': 0.75, 'bottom': 0.0, 'top': 2.05,
+            'doorKind': 'hinged', 'hinge': 'end', 'swing': 'out',
+          },
+        ],
+      });
+      final w = raw.openings[0];
+      expect([w.bottom, w.top, w.doorKind, w.hinge, w.swing], [0.85, 2.25, null, null, null]);
+      final d = raw.openings[1];
+      expect([d.bottom, d.top, d.doorKind, d.hinge, d.swing], [0.0, 2.05, 'hinged', 'end', 'out']);
+    });
+
+    test('fromMap drops door details it does not know', () {
+      final raw = ArScanRaw.fromMap({
+        'corners': rect,
+        'height': 2.7,
+        'openings': [
+          {'type': 'door', 'edge': 0, 't0': 0.5, 't1': 0.75, 'doorKind': 'revolving', 'hinge': 'top', 'swing': 'up'},
+        ],
+      });
+      final d = raw.openings.single;
+      expect([d.doorKind, d.hinge, d.swing], [null, null, null]);
+    });
+
+    test('a window keeps its measured sill and height', () {
+      final p = _ok(buildArcorePlan(_raw(rect, openings: const [
+        ArRawOpening('window', 1, 0.2, 0.6, bottom: 0.85, top: 2.25),
+      ])));
+      final o = only(p, 1);
+      expect(o.sillHeight, closeTo(0.85, 1e-9));
+      expect(o.height, closeTo(1.4, 1e-9));
+      expect(o.width, closeTo(1.2, 0.005));
+    });
+
+    test('a door keeps its measured height, kind, hinge and swing', () {
+      final p = _ok(buildArcorePlan(_raw(rect, openings: const [
+        ArRawOpening('door', 0, 0.25, 0.475,
+            bottom: 0, top: 2.07, doorKind: 'hinged', hinge: 'start', swing: 'in'),
+      ])));
+      final o = only(p, 0);
+      expect(o.height, closeTo(2.07, 1e-9));
+      expect(o.sillHeight, 0.0);
+      expect(o.width, closeTo(0.9, 0.005));
+      expect([o.doorKind, o.hinge, o.swing], ['hinged', 'start', 'in']);
+    });
+
+    test('a measured opening is kept under the ceiling', () {
+      final p = _ok(buildArcorePlan(_raw(rect, height: 2.4, openings: const [
+        ArRawOpening('window', 1, 0.2, 0.6, bottom: 1.0, top: 2.6),
+      ])));
+      final o = only(p, 1);
+      expect(o.sillHeight + o.height, lessThanOrEqualTo(2.4 + 1e-9));
+    });
+  });
+
+  test('a clerestory window keeps its sill all the way to the saved room (4.4 m office)', () {
+    // An Android scan of the office on 2026-12-11 saved its high windows with
+    // sill 2.5 m: the build before #122 capped every sill at 2.5 m in
+    // roomPlanToPolygonRoomCreate. The sill now follows the ceiling.
+    final raw = _raw(
+      [[0, 0], [11, 0], [11, 5.5], [0, 5.5]],
+      closed: true,
+      height: 4.4,
+      openings: const [ArRawOpening('window', 0, 0.3, 0.5, bottom: 3.6, top: 4.2)],
+    );
+    final body = roomPlanToPolygonRoomCreate(_ok(buildArcorePlan(raw)));
+    final w = body.geometry.walls.expand((w) => w.elements).single;
+    expect(w.sillHeight, closeTo(3.6, 0.01));
+    expect(w.height, closeTo(0.6, 0.02));
+    expect(w.sillHeight + w.height, lessThanOrEqualTo(4.4));
   });
 }

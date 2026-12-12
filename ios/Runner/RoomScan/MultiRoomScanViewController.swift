@@ -24,6 +24,19 @@ struct RoomScanLabels {
   var lowTexture = "Bu yuza silliq/bir xil — kamerani boshqa tomonga burang"
   var good = "Zo'r ketyapti — xonani shu tezlikda aylanib chiqing"
   var keepGoing = "Skanerlashda davom eting"
+  var finishHint = "Devorlar rangini ham olyapmiz"
+  /// Holds `{done}` and `{total}`.
+  var coverage = "Devor rangi: {done}/{total}"
+  var guideTitle = "Bu devorlarga 2 soniya qarating"
+  var guideLeft = "← Chapga buriling"
+  var guideRight = "O'ngga buriling →"
+  var guideBehind = "↻ Orqaga o'giriling"
+  var guideAhead = "Devorga 1–3 m dan to'g'ri qarab, qimirlamay turing"
+  var guideSkip = "O'tkazib yuborish"
+  var guideFloorTitle = "Polga 2 soniya qarating"
+  var guideFloor = "↓ Telefonni pastga, polga qarating"
+  var guideCeilingTitle = "Shipga 2 soniya qarating"
+  var guideCeiling = "↑ Telefonni yuqoriga, shipga qarating"
 
   init(_ args: Any?) {
     guard let map = (args as? [String: Any])?["labels"] as? [String: Any] else { return }
@@ -43,6 +56,18 @@ struct RoomScanLabels {
     take("lowTexture", &lowTexture)
     take("good", &good)
     take("keepGoing", &keepGoing)
+    take("finishHint", &finishHint)
+    take("coverage", &coverage)
+    take("guideTitle", &guideTitle)
+    take("guideLeft", &guideLeft)
+    take("guideRight", &guideRight)
+    take("guideBehind", &guideBehind)
+    take("guideAhead", &guideAhead)
+    take("guideSkip", &guideSkip)
+    take("guideFloorTitle", &guideFloorTitle)
+    take("guideFloor", &guideFloor)
+    take("guideCeilingTitle", &guideCeilingTitle)
+    take("guideCeiling", &guideCeiling)
   }
 
   #if canImport(RoomPlan)
@@ -78,9 +103,16 @@ final class MultiRoomScanViewController: UIViewController {
   private let labels: RoomScanLabels
   private let arSession = ARSession()
   private var roomCaptureView: RoomCaptureView!
+  /// Hides RoomPlan's own system-language coaching text ([AppleCoachingText]).
+  private var appleTextTimer: Timer?
   private let captureConfig = RoomCaptureSession.Configuration()
 
   private var rooms: [CapturedRoom] = []
+  /// Wall photos of each room in [rooms], same order.
+  private var roomFrames: [[[String: Any]]] = []
+  /// Nil for the «Oddiy» scan (no photos, no look steps).
+  private var frameRecorder: WallFrameRecorder?
+  private let captureFrames: Bool
   /// A room is being captured (between run and "Keyingi xona"/"Tugatish").
   private var capturing = false
   /// A finished room is being processed (until captureView(didPresent:)).
@@ -91,12 +123,18 @@ final class MultiRoomScanViewController: UIViewController {
   private var merging = false
 
   private let hintLabel = UILabel()
+  private let finishHintLabel = UILabel()
   private let counterLabel = UILabel()
   private let nextButton = UIButton(type: .system)
   private let finishButton = UIButton(type: .system)
+  /// Live wall-colour count and the optional look-at-the-missing-walls step.
+  private let wallGuide: WallGuide
 
-  init(labels: RoomScanLabels, completion: @escaping (RoomScanOutcome) -> Void) {
+  init(labels: RoomScanLabels, captureFrames: Bool = true,
+       completion: @escaping (RoomScanOutcome) -> Void) {
     self.labels = labels
+    self.captureFrames = captureFrames
+    self.wallGuide = WallGuide(labels: labels)
     self.completion = completion
     super.init(nibName: nil, bundle: nil)
   }
@@ -115,6 +153,11 @@ final class MultiRoomScanViewController: UIViewController {
     roomCaptureView.captureSession.delegate = self
     view.addSubview(roomCaptureView)
     setUpChrome()
+    if captureFrames {
+      let recorder = WallFrameRecorder(arSession: arSession)
+      frameRecorder = recorder
+      wallGuide.install(in: view, below: finishHintLabel, above: hintLabel, recorder: recorder)
+    }
     NotificationCenter.default.addObserver(
       self, selector: #selector(appDidEnterBackground),
       name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -122,10 +165,22 @@ final class MultiRoomScanViewController: UIViewController {
 
   override func viewDidAppear(_ animated: Bool) {
     super.viewDidAppear(animated)
+    startHidingAppleText()
     startRoom()
   }
 
+  private func startHidingAppleText() {
+    guard appleTextTimer == nil else { return }
+    let t = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
+      guard let view = self?.roomCaptureView else { return }
+      AppleCoachingText.hide(in: view)
+    }
+    RunLoop.main.add(t, forMode: .common)
+    appleTextTimer = t
+  }
+
   deinit {
+    appleTextTimer?.invalidate()
     NotificationCenter.default.removeObserver(self)
   }
 
@@ -176,6 +231,14 @@ final class MultiRoomScanViewController: UIViewController {
     hintLabel.layer.masksToBounds = true
     view.addSubview(hintLabel)
 
+    finishHintLabel.translatesAutoresizingMaskIntoConstraints = false
+    finishHintLabel.textColor = UIColor.white.withAlphaComponent(0.9)
+    finishHintLabel.font = .systemFont(ofSize: 13, weight: .medium)
+    finishHintLabel.textAlignment = .center
+    finishHintLabel.text = labels.finishHint
+    finishHintLabel.isHidden = !captureFrames
+    view.addSubview(finishHintLabel)
+
     let guide = view.safeAreaLayoutGuide
     NSLayoutConstraint.activate([
       topBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
@@ -196,6 +259,10 @@ final class MultiRoomScanViewController: UIViewController {
       nextButton.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
       nextButton.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -20),
       nextButton.heightAnchor.constraint(equalToConstant: 44),
+
+      finishHintLabel.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 16),
+      finishHintLabel.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
+      finishHintLabel.topAnchor.constraint(equalTo: topBar.bottomAnchor, constant: 8),
     ])
   }
 
@@ -211,6 +278,7 @@ final class MultiRoomScanViewController: UIViewController {
     guard !didFinish, !finishing else { return }
     capturing = true
     roomCaptureView.captureSession.run(configuration: captureConfig)
+    frameRecorder?.start()
     updateCounter()
     os_log("room %d started", log: Self.log, type: .info, rooms.count + 1)
   }
@@ -219,19 +287,37 @@ final class MultiRoomScanViewController: UIViewController {
   /// frame) running for the next one.
   @objc private func nextTapped() {
     guard capturing, !finishing else { return }
+    // First the walls with no photo yet (optional, skippable).
+    wallGuide.run { [weak self] in self?.endRoomForNext() }
+  }
+
+  private func endRoomForNext() {
+    guard capturing, !finishing else { return }
     capturing = false
     processing = true
+    frameRecorder?.stop()
     updateCounter()
     roomCaptureView.captureSession.stop(pauseARSession: false)
   }
 
   @objc private func finishTapped() {
     guard !finishing, !didFinish else { return }
+    if capturing {
+      // First the walls with no photo yet (optional, skippable).
+      wallGuide.run { [weak self] in self?.finishNow() }
+    } else {
+      finishNow()
+    }
+  }
+
+  private func finishNow() {
+    guard !finishing, !didFinish else { return }
     finishing = true
     updateCounter()
     if capturing {
       capturing = false
       processing = true
+      frameRecorder?.stop()
       // The last room's result arrives in captureView(didPresent:), then merge.
       roomCaptureView.captureSession.stop()
     } else if processing {
@@ -244,16 +330,22 @@ final class MultiRoomScanViewController: UIViewController {
   }
 
   @objc private func cancelTapped() {
+    wallGuide.cancel()
     roomCaptureView.captureSession.stop()
+    discardFrames()
     finish(.cancelled)
   }
 
   /// Going to the background ends the AR session; keep what is done.
   @objc private func appDidEnterBackground() {
     guard !didFinish else { return }
+    wallGuide.cancel()
     finishing = true
     roomCaptureView.captureSession.stop()
+    // The room cut off mid-scan is dropped, and so are its photos.
+    frameRecorder?.discardAll()
     if rooms.isEmpty {
+      discardFrames()
       finish(.cancelled)
     } else {
       merge(partial: true)
@@ -262,7 +354,13 @@ final class MultiRoomScanViewController: UIViewController {
 
   private func roomFinished(_ room: CapturedRoom?) {
     processing = false
-    if let room = room { rooms.append(room) }
+    if let room = room {
+      rooms.append(room)
+      roomFrames.append(frameRecorder?.takeFrames() ?? [])
+    } else {
+      // A room that failed to process has no walls to match its photos to.
+      WallFrameRecorder.delete(frames: frameRecorder?.takeFrames() ?? [])
+    }
     if finishing {
       if rooms.isEmpty { finish(.cancelled) } else { merge(partial: false) }
     } else {
@@ -281,6 +379,7 @@ final class MultiRoomScanViewController: UIViewController {
     }
     merging = true
     let captured = rooms
+    let frames = roomFrames
     Task { @MainActor in
       var final = captured
       do {
@@ -297,22 +396,33 @@ final class MultiRoomScanViewController: UIViewController {
                log: Self.log, type: .error, error.localizedDescription)
       }
       do {
-        let payload = try final.map { room -> [String: Any] in
+        // StructureBuilder keeps the rooms' order and the session's world
+        // frame, so each room's photos still belong to the same index.
+        let payload = try final.enumerated().map { i, room -> [String: Any] in
           let url = FileManager.default.temporaryDirectory
             .appendingPathComponent("roomscan-\(UUID().uuidString).usdz")
           try room.export(to: url, exportOptions: .parametric)
-          let data = try JSONEncoder().encode(room)
+          let data = RoomScanExtras.augment(try JSONEncoder().encode(room), room: room)
           guard let json = String(data: data, encoding: .utf8) else {
             throw NSError(domain: "roomscan", code: 1,
                           userInfo: [NSLocalizedDescriptionKey: "CapturedRoom JSON kodlashda xato"])
           }
-          return ["json": json, "usdzPath": url.path]
+          return ["json": json, "usdzPath": url.path,
+                  "frames": i < frames.count ? frames[i] : []]
         }
         finish(.success(["rooms": payload, "version": "roomplan-1", "partial": partial]))
       } catch {
+        frames.forEach { WallFrameRecorder.delete(frames: $0) }
         finish(.failed(error.localizedDescription))
       }
     }
+  }
+
+  /// Cancelled: none of the photos is sent.
+  private func discardFrames() {
+    frameRecorder?.discardAll()
+    roomFrames.forEach { WallFrameRecorder.delete(frames: $0) }
+    roomFrames = []
   }
 
   private func finish(_ outcome: RoomScanOutcome) {
@@ -356,6 +466,11 @@ extension MultiRoomScanViewController: RoomCaptureSessionDelegate {
     let text = labels.instruction(instruction)
     DispatchQueue.main.async { [weak self] in
       self?.hintLabel.text = text
+      if let view = self?.roomCaptureView { AppleCoachingText.hide(in: view) }
     }
+  }
+
+  func captureSession(_ session: RoomCaptureSession, didUpdate room: CapturedRoom) {
+    frameRecorder?.update(room: room)
   }
 }

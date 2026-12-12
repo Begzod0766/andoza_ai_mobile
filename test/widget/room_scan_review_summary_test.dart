@@ -49,7 +49,8 @@ void main() {
       ),
     );
 
-    expect(find.text('Nimalar aniqlandi'), findsOneWidget);
+    // The room's area heads the plan card (redesign 2026-12-11).
+    expect(find.textContaining(' m²'), findsOneWidget);
     expect(find.text('5 Devor'), findsOneWidget);
     expect(find.text('1 Eshik'), findsOneWidget);
     expect(find.text('1 Deraza'), findsOneWidget);
@@ -79,7 +80,7 @@ void main() {
     expect(find.textContaining('Yaqinroqdan, sekinroq'), findsOneWidget);
     // The rescan affordance the hint points at is on this screen.
     final rescan = find.text('Qayta skanerlash');
-    await tester.scrollUntilVisible(rescan, 300);
+    await tester.scrollUntilVisible(rescan, 300, scrollable: find.byType(Scrollable).first);
     expect(rescan, findsOneWidget);
   });
 
