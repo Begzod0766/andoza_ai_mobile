@@ -2623,9 +2623,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No floor product is chosen, so the price is the shops\' median floor (approximate).';
 
   @override
-  String get scanChoiceTitle => 'What are we scanning?';
-
-  @override
   String get scanChoiceOneRoom => 'One room';
 
   @override
@@ -2634,6 +2631,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanChoiceFlatHint =>
       'Scan the rooms one after another — they land in place on the plan';
+
+  @override
+  String get scanModeTitle => 'Scan type';
+
+  @override
+  String get scanModeSimpleTitle => 'Simple';
+
+  @override
+  String get scanModeSimpleBody => 'Room size, windows and doors';
+
+  @override
+  String get scanModeSimpleNote => 'Quicker: no photos taken';
+
+  @override
+  String get scanModeRealTitle => 'Real';
+
+  @override
+  String get scanModeRealBody =>
+      'The room\'s real colours and equipment, a true-to-life 3D view';
+
+  @override
+  String get scanModeRealNote =>
+      'Also photographs the walls, floor and ceiling';
+
+  @override
+  String get scanModeStart => 'Start scanning';
 
   @override
   String get scanNextRoom => 'Next room';

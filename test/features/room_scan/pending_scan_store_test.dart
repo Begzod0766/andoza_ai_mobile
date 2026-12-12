@@ -13,13 +13,14 @@ void main() {
   final sampleJson =
       File('test/features/room_scan/fixtures/captured_room_sample.json').readAsStringSync();
 
-  ScanResult scan(String json, String name) {
+  ScanResult scan(String json, String name, {ScanMode mode = ScanMode.real}) {
     final f = File('${tmp.path}/$name.usdz')..writeAsBytesSync([1, 2, 3]);
     return ScanResult(
       room: parseCapturedRoom(const {}),
       rawJson: json,
       usdzPath: f.path,
       version: 'roomplan-1',
+      mode: mode,
     );
   }
 
@@ -60,5 +61,19 @@ void main() {
     await PendingScanStore.saveFlat(
         MultiScanResult(rooms: [scan(sampleJson, 'a')], partial: false));
     expect(await PendingScanStore.hasPending(), isFalse);
+  });
+
+  test('a resumed scan keeps its mode (single and flat)', () async {
+    await PendingScanStore.save(scan(sampleJson, 's', mode: ScanMode.simple));
+    expect((await PendingScanStore.load())!.scan.mode, ScanMode.simple);
+    await PendingScanStore.saveFlat(MultiScanResult(
+        rooms: [scan(sampleJson, 'a', mode: ScanMode.simple)], partial: false));
+    expect((await PendingScanStore.loadFlat())!.scans.single.mode, ScanMode.simple);
+  });
+
+  test('a scan saved before the choice loads as real', () async {
+    await PendingScanStore.save(scan(sampleJson, 's'));
+    await (await SharedPreferences.getInstance()).remove('pending_scan_mode');
+    expect((await PendingScanStore.load())!.scan.mode, ScanMode.real);
   });
 }

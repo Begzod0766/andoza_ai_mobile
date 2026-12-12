@@ -234,7 +234,15 @@ Metodlar:
 - `scanObject` → `{usdzPath}` (iOS 17 Object Capture, hozircha hech qaysi ekran chaqirmaydi).
 
 **Oqim:**
-1. `/scanning/roomplan` qurilmani tekshiradi. LiDAR bo'lmasa, foto rejimi yoki xonani chizishni taklif qiladi.
+1. `/scanning/roomplan` qurilmani tekshiradi. LiDAR bo'lmasa, tez xona formasi yoki xonani chizishni taklif qiladi.
+   LiDAR bo'lsa, «Skaner turi» varag'i (`screens/scanning/scan_mode_sheet.dart`, 2026-12-12) ikki karta
+   ko'rsatadi: **Oddiy** (o'lcham, deraza, eshik) va **Real** (haqiqiy ranglar va jihozlar; tanlangan).
+   iOS 17+ da pastida «Bitta xona» / «Bir nechta xona». `ScanMode.simple` da native'ga `captureFrames: false`
+   ketadi: `WallFrameRecorder` yaratilmaydi, `WallGuide` (devor/pol/ship qadamlari va «Devor rangi N/M»)
+   o'rnatilmaydi, «Devorlar rangini ham olyapmiz» yashiriladi; `uploadWallFrames` hech narsa yubormaydi;
+   `/room-scan` ga `scan_mode=simple` ketadi (server `room_scan.mode` va `room_scan_usage` ga yozadi,
+   kadr tahlilini rad etadi). Geometriya ikkala rejimda bir xil — RoomPlan'dan. Tur `PendingScanStore` da saqlanadi.
+   Android ARCore skaneri kadr yubormaydi, AI chaqirmaydi — u yerda tanlov yo'q.
 2. Skaner tugagach, natija `PendingScanStore` ga saqlanadi: USDZ fayl Documents'ga, JSON `SharedPreferences` ga. Ilova yopilib qolsa ham skaner yo'qolmaydi.
 3. Ko'rish sahifasida `handoffRoomPlan` (`services/room_plan_handoff.dart`) ishlaydi:
    - kvartira yo'q bo'lsa, ilova tilidagi standart nom bilan loyiha yaratiladi ("Mening uyim"; band bo'lsa "Mening uyim 2");

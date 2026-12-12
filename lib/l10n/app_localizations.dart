@@ -4828,12 +4828,6 @@ abstract class AppLocalizations {
   /// **'Pol mahsuloti tanlanmagan — narx do\'kondagi o\'rtacha poldan olindi (taxminiy).'**
   String get estimateFloorStandIn;
 
-  /// Scan screen: title of the sheet choosing one room or several rooms (iPhones that support it).
-  ///
-  /// In uz, this message translates to:
-  /// **'Nimani skanerlaymiz?'**
-  String get scanChoiceTitle;
-
   /// Scan choice sheet: option to scan a single room.
   ///
   /// In uz, this message translates to:
@@ -4851,6 +4845,54 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Xonalarni ketma-ket skanerlang — ular rejada o\'z joyiga tushadi'**
   String get scanChoiceFlatHint;
+
+  /// Scan screen: title of the sheet where the user chooses the scan type before a LiDAR scan (Oddiy or Real).
+  ///
+  /// In uz, this message translates to:
+  /// **'Skaner turi'**
+  String get scanModeTitle;
+
+  /// Scan type card: the simple scan (geometry only, no photos, no AI).
+  ///
+  /// In uz, this message translates to:
+  /// **'Oddiy'**
+  String get scanModeSimpleTitle;
+
+  /// Scan type card: what the simple scan gives.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xona o\'lchami, deraza va eshik'**
+  String get scanModeSimpleBody;
+
+  /// Scan type card: small note under the simple scan's description.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tezroq: rasm olinmaydi'**
+  String get scanModeSimpleNote;
+
+  /// Scan type card: the real scan (photos of walls, floor and ceiling read by AI).
+  ///
+  /// In uz, this message translates to:
+  /// **'Real'**
+  String get scanModeRealTitle;
+
+  /// Scan type card: what the real scan gives.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xonaning haqiqiy ranglari va jihozlari, 3D\'da real ko\'rinish'**
+  String get scanModeRealBody;
+
+  /// Scan type card: small note under the real scan's description (it asks the user to look at walls, floor, ceiling).
+  ///
+  /// In uz, this message translates to:
+  /// **'Devor, pol va shipni ham suratga oladi'**
+  String get scanModeRealNote;
+
+  /// Scan type sheet: button that starts the scan (iPhones that scan one room at a time).
+  ///
+  /// In uz, this message translates to:
+  /// **'Skanerni boshlash'**
+  String get scanModeStart;
 
   /// Multi-room scanner button: finish this room and start the next.
   ///

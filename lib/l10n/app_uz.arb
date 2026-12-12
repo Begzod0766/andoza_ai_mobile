@@ -2675,10 +2675,6 @@
   "@furnitureStyleMilliy": {"description": "Furniture style chip (API id milliy)."},
   "estimateFloorStandIn": "Pol mahsuloti tanlanmagan — narx do'kondagi o'rtacha poldan olindi (taxminiy).",
   "@estimateFloorStandIn": {"description": "E1 smeta: floor type chosen without a product; the server priced it from the median shop product."},
-  "scanChoiceTitle": "Nimani skanerlaymiz?",
-  "@scanChoiceTitle": {
-    "description": "Scan screen: title of the sheet choosing one room or several rooms (iPhones that support it)."
-  },
   "scanChoiceOneRoom": "Bitta xona",
   "@scanChoiceOneRoom": {
     "description": "Scan choice sheet: option to scan a single room."
@@ -2690,6 +2686,38 @@
   "scanChoiceFlatHint": "Xonalarni ketma-ket skanerlang — ular rejada o'z joyiga tushadi",
   "@scanChoiceFlatHint": {
     "description": "Scan choice sheet: hint under the several-rooms option."
+  },
+  "scanModeTitle": "Skaner turi",
+  "@scanModeTitle": {
+    "description": "Scan screen: title of the sheet where the user chooses the scan type before a LiDAR scan (Oddiy or Real)."
+  },
+  "scanModeSimpleTitle": "Oddiy",
+  "@scanModeSimpleTitle": {
+    "description": "Scan type card: the simple scan (geometry only, no photos, no AI)."
+  },
+  "scanModeSimpleBody": "Xona o'lchami, deraza va eshik",
+  "@scanModeSimpleBody": {
+    "description": "Scan type card: what the simple scan gives."
+  },
+  "scanModeSimpleNote": "Tezroq: rasm olinmaydi",
+  "@scanModeSimpleNote": {
+    "description": "Scan type card: small note under the simple scan's description."
+  },
+  "scanModeRealTitle": "Real",
+  "@scanModeRealTitle": {
+    "description": "Scan type card: the real scan (photos of walls, floor and ceiling read by AI)."
+  },
+  "scanModeRealBody": "Xonaning haqiqiy ranglari va jihozlari, 3D'da real ko'rinish",
+  "@scanModeRealBody": {
+    "description": "Scan type card: what the real scan gives."
+  },
+  "scanModeRealNote": "Devor, pol va shipni ham suratga oladi",
+  "@scanModeRealNote": {
+    "description": "Scan type card: small note under the real scan's description (it asks the user to look at walls, floor, ceiling)."
+  },
+  "scanModeStart": "Skanerni boshlash",
+  "@scanModeStart": {
+    "description": "Scan type sheet: button that starts the scan (iPhones that scan one room at a time)."
   },
   "scanNextRoom": "Keyingi xona",
   "@scanNextRoom": {

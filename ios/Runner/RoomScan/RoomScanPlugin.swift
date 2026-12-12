@@ -24,6 +24,13 @@ final class RoomScanPlugin: NSObject {
   /// Guards against a second `scanRoom` while one is already presented.
   private var isPresenting = false
 
+  /// Whether the scanner keeps wall/floor/ceiling photos for the AI finish
+  /// analysis (`captureFrames` in the call's arguments). False only for the
+  /// «Oddiy» scan; missing (an older Dart side) means true.
+  static func captureFrames(_ arguments: Any?) -> Bool {
+    ((arguments as? [String: Any])?["captureFrames"] as? Bool) ?? true
+  }
+
   static func register(messenger: FlutterBinaryMessenger) {
     let channel = FlutterMethodChannel(name: channelName, binaryMessenger: messenger)
     let instance = RoomScanPlugin()
@@ -90,7 +97,9 @@ final class RoomScanPlugin: NSObject {
     }
 
     isPresenting = true
-    let controller = MultiRoomScanViewController(labels: RoomScanLabels(arguments)) { [weak self] outcome in
+    let controller = MultiRoomScanViewController(
+      labels: RoomScanLabels(arguments), captureFrames: Self.captureFrames(arguments)
+    ) { [weak self] outcome in
       guard let self = self else { return }
       self.isPresenting = false
       self.activeController = nil
@@ -135,7 +144,9 @@ final class RoomScanPlugin: NSObject {
     }
 
     isPresenting = true
-    let controller = RoomScanViewController(labels: RoomScanLabels(arguments)) { [weak self] outcome in
+    let controller = RoomScanViewController(
+      labels: RoomScanLabels(arguments), captureFrames: Self.captureFrames(arguments)
+    ) { [weak self] outcome in
       guard let self = self else { return }
       self.isPresenting = false
       self.activeController = nil

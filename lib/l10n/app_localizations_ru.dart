@@ -2630,9 +2630,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Товар для пола не выбран — цена взята по средней в магазинах (примерно).';
 
   @override
-  String get scanChoiceTitle => 'Что сканируем?';
-
-  @override
   String get scanChoiceOneRoom => 'Одну комнату';
 
   @override
@@ -2641,6 +2638,31 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get scanChoiceFlatHint =>
       'Сканируйте комнаты подряд — они встанут на свои места в плане';
+
+  @override
+  String get scanModeTitle => 'Тип сканирования';
+
+  @override
+  String get scanModeSimpleTitle => 'Простой';
+
+  @override
+  String get scanModeSimpleBody => 'Размеры комнаты, окна и двери';
+
+  @override
+  String get scanModeSimpleNote => 'Быстрее: без фото';
+
+  @override
+  String get scanModeRealTitle => 'Реальный';
+
+  @override
+  String get scanModeRealBody =>
+      'Настоящие цвета и оборудование комнаты, реальный вид в 3D';
+
+  @override
+  String get scanModeRealNote => 'Также фотографирует стены, пол и потолок';
+
+  @override
+  String get scanModeStart => 'Начать сканирование';
 
   @override
   String get scanNextRoom => 'Следующая комната';
