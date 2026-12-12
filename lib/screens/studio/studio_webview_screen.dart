@@ -150,6 +150,30 @@ String? studioRoomIdOf(String path) {
   return segments.length >= 2 && segments.first == 'studio' ? segments[1] : null;
 }
 
+/// Where the drawer's own ✕ lands inside the app: a page the WebView never
+/// hosts, so reaching it closes the screen ([studioHasLeft]).
+const drawExitPath = '/app-exit';
+
+/// Puts a [drawExitPath] entry under the drawer in the WebView's history.
+/// The drawer leaves with `navigate(-1)` (after its «leave?» question), and
+/// as the WebView's first page there is nothing to go back to, so its ✕ did
+/// nothing and iOS has no system back. Skipped when there is history already
+/// (the bootstrap page, whose load also counts as leaving) or it is armed.
+const drawExitArmJs = '''
+(function () {
+  if (window.__andozaDrawExit || history.length > 1) return;
+  window.__andozaDrawExit = true;
+  var here = location.pathname + location.search + location.hash;
+  history.replaceState(history.state, '', '$drawExitPath');
+  history.pushState(history.state, '', here);
+})();
+''';
+
+/// Whether closing a screen that opened [path] and last showed [roomId]
+/// should go Home: the draw flow once its room is saved.
+bool leavesDrawFlowHome(String path, String? roomId) =>
+    path == drawRoomPath && roomId != null;
+
 /// The room a page path shows: `/studio/{id}…` or `/smeta/{id}`, else null.
 String? roomIdOfPagePath(String path) {
   final segments = Uri.parse(path).pathSegments;
@@ -198,6 +222,10 @@ String studioPageUrl(String base, String path, {String? language}) {
 
 /// The colour at the bottom of the web studio's 3D view.
 const _studioFloorColor = Color(0xFF0F1B2A);
+
+/// The room drawer's background at its bottom edge (a gradient, which the
+/// page-colour probe cannot read).
+const _drawerFloorColor = Color(0xFF1D1A2E);
 
 /// The first opaque background colour from the element at the page's bottom
 /// middle up to the root, as CSS gives it ("rgb(237, 227, 250)").
@@ -414,6 +442,14 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
             if (kDebugMode) {
               debugPrint('StudioWebView: at ${studioLogUrl(change.url)}');
             }
+            // The drawer's exit entry: arming it passes through it too (a
+            // replaceState then a pushState back), so leave only if the page
+            // is still there a moment later — its ✕ went back to it.
+            if (_studioReady &&
+                Uri.tryParse(change.url ?? '')?.path == drawExitPath) {
+              _leaveIfStillAtDrawExit();
+              return;
+            }
             if (_studioReady && _hasLeftStudio(change.url)) {
               _returnToApp();
               return;
@@ -450,6 +486,9 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
             if (mounted && _loading) setState(() => _loading = false);
             if (_studioReady) {
               _controller?.runJavaScript(webDownloadHookJs).catchError((_) {});
+              if (Uri.tryParse(url)?.path == drawRoomPath) {
+                _controller?.runJavaScript(drawExitArmJs).catchError((_) {});
+              }
               _pageChanged(url);
             }
           },
@@ -508,7 +547,9 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
     final onStudio = path.startsWith('/studio');
     final roomId = roomIdOfPagePath(path);
     var color = _studioFloorColor;
-    if (!onStudio) {
+    if (path == drawRoomPath) {
+      color = _drawerFloorColor;
+    } else if (!onStudio) {
       // A client-side route change lands before the new page has drawn.
       await Future<void>.delayed(const Duration(milliseconds: 300));
       color = await _pageBottomColor() ?? DesignTokens.white;
@@ -608,6 +649,13 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
     await controller.loadRequest(first);
   }
 
+  Future<void> _leaveIfStillAtDrawExit() async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final url = await _controller?.currentUrl();
+    if (!mounted) return;
+    if (Uri.tryParse(url ?? '')?.path == drawExitPath) _returnToApp();
+  }
+
   /// See [studioHasLeft]; the draw flow when this screen opened the drawer.
   bool _hasLeftStudio(String? url) =>
       studioHasLeft(url, drawFlow: widget.path == drawRoomPath);
@@ -628,14 +676,20 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
     if (_exiting || !mounted) return;
     _exiting = true;
     _captureThumbnail();
-    Future.microtask(() {
-      if (!mounted) return;
-      if (context.canPop()) {
-        context.pop();
-      } else {
-        context.go('/');
-      }
-    });
+    Future.microtask(_leave);
+  }
+
+  /// Closes the screen: back to whoever pushed it, or Home. A drawn room
+  /// that has been saved (the flow reached its Studio) goes Home instead:
+  /// the form or scanner that opened the drawer is done with, and Home
+  /// lists the new room.
+  void _leave() {
+    if (!mounted) return;
+    if (leavesDrawFlowHome(widget.path, _roomId) || !context.canPop()) {
+      context.go('/');
+    } else {
+      context.pop();
+    }
   }
 
   /// Fire-and-forget: asks the Studio page to capture+upload the current
@@ -666,14 +720,7 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
     _captureThumbnail();
     // Fire-and-forget capture needs a brief head start before the WebView
     // (and its canvas) is destroyed; the delay is imperceptible to the user.
-    Future.delayed(const Duration(milliseconds: 150), () {
-      if (!mounted) return;
-      if (context.canPop()) {
-        context.pop();
-      } else {
-        context.go('/');
-      }
-    });
+    Future.delayed(const Duration(milliseconds: 150), _leave);
   }
 
   @override

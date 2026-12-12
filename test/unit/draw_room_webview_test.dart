@@ -79,6 +79,11 @@ void main() {
       }
     });
 
+    test("the drawer's exit entry is a leave", () {
+      expect(studioHasLeft('$base$drawExitPath', drawFlow: true), isTrue);
+      expect(drawExitArmJs, contains("'$drawExitPath'"));
+    });
+
     test('no URL is not a leave', () {
       expect(studioHasLeft(null, drawFlow: true), isFalse);
       expect(studioHasLeft('', drawFlow: true), isFalse);
@@ -91,6 +96,12 @@ void main() {
     expect(roomIdOfPagePath('/smeta/r9'), 'r9');
     expect(roomIdOfPagePath('/scan/draw'), isNull);
     expect(roomIdOfPagePath('/wizard'), isNull);
+  });
+
+  test('the draw flow goes Home once its room is saved', () {
+    expect(leavesDrawFlowHome(drawRoomPath, 'r9'), isTrue);
+    expect(leavesDrawFlowHome(drawRoomPath, null), isFalse);
+    expect(leavesDrawFlowHome('/studio/r9', 'r9'), isFalse);
   });
 
   group('AndozaHaptic', () {
