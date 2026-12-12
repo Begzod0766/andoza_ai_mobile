@@ -325,7 +325,8 @@ class _ScanRoomTypeSectionState extends State<ScanRoomTypeSection> {
 
   Widget _grid(AppLocalizations l10n) {
     final grid = RoomTypeGrid(value: widget.value, onPicked: _pick);
-    if (!widget.askedBecauseUnknown) {
+    // Once a type is picked the card no longer says the scan could not tell.
+    if (!widget.askedBecauseUnknown || widget.value != null) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

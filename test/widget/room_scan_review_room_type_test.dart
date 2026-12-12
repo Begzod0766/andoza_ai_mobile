@@ -155,6 +155,9 @@ void main() {
     await tester.tap(find.byKey(const Key('scan-room-type-change')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('roomType_ofis')), findsOneWidget);
+    // A type is picked now: the card no longer says the scanner could not tell.
+    expect(find.text(l10n.scanReviewRoomTypeUnknown), findsNothing);
+    expect(find.text(l10n.scanReviewRoomType), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('roomType_sinf')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('scan-room-type-folded')), findsOneWidget);

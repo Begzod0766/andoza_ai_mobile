@@ -26,8 +26,9 @@ Future<void> _pump(
         data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
         child: Scaffold(
           body: Padding(
-            // The review page's screen padding plus the card's own padding.
-            padding: const EdgeInsets.all(32),
+            // The review page's screen padding (20), the card's padding (16) and
+            // its red border (1.5): the grid's real width in the ask card.
+            padding: const EdgeInsets.symmetric(horizontal: 37.5, vertical: 32),
             child: Column(children: [RoomTypeGrid(value: value, onPicked: onPicked)]),
           ),
         ),
