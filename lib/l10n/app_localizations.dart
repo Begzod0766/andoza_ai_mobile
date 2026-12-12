@@ -6897,6 +6897,66 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Saqlab bo\'lmadi. Qayta urinib ko\'ring.'**
   String get finishFailed;
+
+  /// Add-product sheet: tile card title.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kafel'**
+  String get addTypeTile;
+
+  /// Add-product sheet: tile card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Glyanets yoki mat, o\'lcham, m² narx'**
+  String get addTypeTileHint;
+
+  /// Add-product sheet: parquet/laminate card title.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parket / laminat'**
+  String get addTypeBoard;
+
+  /// Add-product sheet: parquet/laminate card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parket yoki laminat, m² narx'**
+  String get addTypeBoardHint;
+
+  /// Seller «My products»: third tab with the shop's tiles, parquet and laminate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kafel va parket'**
+  String get shopTabFinishes;
+
+  /// Seller «My products», tile/parquet tab: empty list.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hali kafel yoki parket yo\'q'**
+  String get shopFinishesEmpty;
+
+  /// Seller product list: a tile's size in centimetres.
+  ///
+  /// In uz, this message translates to:
+  /// **'{w}×{h} sm'**
+  String shopFinishSize(String w, String h);
+
+  /// Seller product list: a board's thickness.
+  ///
+  /// In uz, this message translates to:
+  /// **'{mm} mm'**
+  String shopFinishThickness(String mm);
+
+  /// Seller product list: confirm before deleting a tile or parquet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulotni o\'chirasizmi?'**
+  String get shopFinishDeleteTitle;
+
+  /// Seller «My products», tile/parquet tab: the add button (opens a choice of tile or parquet/laminate).
+  ///
+  /// In uz, this message translates to:
+  /// **'Kafel yoki parket'**
+  String get shopFinishAdd;
 }
 
 class _AppLocalizationsDelegate

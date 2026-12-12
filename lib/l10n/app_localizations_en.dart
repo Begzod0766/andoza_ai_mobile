@@ -3749,4 +3749,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finishFailed => 'Could not save. Try again.';
+
+  @override
+  String get addTypeTile => 'Tile';
+
+  @override
+  String get addTypeTileHint => 'Glossy or matte, size, price per m²';
+
+  @override
+  String get addTypeBoard => 'Parquet / laminate';
+
+  @override
+  String get addTypeBoardHint => 'Parquet or laminate, price per m²';
+
+  @override
+  String get shopTabFinishes => 'Tile and parquet';
+
+  @override
+  String get shopFinishesEmpty => 'No tile or parquet yet';
+
+  @override
+  String shopFinishSize(String w, String h) {
+    return '$w×$h cm';
+  }
+
+  @override
+  String shopFinishThickness(String mm) {
+    return '$mm mm';
+  }
+
+  @override
+  String get shopFinishDeleteTitle => 'Delete this product?';
+
+  @override
+  String get shopFinishAdd => 'Tile or parquet';
 }

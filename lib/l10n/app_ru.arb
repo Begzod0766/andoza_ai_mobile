@@ -3032,5 +3032,58 @@
   "finishFailed": "Не удалось сохранить. Попробуйте ещё раз.",
   "@finishFailed": {
     "description": "Seller tile or parquet form: generic save failure."
+  },
+  "addTypeTile": "Плитка",
+  "@addTypeTile": {
+    "description": "Add-product sheet: tile card title."
+  },
+  "addTypeTileHint": "Глянец или мат, размер, цена за м²",
+  "@addTypeTileHint": {
+    "description": "Add-product sheet: tile card hint."
+  },
+  "addTypeBoard": "Паркет / ламинат",
+  "@addTypeBoard": {
+    "description": "Add-product sheet: parquet/laminate card title."
+  },
+  "addTypeBoardHint": "Паркет или ламинат, цена за м²",
+  "@addTypeBoardHint": {
+    "description": "Add-product sheet: parquet/laminate card hint."
+  },
+  "shopTabFinishes": "Плитка и паркет",
+  "@shopTabFinishes": {
+    "description": "Seller «My products»: third tab with the shop's tiles, parquet and laminate."
+  },
+  "shopFinishesEmpty": "Пока нет плитки или паркета",
+  "@shopFinishesEmpty": {
+    "description": "Seller «My products», tile/parquet tab: empty list."
+  },
+  "shopFinishSize": "{w}×{h} см",
+  "@shopFinishSize": {
+    "description": "Seller product list: a tile's size in centimetres.",
+    "placeholders": {
+      "w": {
+        "type": "String"
+      },
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFinishThickness": "{mm} мм",
+  "@shopFinishThickness": {
+    "description": "Seller product list: a board's thickness.",
+    "placeholders": {
+      "mm": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFinishDeleteTitle": "Удалить товар?",
+  "@shopFinishDeleteTitle": {
+    "description": "Seller product list: confirm before deleting a tile or parquet."
+  },
+  "shopFinishAdd": "Плитка или паркет",
+  "@shopFinishAdd": {
+    "description": "Seller «My products», tile/parquet tab: the add button (opens a choice of tile or parquet/laminate)."
   }
 }

@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
+import 'package:tamir_uy_mobile_flutter/models/seller_material.dart';
 import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/shop_products_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/home/seller_panel_screen.dart';
@@ -61,6 +62,7 @@ Future<void> _pump(
   WidgetTester t, {
   List<ShopProduct> products = _furniture,
   List<ShopWallpaper> wallpapers = const [],
+  List<SellerMaterial> materials = const [],
   Widget home = const SellerPanelScreen(),
 }) async {
   t.view.physicalSize = const Size(402, 874);
@@ -87,6 +89,7 @@ Future<void> _pump(
         myStatsProvider.overrideWith((ref) async => _stats),
         myProductsProvider.overrideWith((ref) async => products),
         shopWallpapersProvider.overrideWith((ref) async => wallpapers),
+        shopMaterialsProvider.overrideWith((ref) async => materials),
         mySellerOrdersProvider.overrideWith((ref) async => const <SellerOrder>[]),
       ],
       child: MaterialApp.router(
@@ -215,6 +218,29 @@ void main() {
     await t.tap(find.text(l10n.sellerAttentionRejected(1)));
     await t.pumpAndSettle();
     expect(find.text('PRODUCTS rejected'), findsOneWidget);
+  });
+
+  testWidgets('tile and parquet count in «Katalogda», «Tekshiruvda» and the rejected warning', (t) async {
+    SellerMaterial m(String id, ModerationStatus s) => SellerMaterial(
+          id: id,
+          category: SellerMaterialCategory.plitka,
+          name: 'Kafel $id',
+          priceUzs: 150000,
+          status: s,
+          createdAt: DateTime(2026, 12, 12),
+        );
+    await _pump(t, materials: [
+      m('a', ModerationStatus.approved),
+      m('b', ModerationStatus.pending),
+      m('c', ModerationStatus.pending),
+      m('d', ModerationStatus.rejected),
+    ]);
+    // The server's stats count furniture only: 5 visible, 5 pending.
+    final catalog = find.ancestor(of: find.text(l10n.sellerStatCatalog), matching: find.byType(InkWell));
+    final review = find.ancestor(of: find.text(l10n.sellerStatReview), matching: find.byType(InkWell));
+    expect(find.descendant(of: catalog.first, matching: find.text('6')), findsOneWidget);
+    expect(find.descendant(of: review.first, matching: find.text('7')), findsOneWidget);
+    expect(find.text(l10n.sellerAttentionRejected(1)), findsOneWidget);
   });
 
   testWidgets('the list ends well above the nav bar', (t) async {

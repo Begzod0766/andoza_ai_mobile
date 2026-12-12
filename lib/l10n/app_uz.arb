@@ -4043,5 +4043,58 @@
   "finishFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
   "@finishFailed": {
     "description": "Seller tile or parquet form: generic save failure."
+  },
+  "addTypeTile": "Kafel",
+  "@addTypeTile": {
+    "description": "Add-product sheet: tile card title."
+  },
+  "addTypeTileHint": "Glyanets yoki mat, o'lcham, m² narx",
+  "@addTypeTileHint": {
+    "description": "Add-product sheet: tile card hint."
+  },
+  "addTypeBoard": "Parket / laminat",
+  "@addTypeBoard": {
+    "description": "Add-product sheet: parquet/laminate card title."
+  },
+  "addTypeBoardHint": "Parket yoki laminat, m² narx",
+  "@addTypeBoardHint": {
+    "description": "Add-product sheet: parquet/laminate card hint."
+  },
+  "shopTabFinishes": "Kafel va parket",
+  "@shopTabFinishes": {
+    "description": "Seller «My products»: third tab with the shop's tiles, parquet and laminate."
+  },
+  "shopFinishesEmpty": "Hali kafel yoki parket yo'q",
+  "@shopFinishesEmpty": {
+    "description": "Seller «My products», tile/parquet tab: empty list."
+  },
+  "shopFinishSize": "{w}×{h} sm",
+  "@shopFinishSize": {
+    "description": "Seller product list: a tile's size in centimetres.",
+    "placeholders": {
+      "w": {
+        "type": "String"
+      },
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFinishThickness": "{mm} mm",
+  "@shopFinishThickness": {
+    "description": "Seller product list: a board's thickness.",
+    "placeholders": {
+      "mm": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFinishDeleteTitle": "Mahsulotni o'chirasizmi?",
+  "@shopFinishDeleteTitle": {
+    "description": "Seller product list: confirm before deleting a tile or parquet."
+  },
+  "shopFinishAdd": "Kafel yoki parket",
+  "@shopFinishAdd": {
+    "description": "Seller «My products», tile/parquet tab: the add button (opens a choice of tile or parquet/laminate)."
   }
 }

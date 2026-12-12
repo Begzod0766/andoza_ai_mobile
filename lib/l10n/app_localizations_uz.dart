@@ -3760,4 +3760,38 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get finishFailed => 'Saqlab bo\'lmadi. Qayta urinib ko\'ring.';
+
+  @override
+  String get addTypeTile => 'Kafel';
+
+  @override
+  String get addTypeTileHint => 'Glyanets yoki mat, o\'lcham, m² narx';
+
+  @override
+  String get addTypeBoard => 'Parket / laminat';
+
+  @override
+  String get addTypeBoardHint => 'Parket yoki laminat, m² narx';
+
+  @override
+  String get shopTabFinishes => 'Kafel va parket';
+
+  @override
+  String get shopFinishesEmpty => 'Hali kafel yoki parket yo\'q';
+
+  @override
+  String shopFinishSize(String w, String h) {
+    return '$w×$h sm';
+  }
+
+  @override
+  String shopFinishThickness(String mm) {
+    return '$mm mm';
+  }
+
+  @override
+  String get shopFinishDeleteTitle => 'Mahsulotni o\'chirasizmi?';
+
+  @override
+  String get shopFinishAdd => 'Kafel yoki parket';
 }

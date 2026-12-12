@@ -3754,4 +3754,38 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get finishFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
+  String get addTypeTile => 'Плитка';
+
+  @override
+  String get addTypeTileHint => 'Глянец или мат, размер, цена за м²';
+
+  @override
+  String get addTypeBoard => 'Паркет / ламинат';
+
+  @override
+  String get addTypeBoardHint => 'Паркет или ламинат, цена за м²';
+
+  @override
+  String get shopTabFinishes => 'Плитка и паркет';
+
+  @override
+  String get shopFinishesEmpty => 'Пока нет плитки или паркета';
+
+  @override
+  String shopFinishSize(String w, String h) {
+    return '$w×$h см';
+  }
+
+  @override
+  String shopFinishThickness(String mm) {
+    return '$mm мм';
+  }
+
+  @override
+  String get shopFinishDeleteTitle => 'Удалить товар?';
+
+  @override
+  String get shopFinishAdd => 'Плитка или паркет';
 }

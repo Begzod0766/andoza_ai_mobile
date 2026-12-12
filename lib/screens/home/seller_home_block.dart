@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
+import '../../models/seller_material.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/currency.dart';
 import '../../widgets/common/app_image.dart';
@@ -39,11 +40,21 @@ List<ShopWallpaper> ownWallpapers(WidgetRef ref) =>
         .where((w) => !w.isRemovedByShop)
         .toList();
 
-/// How many of the shop's models (furniture and wallpaper) were rejected.
+/// The shop's tile and parquet/laminate (2026-12-12); empty until loaded.
+List<SellerMaterial> ownMaterials(WidgetRef ref) =>
+    ref.watch(shopMaterialsProvider).valueOrNull ?? const <SellerMaterial>[];
+
+/// How many of the shop's tile and parquet rows are in [status]. The server's
+/// `/seller/stats` counts furniture only, so the panel adds these itself.
+int materialCount(WidgetRef ref, ModerationStatus status) =>
+    ownMaterials(ref).where((m) => m.status == status).length;
+
+/// How many of the shop's models (furniture, wallpaper, tile and parquet) were rejected.
 int rejectedModelCount(WidgetRef ref) {
   final furniture = ref.watch(myProductsProvider).valueOrNull ?? const <ShopProduct>[];
   return furniture.where((p) => p.status == ModerationStatus.rejected).length +
-      ownWallpapers(ref).where((w) => wallpaperStatus(w) == ModerationStatus.rejected).length;
+      ownWallpapers(ref).where((w) => wallpaperStatus(w) == ModerationStatus.rejected).length +
+      materialCount(ref, ModerationStatus.rejected);
 }
 
 ModerationStatus wallpaperStatus(ShopWallpaper w) => switch (w.status) {
@@ -62,11 +73,13 @@ class _ProductsRow extends ConsumerWidget {
     final wallpapers = ref.watch(shopWallpapersProvider);
     final furniture = products.valueOrNull ?? const <ShopProduct>[];
     final papers = ownWallpapers(ref);
+    final finishes = ownMaterials(ref);
     final loading = products.isLoading || wallpapers.isLoading;
 
     Future<void> refresh() async {
       ref.invalidate(myProductsProvider);
       ref.invalidate(shopWallpapersProvider);
+      ref.invalidate(shopMaterialsProvider);
     }
 
     return Column(
@@ -86,7 +99,7 @@ class _ProductsRow extends ConsumerWidget {
           height: _ModelCard.height,
           child: loading
               ? const Center(child: CircularProgressIndicator())
-              : (furniture.isEmpty && papers.isEmpty)
+              : (furniture.isEmpty && papers.isEmpty && finishes.isEmpty)
               ? Center(
                   child: Text(
                     l10n.shopProductsEmpty,
@@ -117,6 +130,17 @@ class _ProductsRow extends ConsumerWidget {
                         onTap: () => context
                             .push('/business/add-wallpaper', extra: w)
                             .then((_) => ref.invalidate(shopWallpapersProvider)),
+                      ),
+                    for (final m in finishes)
+                      _ModelCard(
+                        imageUrl: m.imageUrl,
+                        fallbackIcon: m.isTile ? Icons.grid_on_outlined : Icons.view_week_outlined,
+                        name: m.name,
+                        price: m.priceUzs,
+                        status: m.status,
+                        onTap: () => context
+                            .push(m.isTile ? '/business/add-tile' : '/business/add-board', extra: m)
+                            .then((_) => ref.invalidate(shopMaterialsProvider)),
                       ),
                   ],
                 ),
