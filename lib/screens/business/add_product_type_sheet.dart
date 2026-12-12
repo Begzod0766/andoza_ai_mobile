@@ -5,10 +5,10 @@ import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper }
+enum AddProductType { furniture, wallpaper, tile, board }
 
-/// "Nima qo'shasiz?": asks whether the new product is furniture or wallpaper,
-/// then opens that form. Furniture and wallpaper are different forms (a 3D
+/// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile
+/// or parquet/laminate (2026-12-12), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -18,12 +18,17 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
   final type = await showModalBottomSheet<AddProductType>(
     context: context,
     showDragHandle: true,
+    // Four cards do not fit the default 9/16-height sheet on a small phone at a
+    // large text size: let it grow, and scroll past the screen's height.
+    isScrollControlled: true,
     builder: (ctx) => const _AddProductTypeSheet(),
   );
   if (type == null || !context.mounted) return type;
   await context.push(switch (type) {
     AddProductType.furniture => '/business/products/new',
     AddProductType.wallpaper => '/business/add-wallpaper',
+    AddProductType.tile => '/business/add-tile',
+    AddProductType.board => '/business/add-board',
   });
   return type;
 }
@@ -35,7 +40,7 @@ class _AddProductTypeSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(DesignTokens.screenPaddingHorizontal, 0,
             DesignTokens.screenPaddingHorizontal, DesignTokens.spacingLg),
         child: Column(
@@ -44,28 +49,33 @@ class _AddProductTypeSheet extends StatelessWidget {
           children: [
             Text(l10n.addTypeTitle, style: DesignTokens.heading3),
             const SizedBox(height: DesignTokens.spacingMd),
-            IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: _TypeCard(
-                      icon: Icons.chair_alt_outlined,
-                      title: l10n.addTypeFurniture,
-                      hint: l10n.addTypeFurnitureHint,
-                      onTap: () => Navigator.of(context).pop(AddProductType.furniture),
-                    ),
-                  ),
-                  const SizedBox(width: DesignTokens.spacingSm),
-                  Expanded(
-                    child: _TypeCard(
-                      icon: Icons.wallpaper_outlined,
-                      title: l10n.addTypeWallpaper,
-                      hint: l10n.addTypeWallpaperHint,
-                      onTap: () => Navigator.of(context).pop(AddProductType.wallpaper),
-                    ),
-                  ),
-                ],
+            _pair(
+              _TypeCard(
+                icon: Icons.chair_alt_outlined,
+                title: l10n.addTypeFurniture,
+                hint: l10n.addTypeFurnitureHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.furniture),
+              ),
+              _TypeCard(
+                icon: Icons.wallpaper_outlined,
+                title: l10n.addTypeWallpaper,
+                hint: l10n.addTypeWallpaperHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.wallpaper),
+              ),
+            ),
+            const SizedBox(height: DesignTokens.spacingSm),
+            _pair(
+              _TypeCard(
+                icon: Icons.grid_on_outlined,
+                title: l10n.addTypeTile,
+                hint: l10n.addTypeTileHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.tile),
+              ),
+              _TypeCard(
+                icon: Icons.view_week_outlined,
+                title: l10n.addTypeBoard,
+                hint: l10n.addTypeBoardHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.board),
               ),
             ),
           ],
@@ -74,6 +84,18 @@ class _AddProductTypeSheet extends StatelessWidget {
     );
   }
 }
+
+/// Two cards side by side, as tall as the taller one.
+Widget _pair(Widget a, Widget b) => IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: a),
+          const SizedBox(width: DesignTokens.spacingSm),
+          Expanded(child: b),
+        ],
+      ),
+    );
 
 class _TypeCard extends StatelessWidget {
   const _TypeCard({
