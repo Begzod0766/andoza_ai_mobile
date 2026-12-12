@@ -118,6 +118,8 @@ final _approvedTile = SellerMaterial(
 );
 
 void main() {
+  fixTests();
+
   testWidgets('an empty tile submit names every missing field', (t) async {
     final repo = _FakeRepo();
     await _pump(t, repo, const AddFinishScreen(kind: FinishKind.tile, pickImage: _pick));
@@ -213,5 +215,76 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Davom etish'), findsNothing);
     expect(repo.updated.single, {'id': 'a1', 'name': 'Kafel Oq 2', 'price': null, 'photo': false});
+  });
+}
+
+final _approvedBoard = SellerMaterial(
+  id: 'b1',
+  category: SellerMaterialCategory.laminat,
+  name: 'Laminat Dub',
+  priceUzs: 95000,
+  status: ModerationStatus.approved,
+  thicknessMm: 8,
+  imageUrl: 'https://x/l.webp',
+  createdAt: DateTime(2026, 12, 12),
+);
+
+void fixTests() {
+  for (final (w, h, bad) in [('', '60', 1), ('1', '500', 2), ('201', '60', 1), ('4.9', '60', 1)]) {
+    testWidgets('custom size $w×$h is refused', (t) async {
+      final repo = _FakeRepo();
+      await _pump(t, repo, const AddFinishScreen(kind: FinishKind.tile, pickImage: _pick));
+      await _tapText(t, 'Galereyadan');
+      await t.enterText(find.byKey(const ValueKey('finishName')), 'K');
+      await _tapText(t, 'Mat');
+      await _tapText(t, 'Boshqa');
+      await _tapText(t, 'Pol');
+      await t.enterText(find.byKey(const ValueKey('finishSizeW')), w);
+      await t.enterText(find.byKey(const ValueKey('finishSizeH')), h);
+      await t.enterText(find.byKey(const ValueKey('finishPrice')), '150000');
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(find.text('5 dan 200 sm gacha'), findsNWidgets(bad));
+      expect(repo.added, isEmpty);
+    });
+  }
+
+  testWidgets('custom size is sent short side first, in mm', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, const AddFinishScreen(kind: FinishKind.tile, pickImage: _pick));
+    await _tapText(t, 'Galereyadan');
+    await t.enterText(find.byKey(const ValueKey('finishName')), 'K');
+    await _tapText(t, 'Mat');
+    await _tapText(t, 'Boshqa');
+    await _tapText(t, 'Pol');
+    await t.enterText(find.byKey(const ValueKey('finishSizeW')), '45');
+    await t.enterText(find.byKey(const ValueKey('finishSizeH')), '25,5');
+    await t.enterText(find.byKey(const ValueKey('finishPrice')), '150000');
+    await t.ensureVisible(_save);
+    await t.tap(_save);
+    await t.pumpAndSettle();
+    expect((repo.added.single['w'], repo.added.single['h']), (255, 450));
+  });
+
+  testWidgets('clearing a saved thickness is no change: no warning, nothing re-reviewed', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, AddFinishScreen(kind: FinishKind.board, material: _approvedBoard, pickImage: _pick));
+    await t.enterText(find.byKey(const ValueKey('finishThickness')), '');
+    await t.enterText(find.byKey(const ValueKey('finishName')), 'Laminat Dub 2');
+    await t.ensureVisible(_save);
+    await t.tap(_save);
+    await t.pumpAndSettle();
+    expect(find.text('Davom etish'), findsNothing);
+    expect(find.text('Saqlandi'), findsOneWidget);
+    expect(repo.updated.single, {'id': 'b1', 'name': 'Laminat Dub 2', 'price': null, 'photo': false});
+  });
+
+  testWidgets('thickness takes one decimal at most', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, const AddFinishScreen(kind: FinishKind.board, pickImage: _pick));
+    await t.enterText(find.byKey(const ValueKey('finishThickness')), '8.25');
+    await t.pump();
+    expect(t.widget<TextField>(find.byKey(const ValueKey('finishThickness'))).controller!.text, '8.2');
   });
 }
