@@ -113,6 +113,13 @@ void main() {
       expect(wallIndexForCamera(w, camera([0, 1.4, 2], [0, 1.4, -3])), 1);
     });
 
+    test('a wall under 0.5 m gets no photo (the backend drops it, andoza_ai#546)', () {
+      final w = walls([wallJson(0, 1.35, 0, width: 0.4)]);
+      expect(wallIndexForCamera(w, camera([0, 1.4, 1.5], [0, 1.4, 0])), isNull);
+      final ok = walls([wallJson(0, 1.35, 0, width: 0.5)]);
+      expect(wallIndexForCamera(ok, camera([0, 1.4, 1.5], [0, 1.4, 0])), 0);
+    });
+
     test('a malformed camera matches nothing', () {
       expect(wallIndexForCamera(walls(boxRoom()), [1, 2, 3]), isNull);
     });

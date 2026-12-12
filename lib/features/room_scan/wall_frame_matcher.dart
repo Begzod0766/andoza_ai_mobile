@@ -57,6 +57,11 @@ class WallMatchRules {
   /// is near a corner and the photo could show either: dropped.
   final double ambiguityGap;
 
+  /// A hit on a wall narrower than this (a jog, a door return) is dropped:
+  /// the backend ignores such walls (andoza_ai#546), as does the native
+  /// selector (`WallFrameSelector.Config.minWallWidth`).
+  final double minWallWidth;
+
   const WallMatchRules({
     this.margin = 0.15,
     this.minDistance = 0.5,
@@ -65,6 +70,7 @@ class WallMatchRules {
     this.maxDistance = 5.5,
     this.minFacing = 0.5,
     this.ambiguityGap = 0.25,
+    this.minWallWidth = 0.5,
   });
 }
 
@@ -86,7 +92,7 @@ int? wallIndexForCamera(
   final dir = _V(-camera[8], -camera[9], -camera[10]).normalized();
   if (dir == null) return null;
 
-  final hits = <({int index, double distance, double facing})>[];
+  final hits = <({int index, double distance, double facing, double width})>[];
   for (var i = 0; i < walls.length; i++) {
     final w = walls[i];
     final m = w.transform.m;
@@ -105,7 +111,7 @@ int? wallIndexForCamera(
     final local = origin + dir * t - centre;
     if (local.dot(axisX).abs() > halfW + rules.margin) continue;
     if (local.dot(axisY).abs() > halfH + rules.margin) continue;
-    hits.add((index: i, distance: t, facing: denom.abs()));
+    hits.add((index: i, distance: t, facing: denom.abs(), width: w.dimensions.x));
   }
   if (hits.isEmpty) return null;
   hits.sort((a, b) => a.distance.compareTo(b.distance));
@@ -114,6 +120,7 @@ int? wallIndexForCamera(
     return null;
   }
   if (first.facing < rules.minFacing) return null;
+  if (first.width < rules.minWallWidth) return null;
   if (hits.length > 1 && hits[1].distance - first.distance < rules.ambiguityGap) {
     return null;
   }

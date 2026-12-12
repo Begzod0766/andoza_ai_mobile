@@ -17,6 +17,9 @@ struct FrameSample {
   let time: TimeInterval
   let camera: simd_float4x4
   let trackingNormal: Bool
+  /// Half the picture's vertical field of view (radians) as saved, upright
+  /// for a phone held in portrait; nil uses the selector's default.
+  var verticalHalfFov: Float? = nil
 }
 
 /// Where the camera's centre ray meets a wall.
@@ -105,6 +108,41 @@ enum WallFrameGeometry {
     return hits.sorted { $0.distance < $1.distance }
   }
 
+  /// How much of [wall]'s height, floor to ceiling, the picture shows where
+  /// the centre ray meets it, in 0…1: 0.6 for the top edge (the ceiling line,
+  /// where ACs, projectors and the top of a mural sit) and 0.4 for the bottom
+  /// edge. An edge is in the picture when its angle from the centre ray is at
+  /// most [halfFov]; past that its share falls off linearly to 0 at twice
+  /// [halfFov]. Judged in the vertical plane of the wall at the hit point, as
+  /// for a phone held upright. 0 when the ray misses the wall.
+  static func heightFit(camera: simd_float4x4, wall: LiveWall, halfFov: Float) -> Float {
+    guard halfFov > 0,
+      let hit = centreHits(camera: camera, walls: [wall], margin: 0.05).first
+    else { return 0 }
+    let origin = SIMD3<Float>(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
+    let t = wall.transform
+    let centre = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+    let axisY = simd_normalize(SIMD3<Float>(t.columns.1.x, t.columns.1.y, t.columns.1.z))
+    let ly = simd_dot(hit.point - centre, axisY)
+    let toHit = simd_normalize(hit.point - origin)
+    func fit(_ edge: SIMD3<Float>) -> Float {
+      let angle = acos(max(-1, min(1, simd_dot(toHit, simd_normalize(edge - origin)))))
+      if angle <= halfFov { return 1 }
+      return max(0, 1 - (angle - halfFov) / halfFov)
+    }
+    let top = hit.point + axisY * (wall.height / 2 - ly)
+    let bottom = hit.point - axisY * (wall.height / 2 + ly)
+    return 0.6 * fit(top) + 0.4 * fit(bottom)
+  }
+
+  /// Signed distance of [point] along [wall] from its centre (local x).
+  static func along(_ wall: LiveWall, _ point: SIMD3<Float>) -> Float {
+    let t = wall.transform
+    let centre = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+    let axisX = simd_normalize(SIMD3<Float>(t.columns.0.x, t.columns.0.y, t.columns.0.z))
+    return simd_dot(point - centre, axisX)
+  }
+
   /// Which way to turn so the camera faces [point]: ahead within 30°, behind
   /// past 135°, else left or right (judged level, ignoring pitch).
   static func turnHint(camera: simd_float4x4, toward point: SIMD3<Float>) -> TurnHint {
@@ -155,8 +193,20 @@ enum WallFrameGeometry {
 /// the phone is not moving fast (motion between two samples stands in for
 /// blur). The limits were 35° and 1–4 m until a real scan on 2026-12-10 gave
 /// photos for only 3 walls; the matcher (`wall_frame_matcher.dart`) accepts
-/// 60° and 0.5–5.5 m, so every photo kept here still matches. Per wall it keeps the two best,
-/// and the second must show another part of the wall than the first.
+/// 60° and 0.5–5.5 m, so every photo kept here still matches.
+///
+/// Per wall it keeps two photos at most (the backend's limit), chosen for
+/// coverage (prod scan of a classroom, 2026-12-12: both photos showed the same
+/// part of a wall and the AC, the projector and a mural were missed):
+/// - a wall longer than [Config.halfSplitWidth] gets one photo per half (left
+///   and right of its centre, by where the centre ray meets it), each the best
+///   of its half; until both halves have one, two of the same half are kept;
+/// - on a shorter wall, the best two that are at least [Config.minSeparation]
+///   apart, a little in favour of pairs further apart;
+/// - the score favours a picture that shows the wall from floor to ceiling,
+///   ceiling line first ([WallFrameGeometry.heightFit]); a wall that never
+///   fits still gets its best photo;
+/// - walls narrower than [Config.minWallWidth] get none (the backend drops them).
 ///
 /// Not thread safe: call it from one queue (the scanners use the main queue).
 final class WallFrameSelector {
@@ -175,6 +225,15 @@ final class WallFrameSelector {
     var perWall = 2
     /// Two photos of one wall must look at points at least this far apart.
     var minSeparation: Float = 0.6
+    /// Walls longer than this get one photo per half.
+    var halfSplitWidth: Float = 4.0
+    /// Walls narrower than this get no photo (the backend drops them).
+    var minWallWidth: Float = 0.5
+    /// Half the vertical field of view of a saved picture when the sample
+    /// does not say (iPhone wide camera in portrait, about 67° in all).
+    var verticalHalfFov: Float = 0.58
+    /// Pair bonus for spread: added in full for photos half the wall apart.
+    var spreadBonus: Float = 0.1
     /// Another wall this close behind the hit (with [ambiguityMargin] of slack
     /// around its rectangle) makes it a corner shot: as `WallMatchRules`.
     var ambiguityGap: Float = 0.25
@@ -211,13 +270,40 @@ final class WallFrameSelector {
   }
 
   /// Quality in 0…1 of a sample that passed every check: facing the wall,
-  /// centred, about 2 m away, steady.
-  func score(hit: WallHit, angularSpeed: Float) -> Float {
+  /// centred, about 2 m away, steady, and showing it floor to ceiling
+  /// ([heightFit], 0…1).
+  func score(hit: WallHit, angularSpeed: Float, heightFit: Float) -> Float {
     let facing = (hit.facing - config.minFacing) / (1 - config.minFacing)
     let centred = 1 - hit.offCentre
     let distance = max(0, 1 - abs(hit.distance - 2.0) / 2.0)
     let steady = max(0, 1 - angularSpeed / config.maxAngularSpeed)
-    return 0.4 * facing + 0.3 * centred + 0.2 * distance + 0.1 * steady
+    return 0.3 * facing + 0.2 * centred + 0.15 * distance + 0.05 * steady + 0.3 * heightFit
+  }
+
+  /// The photos of [wall] to keep out of [items]: the best-ranked pair that
+  /// is [Config.minSeparation] apart, else the single best. On a wall longer
+  /// than [Config.halfSplitWidth] a pair across the two halves outranks any
+  /// pair within one half. Rank is the sum of scores plus [Config.spreadBonus]
+  /// scaled by how far apart the two are (full at half the wall).
+  func choose(_ items: [Kept], wall: LiveWall) -> [Kept] {
+    guard items.count > 1 else { return items }
+    let split = wall.width > config.halfSplitWidth
+    var best: (cross: Bool, rank: Float, pair: [Kept])?
+    for i in 0..<items.count {
+      for j in (i + 1)..<items.count {
+        let a = items[i], b = items[j]
+        let gap = simd_distance(a.point, b.point)
+        guard gap >= config.minSeparation else { continue }
+        let xa = WallFrameGeometry.along(wall, a.point), xb = WallFrameGeometry.along(wall, b.point)
+        let cross = split && (xa < 0) != (xb < 0)
+        let spread = min(1, abs(xa - xb) / max(0.01, wall.width / 2))
+        let rank = a.score + b.score + config.spreadBonus * spread
+        if let b0 = best, b0.cross && !cross || (b0.cross == cross && b0.rank >= rank) { continue }
+        best = (cross, rank, [a, b])
+      }
+    }
+    if let pair = best?.pair { return pair }
+    return [items.max { $0.score < $1.score }!]
   }
 
   /// Judges one sample against the walls seen so far.
@@ -235,6 +321,7 @@ final class WallFrameSelector {
     guard angular <= config.maxAngularSpeed, linear <= config.maxLinearSpeed else { return .skip }
 
     guard let hit = WallFrameGeometry.centreHit(camera: sample.camera, walls: walls),
+      let wall = walls.first(where: { $0.id == hit.wallId }), wall.width >= config.minWallWidth,
       hit.distance >= config.minDistance, hit.distance <= config.maxDistance,
       hit.facing >= config.minFacing, hit.offCentre <= config.maxOffCentre
     else { return .skip }
@@ -244,31 +331,23 @@ final class WallFrameSelector {
       return .skip
     }
 
+    let fit = WallFrameGeometry.heightFit(
+      camera: sample.camera, wall: wall, halfFov: sample.verticalHalfFov ?? config.verticalHalfFov)
     let candidate = Kept(
       frameId: frameId, wallId: hit.wallId,
-      score: score(hit: hit, angularSpeed: angular), point: hit.point)
-    var list = kept[hit.wallId] ?? []
+      score: score(hit: hit, angularSpeed: angular, heightFit: fit), point: hit.point)
+    let list = kept[hit.wallId] ?? []
 
-    // A photo of the same spot competes with that photo only.
-    if let near = list.firstIndex(where: { simd_distance($0.point, hit.point) < config.minSeparation }) {
-      guard candidate.score > list[near].score else { return .skip }
-      let evicted = list[near].frameId
-      list[near] = candidate
-      kept[hit.wallId] = list
-      return .keep(frameId: frameId, wallId: hit.wallId, evicted: [evicted])
-    }
-    if list.count < config.perWall {
-      list.append(candidate)
-      kept[hit.wallId] = list
-      return .keep(frameId: frameId, wallId: hit.wallId, evicted: [])
-    }
-    guard let worst = list.indices.min(by: { list[$0].score < list[$1].score }),
-      candidate.score > list[worst].score
-    else { return .skip }
-    let evicted = list[worst].frameId
-    list[worst] = candidate
-    kept[hit.wallId] = list
-    return .keep(frameId: frameId, wallId: hit.wallId, evicted: [evicted])
+    // The halves are judged against the wall as it is now: RoomPlan grows a
+    // wall during the scan, so a 3.5 m wall can become a long one.
+    let chosen = config.perWall >= 2
+      ? choose(list + [candidate], wall: wall)
+      : [(list + [candidate]).max { $0.score < $1.score }!]
+    guard chosen.contains(where: { $0.frameId == frameId }) else { return .skip }
+    let keptIds = Set(chosen.map(\.frameId))
+    kept[hit.wallId] = chosen
+    return .keep(frameId: frameId, wallId: hit.wallId,
+                 evicted: list.map(\.frameId).filter { !keptIds.contains($0) })
   }
 
   /// Forgets a kept photo (its picture could not be saved).
