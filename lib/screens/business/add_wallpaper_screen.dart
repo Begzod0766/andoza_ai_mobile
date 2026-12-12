@@ -12,12 +12,14 @@ import '../../utils/error_mapper.dart';
 import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
+import 'wallpaper_photo_source.dart';
 
 /// Picks one image; a seam so tests need no platform channel.
 typedef WallpaperImagePicker = Future<XFile?> Function(ImageSource source);
 
-Future<XFile?> _defaultPicker(ImageSource source) =>
-    ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
+/// The document scanner (edges found and straightened on the phone), with the
+/// plain picker as a fallback.
+Future<XFile?> _defaultPicker(ImageSource source) => scanOrPickWallpaper(source);
 
 /// Adds a wallpaper to the shop (new ones wait for an admin), or edits one
 /// (`ShopWallpaper` comes in `extra`). The photo can be replaced only while the
@@ -39,6 +41,13 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   late final TextEditingController _length;
   XFile? _photo;
   List<int>? _photoBytes;
+
+  // The free server cleanup of the picked photo (light, glare, tileable edges).
+  List<int>? _cleaned;
+  bool _cleaning = false;
+  bool _cleanFailed = false;
+  bool _useCleaned = true;
+  int _cleanRun = 0; // a newer photo makes an older answer stale
   bool _busy = false;
   bool _saved = false;
   String? _error;
@@ -85,18 +94,37 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   }
 
   bool get _valid =>
-      _nameOk && _priceOk && _widthOk && _lengthOk && (_editing != null || _photo != null);
+      !_cleaning && _nameOk && _priceOk && _widthOk && _lengthOk && (_editing != null || _photo != null);
+
+  bool get _sendCleaned => _useCleaned && _cleaned != null;
 
   Future<void> _pick(ImageSource source) async {
     final f = await widget.pickImage(source);
     if (f == null) return;
     final bytes = await f.readAsBytes();
-    if (mounted) {
-      setState(() {
-        _photo = f;
-        _photoBytes = bytes;
-      });
+    if (!mounted) return;
+    final run = ++_cleanRun;
+    setState(() {
+      _photo = f;
+      _photoBytes = bytes;
+      _cleaned = null;
+      _cleaning = true;
+      _cleanFailed = false;
+      _useCleaned = true;
+    });
+    List<int>? cleaned;
+    try {
+      cleaned = await ref.read(businessRepositoryProvider).cleanWallpaperPhoto(bytes);
+      if (cleaned.isEmpty) cleaned = null;
+    } catch (_) {
+      cleaned = null; // never blocks saving: the original is used
     }
+    if (!mounted || run != _cleanRun) return;
+    setState(() {
+      _cleaned = cleaned;
+      _cleaning = false;
+      _cleanFailed = cleaned == null;
+    });
   }
 
   Future<void> _submit() async {
@@ -114,14 +142,21 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       final width = _num(_width.text)!;
       final length = _num(_length.text)!;
       final png = (_photo?.name ?? _photo?.path ?? '').toLowerCase().endsWith('.png');
-      final type = png ? 'image/png' : 'image/jpeg';
-      final fileName = png ? 'wallpaper.png' : 'wallpaper.jpg';
+      final photoType = png ? 'image/png' : 'image/jpeg';
+      // The cleaned picture is always a JPEG; the photo it came from goes along.
+      final cleaned = _sendCleaned;
+      final bytes = cleaned ? _cleaned : _photoBytes;
+      final original = cleaned ? _photoBytes : null;
+      final type = cleaned ? 'image/jpeg' : photoType;
+      final fileName = type == 'image/png' ? 'wallpaper.png' : 'wallpaper.jpg';
       final w = _editing;
       if (w == null) {
         await repo.addWallpaper(
-          bytes: _photoBytes!,
+          bytes: bytes!,
           filename: fileName,
           contentType: type,
+          originalBytes: original,
+          originalContentType: photoType,
           name: name,
           priceUzs: price,
           widthCm: width,
@@ -130,9 +165,11 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       } else {
         await repo.updateWallpaper(
           w.id,
-          bytes: _photoBytes,
-          filename: _photoBytes == null ? null : fileName,
-          contentType: _photoBytes == null ? null : type,
+          bytes: bytes,
+          filename: bytes == null ? null : fileName,
+          contentType: bytes == null ? null : type,
+          originalBytes: original,
+          originalContentType: photoType,
           name: name == w.name ? null : name,
           priceUzs: price == w.priceUzs ? null : price,
           widthCm: width == w.widthCm ? null : width,
@@ -156,7 +193,10 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   }
 
   Widget _preview() {
-    if (_photoBytes != null) return Image.memory(Uint8List.fromList(_photoBytes!), fit: BoxFit.cover);
+    final shown = _sendCleaned ? _cleaned : _photoBytes;
+    if (shown != null) {
+      return Image.memory(Uint8List.fromList(shown), fit: BoxFit.contain, gaplessPlayback: true);
+    }
     final url = _editing?.url;
     if (url != null) {
       return AppImage(
@@ -168,6 +208,42 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       );
     }
     return const Icon(Icons.wallpaper_outlined, size: 56, color: DesignTokens.textMuted);
+  }
+
+  /// Under the preview: progress while cleaning, then the cleaned/original
+  /// choice, or a note that the original will be used.
+  List<Widget> _cleanupControls(AppLocalizations l10n) {
+    final muted = DesignTokens.body2.copyWith(color: DesignTokens.textGray);
+    if (_cleaning) {
+      return [
+        const SizedBox(height: DesignTokens.spacingSm),
+        const LinearProgressIndicator(),
+        const SizedBox(height: 4),
+        Text(l10n.wallpaperCleaning, style: muted),
+      ];
+    }
+    if (_cleanFailed) {
+      return [
+        const SizedBox(height: DesignTokens.spacingSm),
+        Text(l10n.wallpaperCleanFailed, style: muted),
+      ];
+    }
+    if (_cleaned == null) return const [];
+    return [
+      const SizedBox(height: DesignTokens.spacingSm),
+      SegmentedButton<bool>(
+        segments: [
+          ButtonSegment(value: true, label: Text(l10n.wallpaperCleaned), icon: const Icon(Icons.auto_fix_high_outlined)),
+          ButtonSegment(value: false, label: Text(l10n.wallpaperOriginal), icon: const Icon(Icons.photo_outlined)),
+        ],
+        selected: {_useCleaned},
+        onSelectionChanged: _busy ? null : (v) => setState(() => _useCleaned = v.first),
+      ),
+      if (_useCleaned) ...[
+        const SizedBox(height: 4),
+        Text(l10n.wallpaperCleanedHint, style: muted),
+      ],
+    ];
   }
 
   @override
@@ -217,6 +293,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
                   child: ColoredBox(color: DesignTokens.white, child: _preview()),
                 ),
               ),
+              if (_photo != null) ..._cleanupControls(l10n),
               if (_canPickPhoto) ...[
                 const SizedBox(height: DesignTokens.spacingSm),
                 Row(children: [

@@ -192,6 +192,19 @@ class BusinessRepository {
         ],
       );
 
+  /// The free server-side cleanup of a (already straightened) photo: even
+  /// light, less glare, edges that meet when tiled. Stores nothing; answers a
+  /// JPEG. No paid AI is involved.
+  Future<List<int>> cleanWallpaperPhoto(List<int> bytes) => _client.postFileForBytes(
+        '/seller/wallpapers/clean',
+        field: 'file',
+        bytes: bytes,
+        filename: 'wallpaper.jpg',
+        contentType: 'image/jpeg',
+      );
+
+  /// [originalBytes] is the photo a cleaned [bytes] was made from; the server
+  /// keeps it beside the wallpaper.
   Future<ShopWallpaper> addWallpaper({
     required List<int> bytes,
     required String filename,
@@ -200,10 +213,15 @@ class BusinessRepository {
     required int priceUzs,
     required double widthCm,
     required double totalLengthM,
+    List<int>? originalBytes,
+    String originalContentType = 'image/jpeg',
   }) =>
       _client.uploadFiles<ShopWallpaper>(
         '/seller/wallpapers',
-        files: [('file', bytes, filename, contentType)],
+        files: [
+          ('file', bytes, filename, contentType),
+          if (originalBytes != null) ('original', originalBytes, originalContentType == 'image/png' ? 'original.png' : 'original.jpg', originalContentType),
+        ],
         fields: {
           'name': name,
           'price_uzs': priceUzs.toString(),
@@ -224,12 +242,15 @@ class BusinessRepository {
     int? priceUzs,
     double? widthCm,
     double? totalLengthM,
+    List<int>? originalBytes,
+    String originalContentType = 'image/jpeg',
   }) =>
       _client.uploadFiles<ShopWallpaper>(
         '/seller/wallpapers/$id',
         method: 'PATCH',
         files: [
           if (bytes != null) ('file', bytes, filename ?? 'wallpaper.jpg', contentType ?? 'image/jpeg'),
+          if (bytes != null && originalBytes != null) ('original', originalBytes, originalContentType == 'image/png' ? 'original.png' : 'original.jpg', originalContentType),
         ],
         fields: {
           'name': ?name,

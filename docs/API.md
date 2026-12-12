@@ -118,6 +118,10 @@ vergul bilan bitta `styles` maydonida oladi; `PATCH /seller/furniture/{id}`
 yaratadi; admin tasdiqlagach Studio'da ko'rinadi. `PATCH` (multipart) faqat
 yuborilgan maydonlarni o'zgartiradi; rasm (`file`) faqat `pending`/`rejected`
 oboyda almashadi (`approved`da 409). `rejected` oboy tahrirlansa `pending` bo'ladi.
+`POST /seller/wallpapers/clean` (multipart `file`) rasmni bepul tozalaydi (yorug'lik,
+yaltirash, ulanadigan chetlar; serverda numpy+Pillow, AI yo'q) va JPEG baytlarini
+qaytaradi, hech narsa saqlamaydi. Sotuvchi tozalanganini tanlasa, `POST`/`PATCH` ga
+asl rasm ham `original` bo'lib boradi (`original_url` sifatida qaytadi).
 `DELETE`: `pending`/`rejected` haqiqatan o'chadi; `approved` esa qoladi va
 `rejected` + `moderation_note="Do'kon olib tashladi"` bo'ladi (`ShopWallpaper.isRemovedByShop`);
 ilova uni "Qaytarish" bilan `PATCH` (o'sha nom) orqali `approved`ga qaytaradi.

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -17,6 +18,21 @@ class _FakeRepo implements BusinessRepository {
   final calls = <String>[];
   Object? failWith;
 
+  /// What the cleanup answers; null means the fake has no cleanup (it throws).
+  List<int>? cleaned;
+  Completer<List<int>>? cleanGate;
+  List<int>? sentBytes;
+  List<int>? sentOriginal;
+  final cleanCalls = <List<int>>[];
+
+  @override
+  Future<List<int>> cleanWallpaperPhoto(List<int> bytes) async {
+    cleanCalls.add(bytes);
+    if (cleanGate != null) return cleanGate!.future;
+    if (cleaned == null) throw Exception('no cleanup');
+    return cleaned!;
+  }
+
   @override
   Future<ShopWallpaper> addWallpaper({
     required List<int> bytes,
@@ -26,8 +42,12 @@ class _FakeRepo implements BusinessRepository {
     required int priceUzs,
     required double widthCm,
     required double totalLengthM,
+    List<int>? originalBytes,
+    String originalContentType = 'image/jpeg',
   }) async {
     if (failWith != null) throw failWith!;
+    sentBytes = bytes;
+    sentOriginal = originalBytes;
     calls.add('add $name $priceUzs $widthCm $totalLengthM $filename');
     return ShopWallpaper(
         id: 'n', name: name, url: 'u', status: 'pending', createdAt: DateTime(2026));
@@ -201,5 +221,73 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text("Oboy qo'shmoqchimisiz?"), findsNothing);
     expect(find.text("Oboy qo'shish"), findsNothing);
+  });
+
+  group('photo cleanup', () {
+    // Another valid 1x1 image, so the preview can decode it.
+    final cleanedBytes = base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==');
+
+    Future<void> pickAndFill(WidgetTester t, _FakeRepo repo) async {
+      await t.binding.setSurfaceSize(const Size(800, 1600));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
+      await _fill(t);
+      await t.tap(find.text('Galereyadan'));
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('the picked photo is sent for cleanup and the cleaned one is the default', (t) async {
+      final repo = _FakeRepo()..cleaned = cleanedBytes;
+      await pickAndFill(t, repo);
+      expect(repo.cleanCalls.single, _png);
+      expect(find.text('Tozalangan'), findsOneWidget);
+      expect(find.text('Asl'), findsOneWidget);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.sentBytes, cleanedBytes);
+      expect(repo.sentOriginal, _png); // the photo it was made from is kept
+      expect(repo.calls.single, endsWith('wallpaper.jpg'));
+    });
+
+    testWidgets('choosing Asl saves the photo as it was, with no original', (t) async {
+      final repo = _FakeRepo()..cleaned = cleanedBytes;
+      await pickAndFill(t, repo);
+      await t.tap(find.text('Asl'));
+      await t.pump();
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.sentBytes, _png);
+      expect(repo.sentOriginal, isNull);
+    });
+
+    testWidgets('a failed cleanup says so and never blocks saving', (t) async {
+      final repo = _FakeRepo(); // cleanup throws
+      await pickAndFill(t, repo);
+      expect(find.text("Tozalab bo'lmadi — asl rasm ishlatiladi"), findsOneWidget);
+      expect(find.text('Tozalangan'), findsNothing);
+      expect(_saveEnabled(t), isTrue);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.sentBytes, _png);
+      expect(repo.sentOriginal, isNull);
+    });
+
+    testWidgets('while cleaning, a progress line shows and saving waits', (t) async {
+      final repo = _FakeRepo()..cleanGate = Completer<List<int>>();
+      await t.binding.setSurfaceSize(const Size(800, 1600));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
+      await _fill(t);
+      await t.tap(find.text('Galereyadan'));
+      await t.pump();
+      await t.pump();
+      expect(find.text('Rasm tozalanmoqda…'), findsOneWidget);
+      expect(_saveEnabled(t), isFalse);
+      repo.cleanGate!.complete(cleanedBytes);
+      await t.pumpAndSettle();
+      expect(find.text('Rasm tozalanmoqda…'), findsNothing);
+      expect(_saveEnabled(t), isTrue);
+    });
   });
 }
