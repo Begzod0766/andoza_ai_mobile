@@ -2037,6 +2037,23 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ровное фото обоев, на котором хорошо виден узор. Оно будет наклеено на стену в Студии.';
 
   @override
+  String get wallpaperCleaning => 'Улучшаем фото…';
+
+  @override
+  String get wallpaperCleaned => 'Улучшенное';
+
+  @override
+  String get wallpaperOriginal => 'Исходное';
+
+  @override
+  String get wallpaperCleanedHint =>
+      'Свет выровнен, блики убраны, края стыкуются на стене. Узор не меняется.';
+
+  @override
+  String get wallpaperCleanFailed =>
+      'Не удалось улучшить — будет исходное фото';
+
+  @override
   String get wallpaperSavedPending =>
       'Появится в Студии после одобрения администратором.';
 

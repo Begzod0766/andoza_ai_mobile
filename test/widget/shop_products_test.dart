@@ -62,6 +62,8 @@ class _FakeRepo implements BusinessRepository {
     int? priceUzs,
     double? widthCm,
     double? totalLengthM,
+    List<int>? originalBytes,
+    String originalContentType = 'image/jpeg',
   }) async {
     calls.add('update-wp $id name=$name');
     return wallpapers.first;
