@@ -139,7 +139,7 @@ parket/laminat uchun ixtiyoriy `thickness_mm` 2–30) qatorni `pending` qilib ya
 admin tasdiqlagach katalogda, Studio pol ro'yxatida va smetada ko'rinadi. `PATCH`
 (multipart) faqat yuborilganini o'zgartiradi: `approved` qatorda narx yoki xususiyat
 o'zgarsa `pending`ga qaytadi (ilova oldin so'raydi), faqat nom — qolmaydi; rasm
-`approved`da 409; `plitka`↔parket 422. `DELETE` qatorni o'chiradi. 429 — kutayotganlar
+`approved`da 409; `plitka`↔parket 422. `DELETE`: `pending`/`rejected` qator o'chadi; `approved` qator esa yashiriladi (`is_active=false`, `moderation_note="Do'kon olib tashladi"`) — uni tanlagan xonalar narxini yo'qotmaydi, ro'yxatdan esa chiqadi. 429 — kutayotganlar
 > 50. Eski backendda 404 → ilova bo'sh ro'yxat ko'rsatadi (`shopMaterialsProvider`).
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
