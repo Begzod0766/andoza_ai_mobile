@@ -2171,7 +2171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roomBolalar => 'Kids\' room';
 
   @override
-  String get roomKabinet => 'Study';
+  String get roomKabinet => 'Home study';
 
   @override
   String get wizardRoomTypeQuestion => 'What room is it?';

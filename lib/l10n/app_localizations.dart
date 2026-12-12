@@ -3988,10 +3988,10 @@ abstract class AppLocalizations {
   /// **'Bolalar xonasi'**
   String get roomBolalar;
 
-  /// Room type: study / home office
+  /// Room type: a study at home (not an office, which is roomOfis)
   ///
   /// In uz, this message translates to:
-  /// **'Kabinet'**
+  /// **'Uy kabineti'**
   String get roomKabinet;
 
   /// Wizard first step: room type question

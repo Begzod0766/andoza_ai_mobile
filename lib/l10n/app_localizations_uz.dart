@@ -2173,7 +2173,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get roomBolalar => 'Bolalar xonasi';
 
   @override
-  String get roomKabinet => 'Kabinet';
+  String get roomKabinet => 'Uy kabineti';
 
   @override
   String get wizardRoomTypeQuestion => 'Qanday xona?';
