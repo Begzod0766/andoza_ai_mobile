@@ -110,7 +110,9 @@ final class MultiRoomScanViewController: UIViewController {
   private var rooms: [CapturedRoom] = []
   /// Wall photos of each room in [rooms], same order.
   private var roomFrames: [[[String: Any]]] = []
-  private var frameRecorder: WallFrameRecorder!
+  /// Nil for the «Oddiy» scan (no photos, no look steps).
+  private var frameRecorder: WallFrameRecorder?
+  private let captureFrames: Bool
   /// A room is being captured (between run and "Keyingi xona"/"Tugatish").
   private var capturing = false
   /// A finished room is being processed (until captureView(didPresent:)).
@@ -128,8 +130,10 @@ final class MultiRoomScanViewController: UIViewController {
   /// Live wall-colour count and the optional look-at-the-missing-walls step.
   private let wallGuide: WallGuide
 
-  init(labels: RoomScanLabels, completion: @escaping (RoomScanOutcome) -> Void) {
+  init(labels: RoomScanLabels, captureFrames: Bool = true,
+       completion: @escaping (RoomScanOutcome) -> Void) {
     self.labels = labels
+    self.captureFrames = captureFrames
     self.wallGuide = WallGuide(labels: labels)
     self.completion = completion
     super.init(nibName: nil, bundle: nil)
@@ -148,9 +152,12 @@ final class MultiRoomScanViewController: UIViewController {
     roomCaptureView.delegate = self
     roomCaptureView.captureSession.delegate = self
     view.addSubview(roomCaptureView)
-    frameRecorder = WallFrameRecorder(arSession: arSession)
     setUpChrome()
-    wallGuide.install(in: view, below: finishHintLabel, above: hintLabel, recorder: frameRecorder)
+    if captureFrames {
+      let recorder = WallFrameRecorder(arSession: arSession)
+      frameRecorder = recorder
+      wallGuide.install(in: view, below: finishHintLabel, above: hintLabel, recorder: recorder)
+    }
     NotificationCenter.default.addObserver(
       self, selector: #selector(appDidEnterBackground),
       name: UIApplication.didEnterBackgroundNotification, object: nil)
@@ -229,6 +236,7 @@ final class MultiRoomScanViewController: UIViewController {
     finishHintLabel.font = .systemFont(ofSize: 13, weight: .medium)
     finishHintLabel.textAlignment = .center
     finishHintLabel.text = labels.finishHint
+    finishHintLabel.isHidden = !captureFrames
     view.addSubview(finishHintLabel)
 
     let guide = view.safeAreaLayoutGuide
@@ -270,7 +278,7 @@ final class MultiRoomScanViewController: UIViewController {
     guard !didFinish, !finishing else { return }
     capturing = true
     roomCaptureView.captureSession.run(configuration: captureConfig)
-    frameRecorder.start()
+    frameRecorder?.start()
     updateCounter()
     os_log("room %d started", log: Self.log, type: .info, rooms.count + 1)
   }
@@ -287,7 +295,7 @@ final class MultiRoomScanViewController: UIViewController {
     guard capturing, !finishing else { return }
     capturing = false
     processing = true
-    frameRecorder.stop()
+    frameRecorder?.stop()
     updateCounter()
     roomCaptureView.captureSession.stop(pauseARSession: false)
   }
@@ -309,7 +317,7 @@ final class MultiRoomScanViewController: UIViewController {
     if capturing {
       capturing = false
       processing = true
-      frameRecorder.stop()
+      frameRecorder?.stop()
       // The last room's result arrives in captureView(didPresent:), then merge.
       roomCaptureView.captureSession.stop()
     } else if processing {
@@ -335,7 +343,7 @@ final class MultiRoomScanViewController: UIViewController {
     finishing = true
     roomCaptureView.captureSession.stop()
     // The room cut off mid-scan is dropped, and so are its photos.
-    frameRecorder.discardAll()
+    frameRecorder?.discardAll()
     if rooms.isEmpty {
       discardFrames()
       finish(.cancelled)
@@ -348,10 +356,10 @@ final class MultiRoomScanViewController: UIViewController {
     processing = false
     if let room = room {
       rooms.append(room)
-      roomFrames.append(frameRecorder.takeFrames())
+      roomFrames.append(frameRecorder?.takeFrames() ?? [])
     } else {
       // A room that failed to process has no walls to match its photos to.
-      WallFrameRecorder.delete(frames: frameRecorder.takeFrames())
+      WallFrameRecorder.delete(frames: frameRecorder?.takeFrames() ?? [])
     }
     if finishing {
       if rooms.isEmpty { finish(.cancelled) } else { merge(partial: false) }
@@ -412,7 +420,7 @@ final class MultiRoomScanViewController: UIViewController {
 
   /// Cancelled: none of the photos is sent.
   private func discardFrames() {
-    frameRecorder.discardAll()
+    frameRecorder?.discardAll()
     roomFrames.forEach { WallFrameRecorder.delete(frames: $0) }
     roomFrames = []
   }
@@ -463,6 +471,6 @@ extension MultiRoomScanViewController: RoomCaptureSessionDelegate {
   }
 
   func captureSession(_ session: RoomCaptureSession, didUpdate room: CapturedRoom) {
-    frameRecorder.update(room: room)
+    frameRecorder?.update(room: room)
   }
 }

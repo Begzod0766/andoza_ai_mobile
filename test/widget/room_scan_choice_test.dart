@@ -12,18 +12,21 @@ class _FakeScan implements RoomScanService {
   final ScanSupport support;
   int scans = 0;
   Map<String, String>? flatLabels;
+  ScanMode? mode;
 
   @override
   Future<ScanSupport> checkSupport() async => support;
   @override
-  Future<ScanResult?> scan({required Map<String, String> labels}) async {
+  Future<ScanResult?> scan({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async {
     scans++;
+    this.mode = mode;
     return null; // cancelled
   }
 
   @override
-  Future<MultiScanResult?> scanRooms({required Map<String, String> labels}) async {
+  Future<MultiScanResult?> scanRooms({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async {
     flatLabels = labels;
+    this.mode = mode;
     return null; // cancelled
   }
 
@@ -67,22 +70,50 @@ void testIos(String name, Future<void> Function(WidgetTester) body) {
 }
 
 void main() {
-  testIos('no choice when multiRoom is false', (tester) async {
+  // «Skaner turi» (owner, 2026-12-12): asked before every LiDAR scan.
+  testIos('single-room iPhone: the scan type is asked, Real by default', (tester) async {
     final fake = _FakeScan(const ScanSupport(true, null));
     await _open(tester, fake);
-    expect(find.text('Nimani skanerlaymiz?'), findsNothing);
+    expect(find.text('Skaner turi'), findsOneWidget);
+    expect(find.text('Bitta xona'), findsNothing);
+    expect(fake.scans, 0);
+    await tester.tap(find.text('Skanerni boshlash'));
+    await tester.pump(const Duration(milliseconds: 500));
     expect(fake.scans, 1);
+    expect(fake.mode, ScanMode.real);
+    expect(find.text('home'), findsOneWidget); // the fake scan was cancelled
+  });
+
+  testIos('Oddiy starts a simple scan', (tester) async {
+    final fake = _FakeScan(const ScanSupport(true, null));
+    await _open(tester, fake);
+    await tester.tap(find.text('Oddiy'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Skanerni boshlash'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(fake.mode, ScanMode.simple);
+  });
+
+  testIos('closing the scan type sheet scans nothing', (tester) async {
+    final fake = _FakeScan(const ScanSupport(true, null));
+    await _open(tester, fake);
+    await tester.tapAt(const Offset(10, 10));
+    for (var i = 0; i < 5; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    expect(fake.scans, 0);
     expect(find.text('home'), findsOneWidget);
   });
 
   testIos('choice shown when multiRoom is true: one room', (tester) async {
     final fake = _FakeScan(const ScanSupport(true, null, multiRoom: true));
     await _open(tester, fake);
-    expect(find.text('Nimani skanerlaymiz?'), findsOneWidget);
+    expect(find.text('Skaner turi'), findsOneWidget);
     await tester.tap(find.text('Bitta xona'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(fake.scans, 1);
     expect(fake.flatLabels, isNull);
+    expect(fake.mode, ScanMode.real);
   });
 
   testIos('choice shown when multiRoom is true: several rooms', (tester) async {
@@ -96,6 +127,18 @@ void main() {
     expect(fake.flatLabels, containsPair('cancel', 'Bekor qilish'));
     expect(fake.flatLabels, containsPair('roomN', '{n}-xona'));
     expect(fake.flatLabels, containsPair('good', "Zo'r ketyapti — xonani shu tezlikda aylanib chiqing"));
+    expect(fake.mode, ScanMode.real);
+  });
+
+  testIos('several rooms, Oddiy → a simple flat scan', (tester) async {
+    final fake = _FakeScan(const ScanSupport(true, null, multiRoom: true));
+    await _open(tester, fake);
+    await tester.tap(find.text('Oddiy'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Bir nechta xona (kvartira)'));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(fake.flatLabels, isNotNull);
+    expect(fake.mode, ScanMode.simple);
   });
 
   // UX audit 2026-12-10, F1/D1: no LiDAR → no fake «360° Foto skan». The sheet

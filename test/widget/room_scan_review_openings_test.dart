@@ -35,13 +35,13 @@ class _QuietScanService implements RoomScanService {
   @override
   Future<ScanSupport> checkSupport() async => const ScanSupport(true, null);
   @override
-  Future<ScanResult?> scan({required Map<String, String> labels}) async => null;
+  Future<ScanResult?> scan({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
   @override
   Future<String?> scanObject() async => null;
   @override
   Future<Map<String, dynamic>> uploadObject(String roomId, int objectIndex, String usdzPath) async => {};
   @override
-  Future<MultiScanResult?> scanRooms({required Map<String, String> labels}) async => null;
+  Future<MultiScanResult?> scanRooms({required Map<String, String> labels, ScanMode mode = ScanMode.real}) async => null;
   @override
   Future<Map<String, dynamic>> upload(String roomId, ScanResult scan, {String? scanGroup}) async => {};
   @override

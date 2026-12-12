@@ -31,6 +31,23 @@ class ScanSupport {
   const ScanSupport(this.supported, this.reason, {this.multiRoom = false});
 }
 
+/// What a LiDAR scan keeps, chosen before it starts (2026-12-12).
+///
+/// [simple] («Oddiy»): the room's size, walls, doors and windows only. The
+/// scanner takes no photos and asks for no floor/ceiling look, nothing is sent
+/// for the AI finish analysis, so it costs no tokens; the room gets default
+/// finishes. [real] («Real»): today's scan, with wall/floor/ceiling photos the
+/// server reads for the room's real colours, patterns and equipment.
+/// The backend stores the mode (`room_scan.mode`) for a later subscription.
+enum ScanMode {
+  simple,
+  real;
+
+  /// The wire value (`scan_mode`); unknown or missing means [real], as apps
+  /// from before the choice always sent photos.
+  static ScanMode parse(String? v) => v == 'simple' ? simple : real;
+}
+
 /// A completed RoomPlan capture handed back from the native side.
 class ScanResult {
   /// The parsed room (walls/doors/windows/openings/objects).
@@ -51,12 +68,16 @@ class ScanResult {
   /// kept by `PendingScanStore`: a resumed scan has none.
   final List<ScanFrame> frames;
 
+  /// The scan type the user chose before scanning.
+  final ScanMode mode;
+
   const ScanResult({
     required this.room,
     required this.rawJson,
     required this.usdzPath,
     required this.version,
     this.frames = const [],
+    this.mode = ScanMode.real,
   });
 }
 
@@ -158,10 +179,11 @@ class RoomScanService {
   /// [ScanSupport.multiRoom]). [labels] are its texts in the app's language
   /// (see [roomScanLabels]). Returns null when the user cancels; throws
   /// [RoomScanException] on a native error.
-  Future<MultiScanResult?> scanRooms({required Map<String, String> labels}) async {
+  Future<MultiScanResult?> scanRooms(
+      {required Map<String, String> labels, ScanMode mode = ScanMode.real}) async {
     try {
-      final res = await channel.invokeMapMethod<String, dynamic>(
-          'scanRooms', {'labels': labels});
+      final res = await channel.invokeMapMethod<String, dynamic>('scanRooms',
+          {'labels': labels, 'captureFrames': mode == ScanMode.real});
       if (res == null) return null;
       final version = res['version'] as String? ?? 'roomplan-1';
       final rooms = <ScanResult>[];
@@ -178,6 +200,7 @@ class RoomScanService {
           usdzPath: map['usdzPath'] as String? ?? '',
           version: version,
           frames: _parseFrames(map['frames']),
+          mode: mode,
         ));
       }
       _logger.i('roomscan scanRooms → rooms=${rooms.length} partial=${res['partial']}');
@@ -189,12 +212,15 @@ class RoomScanService {
   }
 
   /// Present the native RoomPlan scanner. [labels] are its texts in the app's
-  /// language (see [roomScanLabels]). Returns null when the user cancels;
+  /// language (see [roomScanLabels]). A [ScanMode.simple] scan tells the
+  /// scanner (`captureFrames: false`) to take no photos and skip the
+  /// wall/floor/ceiling look steps. Returns null when the user cancels;
   /// throws [RoomScanException] on a native error (`busy`, `scan_failed`, …).
-  Future<ScanResult?> scan({required Map<String, String> labels}) async {
+  Future<ScanResult?> scan(
+      {required Map<String, String> labels, ScanMode mode = ScanMode.real}) async {
     try {
-      final res = await channel.invokeMapMethod<String, dynamic>(
-          'scanRoom', {'labels': labels});
+      final res = await channel.invokeMapMethod<String, dynamic>('scanRoom',
+          {'labels': labels, 'captureFrames': mode == ScanMode.real});
       if (res == null) {
         _logger.i('roomscan scanRoom → cancelled');
         return null;
@@ -215,6 +241,7 @@ class RoomScanService {
         usdzPath: usdzPath,
         version: version,
         frames: _parseFrames(res['frames']),
+        mode: mode,
       );
     } on PlatformException catch (e) {
       _logger.e('roomscan scanRoom failed', error: e);
@@ -301,6 +328,7 @@ class RoomScanService {
       fields: {
         'room_json': scan.rawJson,
         'scan_group': ?scanGroup,
+        'scan_mode': scan.mode.name,
       },
       fromJson: (d) => (d as Map).cast<String, dynamic>(),
     );
@@ -320,7 +348,12 @@ class RoomScanService {
   /// Fire and forget: never throws, shows nothing (429 = daily limit, 502 =
   /// the model failed; the Studio offers photos instead). Deletes every photo
   /// file afterwards, sent or not. Returns whether the request went through.
+  /// A [ScanMode.simple] scan sends nothing (the server would refuse it).
   Future<bool> uploadWallFrames(String roomId, ScanResult scan) async {
+    if (scan.mode == ScanMode.simple) {
+      await discardWallFrames(scan);
+      return false;
+    }
     try {
       final matched = matchFramesToWalls(scan.room.walls, scan.frames);
       final files = <(String, List<int>, String, String)>[];

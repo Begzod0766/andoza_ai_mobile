@@ -74,6 +74,7 @@ void main() {
         // The scanner's texts travel with the call, in the app's language.
         expect(call.arguments, {
           'labels': {'cancel': 'Отмена'},
+          'captureFrames': true,
         });
         return <String, dynamic>{
           'json': sampleJson,
@@ -166,6 +167,71 @@ void main() {
         service.scanRooms(labels: labels),
         throwsA(isA<RoomScanException>().having((e) => e.code, 'code', 'busy')),
       );
+    });
+  });
+
+  group('scan mode (Oddiy / Real)', () {
+    final sampleJson = jsonEncode(<String, dynamic>{'walls': <dynamic>[]});
+
+    test('a simple scan asks the scanner not to take photos and keeps its mode', () async {
+      mock((call) async {
+        expect((call.arguments as Map)['captureFrames'], isFalse);
+        return <String, dynamic>{'json': sampleJson, 'usdzPath': '/tmp/s.usdz'};
+      });
+      final r = await service.scan(labels: const {}, mode: ScanMode.simple);
+      expect(r!.mode, ScanMode.simple);
+    });
+
+    test('scanRooms passes the mode to the scanner and to every room', () async {
+      mock((call) async {
+        expect(call.method, 'scanRooms');
+        expect((call.arguments as Map)['captureFrames'], isFalse);
+        return <String, dynamic>{
+          'rooms': [
+            {'json': sampleJson, 'usdzPath': '/tmp/a.usdz'},
+          ],
+        };
+      });
+      final r = await service.scanRooms(labels: const {}, mode: ScanMode.simple);
+      expect(r!.rooms.single.mode, ScanMode.simple);
+    });
+
+    test('real is the default', () async {
+      mock((call) async {
+        expect((call.arguments as Map)['captureFrames'], isTrue);
+        return <String, dynamic>{'json': sampleJson, 'usdzPath': '/tmp/s.usdz'};
+      });
+      expect((await service.scan(labels: const {}))!.mode, ScanMode.real);
+    });
+
+    test('upload sends scan_mode', () async {
+      final api = _RecordingApi();
+      final dir = await Directory.systemTemp.createTemp('scan');
+      final file = File('${dir.path}/a.usdz')..writeAsBytesSync([1]);
+      ScanResult withMode(ScanMode m) => ScanResult(
+          room: parseCapturedRoom(const {}), rawJson: '{}', usdzPath: file.path,
+          version: 'roomplan-1', mode: m);
+      await RoomScanService(apiClient: api).upload('r1', withMode(ScanMode.simple));
+      expect(api.fields?['scan_mode'], 'simple');
+      await RoomScanService(apiClient: api).upload('r1', withMode(ScanMode.real));
+      expect(api.fields?['scan_mode'], 'real');
+    });
+
+    test('a simple scan never sends photos, and its files are deleted', () async {
+      final api = _RecordingApi();
+      final dir = await Directory.systemTemp.createTemp('frames');
+      final file = File('${dir.path}/a.jpg')..writeAsBytesSync([1, 2]);
+      final scan = ScanResult(
+        room: parseCapturedRoom(const {}),
+        rawJson: '{}',
+        usdzPath: '/tmp/x.usdz',
+        version: 'roomplan-1',
+        mode: ScanMode.simple,
+        frames: [ScanFrame(path: file.path, camera: List<double>.filled(16, 0))],
+      );
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', scan), isFalse);
+      expect(api.filesPath, isNull);
+      expect(file.existsSync(), isFalse);
     });
   });
 

@@ -2626,9 +2626,6 @@ class AppLocalizationsUz extends AppLocalizations {
       'Pol mahsuloti tanlanmagan — narx do\'kondagi o\'rtacha poldan olindi (taxminiy).';
 
   @override
-  String get scanChoiceTitle => 'Nimani skanerlaymiz?';
-
-  @override
   String get scanChoiceOneRoom => 'Bitta xona';
 
   @override
@@ -2637,6 +2634,31 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get scanChoiceFlatHint =>
       'Xonalarni ketma-ket skanerlang — ular rejada o\'z joyiga tushadi';
+
+  @override
+  String get scanModeTitle => 'Skaner turi';
+
+  @override
+  String get scanModeSimpleTitle => 'Oddiy';
+
+  @override
+  String get scanModeSimpleBody => 'Xona o\'lchami, deraza va eshik';
+
+  @override
+  String get scanModeSimpleNote => 'Tezroq: rasm olinmaydi';
+
+  @override
+  String get scanModeRealTitle => 'Real';
+
+  @override
+  String get scanModeRealBody =>
+      'Xonaning haqiqiy ranglari va jihozlari, 3D\'da real ko\'rinish';
+
+  @override
+  String get scanModeRealNote => 'Devor, pol va shipni ham suratga oladi';
+
+  @override
+  String get scanModeStart => 'Skanerni boshlash';
 
   @override
   String get scanNextRoom => 'Keyingi xona';

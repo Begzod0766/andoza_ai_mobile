@@ -33,9 +33,14 @@ final class RoomScanViewController: UIViewController {
   private var frameRecorder: WallFrameRecorder?
   /// Live wall-colour count and the optional look-at-the-missing-walls step.
   private let wallGuide: WallGuide
+  /// False for the «Oddiy» scan: no photos, no wall/floor/ceiling look steps,
+  /// no «Devorlar rangini ham olyapmiz» line. The geometry is RoomPlan's alone.
+  private let captureFrames: Bool
 
-  init(labels: RoomScanLabels, completion: @escaping (RoomScanOutcome) -> Void) {
+  init(labels: RoomScanLabels, captureFrames: Bool = true,
+       completion: @escaping (RoomScanOutcome) -> Void) {
     self.labels = labels
+    self.captureFrames = captureFrames
     self.wallGuide = WallGuide(labels: labels)
     self.completion = completion
     super.init(nibName: nil, bundle: nil)
@@ -72,7 +77,9 @@ final class RoomScanViewController: UIViewController {
     roomCaptureView.delegate = self
     roomCaptureView.captureSession.delegate = self
     view.addSubview(roomCaptureView)
-    frameRecorder = WallFrameRecorder(arSession: roomCaptureView.captureSession.arSession)
+    if captureFrames {
+      frameRecorder = WallFrameRecorder(arSession: roomCaptureView.captureSession.arSession)
+    }
   }
 
   private func setUpChrome() {
@@ -117,6 +124,7 @@ final class RoomScanViewController: UIViewController {
     finishHintLabel.font = .systemFont(ofSize: 13, weight: .medium)
     finishHintLabel.textAlignment = .center
     finishHintLabel.text = labels.finishHint
+    finishHintLabel.isHidden = !captureFrames
     view.addSubview(finishHintLabel)
 
     let guide = view.safeAreaLayoutGuide
