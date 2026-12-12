@@ -135,7 +135,7 @@ ko'rsatiladi (`mapErrorWithServerDetail`).
 `GET` — o'z do'koni qatorlari, har qanday holatda (`SellerMaterial`). `POST` (multipart:
 `file`, `category`, `name` 1–120, `price_uzs` 1 000–20 000 000; kafel uchun `finish`
 `glossy`|`matte`, `tile_w_mm`+`tile_h_mm` 50–2000, `surface` `pol`|`devor`|`both`;
-parket/laminat uchun ixtiyoriy `thickness_mm` 2–30) qatorni `pending` qilib yaratadi;
+parket/laminat uchun ixtiyoriy `thickness_mm` 2–30, bitta kasr xonasigacha yaxlitlanadi) qatorni `pending` va `is_active=false` qilib yaratadi (tasdiqlash yoqadi);
 admin tasdiqlagach katalogda, Studio pol ro'yxatida va smetada ko'rinadi. `PATCH`
 (multipart) faqat yuborilganini o'zgartiradi: `approved` qatorda narx yoki xususiyat
 o'zgarsa `pending`ga qaytadi (ilova oldin so'raydi), faqat nom — qolmaydi; rasm
