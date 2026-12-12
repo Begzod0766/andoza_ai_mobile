@@ -38,10 +38,6 @@
   "@actionDone": {
     "description": "Done. Confirms completion of a step/action."
   },
-  "actionFinish": "Yakunlash",
-  "@actionFinish": {
-    "description": "Finish. Completes a multi-step flow."
-  },
 
   "navHome": "Uy",
   "@navHome": {
@@ -1531,14 +1527,6 @@
   "@actionPrev": {
     "description": "Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation."
   },
-  "actionOk": "OK",
-  "@actionOk": {
-    "description": "Generic OK confirmation button in the draw-room wall-length dialog."
-  },
-  "actionCancelShort": "Bekor",
-  "@actionCancelShort": {
-    "description": "Short cancel button ('Cancel') in the draw-room wall-length dialog."
-  },
   "roomDefaultName": "Xona",
   "@roomDefaultName": {
     "description": "Fallback room name used when the user leaves the room-name field empty."
@@ -2004,87 +1992,6 @@
     "description": "Room-scan screen: 'Scanning the room…' progress label."
   },
 
-  "drawTitle": "Xonani chizing",
-  "@drawTitle": {
-    "description": "Draw-room screen app bar title and the finish button's disabled fallback ('Draw the room')."
-  },
-  "drawModeManual": "Qo'lda",
-  "@drawModeManual": {
-    "description": "Draw-room mode chip: freehand ('By hand')."
-  },
-  "drawModeVisual": "Vizual",
-  "@drawModeVisual": {
-    "description": "Draw-room mode chip: polygon ('Visual')."
-  },
-  "drawHintRaw": "Xom chizma. \"Toza\"ga qaytish uchun tugmani bosing.",
-  "@drawHintRaw": {
-    "description": "Draw-room hint shown while viewing the raw (unsmoothed) sketch."
-  },
-  "drawHintShapeReady": "Shakl tayyor! Burchaklarni surib o'lchamni o'zgartiring.",
-  "@drawHintShapeReady": {
-    "description": "Draw-room hint once the shape is closed."
-  },
-  "drawHintFreehand": "Xona shaklini barmog'ingiz bilan chizing.",
-  "@drawHintFreehand": {
-    "description": "Draw-room hint in freehand mode."
-  },
-  "drawHintMarkCorners": "Xona burchaklarini belgilang (kamida 3 ta).",
-  "@drawHintMarkCorners": {
-    "description": "Draw-room hint in polygon mode before any corners are placed."
-  },
-  "drawHintMorePoints": "Yana {count} ta nuqta qo'ying.",
-  "@drawHintMorePoints": {
-    "description": "Draw-room hint prompting for more corner points.",
-    "placeholders": {
-      "count": { "type": "int" }
-    }
-  },
-  "drawHintClose": "Yopish uchun birinchi nuqtaga bosing yoki \"Yopish\".",
-  "@drawHintClose": {
-    "description": "Draw-room hint on how to close the polygon."
-  },
-  "drawToggleClean": "Toza",
-  "@drawToggleClean": {
-    "description": "Draw-room hint bar toggle: show cleaned/smoothed shape ('Clean')."
-  },
-  "drawToggleRaw": "Xom",
-  "@drawToggleRaw": {
-    "description": "Draw-room hint bar toggle: show raw shape ('Raw')."
-  },
-  "drawRedo": "Oldinga",
-  "@drawRedo": {
-    "description": "Draw-room hint bar redo button tooltip ('Redo')."
-  },
-  "drawClear": "Tozalash",
-  "@drawClear": {
-    "description": "Draw-room hint bar clear button tooltip ('Clear')."
-  },
-  "drawWallLength": "Devor uzunligi",
-  "@drawWallLength": {
-    "description": "Draw-room wall-length dialog title."
-  },
-  "drawAreaWarning": "Diqqat: yuza odatiy oraliqdan tashqarida",
-  "@drawAreaWarning": {
-    "description": "Draw-room bottom panel warning when the area is outside the usual range."
-  },
-  "drawTitleRect": "Xona: {width} × {length} × {height} m",
-  "@drawTitleRect": {
-    "description": "Draw-room bottom panel title for a rectangle-like room.",
-    "placeholders": {
-      "width": { "type": "String" },
-      "length": { "type": "String" },
-      "height": { "type": "String" }
-    }
-  },
-  "drawTitlePolygon": "Ko'pburchak · {corners} devor · {width}×{length} m",
-  "@drawTitlePolygon": {
-    "description": "Draw-room bottom panel title for a polygonal room.",
-    "placeholders": {
-      "corners": { "type": "int" },
-      "width": { "type": "String" },
-      "length": { "type": "String" }
-    }
-  },
   "a11yQuantityDecrease": "Miqdorni kamaytirish",
   "@a11yQuantityDecrease": {
     "description": "Accessibility label for the icon-only button that decreases an item quantity."

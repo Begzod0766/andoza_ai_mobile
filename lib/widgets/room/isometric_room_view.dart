@@ -21,7 +21,6 @@ class IsometricRoomView extends StatelessWidget {
     required this.heightM,
     this.orbitRad = 0,
     this.showEdgeLengths = true,
-    this.activeCorner,
     this.activeEdge,
     this.fixedLabels,
     this.zoom = 1.0,
@@ -34,8 +33,6 @@ class IsometricRoomView extends StatelessWidget {
   final double heightM;
   final double orbitRad;
   final bool showEdgeLengths;
-  final int? activeCorner;
-
   /// Polygon-path active-wall highlight: the index of the edge to draw in the
   /// accent colour (null = none).
   final int? activeEdge;
@@ -60,7 +57,6 @@ class IsometricRoomView extends StatelessWidget {
           showEdgeLengths: showEdgeLengths,
           fixedLabels: fixedLabels,
           activeEdges: activeEdge == null ? const <int>{} : {activeEdge!},
-          activeCorner: activeCorner,
           zoom: zoom,
         ),
       ),
@@ -76,7 +72,6 @@ class _IsometricRoomPainter extends CustomPainter {
     required this.showEdgeLengths,
     this.fixedLabels,
     this.activeEdges = const <int>{},
-    this.activeCorner,
     this.zoom = 1.0,
   });
 
@@ -91,7 +86,6 @@ class _IsometricRoomPainter extends CustomPainter {
   final List<String>? fixedLabels;
 
   final Set<int> activeEdges;
-  final int? activeCorner;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -159,15 +153,6 @@ class _IsometricRoomPainter extends CustomPainter {
 
     // Dashed ceiling outline (open top).
     _drawDashedPolygon(canvas, top);
-
-    // Optional active-corner highlight (polygon editing).
-    if (activeCorner != null && activeCorner! >= 0 && activeCorner! < n) {
-      canvas.drawCircle(
-        floor[activeCorner!],
-        5,
-        Paint()..color = DesignTokens.accentOrange,
-      );
-    }
   }
 
   String? _labelFor(int i, int n) {
@@ -243,8 +228,7 @@ class _IsometricRoomPainter extends CustomPainter {
       old.orbitRad != orbitRad ||
       old.zoom != zoom ||
       old.showEdgeLengths != showEdgeLengths ||
-      !_setEq(old.activeEdges, activeEdges) ||
-      old.activeCorner != activeCorner;
+      !_setEq(old.activeEdges, activeEdges);
 
   static bool _listEq(List<Offset> a, List<Offset> b) {
     if (a.length != b.length) return false;

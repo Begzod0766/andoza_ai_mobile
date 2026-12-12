@@ -37,9 +37,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get actionDone => 'Tayyor';
 
   @override
-  String get actionFinish => 'Yakunlash';
-
-  @override
   String get navHome => 'Uy';
 
   @override
@@ -1197,12 +1194,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get actionPrev => 'Ortga';
 
   @override
-  String get actionOk => 'OK';
-
-  @override
-  String get actionCancelShort => 'Bekor';
-
-  @override
   String get roomDefaultName => 'Xona';
 
   @override
@@ -1551,67 +1542,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get scanInProgress => 'Xona skanerlanmoqda…';
-
-  @override
-  String get drawTitle => 'Xonani chizing';
-
-  @override
-  String get drawModeManual => 'Qo\'lda';
-
-  @override
-  String get drawModeVisual => 'Vizual';
-
-  @override
-  String get drawHintRaw =>
-      'Xom chizma. \"Toza\"ga qaytish uchun tugmani bosing.';
-
-  @override
-  String get drawHintShapeReady =>
-      'Shakl tayyor! Burchaklarni surib o\'lchamni o\'zgartiring.';
-
-  @override
-  String get drawHintFreehand => 'Xona shaklini barmog\'ingiz bilan chizing.';
-
-  @override
-  String get drawHintMarkCorners =>
-      'Xona burchaklarini belgilang (kamida 3 ta).';
-
-  @override
-  String drawHintMorePoints(int count) {
-    return 'Yana $count ta nuqta qo\'ying.';
-  }
-
-  @override
-  String get drawHintClose =>
-      'Yopish uchun birinchi nuqtaga bosing yoki \"Yopish\".';
-
-  @override
-  String get drawToggleClean => 'Toza';
-
-  @override
-  String get drawToggleRaw => 'Xom';
-
-  @override
-  String get drawRedo => 'Oldinga';
-
-  @override
-  String get drawClear => 'Tozalash';
-
-  @override
-  String get drawWallLength => 'Devor uzunligi';
-
-  @override
-  String get drawAreaWarning => 'Diqqat: yuza odatiy oraliqdan tashqarida';
-
-  @override
-  String drawTitleRect(String width, String length, String height) {
-    return 'Xona: $width × $length × $height m';
-  }
-
-  @override
-  String drawTitlePolygon(int corners, String width, String length) {
-    return 'Ko\'pburchak · $corners devor · $width×$length m';
-  }
 
   @override
   String get a11yQuantityDecrease => 'Miqdorni kamaytirish';

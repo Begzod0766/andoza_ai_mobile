@@ -36,10 +36,6 @@
   "@actionDone": {
     "description": "Done. Confirms completion of a step/action."
   },
-  "actionFinish": "Finish",
-  "@actionFinish": {
-    "description": "Finish. Completes a multi-step flow."
-  },
   "navHome": "Home",
   "@navHome": {
     "description": "Bottom navigation tab: Home."
@@ -1350,14 +1346,6 @@
   "@actionPrev": {
     "description": "Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation."
   },
-  "actionOk": "OK",
-  "@actionOk": {
-    "description": "Generic OK confirmation button in the draw-room wall-length dialog."
-  },
-  "actionCancelShort": "Cancel",
-  "@actionCancelShort": {
-    "description": "Short cancel button ('Cancel') in the draw-room wall-length dialog."
-  },
   "roomDefaultName": "Room",
   "@roomDefaultName": {
     "description": "Fallback room name used when the user leaves the room-name field empty."
@@ -1794,101 +1782,6 @@
   "scanInProgress": "Scanning room…",
   "@scanInProgress": {
     "description": "Room-scan screen: 'Scanning the room…' progress label."
-  },
-  "drawTitle": "Draw the room",
-  "@drawTitle": {
-    "description": "Draw-room screen app bar title and the finish button's disabled fallback ('Draw the room')."
-  },
-  "drawModeManual": "Manual",
-  "@drawModeManual": {
-    "description": "Draw-room mode chip: freehand ('By hand')."
-  },
-  "drawModeVisual": "Visual",
-  "@drawModeVisual": {
-    "description": "Draw-room mode chip: polygon ('Visual')."
-  },
-  "drawHintRaw": "Raw sketch. Tap the button to return to \"Clean\".",
-  "@drawHintRaw": {
-    "description": "Draw-room hint shown while viewing the raw (unsmoothed) sketch."
-  },
-  "drawHintShapeReady": "Shape ready! Drag the corners to resize.",
-  "@drawHintShapeReady": {
-    "description": "Draw-room hint once the shape is closed."
-  },
-  "drawHintFreehand": "Draw the room's shape with your finger.",
-  "@drawHintFreehand": {
-    "description": "Draw-room hint in freehand mode."
-  },
-  "drawHintMarkCorners": "Mark the room's corners (at least 3).",
-  "@drawHintMarkCorners": {
-    "description": "Draw-room hint in polygon mode before any corners are placed."
-  },
-  "drawHintMorePoints": "Add {count} more points.",
-  "@drawHintMorePoints": {
-    "description": "Draw-room hint prompting for more corner points.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "drawHintClose": "Tap the first point or \"Close\" to finish.",
-  "@drawHintClose": {
-    "description": "Draw-room hint on how to close the polygon."
-  },
-  "drawToggleClean": "Clean",
-  "@drawToggleClean": {
-    "description": "Draw-room hint bar toggle: show cleaned/smoothed shape ('Clean')."
-  },
-  "drawToggleRaw": "Raw",
-  "@drawToggleRaw": {
-    "description": "Draw-room hint bar toggle: show raw shape ('Raw')."
-  },
-  "drawRedo": "Redo",
-  "@drawRedo": {
-    "description": "Draw-room hint bar redo button tooltip ('Redo')."
-  },
-  "drawClear": "Clear",
-  "@drawClear": {
-    "description": "Draw-room hint bar clear button tooltip ('Clear')."
-  },
-  "drawWallLength": "Wall length",
-  "@drawWallLength": {
-    "description": "Draw-room wall-length dialog title."
-  },
-  "drawAreaWarning": "Warning: area is outside the typical range",
-  "@drawAreaWarning": {
-    "description": "Draw-room bottom panel warning when the area is outside the usual range."
-  },
-  "drawTitleRect": "Room: {width} × {length} × {height} m",
-  "@drawTitleRect": {
-    "description": "Draw-room bottom panel title for a rectangle-like room.",
-    "placeholders": {
-      "width": {
-        "type": "String"
-      },
-      "length": {
-        "type": "String"
-      },
-      "height": {
-        "type": "String"
-      }
-    }
-  },
-  "drawTitlePolygon": "Polygon · {corners} walls · {width}×{length} m",
-  "@drawTitlePolygon": {
-    "description": "Draw-room bottom panel title for a polygonal room.",
-    "placeholders": {
-      "corners": {
-        "type": "int"
-      },
-      "width": {
-        "type": "String"
-      },
-      "length": {
-        "type": "String"
-      }
-    }
   },
   "a11yQuantityDecrease": "Decrease quantity",
   "@a11yQuantityDecrease": {

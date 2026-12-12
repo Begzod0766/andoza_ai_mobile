@@ -37,9 +37,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionDone => 'Готово';
 
   @override
-  String get actionFinish => 'Завершить';
-
-  @override
   String get navHome => 'Главная';
 
   @override
@@ -1203,12 +1200,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get actionPrev => 'Назад';
 
   @override
-  String get actionOk => 'OK';
-
-  @override
-  String get actionCancelShort => 'Отмена';
-
-  @override
   String get roomDefaultName => 'Комната';
 
   @override
@@ -1556,66 +1547,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanInProgress => 'Комната сканируется…';
-
-  @override
-  String get drawTitle => 'Нарисуйте комнату';
-
-  @override
-  String get drawModeManual => 'Вручную';
-
-  @override
-  String get drawModeVisual => 'Визуально';
-
-  @override
-  String get drawHintRaw =>
-      'Черновой рисунок. Нажмите кнопку, чтобы вернуться к \"Чистому\".';
-
-  @override
-  String get drawHintShapeReady =>
-      'Форма готова! Двигайте углы, чтобы изменить размер.';
-
-  @override
-  String get drawHintFreehand => 'Нарисуйте форму комнаты пальцем.';
-
-  @override
-  String get drawHintMarkCorners => 'Отметьте углы комнаты (минимум 3).';
-
-  @override
-  String drawHintMorePoints(int count) {
-    return 'Добавьте ещё $count точки.';
-  }
-
-  @override
-  String get drawHintClose =>
-      'Нажмите на первую точку или \"Закрыть\", чтобы завершить.';
-
-  @override
-  String get drawToggleClean => 'Чисто';
-
-  @override
-  String get drawToggleRaw => 'Черновик';
-
-  @override
-  String get drawRedo => 'Вперёд';
-
-  @override
-  String get drawClear => 'Очистить';
-
-  @override
-  String get drawWallLength => 'Длина стены';
-
-  @override
-  String get drawAreaWarning => 'Внимание: площадь выходит за обычные пределы';
-
-  @override
-  String drawTitleRect(String width, String length, String height) {
-    return 'Комната: $width × $length × $height м';
-  }
-
-  @override
-  String drawTitlePolygon(int corners, String width, String length) {
-    return 'Многоугольник · $corners стен · $width×$length м';
-  }
 
   @override
   String get a11yQuantityDecrease => 'Уменьшить количество';

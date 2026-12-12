@@ -154,12 +154,6 @@ abstract class AppLocalizations {
   /// **'Tayyor'**
   String get actionDone;
 
-  /// Finish. Completes a multi-step flow.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yakunlash'**
-  String get actionFinish;
-
   /// Bottom navigation tab: Home.
   ///
   /// In uz, this message translates to:
@@ -2218,18 +2212,6 @@ abstract class AppLocalizations {
   /// **'Ortga'**
   String get actionPrev;
 
-  /// Generic OK confirmation button in the draw-room wall-length dialog.
-  ///
-  /// In uz, this message translates to:
-  /// **'OK'**
-  String get actionOk;
-
-  /// Short cancel button ('Cancel') in the draw-room wall-length dialog.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bekor'**
-  String get actionCancelShort;
-
   /// Fallback room name used when the user leaves the room-name field empty.
   ///
   /// In uz, this message translates to:
@@ -2847,108 +2829,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Xona skanerlanmoqda…'**
   String get scanInProgress;
-
-  /// Draw-room screen app bar title and the finish button's disabled fallback ('Draw the room').
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonani chizing'**
-  String get drawTitle;
-
-  /// Draw-room mode chip: freehand ('By hand').
-  ///
-  /// In uz, this message translates to:
-  /// **'Qo\'lda'**
-  String get drawModeManual;
-
-  /// Draw-room mode chip: polygon ('Visual').
-  ///
-  /// In uz, this message translates to:
-  /// **'Vizual'**
-  String get drawModeVisual;
-
-  /// Draw-room hint shown while viewing the raw (unsmoothed) sketch.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xom chizma. \"Toza\"ga qaytish uchun tugmani bosing.'**
-  String get drawHintRaw;
-
-  /// Draw-room hint once the shape is closed.
-  ///
-  /// In uz, this message translates to:
-  /// **'Shakl tayyor! Burchaklarni surib o\'lchamni o\'zgartiring.'**
-  String get drawHintShapeReady;
-
-  /// Draw-room hint in freehand mode.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona shaklini barmog\'ingiz bilan chizing.'**
-  String get drawHintFreehand;
-
-  /// Draw-room hint in polygon mode before any corners are placed.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona burchaklarini belgilang (kamida 3 ta).'**
-  String get drawHintMarkCorners;
-
-  /// Draw-room hint prompting for more corner points.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yana {count} ta nuqta qo\'ying.'**
-  String drawHintMorePoints(int count);
-
-  /// Draw-room hint on how to close the polygon.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yopish uchun birinchi nuqtaga bosing yoki \"Yopish\".'**
-  String get drawHintClose;
-
-  /// Draw-room hint bar toggle: show cleaned/smoothed shape ('Clean').
-  ///
-  /// In uz, this message translates to:
-  /// **'Toza'**
-  String get drawToggleClean;
-
-  /// Draw-room hint bar toggle: show raw shape ('Raw').
-  ///
-  /// In uz, this message translates to:
-  /// **'Xom'**
-  String get drawToggleRaw;
-
-  /// Draw-room hint bar redo button tooltip ('Redo').
-  ///
-  /// In uz, this message translates to:
-  /// **'Oldinga'**
-  String get drawRedo;
-
-  /// Draw-room hint bar clear button tooltip ('Clear').
-  ///
-  /// In uz, this message translates to:
-  /// **'Tozalash'**
-  String get drawClear;
-
-  /// Draw-room wall-length dialog title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Devor uzunligi'**
-  String get drawWallLength;
-
-  /// Draw-room bottom panel warning when the area is outside the usual range.
-  ///
-  /// In uz, this message translates to:
-  /// **'Diqqat: yuza odatiy oraliqdan tashqarida'**
-  String get drawAreaWarning;
-
-  /// Draw-room bottom panel title for a rectangle-like room.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona: {width} × {length} × {height} m'**
-  String drawTitleRect(String width, String length, String height);
-
-  /// Draw-room bottom panel title for a polygonal room.
-  ///
-  /// In uz, this message translates to:
-  /// **'Ko\'pburchak · {corners} devor · {width}×{length} m'**
-  String drawTitlePolygon(int corners, String width, String length);
 
   /// Accessibility label for the icon-only button that decreases an item quantity.
   ///

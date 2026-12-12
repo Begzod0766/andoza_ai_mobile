@@ -37,9 +37,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionDone => 'Done';
 
   @override
-  String get actionFinish => 'Finish';
-
-  @override
   String get navHome => 'Home';
 
   @override
@@ -1204,12 +1201,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionPrev => 'Previous';
 
   @override
-  String get actionOk => 'OK';
-
-  @override
-  String get actionCancelShort => 'Cancel';
-
-  @override
   String get roomDefaultName => 'Room';
 
   @override
@@ -1557,64 +1548,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanInProgress => 'Scanning room…';
-
-  @override
-  String get drawTitle => 'Draw the room';
-
-  @override
-  String get drawModeManual => 'Manual';
-
-  @override
-  String get drawModeVisual => 'Visual';
-
-  @override
-  String get drawHintRaw =>
-      'Raw sketch. Tap the button to return to \"Clean\".';
-
-  @override
-  String get drawHintShapeReady => 'Shape ready! Drag the corners to resize.';
-
-  @override
-  String get drawHintFreehand => 'Draw the room\'s shape with your finger.';
-
-  @override
-  String get drawHintMarkCorners => 'Mark the room\'s corners (at least 3).';
-
-  @override
-  String drawHintMorePoints(int count) {
-    return 'Add $count more points.';
-  }
-
-  @override
-  String get drawHintClose => 'Tap the first point or \"Close\" to finish.';
-
-  @override
-  String get drawToggleClean => 'Clean';
-
-  @override
-  String get drawToggleRaw => 'Raw';
-
-  @override
-  String get drawRedo => 'Redo';
-
-  @override
-  String get drawClear => 'Clear';
-
-  @override
-  String get drawWallLength => 'Wall length';
-
-  @override
-  String get drawAreaWarning => 'Warning: area is outside the typical range';
-
-  @override
-  String drawTitleRect(String width, String length, String height) {
-    return 'Room: $width × $length × $height m';
-  }
-
-  @override
-  String drawTitlePolygon(int corners, String width, String length) {
-    return 'Polygon · $corners walls · $width×$length m';
-  }
 
   @override
   String get a11yQuantityDecrease => 'Decrease quantity';
