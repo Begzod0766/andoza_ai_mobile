@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:tamir_uy_mobile_flutter/config/design_tokens.dart';
 import 'package:tamir_uy_mobile_flutter/features/room_scan/room_scan_converter.dart';
 import 'package:tamir_uy_mobile_flutter/features/room_scan/room_scan_service.dart';
 import 'package:tamir_uy_mobile_flutter/geometry/room_geometry.dart';
@@ -77,7 +78,7 @@ Future<ProviderContainer> _pump(WidgetTester tester, RoomPlan plan) async {
 
 Future<void> _continue(WidgetTester tester) async {
   await tester.runAsync(() async {
-    await tester.tap(find.text('Davom etish'));
+    await tester.tap(find.text('Davom etish'), warnIfMissed: false);
     await Future<void>.delayed(const Duration(milliseconds: 500));
   });
   await tester.pumpAndSettle();
@@ -121,8 +122,8 @@ void main() {
     await _pump(tester, _plan());
     for (final t in ['ofis', 'sinf', 'dahliz']) {
       final chip = find.byKey(ValueKey('roomType_$t'));
-      await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).last);
       expect(chip, findsOneWidget);
+      expect(tester.getRect(chip).right, lessThanOrEqualTo(tester.getRect(find.byKey(const Key('scan-room-type-ask'))).right));
     }
   });
 
@@ -133,5 +134,64 @@ void main() {
     await _continue(tester);
     expect(cont, findsNothing);
     expect(container.read(activeRoomPlanProvider)!.roomType, 'yotoqxona');
+  });
+
+  testWidgets('unknown type shows the grid, a pick folds it', (tester) async {
+    await _pump(tester, _plan());
+    expect(find.byKey(const Key('scan-room-type-ask')), findsOneWidget);
+    expect(find.byKey(const ValueKey('roomType_sinf')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('roomType_sinf')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('scan-room-type-folded')), findsOneWidget);
+    expect(find.text("O'quv xonasi"), findsOneWidget);
+    expect(find.byKey(const ValueKey('roomType_ofis')), findsNothing);
+    expect(find.text(l10n.scanReviewRoomTypeUnknown), findsNothing);
+  });
+
+  testWidgets("O'zgartirish unfolds; re-tapping the picked tile keeps it", (tester) async {
+    final container = await _pump(tester, _plan());
+    await tester.tap(find.byKey(const ValueKey('roomType_sinf')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('scan-room-type-change')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('roomType_ofis')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('roomType_sinf')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('scan-room-type-folded')), findsOneWidget);
+    expect(find.text("O'quv xonasi"), findsOneWidget);
+    await _continue(tester);
+    expect(container.read(activeRoomPlanProvider)!.roomType, 'sinf');
+  });
+
+  testWidgets('known type starts folded and can be changed', (tester) async {
+    final container = await _pump(tester, _plan(roomType: 'mehmonxona'));
+    final folded = find.byKey(const Key('scan-room-type-folded'));
+    await tester.scrollUntilVisible(folded, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.descendant(of: folded, matching: find.text('Mehmonxona')), findsOneWidget);
+    expect(find.byKey(const ValueKey('roomType_ofis')), findsNothing);
+    await tester.tap(find.byKey(const Key('scan-room-type-change')));
+    await tester.pumpAndSettle();
+    expect(find.text(l10n.scanReviewRoomType), findsOneWidget);
+    final ofis = find.byKey(const ValueKey('roomType_ofis'));
+    await tester.scrollUntilVisible(ofis, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(ofis);
+    await tester.pumpAndSettle();
+    await _continue(tester);
+    expect(container.read(activeRoomPlanProvider)!.roomType, 'ofis');
+  });
+
+  testWidgets('Continue with no type turns the card red and scrolls to it', (tester) async {
+    await _pump(tester, _plan());
+    final list = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text('Davom etish'), 300, scrollable: list);
+    await tester.drag(list, const Offset(0, -2000));
+    await tester.pumpAndSettle();
+    await _continue(tester);
+    expect(find.text(l10n.scanReviewRoomTypeRequired), findsOneWidget);
+    final ask = find.byKey(const Key('scan-room-type-ask'));
+    expect(tester.getRect(ask).top, greaterThanOrEqualTo(0));
+    final box = tester.widget<Container>(ask).decoration! as BoxDecoration;
+    expect((box.border! as Border).top.color, DesignTokens.errorRed);
+    expect(find.text('studio room-9'), findsNothing);
   });
 }

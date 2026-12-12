@@ -2474,6 +2474,8 @@
   "@wizardRoomTypeHint": {"description": "Wizard: explains that picking a type sets the usual wall size"},
   "scanReviewRoomType": "Xona turi",
   "@scanReviewRoomType": {"description": "Scan review: room type picker label"},
+  "scanReviewRoomTypeChange": "O'zgartirish",
+  "@scanReviewRoomTypeChange": {"description": "Scan review: button on the folded room-type line that opens the type grid again"},
   "roomDahliz": "Dahliz",
   "@roomDahliz": {"description": "Room type: hallway / entrance hall"},
   "roomOfis": "Ofis",

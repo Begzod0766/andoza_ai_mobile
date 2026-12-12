@@ -212,12 +212,16 @@ void main() {
     await _pump(tester, plan: RoomPlan(
       corners: p.corners, walls: p.walls, ceilingHeightM: p.ceilingHeightM,
       source: RoomSource.lidar, roomType: 'oshxona'));
-    final chip = find.byKey(const ValueKey('roomType_oshxona'));
-    await tester.scrollUntilVisible(chip, 200, scrollable: find.byType(Scrollable).first);
-    ChoiceChip chipOf(String type) => tester.widget<ChoiceChip>(
-        find.descendant(of: find.byKey(ValueKey('roomType_$type')), matching: find.byType(ChoiceChip)));
-    expect(chipOf('oshxona').selected, isTrue);
-    expect(chipOf('hammom').selected, isFalse);
+    // A known type starts folded: «✓ Oshxona · O'zgartirish».
+    final folded = find.byKey(const Key('scan-room-type-folded'));
+    await tester.scrollUntilVisible(folded, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.descendant(of: folded, matching: find.text(l10n.roomOshxona)), findsOneWidget);
+    await _tapVisible(tester, find.byKey(const Key('scan-room-type-change')));
+    final handle = tester.ensureSemantics();
+    await tester.pumpAndSettle();
+    expect(tester.getSemantics(find.byKey(const ValueKey('roomType_oshxona'))), isSemantics(isSelected: true));
+    expect(tester.getSemantics(find.byKey(const ValueKey('roomType_hammom'))), isSemantics(isSelected: false));
+    handle.dispose();
   });
 
   testWidgets('after a scan the screen asks about a missed door or window', (tester) async {

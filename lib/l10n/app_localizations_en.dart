@@ -2184,6 +2184,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanReviewRoomType => 'Room type';
 
   @override
+  String get scanReviewRoomTypeChange => 'Change';
+
+  @override
   String get roomDahliz => 'Hallway';
 
   @override

@@ -4012,6 +4012,12 @@ abstract class AppLocalizations {
   /// **'Xona turi'**
   String get scanReviewRoomType;
 
+  /// Scan review: button on the folded room-type line that opens the type grid again
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'zgartirish'**
+  String get scanReviewRoomTypeChange;
+
   /// Room type: hallway / entrance hall
   ///
   /// In uz, this message translates to:

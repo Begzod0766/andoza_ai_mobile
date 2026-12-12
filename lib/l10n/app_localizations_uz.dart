@@ -2186,6 +2186,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get scanReviewRoomType => 'Xona turi';
 
   @override
+  String get scanReviewRoomTypeChange => 'O\'zgartirish';
+
+  @override
   String get roomDahliz => 'Dahliz';
 
   @override

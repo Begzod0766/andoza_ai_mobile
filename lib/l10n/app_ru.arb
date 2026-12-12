@@ -2249,6 +2249,7 @@
   "wizardRoomTypeQuestion": "Какая комната?",
   "wizardRoomTypeHint": "Если выбрать тип, стены начнутся с обычного размера такой комнаты",
   "scanReviewRoomType": "Тип комнаты",
+  "scanReviewRoomTypeChange": "Изменить",
   "roomDahliz": "Прихожая",
   "roomOfis": "Офис",
   "roomSinf": "Учебный класс",
