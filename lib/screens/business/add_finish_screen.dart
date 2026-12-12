@@ -167,7 +167,9 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
       final s = _sizeMm;
       return _finish != m.finish || _surface != m.surface || s?.$1 != m.tileWMm || s?.$2 != m.tileHMm;
     }
-    return _category != m.category || _thicknessValue != m.thicknessMm;
+    // A cleared thickness is not sent (PATCH has no "clear"), so it is no change.
+    final t = _thicknessValue;
+    return _category != m.category || (t != null && t != m.thicknessMm);
   }
 
   Future<void> _pick(ImageSource source) async {
@@ -247,7 +249,9 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
           tileWMm: sizeChanged ? size?.$1 : null,
           tileHMm: sizeChanged ? size?.$2 : null,
           surface: _tile && _surface != m.surface ? _surface : null,
-          thicknessMm: !_tile && _thicknessValue != m.thicknessMm ? _thicknessValue : null,
+          thicknessMm: !_tile && _thicknessValue != null && _thicknessValue != m.thicknessMm
+              ? _thicknessValue
+              : null,
         );
       }
       ref.invalidate(shopMaterialsProvider);
@@ -461,7 +465,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
                   controller: _thickness,
                   enabled: !_busy,
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: _decimalFormatters,
+                  inputFormatters: _thicknessFormatters,
                   decoration: InputDecoration(labelText: l10n.finishThickness, errorText: _thicknessError(l10n)),
                 ),
               ],
@@ -486,6 +490,12 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
     );
   }
 }
+
+/// Thickness keeps one decimal, as the server stores it (Numeric(4,1)): «8.25» would be
+/// saved as 8.3 and every later edit would read as a change and go back to review.
+final _thicknessFormatters = <TextInputFormatter>[
+  FilteringTextInputFormatter.allow(RegExp(r'^\d{0,2}([.,]\d?)?')),
+];
 
 final _decimalFormatters = <TextInputFormatter>[
   FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
