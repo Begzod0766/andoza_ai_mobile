@@ -1,0 +1,102 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
+import 'package:tamir_uy_mobile_flutter/models/seller_material.dart';
+import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
+import 'package:tamir_uy_mobile_flutter/repositories/seller_material_repository.dart';
+import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
+
+const _tile = {
+  'id': 't1', 'category': 'plitka', 'name': 'Kafel Oq', 'price_uzs': 150000,
+  'image_url': 'https://x/t.webp', 'status': 'pending', 'moderation_note': null,
+  'finish': 'matte', 'tile_w_mm': 300, 'tile_h_mm': 600, 'surface': 'both',
+  'thickness_mm': null, 'created_at': '2026-12-12T10:00:00Z',
+};
+
+class _Adapter implements HttpClientAdapter {
+  RequestOptions? last;
+  int status = 200;
+  Object body = _tile;
+
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+    last = options;
+    return ResponseBody.fromString(jsonEncode(body), status, headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    });
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+class _FailingRepo implements SellerMaterialRepository {
+  _FailingRepo(this.error);
+  final Object error;
+
+  @override
+  Future<List<SellerMaterial>> list() async => throw error;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+void main() {
+  test('a tile reads its finish, size and surface', () {
+    final m = SellerMaterial.fromJson(_tile);
+    expect(m.category, SellerMaterialCategory.plitka);
+    expect((m.finish, m.tileWMm, m.tileHMm, m.surface), ('matte', 300, 600, 'both'));
+    expect(m.status, ModerationStatus.pending);
+    expect(m.priceUzs, 150000);
+  });
+
+  test('a laminate has no tile fields and may have a thickness', () {
+    final m = SellerMaterial.fromJson({
+      ..._tile, 'category': 'laminat', 'finish': null, 'tile_w_mm': null, 'tile_h_mm': null,
+      'surface': null, 'thickness_mm': 8, 'status': 'approved',
+    });
+    expect(m.category, SellerMaterialCategory.laminat);
+    expect(m.finish, isNull);
+    expect(m.thicknessMm, 8);
+    expect(m.status, ModerationStatus.approved);
+  });
+
+  test('add sends the tile fields as form fields', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).add(
+      bytes: [1], filename: 'p.jpg', contentType: 'image/jpeg',
+      category: SellerMaterialCategory.plitka, name: 'Kafel Oq', priceUzs: 150000,
+      finish: 'matte', tileWMm: 300, tileHMm: 600, surface: 'both',
+    );
+    expect(adapter.last!.path, endsWith('/seller/materials'));
+    final form = adapter.last!.data as FormData;
+    final fields = Map.fromEntries(form.fields);
+    expect(fields, {
+      'category': 'plitka', 'name': 'Kafel Oq', 'price_uzs': '150000',
+      'finish': 'matte', 'tile_w_mm': '300', 'tile_h_mm': '600', 'surface': 'both',
+    });
+    expect(form.files.single.key, 'file');
+  });
+
+  test('a backend without the endpoint yet gives an empty list, not an error', () async {
+    final c = ProviderContainer(overrides: [
+      sellerMaterialRepositoryProvider.overrideWithValue(_FailingRepo(ApiException(message: 'nf', statusCode: 404))),
+    ]);
+    addTearDown(c.dispose);
+    expect(await c.read(shopMaterialsProvider.future), isEmpty);
+  });
+
+  test('other errors still surface', () async {
+    final c = ProviderContainer(overrides: [
+      sellerMaterialRepositoryProvider.overrideWithValue(_FailingRepo(ApiException(message: 'x', statusCode: 500))),
+    ]);
+    addTearDown(c.dispose);
+    await expectLater(c.read(shopMaterialsProvider.future), throwsA(isA<ApiException>()));
+  });
+}

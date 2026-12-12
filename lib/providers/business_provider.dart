@@ -2,7 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/business_profile.dart';
+import '../models/seller_material.dart';
 import '../repositories/business_repository.dart';
+import '../repositories/seller_material_repository.dart';
+import '../services/api_client.dart';
 import 'auth_provider.dart';
 
 final businessRepositoryProvider = Provider<BusinessRepository>((ref) {
@@ -67,6 +70,22 @@ final myProductsProvider = FutureProvider.autoDispose<List<ShopProduct>>((ref) {
 final shopWallpapersProvider = FutureProvider.autoDispose<List<ShopWallpaper>>((ref) {
   _cacheAcrossModeSwitches(ref);
   return ref.watch(businessRepositoryProvider).fetchWallpapers();
+});
+
+final sellerMaterialRepositoryProvider = Provider<SellerMaterialRepository>((ref) {
+  return SellerMaterialRepository(ref.watch(apiClientProvider));
+});
+
+/// The shop's own tile and parquet/laminate. A backend without the endpoint yet (404)
+/// gives an empty list, so the seller home counts never break on it.
+final shopMaterialsProvider = FutureProvider.autoDispose<List<SellerMaterial>>((ref) async {
+  _cacheAcrossModeSwitches(ref);
+  try {
+    return await ref.watch(sellerMaterialRepositoryProvider).list();
+  } on ApiException catch (e) {
+    if (e.statusCode == 404) return const [];
+    rethrow;
+  }
 });
 
 final myLeadsProvider = FutureProvider.autoDispose<List<UstaLead>>((ref) {
