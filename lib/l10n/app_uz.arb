@@ -3895,5 +3895,153 @@
   "addProductNeedType": "Mebel turini tanlang",
   "@addProductNeedType": {
     "description": "Seller add-furniture form: error when submitting without picking a furniture type."
+  },
+  "finishAddTileTitle": "Kafel qo'shish",
+  "@finishAddTileTitle": {
+    "description": "Seller tile form: app bar title when adding."
+  },
+  "finishAddBoardTitle": "Parket / laminat qo'shish",
+  "@finishAddBoardTitle": {
+    "description": "Seller parquet/laminate form: app bar title when adding."
+  },
+  "finishEditTitle": "Mahsulotni tahrirlash",
+  "@finishEditTitle": {
+    "description": "Seller tile or parquet form: app bar title when editing."
+  },
+  "finishPhotoHint": "Yuzasini yaqindan, tekis yorug'likda suratga oling",
+  "@finishPhotoHint": {
+    "description": "Seller tile or parquet form: hint above the photo."
+  },
+  "finishNeedPhoto": "Rasm qo'shing",
+  "@finishNeedPhoto": {
+    "description": "Seller tile or parquet form: error when submitting without a photo."
+  },
+  "finishFinish": "Yuzasi",
+  "@finishFinish": {
+    "description": "Seller tile form: label above the glossy/matte choice."
+  },
+  "finishGlossy": "Glyanets",
+  "@finishGlossy": {
+    "description": "Seller tile form and product list: glossy tile."
+  },
+  "finishMatte": "Mat",
+  "@finishMatte": {
+    "description": "Seller tile form and product list: matte tile."
+  },
+  "finishNeedFinish": "Yuzasini tanlang",
+  "@finishNeedFinish": {
+    "description": "Seller tile form: error when glossy/matte is not chosen."
+  },
+  "finishSize": "O'lchami",
+  "@finishSize": {
+    "description": "Seller tile form: label above the tile size chips."
+  },
+  "finishSizeOther": "Boshqa",
+  "@finishSizeOther": {
+    "description": "Seller tile form: size chip that opens two centimetre fields."
+  },
+  "finishSizeW": "Eni, sm",
+  "@finishSizeW": {
+    "description": "Seller tile form: custom tile width field."
+  },
+  "finishSizeH": "Bo'yi, sm",
+  "@finishSizeH": {
+    "description": "Seller tile form: custom tile length field."
+  },
+  "finishNeedSize": "O'lchamini tanlang",
+  "@finishNeedSize": {
+    "description": "Seller tile form: error when no size is chosen."
+  },
+  "finishSizeInvalid": "5 dan 200 sm gacha",
+  "@finishSizeInvalid": {
+    "description": "Seller tile form: error under a custom size field out of range."
+  },
+  "finishWhere": "Qayerga",
+  "@finishWhere": {
+    "description": "Seller tile form: label above the floor/wall/both choice."
+  },
+  "finishPol": "Pol",
+  "@finishPol": {
+    "description": "Seller tile form and product list: tile for the floor."
+  },
+  "finishDevor": "Devor",
+  "@finishDevor": {
+    "description": "Seller tile form and product list: tile for the wall."
+  },
+  "finishBoth": "Ikkalasiga",
+  "@finishBoth": {
+    "description": "Seller tile form and product list: tile for both floor and wall."
+  },
+  "finishNeedWhere": "Qayerga ekanini tanlang",
+  "@finishNeedWhere": {
+    "description": "Seller tile form: error when floor/wall/both is not chosen."
+  },
+  "finishPrice": "Narxi, so'm/m²",
+  "@finishPrice": {
+    "description": "Seller tile or parquet form: price per square metre field."
+  },
+  "finishNeedPrice": "Narxini kiriting",
+  "@finishNeedPrice": {
+    "description": "Seller tile or parquet form: error when the price is empty."
+  },
+  "finishPriceInvalid": "1 000 dan 20 000 000 so'mgacha",
+  "@finishPriceInvalid": {
+    "description": "Seller tile or parquet form: error when the price is out of range."
+  },
+  "finishBoardType": "Turi",
+  "@finishBoardType": {
+    "description": "Seller parquet form: label above the parquet/laminate choice."
+  },
+  "finishParket": "Parket",
+  "@finishParket": {
+    "description": "Seller parquet form and product list: parquet."
+  },
+  "finishLaminat": "Laminat",
+  "@finishLaminat": {
+    "description": "Seller parquet form and product list: laminate."
+  },
+  "finishNeedBoardType": "Turini tanlang",
+  "@finishNeedBoardType": {
+    "description": "Seller parquet form: error when parquet/laminate is not chosen."
+  },
+  "finishThickness": "Qalinligi, mm (ixtiyoriy)",
+  "@finishThickness": {
+    "description": "Seller parquet form: optional thickness field."
+  },
+  "finishThicknessInvalid": "2 dan 30 mm gacha",
+  "@finishThicknessInvalid": {
+    "description": "Seller parquet form: error when the thickness is out of range."
+  },
+  "finishSentForReview": "Tekshiruvga yuborildi",
+  "@finishSentForReview": {
+    "description": "Snackbar after a tile or parquet is added or sent back to review."
+  },
+  "finishUpdated": "Saqlandi",
+  "@finishUpdated": {
+    "description": "Snackbar after a tile or parquet edit that needs no review."
+  },
+  "finishPhotoLocked": "Tasdiqlangan mahsulot rasmini almashtirib bo'lmaydi — yangisini qo'shing.",
+  "@finishPhotoLocked": {
+    "description": "Seller tile or parquet form: note on an approved product whose photo is locked."
+  },
+  "finishRejectedResubmit": "Rad etilgan. Saqlasangiz, qayta tekshiruvga yuboriladi.",
+  "@finishRejectedResubmit": {
+    "description": "Seller tile or parquet form: note on a rejected product."
+  },
+  "finishRecheckTitle": "Qayta tekshiruv",
+  "@finishRecheckTitle": {
+    "description": "Seller tile or parquet form: title of the dialog before an approved product's price or property changes."
+  },
+  "finishRecheckBody": "Narx yoki xususiyat o'zgarsa, mahsulot qayta tekshiruvga tushadi",
+  "@finishRecheckBody": {
+    "description": "Seller tile or parquet form: dialog body before an approved product's price or property changes."
+  },
+  "finishRecheckConfirm": "Davom etish",
+  "@finishRecheckConfirm": {
+    "description": "Seller tile or parquet form: confirm button in the review-again dialog."
+  },
+  "finishFailed": "Saqlab bo'lmadi. Qayta urinib ko'ring.",
+  "@finishFailed": {
+    "description": "Seller tile or parquet form: generic save failure."
   }
 }

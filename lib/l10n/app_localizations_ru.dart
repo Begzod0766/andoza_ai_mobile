@@ -3640,4 +3640,118 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get addProductNeedType => 'Выберите тип мебели';
+
+  @override
+  String get finishAddTileTitle => 'Добавить плитку';
+
+  @override
+  String get finishAddBoardTitle => 'Добавить паркет / ламинат';
+
+  @override
+  String get finishEditTitle => 'Изменить товар';
+
+  @override
+  String get finishPhotoHint => 'Снимите поверхность крупно, при ровном свете';
+
+  @override
+  String get finishNeedPhoto => 'Добавьте фото';
+
+  @override
+  String get finishFinish => 'Поверхность';
+
+  @override
+  String get finishGlossy => 'Глянцевая';
+
+  @override
+  String get finishMatte => 'Матовая';
+
+  @override
+  String get finishNeedFinish => 'Выберите поверхность';
+
+  @override
+  String get finishSize => 'Размер';
+
+  @override
+  String get finishSizeOther => 'Другой';
+
+  @override
+  String get finishSizeW => 'Ширина, см';
+
+  @override
+  String get finishSizeH => 'Длина, см';
+
+  @override
+  String get finishNeedSize => 'Выберите размер';
+
+  @override
+  String get finishSizeInvalid => 'От 5 до 200 см';
+
+  @override
+  String get finishWhere => 'Куда';
+
+  @override
+  String get finishPol => 'Пол';
+
+  @override
+  String get finishDevor => 'Стена';
+
+  @override
+  String get finishBoth => 'Пол и стена';
+
+  @override
+  String get finishNeedWhere => 'Выберите, куда';
+
+  @override
+  String get finishPrice => 'Цена, сум/м²';
+
+  @override
+  String get finishNeedPrice => 'Укажите цену';
+
+  @override
+  String get finishPriceInvalid => 'От 1 000 до 20 000 000 сум';
+
+  @override
+  String get finishBoardType => 'Тип';
+
+  @override
+  String get finishParket => 'Паркет';
+
+  @override
+  String get finishLaminat => 'Ламинат';
+
+  @override
+  String get finishNeedBoardType => 'Выберите тип';
+
+  @override
+  String get finishThickness => 'Толщина, мм (необязательно)';
+
+  @override
+  String get finishThicknessInvalid => 'От 2 до 30 мм';
+
+  @override
+  String get finishSentForReview => 'Отправлено на проверку';
+
+  @override
+  String get finishUpdated => 'Сохранено';
+
+  @override
+  String get finishPhotoLocked =>
+      'Фото одобренного товара заменить нельзя — добавьте новый.';
+
+  @override
+  String get finishRejectedResubmit =>
+      'Отклонено. После сохранения уйдёт на повторную проверку.';
+
+  @override
+  String get finishRecheckTitle => 'Повторная проверка';
+
+  @override
+  String get finishRecheckBody =>
+      'При изменении цены или свойств товар снова уйдёт на проверку';
+
+  @override
+  String get finishRecheckConfirm => 'Продолжить';
+
+  @override
+  String get finishFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
 }

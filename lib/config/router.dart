@@ -23,6 +23,7 @@ import '../screens/scanning/flat_scan_review_page.dart';
 import '../screens/scanning/room_scan_review_page.dart';
 import '../models/api/api.dart' show Furniture;
 import '../models/business_profile.dart' show ShopWallpaper;
+import '../models/seller_material.dart';
 import '../models/estimate_model.dart';
 import '../screens/estimation/e1_estimation_intro_screen.dart';
 import '../screens/estimation/e2_material_costs_screen.dart';
@@ -32,6 +33,7 @@ import '../providers/business_provider.dart' show BusinessKind;
 import '../screens/business/business_apply_screen.dart';
 import '../screens/business/business_screen.dart';
 import '../screens/business/add_product_screen.dart';
+import '../screens/business/add_finish_screen.dart';
 import '../screens/business/add_wallpaper_screen.dart';
 import '../screens/business/edit_shop_screen.dart';
 import '../screens/business/edit_usta_screen.dart';
@@ -391,6 +393,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/business/add-wallpaper',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddWallpaperScreen(wallpaper: state.extra as ShopWallpaper?),
+      ),
+      GoRoute(
+        path: '/business/add-tile',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            AddFinishScreen(kind: FinishKind.tile, material: state.extra as SellerMaterial?),
+      ),
+      GoRoute(
+        path: '/business/add-board',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            AddFinishScreen(kind: FinishKind.board, material: state.extra as SellerMaterial?),
       ),
       GoRoute(
         path: '/business/apply/:kind',

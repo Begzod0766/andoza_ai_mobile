@@ -3634,4 +3634,119 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addProductNeedType => 'Pick the furniture type';
+
+  @override
+  String get finishAddTileTitle => 'Add tile';
+
+  @override
+  String get finishAddBoardTitle => 'Add parquet / laminate';
+
+  @override
+  String get finishEditTitle => 'Edit product';
+
+  @override
+  String get finishPhotoHint =>
+      'Photograph the surface up close, in even light';
+
+  @override
+  String get finishNeedPhoto => 'Add a photo';
+
+  @override
+  String get finishFinish => 'Finish';
+
+  @override
+  String get finishGlossy => 'Glossy';
+
+  @override
+  String get finishMatte => 'Matte';
+
+  @override
+  String get finishNeedFinish => 'Pick the finish';
+
+  @override
+  String get finishSize => 'Size';
+
+  @override
+  String get finishSizeOther => 'Other';
+
+  @override
+  String get finishSizeW => 'Width, cm';
+
+  @override
+  String get finishSizeH => 'Length, cm';
+
+  @override
+  String get finishNeedSize => 'Pick the size';
+
+  @override
+  String get finishSizeInvalid => '5 to 200 cm';
+
+  @override
+  String get finishWhere => 'Where';
+
+  @override
+  String get finishPol => 'Floor';
+
+  @override
+  String get finishDevor => 'Wall';
+
+  @override
+  String get finishBoth => 'Floor and wall';
+
+  @override
+  String get finishNeedWhere => 'Pick where it goes';
+
+  @override
+  String get finishPrice => 'Price, so\'m/m²';
+
+  @override
+  String get finishNeedPrice => 'Enter the price';
+
+  @override
+  String get finishPriceInvalid => '1,000 to 20,000,000 so\'m';
+
+  @override
+  String get finishBoardType => 'Type';
+
+  @override
+  String get finishParket => 'Parquet';
+
+  @override
+  String get finishLaminat => 'Laminate';
+
+  @override
+  String get finishNeedBoardType => 'Pick the type';
+
+  @override
+  String get finishThickness => 'Thickness, mm (optional)';
+
+  @override
+  String get finishThicknessInvalid => '2 to 30 mm';
+
+  @override
+  String get finishSentForReview => 'Sent for review';
+
+  @override
+  String get finishUpdated => 'Saved';
+
+  @override
+  String get finishPhotoLocked =>
+      'An approved product\'s photo cannot change — add a new one.';
+
+  @override
+  String get finishRejectedResubmit =>
+      'Rejected. Saving sends it back for review.';
+
+  @override
+  String get finishRecheckTitle => 'Review again';
+
+  @override
+  String get finishRecheckBody =>
+      'Changing the price or a property sends the product back for review';
+
+  @override
+  String get finishRecheckConfirm => 'Continue';
+
+  @override
+  String get finishFailed => 'Could not save. Try again.';
 }

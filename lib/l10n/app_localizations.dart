@@ -6675,6 +6675,228 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Mebel turini tanlang'**
   String get addProductNeedType;
+
+  /// Seller tile form: app bar title when adding.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kafel qo\'shish'**
+  String get finishAddTileTitle;
+
+  /// Seller parquet/laminate form: app bar title when adding.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parket / laminat qo\'shish'**
+  String get finishAddBoardTitle;
+
+  /// Seller tile or parquet form: app bar title when editing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulotni tahrirlash'**
+  String get finishEditTitle;
+
+  /// Seller tile or parquet form: hint above the photo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuzasini yaqindan, tekis yorug\'likda suratga oling'**
+  String get finishPhotoHint;
+
+  /// Seller tile or parquet form: error when submitting without a photo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm qo\'shing'**
+  String get finishNeedPhoto;
+
+  /// Seller tile form: label above the glossy/matte choice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuzasi'**
+  String get finishFinish;
+
+  /// Seller tile form and product list: glossy tile.
+  ///
+  /// In uz, this message translates to:
+  /// **'Glyanets'**
+  String get finishGlossy;
+
+  /// Seller tile form and product list: matte tile.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mat'**
+  String get finishMatte;
+
+  /// Seller tile form: error when glossy/matte is not chosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuzasini tanlang'**
+  String get finishNeedFinish;
+
+  /// Seller tile form: label above the tile size chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'lchami'**
+  String get finishSize;
+
+  /// Seller tile form: size chip that opens two centimetre fields.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa'**
+  String get finishSizeOther;
+
+  /// Seller tile form: custom tile width field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni, sm'**
+  String get finishSizeW;
+
+  /// Seller tile form: custom tile length field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yi, sm'**
+  String get finishSizeH;
+
+  /// Seller tile form: error when no size is chosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'lchamini tanlang'**
+  String get finishNeedSize;
+
+  /// Seller tile form: error under a custom size field out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'5 dan 200 sm gacha'**
+  String get finishSizeInvalid;
+
+  /// Seller tile form: label above the floor/wall/both choice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayerga'**
+  String get finishWhere;
+
+  /// Seller tile form and product list: tile for the floor.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pol'**
+  String get finishPol;
+
+  /// Seller tile form and product list: tile for the wall.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devor'**
+  String get finishDevor;
+
+  /// Seller tile form and product list: tile for both floor and wall.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikkalasiga'**
+  String get finishBoth;
+
+  /// Seller tile form: error when floor/wall/both is not chosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayerga ekanini tanlang'**
+  String get finishNeedWhere;
+
+  /// Seller tile or parquet form: price per square metre field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxi, so\'m/m²'**
+  String get finishPrice;
+
+  /// Seller tile or parquet form: error when the price is empty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxini kiriting'**
+  String get finishNeedPrice;
+
+  /// Seller tile or parquet form: error when the price is out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 000 dan 20 000 000 so\'mgacha'**
+  String get finishPriceInvalid;
+
+  /// Seller parquet form: label above the parquet/laminate choice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Turi'**
+  String get finishBoardType;
+
+  /// Seller parquet form and product list: parquet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parket'**
+  String get finishParket;
+
+  /// Seller parquet form and product list: laminate.
+  ///
+  /// In uz, this message translates to:
+  /// **'Laminat'**
+  String get finishLaminat;
+
+  /// Seller parquet form: error when parquet/laminate is not chosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Turini tanlang'**
+  String get finishNeedBoardType;
+
+  /// Seller parquet form: optional thickness field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qalinligi, mm (ixtiyoriy)'**
+  String get finishThickness;
+
+  /// Seller parquet form: error when the thickness is out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'2 dan 30 mm gacha'**
+  String get finishThicknessInvalid;
+
+  /// Snackbar after a tile or parquet is added or sent back to review.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshiruvga yuborildi'**
+  String get finishSentForReview;
+
+  /// Snackbar after a tile or parquet edit that needs no review.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlandi'**
+  String get finishUpdated;
+
+  /// Seller tile or parquet form: note on an approved product whose photo is locked.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tasdiqlangan mahsulot rasmini almashtirib bo\'lmaydi — yangisini qo\'shing.'**
+  String get finishPhotoLocked;
+
+  /// Seller tile or parquet form: note on a rejected product.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rad etilgan. Saqlasangiz, qayta tekshiruvga yuboriladi.'**
+  String get finishRejectedResubmit;
+
+  /// Seller tile or parquet form: title of the dialog before an approved product's price or property changes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta tekshiruv'**
+  String get finishRecheckTitle;
+
+  /// Seller tile or parquet form: dialog body before an approved product's price or property changes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narx yoki xususiyat o\'zgarsa, mahsulot qayta tekshiruvga tushadi'**
+  String get finishRecheckBody;
+
+  /// Seller tile or parquet form: confirm button in the review-again dialog.
+  ///
+  /// In uz, this message translates to:
+  /// **'Davom etish'**
+  String get finishRecheckConfirm;
+
+  /// Seller tile or parquet form: generic save failure.
+  ///
+  /// In uz, this message translates to:
+  /// **'Saqlab bo\'lmadi. Qayta urinib ko\'ring.'**
+  String get finishFailed;
 }
 
 class _AppLocalizationsDelegate

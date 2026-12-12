@@ -2884,5 +2884,153 @@
   "addProductNeedType": "Выберите тип мебели",
   "@addProductNeedType": {
     "description": "Seller add-furniture form: error when submitting without picking a furniture type."
+  },
+  "finishAddTileTitle": "Добавить плитку",
+  "@finishAddTileTitle": {
+    "description": "Seller tile form: app bar title when adding."
+  },
+  "finishAddBoardTitle": "Добавить паркет / ламинат",
+  "@finishAddBoardTitle": {
+    "description": "Seller parquet/laminate form: app bar title when adding."
+  },
+  "finishEditTitle": "Изменить товар",
+  "@finishEditTitle": {
+    "description": "Seller tile or parquet form: app bar title when editing."
+  },
+  "finishPhotoHint": "Снимите поверхность крупно, при ровном свете",
+  "@finishPhotoHint": {
+    "description": "Seller tile or parquet form: hint above the photo."
+  },
+  "finishNeedPhoto": "Добавьте фото",
+  "@finishNeedPhoto": {
+    "description": "Seller tile or parquet form: error when submitting without a photo."
+  },
+  "finishFinish": "Поверхность",
+  "@finishFinish": {
+    "description": "Seller tile form: label above the glossy/matte choice."
+  },
+  "finishGlossy": "Глянцевая",
+  "@finishGlossy": {
+    "description": "Seller tile form and product list: glossy tile."
+  },
+  "finishMatte": "Матовая",
+  "@finishMatte": {
+    "description": "Seller tile form and product list: matte tile."
+  },
+  "finishNeedFinish": "Выберите поверхность",
+  "@finishNeedFinish": {
+    "description": "Seller tile form: error when glossy/matte is not chosen."
+  },
+  "finishSize": "Размер",
+  "@finishSize": {
+    "description": "Seller tile form: label above the tile size chips."
+  },
+  "finishSizeOther": "Другой",
+  "@finishSizeOther": {
+    "description": "Seller tile form: size chip that opens two centimetre fields."
+  },
+  "finishSizeW": "Ширина, см",
+  "@finishSizeW": {
+    "description": "Seller tile form: custom tile width field."
+  },
+  "finishSizeH": "Длина, см",
+  "@finishSizeH": {
+    "description": "Seller tile form: custom tile length field."
+  },
+  "finishNeedSize": "Выберите размер",
+  "@finishNeedSize": {
+    "description": "Seller tile form: error when no size is chosen."
+  },
+  "finishSizeInvalid": "От 5 до 200 см",
+  "@finishSizeInvalid": {
+    "description": "Seller tile form: error under a custom size field out of range."
+  },
+  "finishWhere": "Куда",
+  "@finishWhere": {
+    "description": "Seller tile form: label above the floor/wall/both choice."
+  },
+  "finishPol": "Пол",
+  "@finishPol": {
+    "description": "Seller tile form and product list: tile for the floor."
+  },
+  "finishDevor": "Стена",
+  "@finishDevor": {
+    "description": "Seller tile form and product list: tile for the wall."
+  },
+  "finishBoth": "Пол и стена",
+  "@finishBoth": {
+    "description": "Seller tile form and product list: tile for both floor and wall."
+  },
+  "finishNeedWhere": "Выберите, куда",
+  "@finishNeedWhere": {
+    "description": "Seller tile form: error when floor/wall/both is not chosen."
+  },
+  "finishPrice": "Цена, сум/м²",
+  "@finishPrice": {
+    "description": "Seller tile or parquet form: price per square metre field."
+  },
+  "finishNeedPrice": "Укажите цену",
+  "@finishNeedPrice": {
+    "description": "Seller tile or parquet form: error when the price is empty."
+  },
+  "finishPriceInvalid": "От 1 000 до 20 000 000 сум",
+  "@finishPriceInvalid": {
+    "description": "Seller tile or parquet form: error when the price is out of range."
+  },
+  "finishBoardType": "Тип",
+  "@finishBoardType": {
+    "description": "Seller parquet form: label above the parquet/laminate choice."
+  },
+  "finishParket": "Паркет",
+  "@finishParket": {
+    "description": "Seller parquet form and product list: parquet."
+  },
+  "finishLaminat": "Ламинат",
+  "@finishLaminat": {
+    "description": "Seller parquet form and product list: laminate."
+  },
+  "finishNeedBoardType": "Выберите тип",
+  "@finishNeedBoardType": {
+    "description": "Seller parquet form: error when parquet/laminate is not chosen."
+  },
+  "finishThickness": "Толщина, мм (необязательно)",
+  "@finishThickness": {
+    "description": "Seller parquet form: optional thickness field."
+  },
+  "finishThicknessInvalid": "От 2 до 30 мм",
+  "@finishThicknessInvalid": {
+    "description": "Seller parquet form: error when the thickness is out of range."
+  },
+  "finishSentForReview": "Отправлено на проверку",
+  "@finishSentForReview": {
+    "description": "Snackbar after a tile or parquet is added or sent back to review."
+  },
+  "finishUpdated": "Сохранено",
+  "@finishUpdated": {
+    "description": "Snackbar after a tile or parquet edit that needs no review."
+  },
+  "finishPhotoLocked": "Фото одобренного товара заменить нельзя — добавьте новый.",
+  "@finishPhotoLocked": {
+    "description": "Seller tile or parquet form: note on an approved product whose photo is locked."
+  },
+  "finishRejectedResubmit": "Отклонено. После сохранения уйдёт на повторную проверку.",
+  "@finishRejectedResubmit": {
+    "description": "Seller tile or parquet form: note on a rejected product."
+  },
+  "finishRecheckTitle": "Повторная проверка",
+  "@finishRecheckTitle": {
+    "description": "Seller tile or parquet form: title of the dialog before an approved product's price or property changes."
+  },
+  "finishRecheckBody": "При изменении цены или свойств товар снова уйдёт на проверку",
+  "@finishRecheckBody": {
+    "description": "Seller tile or parquet form: dialog body before an approved product's price or property changes."
+  },
+  "finishRecheckConfirm": "Продолжить",
+  "@finishRecheckConfirm": {
+    "description": "Seller tile or parquet form: confirm button in the review-again dialog."
+  },
+  "finishFailed": "Не удалось сохранить. Попробуйте ещё раз.",
+  "@finishFailed": {
+    "description": "Seller tile or parquet form: generic save failure."
   }
 }
