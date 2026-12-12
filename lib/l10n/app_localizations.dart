@@ -3988,10 +3988,10 @@ abstract class AppLocalizations {
   /// **'Bolalar xonasi'**
   String get roomBolalar;
 
-  /// Room type: study / home office
+  /// Room type: a study at home (not an office, which is roomOfis)
   ///
   /// In uz, this message translates to:
-  /// **'Kabinet'**
+  /// **'Uy kabineti'**
   String get roomKabinet;
 
   /// Wizard first step: room type question
@@ -4011,6 +4011,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Xona turi'**
   String get scanReviewRoomType;
+
+  /// Scan review: button on the folded room-type line that opens the type grid again
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'zgartirish'**
+  String get scanReviewRoomTypeChange;
 
   /// Room type: hallway / entrance hall
   ///

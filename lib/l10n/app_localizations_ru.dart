@@ -2178,7 +2178,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get roomBolalar => 'Детская';
 
   @override
-  String get roomKabinet => 'Кабинет';
+  String get roomKabinet => 'Домашний кабинет';
 
   @override
   String get wizardRoomTypeQuestion => 'Какая комната?';
@@ -2189,6 +2189,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanReviewRoomType => 'Тип комнаты';
+
+  @override
+  String get scanReviewRoomTypeChange => 'Изменить';
 
   @override
   String get roomDahliz => 'Прихожая';
