@@ -343,7 +343,10 @@ class RoomScanService {
   /// room's walls as uploaded (see [wallIndexForCamera]); a photo that hits
   /// no wall reliably is left out. Floor and ceiling photos (≤ 2 of each) go
   /// as `surface_frames` with their kinds in `surfaces` (backend 2026-12-11;
-  /// an older backend ignores them).
+  /// an older backend ignores them). Each wall photo's window share (0…1,
+  /// null when unknown) goes in `window_shares`, parallel to `wall_indexes`
+  /// (2026-12-12): the backend ignores unknown form fields today and can use
+  /// it later to distrust a backlit photo.
   ///
   /// Fire and forget: never throws, shows nothing (429 = daily limit, 502 =
   /// the model failed; the Studio offers photos instead). Deletes every photo
@@ -358,6 +361,7 @@ class RoomScanService {
       final matched = matchFramesToWalls(scan.room.walls, scan.frames);
       final files = <(String, List<int>, String, String)>[];
       final indexes = <int>[];
+      final windowShares = <double?>[];
       for (var i = 0; i < matched.length; i++) {
         final file = File(matched[i].frame.path);
         if (!await file.exists()) continue;
@@ -365,6 +369,8 @@ class RoomScanService {
         if (bytes.isEmpty || bytes.length > maxFrameBytes) continue;
         files.add(('frames', bytes, 'wall_$i.jpg', 'image/jpeg'));
         indexes.add(matched[i].wallIndex);
+        final share = matched[i].frame.windowShare;
+        windowShares.add(share == null ? null : (share * 100).round() / 100);
       }
       final surfaces = <String>[];
       final picked = pickSurfaceFrames(scan.frames);
@@ -388,6 +394,7 @@ class RoomScanService {
         files: files,
         fields: {
           'wall_indexes': jsonEncode(indexes),
+          if (windowShares.any((s) => s != null)) 'window_shares': jsonEncode(windowShares),
           if (surfaces.isNotEmpty) 'surfaces': jsonEncode(surfaces),
         },
         fromJson: (_) {},

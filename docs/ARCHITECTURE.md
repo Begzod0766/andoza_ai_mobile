@@ -229,8 +229,9 @@ Metodlar:
 - `isSupported` → `{supported, reason, multiRoom}`, `reason` qiymati `no_lidar` yoki `ios_too_old`; `multiRoom` faqat LiDAR va iOS 17+ da `true`;
 - `scanRoom` → `{json, usdzPath, version: "roomplan-1", frames}`, bekor qilinsa `null`;
 - `scanRooms` (iOS 17+, argument `{labels}`) → `{rooms: [{json, usdzPath, frames}], version, partial}`, bekor qilinsa `null` (`MultiRoomScanViewController.swift`);
-- `frames` — devor, pol va ship rasmlari: `[{path, camera, surface?}]`, `camera` — kamera holati (16 son, column-major);
-  `surface` faqat pol (`"floor"`) va ship (`"ceiling"`) rasmlarida bor.
+- `frames` — devor, pol va ship rasmlari: `[{path, camera, surface?, windowShare?}]`, `camera` — kamera holati (16 son, column-major);
+  `surface` faqat pol (`"floor"`) va ship (`"ceiling"`) rasmlarida bor; `windowShare` (0–1) — devor rasmida
+  ko'ringan devorning qancha qismi deraza.
 - `scanObject` → `{usdzPath}` (iOS 17 Object Capture, hozircha hech qaysi ekran chaqirmaydi).
 
 **Oqim:**
@@ -302,7 +303,15 @@ proyektor va devor rasmi tushib qolgani uchun): 4 m dan uzun devorga — har yar
 markazining chap/o'ng tomoni, nur tekkan nuqta bo'yicha) bittadan eng yaxshisi; ≤ 4 m devorga —
 kamida 0.6 m oraliqdagi eng yaxshi juftlik (uzoqroq juftlikka kichik ustunlik). Ballda devorni
 poldan shiftgacha, avvalo ship chizig'ini ko'rsatgan kadr ustun (`WallFrameGeometry.heightFit`,
-vertikal FOV kamera intrinsics'idan); bunday kadr bo'lmasa ham eng yaxshisi qoladi. 0.5 m dan
+vertikal FOV kamera intrinsics'idan); bunday kadr bo'lmasa ham eng yaxshisi qoladi.
+Deraza tomonga qaragan kadr ball yo'qotadi (2026-12-12, sinfxona 28b77c10: devorning 46 % i
+deraza, ikkala kadr ham orqadan yoritilgan, sariq devor qora o'qildi): RoomPlan derazalari
+devor koordinatasiga qo'yiladi (`attachWindows`, iOS 17+ da `parentIdentifier` bo'yicha),
+kadrda ko'ringan devorning deraza ulushi (`windowShare`, 9 × 7 nur) to'liq, markaziy nur
+oynaga tushsa yana 0.3 ayriladi. Kuygan (oq bo'lib ketgan) kadr ham ball yo'qotadi: luma
+tekisligining har 16-pikselidan Y ≥ 250 ulushi (`FrameExposure`) 5 % dan oshsa ball kamayadi,
+25 % dan oshsa o'sha devorda (uzun devorda — o'sha yarmida) boshqa kadr bo'lsa tashlanadi.
+Yarmida boshqa kadr bo'lmasa, eng yaxshi deraza yoki kuygan kadr baribir qoladi. 0.5 m dan
 tor devorga kadr olinmaydi (backend ularni tashlaydi, andoza_ai#546; Dart matcher ham). Kadr darhol ≤ 1280 px JPEG qilib
 `tmp/roomscan-frames/` ga yoziladi. Dart'da `wall_frame_matcher.dart` kamera nurini
 yuklangan `CapturedRoom` devorlariga (`dimensions` borlari, backend kabi) tushiradi va
