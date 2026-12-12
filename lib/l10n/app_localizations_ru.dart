@@ -1212,6 +1212,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get roomDefaultName => 'Комната';
 
   @override
+  String get myRoomDefaultName => 'Моя комната';
+
+  @override
   String get ceilingHeightLabel => 'Высота потолка';
 
   @override

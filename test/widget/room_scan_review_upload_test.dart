@@ -12,6 +12,7 @@ import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
 import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
+import 'package:tamir_uy_mobile_flutter/providers/room_provider.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 import 'package:tamir_uy_mobile_flutter/utils/error_mapper.dart';
 import '../fixtures/typed_plan.dart';
@@ -165,6 +166,44 @@ void main() {
       expect(service.framesDiscarded, 1);
     },
   );
+
+  testWidgets('a scan saved from a Russian app is named in Russian, not «Mening xonam»',
+      (tester) async {
+    final router = GoRouter(
+      initialLocation: '/review',
+      routes: [
+        GoRoute(path: '/review', builder: (_, _) => RoomScanReviewPage(args: _args())),
+        GoRoute(path: '/studio/:roomId', builder: (_, _) => const Scaffold()),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          roomPersistenceProvider.overrideWith((r) => _FakePersistence(r)),
+          roomScanServiceProvider.overrideWithValue(_FailingScanService()),
+        ],
+        child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('ru'),
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final container = ProviderScope.containerOf(tester.element(find.byType(RoomScanReviewPage)));
+
+    final continueButton = find.text('Продолжить');
+    await tester.scrollUntilVisible(continueButton, 300);
+    await tester.pumpAndSettle();
+    await tester.runAsync(() async {
+      await tester.tap(continueButton);
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
+    await tester.pumpAndSettle();
+
+    expect(container.read(activeRoomProvider)?.name, 'Моя комната');
+  });
 
   testWidgets('a failed save shows a plain message, not the exception', (tester) async {
     final router = GoRouter(
