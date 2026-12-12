@@ -123,7 +123,12 @@ final class WallFrameRecorder {
     guard !encoding, !walls.isEmpty, let frame = arSession.currentFrame else { return }
     var normal = false
     if case .normal = frame.camera.trackingState { normal = true }
-    let sample = FrameSample(time: frame.timestamp, camera: frame.camera.transform, trackingNormal: normal)
+    // The saved picture is the sensor image turned upright (see save): its
+    // height is the sensor's width, so the vertical FOV comes from fx.
+    let fx = frame.camera.intrinsics[0][0]
+    let halfFov: Float? = fx > 0 ? atan(Float(frame.camera.imageResolution.width) / 2 / fx) : nil
+    let sample = FrameSample(time: frame.timestamp, camera: frame.camera.transform,
+                             trackingNormal: normal, verticalHalfFov: halfFov)
     // Both see every sample (each judges motion from its own previous one); a
     // sample is never both a wall and a floor/ceiling photo (see SurfaceFrameSelector).
     let frameId = UUID()

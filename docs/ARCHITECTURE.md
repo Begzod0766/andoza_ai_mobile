@@ -288,7 +288,14 @@ o'zgarmaydi. Devorlar egri (`polygonCorners` devorlarda) va qavatlar (`story`) h
 markaziy nur devorning o'rta 80 % iga tushadi, kamera devorga ≤ 45° qiyshiq, 0.7–5 m,
 nur bo'ylab 0.25 m ichida boshqa devor yo'q (matcher burchak kadri deb tashlaydigan holat),
 telefon tez qimirlamaydi (≤ 0.6 rad/s, ≤ 0.5 m/s). (2026-12-10 gacha 35° va 1–4 m edi;
-haqiqiy skanda faqat 3 devorga rang chiqqani uchun yumshatildi.) Kadr darhol ≤ 1280 px JPEG qilib
+haqiqiy skanda faqat 3 devorga rang chiqqani uchun yumshatildi.) Qaysi 2 tasi qoladi
+(2026-12-12, sinfxona skanida ikkala kadr devorning bir qismini ko'rsatib, konditsioner,
+proyektor va devor rasmi tushib qolgani uchun): 4 m dan uzun devorga — har yarmiga (devor
+markazining chap/o'ng tomoni, nur tekkan nuqta bo'yicha) bittadan eng yaxshisi; ≤ 4 m devorga —
+kamida 0.6 m oraliqdagi eng yaxshi juftlik (uzoqroq juftlikka kichik ustunlik). Ballda devorni
+poldan shiftgacha, avvalo ship chizig'ini ko'rsatgan kadr ustun (`WallFrameGeometry.heightFit`,
+vertikal FOV kamera intrinsics'idan); bunday kadr bo'lmasa ham eng yaxshisi qoladi. 0.5 m dan
+tor devorga kadr olinmaydi (backend ularni tashlaydi, andoza_ai#546; Dart matcher ham). Kadr darhol ≤ 1280 px JPEG qilib
 `tmp/roomscan-frames/` ga yoziladi. Dart'da `wall_frame_matcher.dart` kamera nurini
 yuklangan `CapturedRoom` devorlariga (`dimensions` borlari, backend kabi) tushiradi va
 devor indeksini topadi; burchakka tushgan yoki ishonchsiz kadr tashlanadi. Ko'p xonali

@@ -216,6 +216,121 @@ final class WallFrameSelectorTests: XCTestCase {
     }
   }
 
+  // MARK: - Coverage of each wall (2026-12-12: a classroom scan missed the AC,
+  // the projector and a mural because both photos showed the same part)
+
+  // A 6 m × 2.7 m wall in the plane z = 0, centred at (0, 1.35, 0), facing +z.
+  let longWall = LiveWall(
+    id: UUID(), transform: WallFrameSelectorTests.wallTransform(centre: [0, 1.35, 0], yaw: 0),
+    width: 6, height: 2.7)
+
+  func testLongWallKeepsOnePhotoPerHalf() {
+    let s = WallFrameSelector()
+    // Two good shots of the left half, 1.2 m apart: both kept while the
+    // right half has nothing.
+    let left1 = Self.camera(at: [-1.2, 1.4, 2.6], lookingAt: [-1.2, 1.4, 0])
+    let left2 = Self.camera(at: [-1.4, 1.4, 2.6], lookingAt: [-2.4, 1.4, 0])  // off square, nearer the end
+    guard case .keep = offerSteady(s, left1, walls: [longWall], at: 0) else { return XCTFail() }
+    guard case .keep = offerSteady(s, left2, walls: [longWall], at: 10) else { return XCTFail() }
+    XCTAssertEqual(s.kept[longWall.id]?.count, 2)
+
+    // A worse, oblique shot of the right half still wins a place: it shows
+    // what neither left photo does.
+    let right = Self.camera(at: [0.5, 1.4, 2.6], lookingAt: [2, 1.4, 0])
+    guard case let .keep(_, _, evicted) = offerSteady(s, right, walls: [longWall], at: 20) else {
+      return XCTFail("the right half should get a photo")
+    }
+    XCTAssertEqual(evicted.count, 1)
+    let xs = (s.kept[longWall.id] ?? []).map(\.point.x).sorted()
+    XCTAssertEqual(xs.count, 2)
+    XCTAssertLessThan(xs[0], 0)
+    XCTAssertGreaterThan(xs[1], 0)
+    // The better left shot stayed.
+    XCTAssertEqual(xs[0], -1.2, accuracy: 0.05)
+  }
+
+  func testOnALongWallABetterShotReplacesOnlyItsOwnHalf() {
+    let s = WallFrameSelector()
+    let left = Self.camera(at: [-1.5, 1.4, 2.6], lookingAt: [-1.5, 1.4, 0])
+    let right = Self.camera(at: [0.5, 1.4, 2.6], lookingAt: [2, 1.4, 0])
+    offerSteady(s, left, walls: [longWall], at: 0)
+    offerSteady(s, right, walls: [longWall], at: 10)
+    let leftId = s.kept[longWall.id]?.first { $0.point.x < 0 }?.frameId
+    let rightId = s.kept[longWall.id]?.first { $0.point.x > 0 }?.frameId
+    XCTAssertNotNil(leftId)
+    XCTAssertNotNil(rightId)
+
+    // A square-on shot of the right half: it replaces the right photo, even
+    // if the left one scores lower.
+    let betterRight = Self.camera(at: [1.5, 1.4, 2.6], lookingAt: [1.5, 1.4, 0])
+    guard case let .keep(_, _, evicted) = offerSteady(s, betterRight, walls: [longWall], at: 20) else {
+      return XCTFail()
+    }
+    XCTAssertEqual(evicted, [rightId!])
+    XCTAssertTrue(s.kept[longWall.id]?.contains { $0.frameId == leftId } ?? false)
+  }
+
+  func testOnAShortWallAFarApartPairBeatsANearDuplicate() {
+    // 4 m wall (≤ 4 m keeps the best two): the two kept photos stay apart.
+    let s = WallFrameSelector()
+    let a = Self.camera(at: [-1, 1.4, 2], lookingAt: [-1, 1.4, 0])
+    let b = Self.camera(at: [-0.7, 1.4, 2.1], lookingAt: [-0.7, 1.4, 0])  // 0.3 m from a
+    offerSteady(s, a, walls: [wallA], at: 0)
+    offerSteady(s, b, walls: [wallA], at: 10)
+    XCTAssertEqual(s.kept[wallA.id]?.count, 1, "0.3 m apart is the same spot")
+    let c = Self.camera(at: [1.2, 1.4, 2.2], lookingAt: [1, 1.4, 0])
+    guard case .keep = offerSteady(s, c, walls: [wallA], at: 20) else { return XCTFail() }
+    XCTAssertEqual(s.kept[wallA.id]?.count, 2)
+  }
+
+  func testFloorToCeilingViewBeatsACloserCrop() {
+    let s = WallFrameSelector()
+    // 1.5 m away the 2.7 m wall does not fit: ceiling line and floor cut off.
+    let close = Self.camera(at: [0, 1.4, 1.5], lookingAt: [0, 1.4, 0])
+    // 2.9 m away it fits from floor to ceiling.
+    let whole = Self.camera(at: [0.1, 1.4, 2.9], lookingAt: [0.1, 1.4, 0])
+    guard case let .keep(closeId, _, _) = offerSteady(s, close, walls: [wallA], at: 0) else {
+      return XCTFail()
+    }
+    guard case let .keep(_, _, evicted) = offerSteady(s, whole, walls: [wallA], at: 10) else {
+      return XCTFail("the whole-height view should replace the crop of the same spot")
+    }
+    XCTAssertEqual(evicted, [closeId])
+  }
+
+  func testVerticalReachSeesTheCeilingLineFromFarEnough() {
+    let far = Self.camera(at: [0, 1.4, 2.9], lookingAt: [0, 1.4, 0])
+    let near = Self.camera(at: [0, 1.4, 1.5], lookingAt: [0, 1.4, 0])
+    let hf: Float = 0.55
+    let fFar = WallFrameGeometry.heightFit(camera: far, wall: wallA, halfFov: hf)
+    let fNear = WallFrameGeometry.heightFit(camera: near, wall: wallA, halfFov: hf)
+    XCTAssertEqual(fFar, 1, accuracy: 1e-4)
+    XCTAssertLessThan(fNear, 0.8)
+    // Tilted up a little toward the ceiling line, the near shot shows it.
+    let tilted = Self.camera(at: [0, 1.4, 1.5], lookingAt: [0, 1.75, 0])
+    XCTAssertGreaterThan(WallFrameGeometry.heightFit(camera: tilted, wall: wallA, halfFov: hf), fNear)
+    // A wider lens (from the camera intrinsics) fits more.
+    XCTAssertGreaterThan(WallFrameGeometry.heightFit(camera: near, wall: wallA, halfFov: 0.8), fNear)
+  }
+
+  func testATallWallWithNoWholeViewStillGetsItsBestPhoto() {
+    // The owner's 4.4 m office: no shot fits floor to ceiling, keep one anyway.
+    let tall = LiveWall(id: UUID(), transform: Self.wallTransform(centre: [0, 2.2, 0], yaw: 0),
+                        width: 4, height: 4.4)
+    let cam = Self.camera(at: [0, 1.4, 2], lookingAt: [0, 1.6, 0])
+    guard case .keep = offerSteady(WallFrameSelector(), cam, walls: [tall], at: 0) else {
+      return XCTFail("a wall with no whole view still gets a photo")
+    }
+  }
+
+  func testAWallUnderHalfAMetreGetsNoPhoto() {
+    // The backend drops walls under 0.5 m (andoza_ai#546).
+    let stub = LiveWall(id: UUID(), transform: Self.wallTransform(centre: [0, 1.35, 0], yaw: 0),
+                        width: 0.4, height: 2.7)
+    let cam = Self.camera(at: [0, 1.4, 1.5], lookingAt: [0, 1.4, 0])
+    XCTAssertEqual(offerSteady(WallFrameSelector(), cam, walls: [stub], at: 0), .skip)
+  }
+
   // MARK: - Coverage
 
   func wall(width: Float, at centre: SIMD3<Float> = [0, 1.35, 0], yaw: Float = 0) -> LiveWall {
