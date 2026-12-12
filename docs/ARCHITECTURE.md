@@ -145,7 +145,7 @@ xona yangi loyihaga tushadi. Har yo'l «Smetani ko'rish» bilan tugaydi.
 | Ustalar | `/masters/u1`, `/u3`, `/u4`, `/u5` | Xarita, qidiruv ro'yxati (ism, kasb 3 tilda, tuman; «Xaritada» natijalarni xaritaga qaytaradi), profil, ustaga smeta yuborish |
 | Profil | `/profile`, `/profile/settings`, `/onboarding/e7`, `/onboarding/e8` | Til, versiya, maxfiylik, hisobni o'chirish |
 | Mebel ustaxonasi | `/mebel` | WebView, pastda batafsil |
-| Biznes (do'kon yoki usta egasi) | `/business` va `/business/*` | Murojaatlar, buyurtmalar, statistika, portfolio, mahsulotlar (Mebel / Oboylar tablari; `/business/products/new`, `/business/add-wallpaper` — oboy qo'shish va tahrirlash, `ShopWallpaper` `extra` bilan), ariza |
+| Biznes (do'kon yoki usta egasi) | `/business` va `/business/*` | Murojaatlar, buyurtmalar, statistika, portfolio, mahsulotlar (Mebel / Oboylar / Kafel va parket tablari; `/business/products/new` — mebel, 11 turli to'r; `/business/add-wallpaper` — oboy qo'shish va tahrirlash, `ShopWallpaper` `extra` bilan; `/business/add-tile`, `/business/add-board` — kafel va parket/laminat, `SellerMaterial` `extra` bilan), ariza |
 
 ## 3D studiya (WebView)
 

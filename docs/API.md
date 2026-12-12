@@ -58,7 +58,7 @@ Hammasi `/api/v1` ga nisbatan. Har bir mavzu uchun bitta repository fayli (`lib/
 | Buyurtmalar | `GET/POST /orders` | `orders_repository.dart` |
 | Oboylar | `GET /wallpapers`; `POST /wallpapers` (multipart) | `wallpaper_repository.dart` |
 | Biznes: rollar | `GET /account/roles` | `business_repository.dart` |
-| Biznes: do'kon | `GET/POST/PATCH /seller/store`, `POST /seller/store/resubmit`; `GET/POST /seller/furniture`, `PATCH/DELETE /seller/furniture/{id}`; `GET/POST /seller/wallpapers`, `PATCH/DELETE /seller/wallpapers/{id}`; `GET /seller/inquiries`, `PATCH /seller/inquiries/{id}`; `GET /seller/orders`, `PATCH /seller/orders/{id}/status`; `GET /seller/stats` | `business_repository.dart` |
+| Biznes: do'kon | `GET/POST/PATCH /seller/store`, `POST /seller/store/resubmit`; `GET/POST /seller/furniture`, `PATCH/DELETE /seller/furniture/{id}`; `GET/POST /seller/wallpapers`, `PATCH/DELETE /seller/wallpapers/{id}`; `GET/POST /seller/materials`, `PATCH/DELETE /seller/materials/{id}` (`seller_material_repository.dart`); `GET /seller/inquiries`, `PATCH /seller/inquiries/{id}`; `GET /seller/orders`, `PATCH /seller/orders/{id}/status`; `GET /seller/stats` | `business_repository.dart` |
 | Biznes: rasmdan model | `POST /models/from-photo`; `GET /jobs/{id}`; `GET /models/from-photo/glb` | `business_repository.dart` |
 | Biznes: usta | `GET/POST/PATCH /usta/profile`, `POST /usta/profile/resubmit`; `GET/POST /usta/portfolio`, `DELETE /usta/portfolio/{id}`; `GET /ustalar/{id}/portfolio`; `GET /usta/leads`, `PATCH /usta/leads/{id}`; `POST /leads` | `business_repository.dart` |
 | Shikoyat | `POST /reports` (`target_type`: `usta` / `product` / `seller` / `portfolio_item` / `wallpaper`, `target_id`, `reason`: `spam` / `inappropriate` / `fraud` / `other`, `details?`). Ustani bloklash faqat qurilmada (`blocked_ustalar`, SharedPreferences) | `features/moderation/report_repository.dart` |
@@ -123,6 +123,27 @@ oboyda almashadi (`approved`da 409). `rejected` oboy tahrirlansa `pending` bo'la
 ilova uni "Qaytarish" bilan `PATCH` (o'sha nom) orqali `approved`ga qaytaradi.
 Xatolar: 409 (takror rasm), 429 (kutayotgan oboylar > 50), `detail` matni foydalanuvchiga
 ko'rsatiladi (`mapErrorWithServerDetail`).
+
+**Mebel turlari** (`category`, 2026-12-12): `oshxona`, `karavot` («Yotoqxona mebeli»),
+`divan`, `stol`, `stul`, `shkaf`, `bolalar`, `ofis`, `hammom`, `lampa` («Yoritish»),
+`boshqa` (`furnitureTypes`). Forma xonani so'ramaydi: `POST /seller/furniture`ga
+`room_type` turdan chiqariladi (`oshxona`→`oshxona`, `karavot`→`yotoqxona`,
+`hammom`→`hammom`, qolganlari — yo'q = hamma xonaga). Tahrirda `room_type` yuborilmaydi.
+
+**Do'kon kafeli va parketi** (`/seller/materials`, 2026-12-12): do'konning o'z
+`materials` qatorlari (`category` `plitka` | `parket` | `laminat`, narx so'm/m²).
+`GET` — o'z do'koni qatorlari, har qanday holatda (`SellerMaterial`). `POST` (multipart:
+`file`, `category`, `name` 1–120, `price_uzs` 1 000–20 000 000; kafel uchun `finish`
+`glossy`|`matte`, `tile_w_mm`+`tile_h_mm` 50–2000, `surface` `pol`|`devor`|`both`;
+parket/laminat uchun ixtiyoriy `thickness_mm` 2–30) qatorni `pending` qilib yaratadi;
+admin tasdiqlagach katalogda, Studio pol ro'yxatida va smetada ko'rinadi. `PATCH`
+(multipart) faqat yuborilganini o'zgartiradi: `approved` qatorda narx yoki xususiyat
+o'zgarsa `pending`ga qaytadi (ilova oldin so'raydi), faqat nom — qolmaydi; rasm
+`approved`da 409; `plitka`↔parket 422. `DELETE` qatorni o'chiradi. 429 — kutayotganlar
+> 50. Eski backendda 404 → ilova bo'sh ro'yxat ko'rsatadi (`shopMaterialsProvider`).
+`GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
+belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
+`thickness_mm` maydonlarini qaytaradi.
 
 ## Yangi endpoint qo'shish
 
