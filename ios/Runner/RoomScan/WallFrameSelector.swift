@@ -9,6 +9,63 @@ struct LiveWall {
   let transform: simd_float4x4
   let width: Float
   let height: Float
+  /// The wall's windows in its own space (see [WallFrameGeometry.attachWindows]).
+  var windows: [WallRect] = []
+}
+
+/// A rectangle on a wall, in the wall's local x (along it) and y (up), metres
+/// from its centre.
+struct WallRect: Equatable {
+  let minX: Float, maxX: Float, minY: Float, maxY: Float
+
+  func contains(x: Float, y: Float) -> Bool {
+    x >= minX && x <= maxX && y >= minY && y <= maxY
+  }
+}
+
+/// A window of the live room (`CapturedRoom.windows`): its transform (local x
+/// along the wall, y up, centre origin), its size and, on iOS 17+, the wall
+/// RoomPlan put it in.
+struct LiveOpening {
+  let transform: simd_float4x4
+  let width: Float
+  let height: Float
+  let parentId: UUID?
+}
+
+/// How much of a camera picture is blown out (sensor-clipped white).
+///
+/// ARKit's `capturedImage` is full-range YCbCr, so the luma plane is 0…255.
+/// A pixel at [blownLuma] or above is clipped: a correctly exposed white wall
+/// sits around 200–235, while a window or a sun patch that the camera could
+/// not hold lands at 250–255. Sampling every [step]-th pixel of every
+/// [step]-th row (16 on a 1920 × 1440 sensor image: 120 × 90 = 10 800 reads)
+/// costs far less than a millisecond, so it runs on every sample.
+enum FrameExposure {
+  static let blownLuma: UInt8 = 250
+  static let defaultStep = 16
+
+  /// The share (0…1) of sampled pixels of an 8-bit luma plane at or above
+  /// [blownLuma]. [bytesPerRow] may include padding past [width].
+  static func blownShare(luma: UnsafeRawBufferPointer, width: Int, height: Int, bytesPerRow: Int,
+                         step: Int = defaultStep) -> Float {
+    guard width > 0, height > 0, step > 0, bytesPerRow >= width,
+      luma.count >= (height - 1) * bytesPerRow + width
+    else { return 0 }
+    var blown = 0, total = 0
+    var y = 0
+    while y < height {
+      let row = y * bytesPerRow
+      var x = 0
+      while x < width {
+        if luma[row + x] >= blownLuma { blown += 1 }
+        total += 1
+        x += step
+      }
+      y += step
+    }
+    return total == 0 ? 0 : Float(blown) / Float(total)
+  }
 }
 
 /// One camera sample: when, where the camera was (ARKit camera transform; the
@@ -20,6 +77,9 @@ struct FrameSample {
   /// Half the picture's vertical field of view (radians) as saved, upright
   /// for a phone held in portrait; nil uses the selector's default.
   var verticalHalfFov: Float? = nil
+  /// The share of the picture that is blown out ([FrameExposure]); nil when
+  /// it could not be measured.
+  var blownShare: Float? = nil
 }
 
 /// Where the camera's centre ray meets a wall.
@@ -176,6 +236,90 @@ enum WallFrameGeometry {
     return (best.id, turnHint(camera: camera, toward: SIMD3<Float>(c.x, c.y, c.z)))
   }
 
+  /// [walls] with their windows attached in wall space. A window goes to the
+  /// wall RoomPlan names as its parent; without one (iOS 16), to the wall
+  /// whose plane it lies in (within 0.25 m, parallel within ~25°) and whose
+  /// length its centre falls on. The rectangle is clipped to the wall.
+  static func attachWindows(_ walls: [LiveWall], windows: [LiveOpening]) -> [LiveWall] {
+    walls.map { wall in
+      var out = wall
+      out.windows = windows.compactMap { rect(of: $0, on: wall) }
+      return out
+    }
+  }
+
+  private static func rect(of window: LiveOpening, on wall: LiveWall) -> WallRect? {
+    guard window.width > 0, window.height > 0, wall.width > 0, wall.height > 0 else { return nil }
+    let t = wall.transform, w = window.transform
+    let centre = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+    let axisX = simd_normalize(SIMD3<Float>(t.columns.0.x, t.columns.0.y, t.columns.0.z))
+    let axisY = simd_normalize(SIMD3<Float>(t.columns.1.x, t.columns.1.y, t.columns.1.z))
+    let normal = simd_normalize(SIMD3<Float>(t.columns.2.x, t.columns.2.y, t.columns.2.z))
+    let local = SIMD3<Float>(w.columns.3.x, w.columns.3.y, w.columns.3.z) - centre
+    let x = simd_dot(local, axisX), y = simd_dot(local, axisY)
+    if let parent = window.parentId {
+      guard parent == wall.id else { return nil }
+    } else {
+      let wNormal = simd_normalize(SIMD3<Float>(w.columns.2.x, w.columns.2.y, w.columns.2.z))
+      guard abs(simd_dot(local, normal)) <= 0.25, abs(simd_dot(wNormal, normal)) >= 0.9,
+        abs(x) <= wall.width / 2 + 0.05
+      else { return nil }
+    }
+    let halfW = wall.width / 2, halfH = wall.height / 2
+    let r = WallRect(minX: max(-halfW, x - window.width / 2), maxX: min(halfW, x + window.width / 2),
+                     minY: max(-halfH, y - window.height / 2), maxY: min(halfH, y + window.height / 2))
+    return r.minX < r.maxX && r.minY < r.maxY ? r : nil
+  }
+
+  /// Whether [point] (on [wall]) lies in one of its windows.
+  static func inWindow(_ wall: LiveWall, _ point: SIMD3<Float>) -> Bool {
+    guard !wall.windows.isEmpty else { return false }
+    let t = wall.transform
+    let local = point - SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+    let x = simd_dot(local, simd_normalize(SIMD3<Float>(t.columns.0.x, t.columns.0.y, t.columns.0.z)))
+    let y = simd_dot(local, simd_normalize(SIMD3<Float>(t.columns.1.x, t.columns.1.y, t.columns.1.z)))
+    return wall.windows.contains { $0.contains(x: x, y: y) }
+  }
+
+  /// The share (0…1) of [wall], as the picture shows it, that is window: a
+  /// 9 × 7 grid of rays across the picture is cast at the wall's plane, and of
+  /// the rays that land on the wall, the share landing in a window. The
+  /// picture is upright for a phone in portrait: its vertical is the camera's
+  /// local x ([verticalHalfFov]) and its horizontal the local y, 3 : 4 to the
+  /// vertical. 0 when the wall has no window or the picture misses it.
+  static func windowShare(camera: simd_float4x4, wall: LiveWall, verticalHalfFov: Float) -> Float {
+    guard !wall.windows.isEmpty, verticalHalfFov > 0 else { return 0 }
+    let origin = SIMD3<Float>(camera.columns.3.x, camera.columns.3.y, camera.columns.3.z)
+    let cx = SIMD3<Float>(camera.columns.0.x, camera.columns.0.y, camera.columns.0.z)
+    let cy = SIMD3<Float>(camera.columns.1.x, camera.columns.1.y, camera.columns.1.z)
+    let cz = SIMD3<Float>(camera.columns.2.x, camera.columns.2.y, camera.columns.2.z)
+    let t = wall.transform
+    let centre = SIMD3<Float>(t.columns.3.x, t.columns.3.y, t.columns.3.z)
+    let axisX = simd_normalize(SIMD3<Float>(t.columns.0.x, t.columns.0.y, t.columns.0.z))
+    let axisY = simd_normalize(SIMD3<Float>(t.columns.1.x, t.columns.1.y, t.columns.1.z))
+    let normal = simd_normalize(SIMD3<Float>(t.columns.2.x, t.columns.2.y, t.columns.2.z))
+    let tanV = tan(verticalHalfFov), tanH = tanV * 0.75
+    let halfW = wall.width / 2, halfH = wall.height / 2
+    var onWall = 0, onWindow = 0
+    for i in 0..<9 {
+      let a = Float(i) / 4 - 1
+      for j in 0..<7 {
+        let b = Float(j) / 3 - 1
+        let dir = simd_normalize(cx * (tanV * a) + cy * (tanH * b) - cz)
+        let denom = simd_dot(dir, normal)
+        if abs(denom) < 1e-4 { continue }
+        let dist = simd_dot(centre - origin, normal) / denom
+        if dist <= 0 { continue }
+        let local = origin + dir * dist - centre
+        let x = simd_dot(local, axisX), y = simd_dot(local, axisY)
+        guard abs(x) <= halfW, abs(y) <= halfH else { continue }
+        onWall += 1
+        if wall.windows.contains(where: { $0.contains(x: x, y: y) }) { onWindow += 1 }
+      }
+    }
+    return onWall == 0 ? 0 : Float(onWindow) / Float(onWall)
+  }
+
   /// Rotation angle (radians) between two camera orientations.
   static func rotationAngle(_ a: simd_float4x4, _ b: simd_float4x4) -> Float {
     let ra = simd_quatf(a)
@@ -206,6 +350,12 @@ enum WallFrameGeometry {
 /// - the score favours a picture that shows the wall from floor to ceiling,
 ///   ceiling line first ([WallFrameGeometry.heightFit]); a wall that never
 ///   fits still gets its best photo;
+/// - the score drops for a picture of a window ([WallFrameGeometry.windowShare],
+///   more when the centre ray is on the glass) and for a blown-out picture
+///   ([FrameExposure]): backlit, the wall reads too dark (prod classroom
+///   28b77c10, 2026-12-12: a yellow wall half window came back black). A wall
+///   or half with nothing better still keeps its best such photo, but a
+///   badly blown one gives way to any other of its wall or half;
 /// - walls narrower than [Config.minWallWidth] get none (the backend drops them).
 ///
 /// Not thread safe: call it from one queue (the scanners use the main queue).
@@ -238,6 +388,20 @@ final class WallFrameSelector {
     /// around its rectangle) makes it a corner shot: as `WallMatchRules`.
     var ambiguityGap: Float = 0.25
     var ambiguityMargin: Float = 0.15
+    /// Taken off the score in full for a picture that is all window
+    /// ([WallFrameGeometry.windowShare]), and again when the centre ray
+    /// meets a window: a backlit picture reads the wall too dark.
+    var windowSharePenalty: Float = 1.0
+    var windowCentrePenalty: Float = 0.3
+    /// Blown-out share ([FrameExposure]) at which the score starts to drop,
+    /// and at which the photo is dropped whenever its wall (or, on a long
+    /// wall, its half) has another one. A lamp or a reflection clips a few
+    /// per cent of a picture; a quarter clipped means a window or sun patch
+    /// fills it and the auto-exposure has darkened the wall around it.
+    var blownStart: Float = 0.05
+    var blownDrop: Float = 0.25
+    /// Taken off the score in full at [blownDrop].
+    var blownPenalty: Float = 0.5
   }
 
   enum Decision: Equatable {
@@ -252,6 +416,10 @@ final class WallFrameSelector {
     let wallId: UUID
     let score: Float
     let point: SIMD3<Float>
+    /// The share of the picture's wall that is window (sent to the backend).
+    var windowShare: Float = 0
+    /// At least [Config.blownDrop] of the picture is blown out.
+    var blown = false
   }
 
   let config: Config
@@ -264,20 +432,36 @@ final class WallFrameSelector {
 
   var keptFrameIds: [UUID] { kept.values.flatMap { $0.map(\.frameId) } }
 
+  /// The window share of the kept photo [frameId], nil when it is not one.
+  func windowShare(of frameId: UUID) -> Float? {
+    for list in kept.values {
+      if let k = list.first(where: { $0.frameId == frameId }) { return k.windowShare }
+    }
+    return nil
+  }
+
   /// How many of [walls] have a kept photo.
   func coverage(walls: [LiveWall]) -> WallCoverage {
     WallCoverage(walls: walls, keptWallIds: Set(kept.keys))
   }
 
-  /// Quality in 0…1 of a sample that passed every check: facing the wall,
-  /// centred, about 2 m away, steady, and showing it floor to ceiling
-  /// ([heightFit], 0…1).
-  func score(hit: WallHit, angularSpeed: Float, heightFit: Float) -> Float {
+  /// Quality of a sample that passed every check: facing the wall, centred,
+  /// about 2 m away, steady, and showing it floor to ceiling ([heightFit],
+  /// 0…1) make up 0…1; a picture of a window ([windowShare], the centre ray
+  /// on glass) or a blown-out one ([blownShare]) loses some of it, and may go
+  /// below 0: it is still kept when its wall or half has nothing better.
+  func score(hit: WallHit, angularSpeed: Float, heightFit: Float,
+             windowShare: Float = 0, centreInWindow: Bool = false, blownShare: Float = 0) -> Float {
     let facing = (hit.facing - config.minFacing) / (1 - config.minFacing)
     let centred = 1 - hit.offCentre
     let distance = max(0, 1 - abs(hit.distance - 2.0) / 2.0)
     let steady = max(0, 1 - angularSpeed / config.maxAngularSpeed)
-    return 0.3 * facing + 0.2 * centred + 0.15 * distance + 0.05 * steady + 0.3 * heightFit
+    let base = 0.3 * facing + 0.2 * centred + 0.15 * distance + 0.05 * steady + 0.3 * heightFit
+    let window = config.windowSharePenalty * min(1, max(0, windowShare))
+      + (centreInWindow ? config.windowCentrePenalty : 0)
+    let blown = config.blownPenalty
+      * min(1, max(0, (blownShare - config.blownStart) / max(0.01, config.blownDrop - config.blownStart)))
+    return base - window - blown
   }
 
   /// The photos of [wall] to keep out of [items]: the best-ranked pair that
@@ -285,9 +469,20 @@ final class WallFrameSelector {
   /// than [Config.halfSplitWidth] a pair across the two halves outranks any
   /// pair within one half. Rank is the sum of scores plus [Config.spreadBonus]
   /// scaled by how far apart the two are (full at half the wall).
+  ///
+  /// A blown-out photo ([Kept.blown]) takes part only when its wall (on a
+  /// long wall, its half) has no other photo.
   func choose(_ items: [Kept], wall: LiveWall) -> [Kept] {
     guard items.count > 1 else { return items }
     let split = wall.width > config.halfSplitWidth
+    let items = items.filter { k in
+      guard k.blown else { return true }
+      let left = WallFrameGeometry.along(wall, k.point) < 0
+      return !items.contains {
+        !$0.blown && (!split || (WallFrameGeometry.along(wall, $0.point) < 0) == left)
+      }
+    }
+    guard items.count > 1 else { return items }
     var best: (cross: Bool, rank: Float, pair: [Kept])?
     for i in 0..<items.count {
       for j in (i + 1)..<items.count {
@@ -331,11 +526,15 @@ final class WallFrameSelector {
       return .skip
     }
 
-    let fit = WallFrameGeometry.heightFit(
-      camera: sample.camera, wall: wall, halfFov: sample.verticalHalfFov ?? config.verticalHalfFov)
+    let halfFov = sample.verticalHalfFov ?? config.verticalHalfFov
+    let fit = WallFrameGeometry.heightFit(camera: sample.camera, wall: wall, halfFov: halfFov)
+    let share = WallFrameGeometry.windowShare(camera: sample.camera, wall: wall, verticalHalfFov: halfFov)
+    let blownShare = sample.blownShare ?? 0
     let candidate = Kept(
       frameId: frameId, wallId: hit.wallId,
-      score: score(hit: hit, angularSpeed: angular, heightFit: fit), point: hit.point)
+      score: score(hit: hit, angularSpeed: angular, heightFit: fit, windowShare: share,
+                   centreInWindow: WallFrameGeometry.inWindow(wall, hit.point), blownShare: blownShare),
+      point: hit.point, windowShare: share, blown: blownShare >= config.blownDrop)
     let list = kept[hit.wallId] ?? []
 
     // The halves are judged against the wall as it is now: RoomPlan grows a

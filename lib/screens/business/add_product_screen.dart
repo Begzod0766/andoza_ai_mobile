@@ -12,10 +12,9 @@ import '../../providers/business_provider.dart';
 import '../../services/api_client.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import '../../utils/error_mapper.dart';
+import 'furniture_types.dart';
 import 'style_chips.dart';
 
-const _categories = ['divan', 'stol', 'stul', 'karavot', 'shkaf', 'lampa', 'boshqa'];
-const _rooms = ['mehmonxona', 'oshxona', 'yotoqxona', 'hammom', 'balkon'];
 const _placements = ['pol', 'devor', 'shift'];
 
 /// A new product from one photo: the server builds the 3D model with Tripo
@@ -34,8 +33,9 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   final _price = TextEditingController();
   XFile? _photo;
   final Map<String, XFile> _extras = {}; // 'left' | 'back' | 'right'
-  String _category = 'divan';
-  String? _room;
+  // No default: a seller who skips the type must not file everything as a sofa.
+  String? _category;
+  final _typeKey = GlobalKey();
   String _placement = 'pol';
   List<String> _styles = const [];
   String? _step; // null: idle; else what is in progress
@@ -145,24 +145,6 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     return (bytes: bytes, name: '$stem.${png ? 'png' : 'jpg'}', type: png ? 'image/png' : 'image/jpeg');
   }
 
-  String _categoryLabel(AppLocalizations l, String v) => switch (v) {
-        'divan' => l.categoryDivan,
-        'stol' => l.categoryStol,
-        'stul' => l.categoryStul,
-        'karavot' => l.categoryKaravot,
-        'shkaf' => l.categoryShkaf,
-        'lampa' => l.categoryLampa,
-        _ => l.categoryBoshqa,
-      };
-
-  String _roomLabel(AppLocalizations l, String v) => switch (v) {
-        'mehmonxona' => l.roomMehmonxona,
-        'oshxona' => l.roomOshxona,
-        'yotoqxona' => l.roomYotoqxona,
-        'hammom' => l.roomHammom,
-        _ => l.roomBalkon,
-      };
-
   String _placementLabel(AppLocalizations l, String v) => switch (v) {
         'pol' => l.placementPol,
         'devor' => l.placementDevor,
@@ -186,6 +168,12 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
+    if (_category == null) {
+      setState(() => _error = l10n.addProductNeedType);
+      final ctx = _typeKey.currentContext;
+      if (ctx != null) Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 250));
+      return;
+    }
     if (_photo == null) return setState(() => _error = l10n.addProductNeedPhoto);
     if (_name.text.trim().isEmpty) return setState(() => _error = l10n.addProductNeedName);
 
@@ -231,9 +219,10 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
         thumbnail: bytes,
         thumbnailType: type,
         name: _name.text.trim(),
-        category: _category,
+        category: _category!,
         placement: _placement,
-        roomType: _room,
+        // The form asks no room (2026-12-12): it follows from the type.
+        roomType: roomTypeFor(_category!),
         priceUzs: int.tryParse(_price.text.trim()),
         styles: _styles,
       );
@@ -272,6 +261,17 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       body: ListView(
         padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
         children: [
+          Text(l10n.addProductType, key: _typeKey, style: DesignTokens.heading3),
+          const SizedBox(height: DesignTokens.spacingSm),
+          FurnitureTypeGrid(
+            value: _category,
+            enabled: !busy,
+            onChanged: (v) => setState(() {
+              _category = v;
+              if (_error == l10n.addProductNeedType) _error = null;
+            }),
+          ),
+          const SizedBox(height: DesignTokens.spacingMd),
           Text(l10n.addProductPhotoHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
           const SizedBox(height: DesignTokens.spacingSm),
           AspectRatio(
@@ -328,23 +328,6 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
             enabled: !busy,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(labelText: l10n.shopProductPrice),
-          ),
-          const SizedBox(height: DesignTokens.spacingSm),
-          DropdownButtonFormField<String>(
-            initialValue: _category,
-            decoration: InputDecoration(labelText: l10n.addProductCategory),
-            items: [for (final c in _categories) DropdownMenuItem(value: c, child: Text(_categoryLabel(l10n, c)))],
-            onChanged: busy ? null : (v) => setState(() => _category = v ?? _category),
-          ),
-          const SizedBox(height: DesignTokens.spacingSm),
-          DropdownButtonFormField<String?>(
-            initialValue: _room,
-            decoration: InputDecoration(labelText: l10n.addProductRoom),
-            items: [
-              DropdownMenuItem<String?>(value: null, child: Text(l10n.addProductRoomAll)),
-              for (final r in _rooms) DropdownMenuItem<String?>(value: r, child: Text(_roomLabel(l10n, r))),
-            ],
-            onChanged: busy ? null : (v) => setState(() => _room = v),
           ),
           const SizedBox(height: DesignTokens.spacingSm),
           DropdownButtonFormField<String>(

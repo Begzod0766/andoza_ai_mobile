@@ -1362,6 +1362,10 @@
   "@roomDefaultName": {
     "description": "Fallback room name used when the user leaves the room-name field empty."
   },
+  "myRoomDefaultName": "My room",
+  "@myRoomDefaultName": {
+    "description": "Name of a room saved from a scan or a drawing (and of its project on Home), in the app's language."
+  },
   "ceilingHeightLabel": "Ceiling height",
   "@ceilingHeightLabel": {
     "description": "Label above the ceiling-height control on the scan-review and draw-room screens."
@@ -2250,10 +2254,11 @@
   "roomHammom": "Bathroom",
   "roomBalkon": "Balcony",
   "roomBolalar": "Kids' room",
-  "roomKabinet": "Study",
+  "roomKabinet": "Home study",
   "wizardRoomTypeQuestion": "What room is it?",
   "wizardRoomTypeHint": "Pick a type and the walls start at that room's usual size",
   "scanReviewRoomType": "Room type",
+  "scanReviewRoomTypeChange": "Change",
   "roomDahliz": "Hallway",
   "roomOfis": "Office",
   "roomSinf": "Classroom",
@@ -2836,5 +2841,258 @@
   "scanReviewScreensNote": "{count} windows that look like a TV were left out of the plan. If one is a real window, tap «It's a window».",
   "scanReviewKeepWindow": "It's a window",
   "scanReviewCeilingScanned": "Scan: {value}",
-  "scanReviewArea": "{area} m²"
+  "scanReviewArea": "{area} m²",
+  "furnitureTypeOshxona": "Kitchen",
+  "@furnitureTypeOshxona": {
+    "description": "Seller add-furniture form: furniture type tile (kitchen furniture). Code oshxona."
+  },
+  "furnitureTypeKaravot": "Bedroom",
+  "@furnitureTypeKaravot": {
+    "description": "Seller add-furniture form: furniture type tile (bedroom furniture, beds). Code karavot."
+  },
+  "furnitureTypeDivan": "Sofa / armchair",
+  "@furnitureTypeDivan": {
+    "description": "Seller add-furniture form: furniture type tile (sofas, armchairs). Code divan."
+  },
+  "furnitureTypeStol": "Table",
+  "@furnitureTypeStol": {
+    "description": "Seller add-furniture form: furniture type tile (tables). Code stol."
+  },
+  "furnitureTypeStul": "Chair",
+  "@furnitureTypeStul": {
+    "description": "Seller add-furniture form: furniture type tile (chairs). Code stul."
+  },
+  "furnitureTypeShkaf": "Wardrobe / shelving",
+  "@furnitureTypeShkaf": {
+    "description": "Seller add-furniture form: furniture type tile (wardrobes, shelves, dressers). Code shkaf."
+  },
+  "furnitureTypeBolalar": "Kids",
+  "@furnitureTypeBolalar": {
+    "description": "Seller add-furniture form: furniture type tile (children's furniture). Code bolalar."
+  },
+  "furnitureTypeOfis": "Office",
+  "@furnitureTypeOfis": {
+    "description": "Seller add-furniture form: furniture type tile (office furniture). Code ofis."
+  },
+  "furnitureTypeHammom": "Bathroom",
+  "@furnitureTypeHammom": {
+    "description": "Seller add-furniture form: furniture type tile (bathroom furniture). Code hammom."
+  },
+  "furnitureTypeLampa": "Lighting",
+  "@furnitureTypeLampa": {
+    "description": "Seller add-furniture form: furniture type tile (lamps, chandeliers). Code lampa."
+  },
+  "furnitureTypeBoshqa": "Other",
+  "@furnitureTypeBoshqa": {
+    "description": "Seller add-furniture form: furniture type tile (anything else). Code boshqa."
+  },
+  "addProductType": "What kind of furniture?",
+  "@addProductType": {
+    "description": "Seller add-furniture form: heading above the furniture type grid."
+  },
+  "addProductNeedType": "Pick the furniture type",
+  "@addProductNeedType": {
+    "description": "Seller add-furniture form: error when submitting without picking a furniture type."
+  },
+  "finishAddTileTitle": "Add tile",
+  "@finishAddTileTitle": {
+    "description": "Seller tile form: app bar title when adding."
+  },
+  "finishAddBoardTitle": "Add parquet / laminate",
+  "@finishAddBoardTitle": {
+    "description": "Seller parquet/laminate form: app bar title when adding."
+  },
+  "finishEditTitle": "Edit product",
+  "@finishEditTitle": {
+    "description": "Seller tile or parquet form: app bar title when editing."
+  },
+  "finishPhotoHint": "Photograph the surface up close, in even light",
+  "@finishPhotoHint": {
+    "description": "Seller tile or parquet form: hint above the photo."
+  },
+  "finishNeedPhoto": "Add a photo",
+  "@finishNeedPhoto": {
+    "description": "Seller tile or parquet form: error when submitting without a photo."
+  },
+  "finishFinish": "Finish",
+  "@finishFinish": {
+    "description": "Seller tile form: label above the glossy/matte choice."
+  },
+  "finishGlossy": "Glossy",
+  "@finishGlossy": {
+    "description": "Seller tile form and product list: glossy tile."
+  },
+  "finishMatte": "Matte",
+  "@finishMatte": {
+    "description": "Seller tile form and product list: matte tile."
+  },
+  "finishNeedFinish": "Pick the finish",
+  "@finishNeedFinish": {
+    "description": "Seller tile form: error when glossy/matte is not chosen."
+  },
+  "finishSize": "Size",
+  "@finishSize": {
+    "description": "Seller tile form: label above the tile size chips."
+  },
+  "finishSizeOther": "Other",
+  "@finishSizeOther": {
+    "description": "Seller tile form: size chip that opens two centimetre fields."
+  },
+  "finishSizeW": "Width, cm",
+  "@finishSizeW": {
+    "description": "Seller tile form: custom tile width field."
+  },
+  "finishSizeH": "Length, cm",
+  "@finishSizeH": {
+    "description": "Seller tile form: custom tile length field."
+  },
+  "finishNeedSize": "Pick the size",
+  "@finishNeedSize": {
+    "description": "Seller tile form: error when no size is chosen."
+  },
+  "finishSizeInvalid": "5 to 200 cm",
+  "@finishSizeInvalid": {
+    "description": "Seller tile form: error under a custom size field out of range."
+  },
+  "finishWhere": "Where",
+  "@finishWhere": {
+    "description": "Seller tile form: label above the floor/wall/both choice."
+  },
+  "finishPol": "Floor",
+  "@finishPol": {
+    "description": "Seller tile form and product list: tile for the floor."
+  },
+  "finishDevor": "Wall",
+  "@finishDevor": {
+    "description": "Seller tile form and product list: tile for the wall."
+  },
+  "finishBoth": "Floor and wall",
+  "@finishBoth": {
+    "description": "Seller tile form and product list: tile for both floor and wall."
+  },
+  "finishNeedWhere": "Pick where it goes",
+  "@finishNeedWhere": {
+    "description": "Seller tile form: error when floor/wall/both is not chosen."
+  },
+  "finishPrice": "Price, so'm/m²",
+  "@finishPrice": {
+    "description": "Seller tile or parquet form: price per square metre field."
+  },
+  "finishNeedPrice": "Enter the price",
+  "@finishNeedPrice": {
+    "description": "Seller tile or parquet form: error when the price is empty."
+  },
+  "finishPriceInvalid": "1,000 to 20,000,000 so'm",
+  "@finishPriceInvalid": {
+    "description": "Seller tile or parquet form: error when the price is out of range."
+  },
+  "finishBoardType": "Type",
+  "@finishBoardType": {
+    "description": "Seller parquet form: label above the parquet/laminate choice."
+  },
+  "finishParket": "Parquet",
+  "@finishParket": {
+    "description": "Seller parquet form and product list: parquet."
+  },
+  "finishLaminat": "Laminate",
+  "@finishLaminat": {
+    "description": "Seller parquet form and product list: laminate."
+  },
+  "finishNeedBoardType": "Pick the type",
+  "@finishNeedBoardType": {
+    "description": "Seller parquet form: error when parquet/laminate is not chosen."
+  },
+  "finishThickness": "Thickness, mm (optional)",
+  "@finishThickness": {
+    "description": "Seller parquet form: optional thickness field."
+  },
+  "finishThicknessInvalid": "2 to 30 mm",
+  "@finishThicknessInvalid": {
+    "description": "Seller parquet form: error when the thickness is out of range."
+  },
+  "finishSentForReview": "Sent for review",
+  "@finishSentForReview": {
+    "description": "Snackbar after a tile or parquet is added or sent back to review."
+  },
+  "finishUpdated": "Saved",
+  "@finishUpdated": {
+    "description": "Snackbar after a tile or parquet edit that needs no review."
+  },
+  "finishPhotoLocked": "An approved product's photo cannot change — add a new one.",
+  "@finishPhotoLocked": {
+    "description": "Seller tile or parquet form: note on an approved product whose photo is locked."
+  },
+  "finishRejectedResubmit": "Rejected. Saving sends it back for review.",
+  "@finishRejectedResubmit": {
+    "description": "Seller tile or parquet form: note on a rejected product."
+  },
+  "finishRecheckTitle": "Review again",
+  "@finishRecheckTitle": {
+    "description": "Seller tile or parquet form: title of the dialog before an approved product's price or property changes."
+  },
+  "finishRecheckBody": "Changing the price or a property sends the product back for review",
+  "@finishRecheckBody": {
+    "description": "Seller tile or parquet form: dialog body before an approved product's price or property changes."
+  },
+  "finishRecheckConfirm": "Continue",
+  "@finishRecheckConfirm": {
+    "description": "Seller tile or parquet form: confirm button in the review-again dialog."
+  },
+  "finishFailed": "Could not save. Try again.",
+  "@finishFailed": {
+    "description": "Seller tile or parquet form: generic save failure."
+  },
+  "addTypeTile": "Tile",
+  "@addTypeTile": {
+    "description": "Add-product sheet: tile card title."
+  },
+  "addTypeTileHint": "Glossy or matte, size, price per m²",
+  "@addTypeTileHint": {
+    "description": "Add-product sheet: tile card hint."
+  },
+  "addTypeBoard": "Parquet / laminate",
+  "@addTypeBoard": {
+    "description": "Add-product sheet: parquet/laminate card title."
+  },
+  "addTypeBoardHint": "Parquet or laminate, price per m²",
+  "@addTypeBoardHint": {
+    "description": "Add-product sheet: parquet/laminate card hint."
+  },
+  "shopTabFinishes": "Tile and parquet",
+  "@shopTabFinishes": {
+    "description": "Seller «My products»: third tab with the shop's tiles, parquet and laminate."
+  },
+  "shopFinishesEmpty": "No tile or parquet yet",
+  "@shopFinishesEmpty": {
+    "description": "Seller «My products», tile/parquet tab: empty list."
+  },
+  "shopFinishSize": "{w}×{h} cm",
+  "@shopFinishSize": {
+    "description": "Seller product list: a tile's size in centimetres.",
+    "placeholders": {
+      "w": {
+        "type": "String"
+      },
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFinishThickness": "{mm} mm",
+  "@shopFinishThickness": {
+    "description": "Seller product list: a board's thickness.",
+    "placeholders": {
+      "mm": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFinishDeleteTitle": "Delete this product?",
+  "@shopFinishDeleteTitle": {
+    "description": "Seller product list: confirm before deleting a tile or parquet."
+  },
+  "shopFinishAdd": "Tile or parquet",
+  "@shopFinishAdd": {
+    "description": "Seller «My products», tile/parquet tab: the add button (opens a choice of tile or parquet/laminate)."
+  }
 }

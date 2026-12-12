@@ -66,13 +66,23 @@ App Store Connect (2026-11) asks for one iPhone set, "iPhone with Dynamic Island
 rejected as "invalid size". Ours are iPhone 17 Pro simulator shots at native size,
 Russian UI, status bar 9:41.
 JPEG (App Store rejects PNGs with an alpha channel). Files in
-`docs/store/screenshots/iphone-6.3/`, in upload order:
+`docs/store/screenshots/iphone-6.3/`, in upload order (set of 2026-12-12, new scan flow first):
 
-1. `01-studio.jpg` — 3D Studio, the bathroom sample
-2. `02-estimate.jpg` — estimate with the cost breakdown
-3. `03-home.jpg` — home, project card
-4. `04-shop.jpg` — shop (the lower material cards have no photos in the data yet)
-5. `05-masters.jpg` — craftsmen map
+1. `01-scan-type.jpg` — «Тип сканирования»: Простой / Реальный (#134)
+2. `02-scan-result.jpg` — scan result with the room-type grid (#135)
+3. `03-scan-plan.jpg` — type picked, the scanned plan (37.8 m², 5 walls, door, window)
+4. `04-studio.jpg` — 3D Studio, the bathroom sample (2026-11 shot)
+5. `05-estimate.jpg` — estimate with the cost breakdown (2026-11 shot)
+6. `06-shop.jpg` — shop (2026-11 shot, older bottom bar)
+7. `07-masters.jpg` — craftsmen map (2026-11 shot, older bottom bar)
+
+Shots 1–3 are a real RoomPlan scan (andoza_ai `backend/tests/fixtures/captured_room_real_scan2.json`)
+fed to a local debug build, because the simulator has no LiDAR; nothing about the room is
+invented. The LiDAR camera screen («Devor rangi N/M») needs a real iPhone and is not in the set.
+
+Google Play: the same seven images, top 210 px (the iOS status bar) cut off, 1206 × 2412,
+because Play rejects phone screenshots longer than 2:1. Files in
+`docs/store/screenshots/play-phone-ru/`, same order.
 
 Taken from a debug build with `debugShowCheckedModeBanner: false` set locally (not
 committed). Seen while shooting: prices in the shop show `so'm` in the Russian UI,

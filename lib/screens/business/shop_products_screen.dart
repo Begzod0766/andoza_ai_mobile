@@ -6,6 +6,7 @@ import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/currency.dart';
 import '../../models/business_profile.dart';
+import '../../models/seller_material.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
 import 'business_labels.dart';
@@ -38,7 +39,7 @@ class ShopProductsScreen extends ConsumerStatefulWidget {
 
 class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
     with SingleTickerProviderStateMixin {
-  late final TabController _tabs = TabController(length: 2, vsync: this)
+  late final TabController _tabs = TabController(length: 3, vsync: this)
     ..addListener(() => setState(() {}));
   late ModerationStatus? _filter = widget.status;
 
@@ -52,6 +53,7 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final wallpapers = _tabs.index == 1;
+    final finishes = _tabs.index == 2;
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
       appBar: AppBar(
@@ -70,6 +72,7 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
               TabBar(controller: _tabs, tabs: [
                 Tab(text: l10n.wallpaperTabFurniture),
                 Tab(text: l10n.wallpaperTabWallpapers),
+                Tab(key: const ValueKey('shopTabFinishes'), text: l10n.shopTabFinishes),
               ]),
               SizedBox(
                 height: 52,
@@ -117,7 +120,9 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          if (wallpapers) {
+          if (finishes) {
+            await _addFinish(context);
+          } else if (wallpapers) {
             await context.push('/business/add-wallpaper');
             ref.invalidate(shopWallpapersProvider);
           } else {
@@ -125,14 +130,51 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
             ref.invalidate(myProductsProvider);
           }
         },
-        icon: Icon(wallpapers ? Icons.wallpaper_outlined : Icons.add_a_photo_outlined),
-        label: Text(wallpapers ? l10n.wallpaperAddTitle : l10n.addProductTitle),
+        icon: Icon(finishes
+            ? Icons.add
+            : wallpapers
+                ? Icons.wallpaper_outlined
+                : Icons.add_a_photo_outlined),
+        label: Text(finishes
+            ? l10n.shopFinishAdd
+            : wallpapers
+                ? l10n.wallpaperAddTitle
+                : l10n.addProductTitle),
       ),
       body: TabBarView(controller: _tabs, children: [
         _FurnitureList(filter: _filter),
         _WallpaperList(filter: _filter),
+        _FinishList(filter: _filter),
       ]),
     );
+  }
+
+  /// Tile or parquet/laminate? Then that form.
+  Future<void> _addFinish(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final route = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          ListTile(
+            leading: const Icon(Icons.grid_on_outlined, color: DesignTokens.primaryBlue),
+            title: Text(l10n.addTypeTile),
+            subtitle: Text(l10n.addTypeTileHint),
+            onTap: () => Navigator.of(ctx).pop('/business/add-tile'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.view_week_outlined, color: DesignTokens.primaryBlue),
+            title: Text(l10n.addTypeBoard),
+            subtitle: Text(l10n.addTypeBoardHint),
+            onTap: () => Navigator.of(ctx).pop('/business/add-board'),
+          ),
+        ]),
+      ),
+    );
+    if (route == null || !context.mounted) return;
+    await context.push(route);
+    ref.invalidate(shopMaterialsProvider);
   }
 }
 
@@ -404,6 +446,182 @@ class _WallpaperTile extends ConsumerWidget {
 }
 
 String _num(double v) => v == v.roundToDouble() ? v.round().toString() : v.toString();
+
+/// The shop's tile and parquet/laminate (2026-12-12).
+class _FinishList extends ConsumerWidget {
+  const _FinishList({required this.filter});
+
+  final ModerationStatus? filter;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    return RefreshIndicator(
+      onRefresh: () async => ref.invalidate(shopMaterialsProvider),
+      child: ref.watch(shopMaterialsProvider).when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (_, _) => ListView(children: [
+              Padding(
+                padding: const EdgeInsets.all(DesignTokens.spacingLg),
+                child: Text(l10n.businessLoadFailed, textAlign: TextAlign.center),
+              ),
+            ]),
+            data: (all) {
+              final items = filter == null ? all : all.where((m) => m.status == filter).toList();
+              if (all.isNotEmpty && items.isEmpty) return _filteredEmpty(l10n);
+              return items.isEmpty
+                  ? ListView(children: [
+                      Padding(
+                        padding: const EdgeInsets.all(DesignTokens.spacingLg),
+                        child: Text(l10n.shopFinishesEmpty,
+                            textAlign: TextAlign.center,
+                            style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                      ),
+                    ])
+                  : ListView.separated(
+                      padding: _listPadding(context),
+                      itemCount: items.length,
+                      separatorBuilder: (_, _) => const SizedBox(height: DesignTokens.spacingSm),
+                      itemBuilder: (_, i) => _FinishTile(material: items[i]),
+                    );
+            },
+          ),
+    );
+  }
+}
+
+/// «Kafel · 60×60 sm · Glyanets · Pol» or «Laminat · 8 mm».
+String finishDetails(AppLocalizations l10n, SellerMaterial m) {
+  final kind = switch (m.category) {
+    SellerMaterialCategory.plitka => l10n.addTypeTile,
+    SellerMaterialCategory.parket => l10n.finishParket,
+    SellerMaterialCategory.laminat => l10n.finishLaminat,
+  };
+  return [
+    kind,
+    if (m.tileWMm != null && m.tileHMm != null)
+      l10n.shopFinishSize(_num(m.tileWMm! / 10), _num(m.tileHMm! / 10)),
+    if (m.finish == 'glossy') l10n.finishGlossy,
+    if (m.finish == 'matte') l10n.finishMatte,
+    if (m.surface == 'pol') l10n.finishPol,
+    if (m.surface == 'devor') l10n.finishDevor,
+    if (m.surface == 'both') l10n.finishBoth,
+    if (m.thicknessMm != null) l10n.shopFinishThickness(_num(m.thicknessMm!)),
+  ].join(' · ');
+}
+
+class _FinishTile extends ConsumerWidget {
+  const _FinishTile({required this.material});
+
+  final SellerMaterial material;
+
+  Future<void> _open(BuildContext context, WidgetRef ref) => context
+      .push(material.isTile ? '/business/add-tile' : '/business/add-board', extra: material)
+      .then((_) => ref.invalidate(shopMaterialsProvider));
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final repo = ref.read(sellerMaterialRepositoryProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        content: Text(l10n.shopFinishDeleteTitle),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false), child: Text(l10n.shopProductCancel)),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: TextButton.styleFrom(foregroundColor: DesignTokens.errorRed),
+            child: Text(l10n.shopProductDelete),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await repo.delete(material.id);
+      ref.invalidate(shopMaterialsProvider);
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(mapErrorWithServerDetail(e))));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final status = material.status;
+    final chipColor = switch (status) {
+      ModerationStatus.approved => DesignTokens.successGreen,
+      ModerationStatus.rejected => DesignTokens.errorRed,
+      ModerationStatus.pending => DesignTokens.accentOrange,
+    };
+    final icon = Icon(material.isTile ? Icons.grid_on_outlined : Icons.view_week_outlined,
+        color: DesignTokens.textMuted);
+    return Material(
+      color: DesignTokens.white,
+      borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+        onTap: () => _open(context, ref),
+        child: Padding(
+          padding: const EdgeInsets.all(DesignTokens.spacingSm),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(DesignTokens.radiusSm),
+                child: SizedBox(
+                  width: 56,
+                  height: 56,
+                  child: material.imageUrl == null
+                      ? ColoredBox(color: DesignTokens.backgroundLight, child: icon)
+                      : AppImage(
+                          url: material.imageUrl!,
+                          width: 56,
+                          height: 56,
+                          placeholder: const ColoredBox(color: DesignTokens.backgroundLight),
+                          errorWidget: ColoredBox(color: DesignTokens.backgroundLight, child: icon),
+                        ),
+                ),
+              ),
+              const SizedBox(width: DesignTokens.spacingSm),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(material.name,
+                        maxLines: 1, overflow: TextOverflow.ellipsis, style: DesignTokens.subtitle2),
+                    const SizedBox(height: 2),
+                    Text(finishDetails(l10n, material),
+                        style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                    Text(formatPricePerUnit(l10n, material.priceUzs, 'm2'),
+                        style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                    const SizedBox(height: 4),
+                    Text(statusLabel(l10n, status),
+                        style: DesignTokens.caption.copyWith(color: chipColor, fontWeight: FontWeight.w700)),
+                    if (status == ModerationStatus.rejected && (material.moderationNote ?? '').isNotEmpty)
+                      Text(l10n.businessRejectedReason(material.moderationNote!),
+                          style: DesignTokens.caption.copyWith(color: DesignTokens.errorText)),
+                  ],
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.shopProductEdit,
+                icon: const Icon(Icons.edit_outlined, color: DesignTokens.textGray),
+                onPressed: () => _open(context, ref),
+              ),
+              IconButton(
+                tooltip: l10n.shopProductDelete,
+                icon: const Icon(Icons.delete_outline, color: DesignTokens.errorRed),
+                onPressed: () => _delete(context, ref),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 class _ProductTile extends ConsumerWidget {
   const _ProductTile({required this.product});

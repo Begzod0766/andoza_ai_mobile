@@ -48,7 +48,7 @@ Future<List<String>> handoffScannedFlat(
         floorPolygon: p.floorPolygon,
       );
       if (i == 0) {
-        final first = await handoffRoomPlan(ref, plan);
+        final first = await handoffRoomPlan(ref, plan, name: names[i]);
         if (first == null) throw StateError('the first room was not saved');
         ids.add(first);
       } else {

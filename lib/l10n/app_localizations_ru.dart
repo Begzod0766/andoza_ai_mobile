@@ -1212,6 +1212,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get roomDefaultName => 'Комната';
 
   @override
+  String get myRoomDefaultName => 'Моя комната';
+
+  @override
   String get ceilingHeightLabel => 'Высота потолка';
 
   @override
@@ -2195,7 +2198,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get roomBolalar => 'Детская';
 
   @override
-  String get roomKabinet => 'Кабинет';
+  String get roomKabinet => 'Домашний кабинет';
 
   @override
   String get wizardRoomTypeQuestion => 'Какая комната?';
@@ -2206,6 +2209,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanReviewRoomType => 'Тип комнаты';
+
+  @override
+  String get scanReviewRoomTypeChange => 'Изменить';
 
   @override
   String get roomDahliz => 'Прихожая';
@@ -3615,4 +3621,191 @@ class AppLocalizationsRu extends AppLocalizations {
   String scanReviewArea(String area) {
     return '$area м²';
   }
+
+  @override
+  String get furnitureTypeOshxona => 'Кухонная мебель';
+
+  @override
+  String get furnitureTypeKaravot => 'Мебель для спальни';
+
+  @override
+  String get furnitureTypeDivan => 'Диван / кресло';
+
+  @override
+  String get furnitureTypeStol => 'Стол';
+
+  @override
+  String get furnitureTypeStul => 'Стул';
+
+  @override
+  String get furnitureTypeShkaf => 'Шкаф / стеллаж';
+
+  @override
+  String get furnitureTypeBolalar => 'Детская мебель';
+
+  @override
+  String get furnitureTypeOfis => 'Офисная мебель';
+
+  @override
+  String get furnitureTypeHammom => 'Мебель для ванной';
+
+  @override
+  String get furnitureTypeLampa => 'Освещение';
+
+  @override
+  String get furnitureTypeBoshqa => 'Другое';
+
+  @override
+  String get addProductType => 'Какая мебель?';
+
+  @override
+  String get addProductNeedType => 'Выберите тип мебели';
+
+  @override
+  String get finishAddTileTitle => 'Добавить плитку';
+
+  @override
+  String get finishAddBoardTitle => 'Добавить паркет / ламинат';
+
+  @override
+  String get finishEditTitle => 'Изменить товар';
+
+  @override
+  String get finishPhotoHint => 'Снимите поверхность крупно, при ровном свете';
+
+  @override
+  String get finishNeedPhoto => 'Добавьте фото';
+
+  @override
+  String get finishFinish => 'Поверхность';
+
+  @override
+  String get finishGlossy => 'Глянцевая';
+
+  @override
+  String get finishMatte => 'Матовая';
+
+  @override
+  String get finishNeedFinish => 'Выберите поверхность';
+
+  @override
+  String get finishSize => 'Размер';
+
+  @override
+  String get finishSizeOther => 'Другой';
+
+  @override
+  String get finishSizeW => 'Ширина, см';
+
+  @override
+  String get finishSizeH => 'Длина, см';
+
+  @override
+  String get finishNeedSize => 'Выберите размер';
+
+  @override
+  String get finishSizeInvalid => 'От 5 до 200 см';
+
+  @override
+  String get finishWhere => 'Куда';
+
+  @override
+  String get finishPol => 'Пол';
+
+  @override
+  String get finishDevor => 'Стена';
+
+  @override
+  String get finishBoth => 'Пол и стена';
+
+  @override
+  String get finishNeedWhere => 'Выберите, куда';
+
+  @override
+  String get finishPrice => 'Цена, сум/м²';
+
+  @override
+  String get finishNeedPrice => 'Укажите цену';
+
+  @override
+  String get finishPriceInvalid => 'От 1 000 до 20 000 000 сум';
+
+  @override
+  String get finishBoardType => 'Тип';
+
+  @override
+  String get finishParket => 'Паркет';
+
+  @override
+  String get finishLaminat => 'Ламинат';
+
+  @override
+  String get finishNeedBoardType => 'Выберите тип';
+
+  @override
+  String get finishThickness => 'Толщина, мм (необязательно)';
+
+  @override
+  String get finishThicknessInvalid => 'От 2 до 30 мм';
+
+  @override
+  String get finishSentForReview => 'Отправлено на проверку';
+
+  @override
+  String get finishUpdated => 'Сохранено';
+
+  @override
+  String get finishPhotoLocked =>
+      'Фото одобренного товара заменить нельзя — добавьте новый.';
+
+  @override
+  String get finishRejectedResubmit =>
+      'Отклонено. После сохранения уйдёт на повторную проверку.';
+
+  @override
+  String get finishRecheckTitle => 'Повторная проверка';
+
+  @override
+  String get finishRecheckBody =>
+      'При изменении цены или свойств товар снова уйдёт на проверку';
+
+  @override
+  String get finishRecheckConfirm => 'Продолжить';
+
+  @override
+  String get finishFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
+  String get addTypeTile => 'Плитка';
+
+  @override
+  String get addTypeTileHint => 'Глянец или мат, размер, цена за м²';
+
+  @override
+  String get addTypeBoard => 'Паркет / ламинат';
+
+  @override
+  String get addTypeBoardHint => 'Паркет или ламинат, цена за м²';
+
+  @override
+  String get shopTabFinishes => 'Плитка и паркет';
+
+  @override
+  String get shopFinishesEmpty => 'Пока нет плитки или паркета';
+
+  @override
+  String shopFinishSize(String w, String h) {
+    return '$w×$h см';
+  }
+
+  @override
+  String shopFinishThickness(String mm) {
+    return '$mm мм';
+  }
+
+  @override
+  String get shopFinishDeleteTitle => 'Удалить товар?';
+
+  @override
+  String get shopFinishAdd => 'Плитка или паркет';
 }

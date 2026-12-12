@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../l10n/app_localizations.dart';
 
 /// The backend's room types (`RoomType` in the web `app/schemas/room.py`), in
@@ -73,6 +75,21 @@ String roomTypeLabel(AppLocalizations l10n, String type) => switch (type) {
       'ofis' => l10n.roomOfis,
       'sinf' => l10n.roomSinf,
       _ => type,
+    };
+
+/// The icon of room [type] on the scan review's type grid.
+IconData roomTypeIcon(String type) => switch (type) {
+      'mehmonxona' => Icons.weekend_outlined,
+      'yotoqxona' => Icons.bed_outlined,
+      'bolalar' => Icons.child_care_outlined,
+      'oshxona' => Icons.kitchen_outlined,
+      'kabinet' => Icons.menu_book_outlined,
+      'hammom' => Icons.bathtub_outlined,
+      'balkon' => Icons.balcony_outlined,
+      'dahliz' => Icons.door_front_door_outlined,
+      'ofis' => Icons.business_center_outlined,
+      'sinf' => Icons.school_outlined,
+      _ => Icons.home_outlined,
     };
 
 /// The name the wizard gives a new room: its type's label when one is picked

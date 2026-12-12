@@ -331,6 +331,23 @@ void main() {
       expect(dir.listSync(), isEmpty);
     });
 
+    test('each wall frame\'s window share goes as window_shares (server ignores it today)',
+        () async {
+      ScanFrame shared(String name, double? share) {
+        final file = File('${dir.path}/$name.jpg')..writeAsBytesSync(List.filled(10, 1));
+        return ScanFrame(path: file.path, camera: facing, windowShare: share);
+      }
+
+      final scan = scanWith([shared('a', 0.4567), shared('b', null)]);
+      expect(await RoomScanService(apiClient: api).uploadWallFrames('r1', scan), isTrue);
+      expect(api.fields?['wall_indexes'], '[0,0]');
+      expect(api.fields?['window_shares'], '[0.46,null]');
+
+      // A scan with no share at all (an older native side) sends no field.
+      await RoomScanService(apiClient: api).uploadWallFrames('r1', scanWith([frame('c', facing)]));
+      expect(api.fields?.containsKey('window_shares'), isFalse);
+    });
+
     test('floor and ceiling frames go as surface_frames with their kinds', () async {
       ScanFrame surface(String name, ScanSurfaceKind kind) {
         final file = File('${dir.path}/$name.jpg')..writeAsBytesSync(List.filled(10, 2));

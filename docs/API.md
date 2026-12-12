@@ -53,12 +53,12 @@ Hammasi `/api/v1` ga nisbatan. Har bir mavzu uchun bitta repository fayli (`lib/
 | Bezak va elektr | `GET/PUT /rooms/{id}/decoration`; `GET/PUT /rooms/{id}/electrical` | `decoration_repository.dart`, `electrical_repository.dart` |
 | Smeta | `POST /rooms/{id}/estimate/preview`, `POST /rooms/{id}/estimate`; `GET /rooms/{id}/estimates`, `GET /estimates/{id}`; `GET /rooms/{id}/estimate/pdf`. Uy kartochkasidagi preview xona `updated_at` bo'yicha keshlanadi (`roomEstimateProvider`, 5 daqiqa): rejim almashtirish so'rov yubormaydi, faqat xona o'zgarsa, Studio'dan qaytilsa, kesh eskirsa yoki pastga tortilsa qayta so'raladi | `estimate_repository.dart`, `providers/estimate_api_provider.dart` |
 | AI | `POST /rooms/{id}/ai-build` (SSE oqim; tanlangan uslub so'rov boshiga `"Hi-Tech uslubida. "` deb qo'shiladi, `styledPrompt`); `POST /rooms/{id}/smeta/ask` | `ai_repository.dart` |
-| Skaner | `POST /rooms/{id}/room-scan` (multipart: `usdz`, `room_json` — iOS 17+ da ixtiyoriy `roomSections`, `floorPolygons` (pol konturi, dunyo `[x, z]` metr) va obyektlarda `attributeValues` bilan, ixtiyoriy `scan_group` — ko'p xonali sessiya, `scan_mode` — `simple` yoki `real`, standart `real`, 2026-12-12 dan); `POST /rooms/{id}/room-scan/frames` (`simple` skanga 409, ilova uni chaqirmaydi; multipart: `frames` × 1–24 JPEG ≤ 3 MB, `wall_indexes` — JSON massiv; ixtiyoriy `surface_frames` × ≤ 4 JPEG + `surfaces` — `["floor","ceiling",…]`, har turdan ≤ 2, backend 2026-12-11 dan; devor, pol va shipning hozirgi rangi/qoplamasi tahlili, javobi kutilmaydi, 429/502 jim o'tadi); `POST /rooms/{id}/room-scan/objects`; `POST /rooms/{id}/thumbnail` | `features/room_scan/room_scan_service.dart` |
+| Skaner | `POST /rooms/{id}/room-scan` (multipart: `usdz`, `room_json` — iOS 17+ da ixtiyoriy `roomSections`, `floorPolygons` (pol konturi, dunyo `[x, z]` metr) va obyektlarda `attributeValues` bilan, ixtiyoriy `scan_group` — ko'p xonali sessiya, `scan_mode` — `simple` yoki `real`, standart `real`, 2026-12-12 dan); `POST /rooms/{id}/room-scan/frames` (`simple` skanga 409, ilova uni chaqirmaydi; multipart: `frames` × 1–24 JPEG ≤ 3 MB, `wall_indexes` — JSON massiv; ixtiyoriy `window_shares` — `wall_indexes` ga parallel JSON massiv, har kadrda devorning deraza ulushi 0–1 yoki `null`, 2026-12-12 dan, server hozircha e'tiborsiz qoldiradi; ixtiyoriy `surface_frames` × ≤ 4 JPEG + `surfaces` — `["floor","ceiling",…]`, har turdan ≤ 2, backend 2026-12-11 dan; devor, pol va shipning hozirgi rangi/qoplamasi tahlili, javobi kutilmaydi, 429/502 jim o'tadi); `POST /rooms/{id}/room-scan/objects`; `POST /rooms/{id}/thumbnail` | `features/room_scan/room_scan_service.dart` |
 | Katalog | `GET /materials`, `/materials/{id}/offers`, `/furniture` (`?store=` bitta do'konniki), `/furniture/{id}`, `/stores`, `/stores/{id}`, `/ustalar`. Ro'yxatlar 100 talik sahifalar bo'yicha oxirigacha olinadi; do'kon qidiruvi serverda, `?q=` bilan (≤ 100 belgi) | `catalog_repository.dart` |
 | Buyurtmalar | `GET/POST /orders` | `orders_repository.dart` |
 | Oboylar | `GET /wallpapers`; `POST /wallpapers` (multipart) | `wallpaper_repository.dart` |
 | Biznes: rollar | `GET /account/roles` | `business_repository.dart` |
-| Biznes: do'kon | `GET/POST/PATCH /seller/store`, `POST /seller/store/resubmit`; `GET/POST /seller/furniture`, `PATCH/DELETE /seller/furniture/{id}`; `GET/POST /seller/wallpapers`, `PATCH/DELETE /seller/wallpapers/{id}`; `GET /seller/inquiries`, `PATCH /seller/inquiries/{id}`; `GET /seller/orders`, `PATCH /seller/orders/{id}/status`; `GET /seller/stats` | `business_repository.dart` |
+| Biznes: do'kon | `GET/POST/PATCH /seller/store`, `POST /seller/store/resubmit`; `GET/POST /seller/furniture`, `PATCH/DELETE /seller/furniture/{id}`; `GET/POST /seller/wallpapers`, `PATCH/DELETE /seller/wallpapers/{id}`; `GET/POST /seller/materials`, `PATCH/DELETE /seller/materials/{id}` (`seller_material_repository.dart`); `GET /seller/inquiries`, `PATCH /seller/inquiries/{id}`; `GET /seller/orders`, `PATCH /seller/orders/{id}/status`; `GET /seller/stats` | `business_repository.dart` |
 | Biznes: rasmdan model | `POST /models/from-photo`; `GET /jobs/{id}`; `GET /models/from-photo/glb` | `business_repository.dart` |
 | Biznes: usta | `GET/POST/PATCH /usta/profile`, `POST /usta/profile/resubmit`; `GET/POST /usta/portfolio`, `DELETE /usta/portfolio/{id}`; `GET /ustalar/{id}/portfolio`; `GET /usta/leads`, `PATCH /usta/leads/{id}`; `POST /leads` | `business_repository.dart` |
 | Shikoyat | `POST /reports` (`target_type`: `usta` / `product` / `seller` / `portfolio_item` / `wallpaper`, `target_id`, `reason`: `spam` / `inappropriate` / `fraud` / `other`, `details?`). Ustani bloklash faqat qurilmada (`blocked_ustalar`, SharedPreferences) | `features/moderation/report_repository.dart` |
@@ -127,6 +127,27 @@ asl rasm ham `original` bo'lib boradi (`original_url` sifatida qaytadi).
 ilova uni "Qaytarish" bilan `PATCH` (o'sha nom) orqali `approved`ga qaytaradi.
 Xatolar: 409 (takror rasm), 429 (kutayotgan oboylar > 50), `detail` matni foydalanuvchiga
 ko'rsatiladi (`mapErrorWithServerDetail`).
+
+**Mebel turlari** (`category`, 2026-12-12): `oshxona`, `karavot` («Yotoqxona mebeli»),
+`divan`, `stol`, `stul`, `shkaf`, `bolalar`, `ofis`, `hammom`, `lampa` («Yoritish»),
+`boshqa` (`furnitureTypes`). Forma xonani so'ramaydi: `POST /seller/furniture`ga
+`room_type` turdan chiqariladi (`oshxona`→`oshxona`, `karavot`→`yotoqxona`,
+`hammom`→`hammom`, qolganlari — yo'q = hamma xonaga). Tahrirda `room_type` yuborilmaydi.
+
+**Do'kon kafeli va parketi** (`/seller/materials`, 2026-12-12): do'konning o'z
+`materials` qatorlari (`category` `plitka` | `parket` | `laminat`, narx so'm/m²).
+`GET` — o'z do'koni qatorlari, har qanday holatda (`SellerMaterial`). `POST` (multipart:
+`file`, `category`, `name` 1–120, `price_uzs` 1 000–20 000 000; kafel uchun `finish`
+`glossy`|`matte`, `tile_w_mm`+`tile_h_mm` 50–2000, `surface` `pol`|`devor`|`both`;
+parket/laminat uchun ixtiyoriy `thickness_mm` 2–30, bitta kasr xonasigacha yaxlitlanadi) qatorni `pending` va `is_active=false` qilib yaratadi (tasdiqlash yoqadi);
+admin tasdiqlagach katalogda, Studio pol ro'yxatida va smetada ko'rinadi. `PATCH`
+(multipart) faqat yuborilganini o'zgartiradi: `approved` qatorda narx yoki xususiyat
+o'zgarsa `pending`ga qaytadi (ilova oldin so'raydi), faqat nom — qolmaydi; rasm
+`approved`da 409; `plitka`↔parket 422. `DELETE`: `pending`/`rejected` qator o'chadi; `approved` qator esa yashiriladi (`is_active=false`, `moderation_note="Do'kon olib tashladi"`) — uni tanlagan xonalar narxini yo'qotmaydi, ro'yxatdan esa chiqadi. 429 — kutayotganlar
+> 50. Eski backendda 404 → ilova bo'sh ro'yxat ko'rsatadi (`shopMaterialsProvider`).
+`GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
+belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
+`thickness_mm` maydonlarini qaytaradi.
 
 ## Yangi endpoint qo'shish
 

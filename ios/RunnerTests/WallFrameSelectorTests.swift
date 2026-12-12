@@ -686,6 +686,212 @@ final class ScanGuideStepTests: XCTestCase {
   }
 }
 
+/// Window-aware wall photos: a photo aimed at a window is backlit and its
+/// wall reads too dark (prod classroom 28b77c10, 2026-12-12: a yellow wall
+/// with a 3.94 × 1.81 m window came back black).
+final class WindowAwareFrameTests: XCTestCase {
+  typealias T = WallFrameSelectorTests
+
+  /// The classroom's wall 4: 4.9 m × 3 m on z = 0 facing +z, floor at y = 0,
+  /// a 3.94 × 1.81 m window centred on it with its sill at 0.93 m.
+  let classroomWall: LiveWall = {
+    let wall = LiveWall(id: UUID(), transform: T.wallTransform(centre: [0, 1.5, 0], yaw: 0),
+                        width: 4.9, height: 3)
+    let window = LiveOpening(transform: T.wallTransform(centre: [0, 0.93 + 1.81 / 2, 0.02], yaw: 0),
+                             width: 3.94, height: 1.81, parentId: nil)
+    return WallFrameGeometry.attachWindows([wall], windows: [window])[0]
+  }()
+
+  /// A phone held upright: the camera's local x (the sensor's long side) is
+  /// the picture's vertical, as on a real iPhone in portrait.
+  static func portrait(at position: SIMD3<Float>, lookingAt target: SIMD3<Float>) -> simd_float4x4 {
+    let m = T.camera(at: position, lookingAt: target)
+    return simd_float4x4(columns: (m.columns.1, -m.columns.0, m.columns.2, m.columns.3))
+  }
+
+  func steady(_ s: WallFrameSelector, _ cam: simd_float4x4, walls: [LiveWall], at t: TimeInterval,
+              blown: Float? = nil) -> WallFrameSelector.Decision {
+    s.offer(FrameSample(time: t, camera: cam, trackingNormal: true, blownShare: blown), walls: walls)
+    return s.offer(FrameSample(time: t + 0.35, camera: cam, trackingNormal: true, blownShare: blown),
+                   walls: walls)
+  }
+
+  // MARK: - Windows in wall space
+
+  func testAWindowIsPlacedOnItsWallInWallSpace() {
+    let rects = classroomWall.windows
+    XCTAssertEqual(rects.count, 1)
+    XCTAssertEqual(rects[0].minX, -1.97, accuracy: 1e-3)
+    XCTAssertEqual(rects[0].maxX, 1.97, accuracy: 1e-3)
+    // Wall centre at 1.5 m: the sill (0.93) is 0.57 below it, the top 1.24 above.
+    XCTAssertEqual(rects[0].minY, -0.57, accuracy: 1e-3)
+    XCTAssertEqual(rects[0].maxY, 1.24, accuracy: 1e-3)
+  }
+
+  func testAWindowOnAnotherWallOrAnotherParentIsNotAttached() {
+    let side = LiveWall(id: UUID(), transform: T.wallTransform(centre: [2.45, 1.5, 2], yaw: .pi / 2),
+                        width: 4, height: 3)
+    let front = LiveWall(id: UUID(), transform: T.wallTransform(centre: [0, 1.5, 0], yaw: 0),
+                         width: 4.9, height: 3)
+    let window = LiveOpening(transform: T.wallTransform(centre: [0, 1.8, 0], yaw: 0),
+                             width: 1, height: 1, parentId: nil)
+    let out = WallFrameGeometry.attachWindows([front, side], windows: [window])
+    XCTAssertEqual(out[0].windows.count, 1)
+    XCTAssertEqual(out[1].windows.count, 0)
+    // RoomPlan (iOS 17) names the parent wall: that wins over the geometry.
+    let other = LiveOpening(transform: window.transform, width: 1, height: 1, parentId: side.id)
+    let named = WallFrameGeometry.attachWindows([front, side], windows: [other])
+    XCTAssertEqual(named[0].windows.count, 0)
+    XCTAssertEqual(named[1].windows.count, 1)
+  }
+
+  func testWindowShareOfAView() {
+    let hf: Float = 0.58
+    let atWindow = Self.portrait(at: [-1.2, 1.4, 2.5], lookingAt: [-1.2, 1.8, 0])
+    let under = Self.portrait(at: [-1.9, 1.4, 1.4], lookingAt: [-1.9, 0.8, 0])
+    let shareWindow = WallFrameGeometry.windowShare(camera: atWindow, wall: classroomWall, verticalHalfFov: hf)
+    let shareUnder = WallFrameGeometry.windowShare(camera: under, wall: classroomWall, verticalHalfFov: hf)
+    XCTAssertGreaterThan(shareWindow, 0.5)
+    XCTAssertLessThan(shareUnder, 0.45)
+    XCTAssertLessThan(shareUnder, shareWindow)
+    XCTAssertTrue(WallFrameGeometry.inWindow(classroomWall, [-1.2, 1.8, 0]))
+    XCTAssertFalse(WallFrameGeometry.inWindow(classroomWall, [-1.2, 0.5, 0]))
+    // No window, no share.
+    let plain = LiveWall(id: UUID(), transform: classroomWall.transform, width: 4.9, height: 3)
+    XCTAssertEqual(WallFrameGeometry.windowShare(camera: atWindow, wall: plain, verticalHalfFov: hf), 0)
+  }
+
+  // MARK: - Choice
+
+  func testOnTheClassroomWallTheSolidWallUnderTheWindowWinsEachHalf() {
+    let s = WallFrameSelector()
+    // The shots the prod scan kept: square on, aimed at the glass, one per half.
+    let leftWindow = Self.portrait(at: [-1.2, 1.4, 2.5], lookingAt: [-1.2, 1.8, 0])
+    let rightWindow = Self.portrait(at: [1.2, 1.4, 2.5], lookingAt: [1.2, 1.8, 0])
+    XCTAssertNotEqual(steady(s, leftWindow, walls: [classroomWall], at: 0), .skip)
+    XCTAssertNotEqual(steady(s, rightWindow, walls: [classroomWall], at: 10), .skip)
+    // Closer, aimed at the solid wall under the sill, near the ends: the
+    // picture still shows some glass, but less, and not in its centre.
+    let leftUnder = Self.portrait(at: [-1.9, 1.4, 1.4], lookingAt: [-1.9, 0.8, 0])
+    let rightUnder = Self.portrait(at: [1.9, 1.4, 1.4], lookingAt: [1.9, 0.8, 0])
+    guard case .keep = steady(s, leftUnder, walls: [classroomWall], at: 20) else {
+      return XCTFail("the solid wall under the window should replace the backlit left shot")
+    }
+    guard case .keep = steady(s, rightUnder, walls: [classroomWall], at: 30) else {
+      return XCTFail("the solid wall under the window should replace the backlit right shot")
+    }
+    let kept = s.kept[classroomWall.id] ?? []
+    XCTAssertEqual(kept.count, 2)
+    XCTAssertTrue(kept.allSatisfy { $0.point.y < 0.93 }, "both photos aim under the sill")
+    XCTAssertEqual(Set(kept.map { $0.point.x < 0 }), [true, false], "one per half")
+    for k in kept {
+      XCTAssertLessThan(k.windowShare, 0.45)
+      XCTAssertEqual(s.windowShare(of: k.frameId), k.windowShare)
+    }
+  }
+
+  func testABacklitShotIsKeptWhenTheWallHasNothingBetter() {
+    let s = WallFrameSelector()
+    let leftWindow = Self.portrait(at: [-1.2, 1.4, 2.5], lookingAt: [-1.2, 1.8, 0])
+    let rightWindow = Self.portrait(at: [1.2, 1.4, 2.5], lookingAt: [1.2, 1.8, 0])
+    guard case .keep = steady(s, leftWindow, walls: [classroomWall], at: 0) else { return XCTFail() }
+    guard case .keep = steady(s, rightWindow, walls: [classroomWall], at: 10) else { return XCTFail() }
+    let kept = s.kept[classroomWall.id] ?? []
+    XCTAssertEqual(kept.count, 2)
+    XCTAssertTrue(kept.allSatisfy { $0.windowShare > 0.5 })
+  }
+
+  func testTheWindowPenaltyLowersTheScore() {
+    let s = WallFrameSelector()
+    let hit = WallHit(wallId: UUID(), distance: 2, facing: 1, offCentre: 0, point: .zero)
+    let plain = s.score(hit: hit, angularSpeed: 0, heightFit: 1)
+    let glass = s.score(hit: hit, angularSpeed: 0, heightFit: 1, windowShare: 0.6, centreInWindow: true)
+    let side = s.score(hit: hit, angularSpeed: 0, heightFit: 1, windowShare: 0.2, centreInWindow: false)
+    XCTAssertLessThan(glass, side)
+    XCTAssertLessThan(side, plain)
+    // A frame aimed at glass loses even to a mediocre one of the solid wall.
+    let mediocre = s.score(hit: WallHit(wallId: UUID(), distance: 1, facing: 0.8, offCentre: 0.6, point: .zero),
+                           angularSpeed: 0.3, heightFit: 0.3)
+    XCTAssertLessThan(glass, mediocre)
+  }
+
+  // MARK: - Overexposure
+
+  func testBlownShareCountsClippedLuma() {
+    // 8 × 4 picture, a quarter of it at 255, a few near-white pixels at 240.
+    var luma = [UInt8](repeating: 120, count: 32)
+    for i in 0..<8 { luma[i] = 255 }
+    luma[10] = 240
+    luma[11] = 249
+    luma[12] = FrameExposure.blownLuma
+    let share = luma.withUnsafeBytes {
+      FrameExposure.blownShare(luma: $0, width: 8, height: 4, bytesPerRow: 8, step: 1)
+    }
+    XCTAssertEqual(share, 9 / 32, accuracy: 1e-6)
+    // Sampled every 2nd pixel and row: rows 0 and 2, columns 0, 2, 4, 6.
+    let sampled = luma.withUnsafeBytes {
+      FrameExposure.blownShare(luma: $0, width: 8, height: 4, bytesPerRow: 8, step: 2)
+    }
+    XCTAssertEqual(sampled, 4 / 8, accuracy: 1e-6)
+    // Row padding is skipped.
+    var padded = [UInt8](repeating: 0, count: 2 * 6)
+    padded[0] = 255; padded[1] = 255; padded[4] = 255  // [4] is padding
+    let p = padded.withUnsafeBytes {
+      FrameExposure.blownShare(luma: $0, width: 4, height: 2, bytesPerRow: 6, step: 1)
+    }
+    XCTAssertEqual(p, 2 / 8, accuracy: 1e-6)
+  }
+
+  let plainWall = LiveWall(
+    id: UUID(), transform: WallFrameSelectorTests.wallTransform(centre: [0, 1.5, 0], yaw: 0),
+    width: 5, height: 3)
+
+  func testABlownShotLosesItsHalfToAnyOtherShot() {
+    let s = WallFrameSelector()
+    let left = T.camera(at: [-1.5, 1.4, 2.4], lookingAt: [-1.5, 1.4, 0])
+    let right = T.camera(at: [1.5, 1.4, 2.6], lookingAt: [1.5, 1.4, 0])
+    guard case .keep = steady(s, left, walls: [plainWall], at: 0, blown: 0.01) else { return XCTFail() }
+    guard case .keep = steady(s, right, walls: [plainWall], at: 10, blown: 0) else { return XCTFail() }
+    // Better aimed at the left half (whole height, square on) but a third blown out.
+    let leftBlown = T.camera(at: [-1.2, 1.5, 3.2], lookingAt: [-1.2, 1.5, 0])
+    XCTAssertEqual(steady(s, leftBlown, walls: [plainWall], at: 20, blown: 0.35), .skip)
+    // Short of the drop limit it is only scored down.
+    let a = s.score(hit: WallHit(wallId: UUID(), distance: 2, facing: 1, offCentre: 0, point: .zero),
+                    angularSpeed: 0, heightFit: 1, blownShare: 0.15)
+    let b = s.score(hit: WallHit(wallId: UUID(), distance: 2, facing: 1, offCentre: 0, point: .zero),
+                    angularSpeed: 0, heightFit: 1, blownShare: 0.02)
+    XCTAssertLessThan(a, b)
+  }
+
+  func testABlownShotIsKeptWhenItsHalfHasNothingElse() {
+    let s = WallFrameSelector()
+    let left = T.camera(at: [-1.5, 1.4, 2.4], lookingAt: [-1.5, 1.4, 0])
+    guard case .keep = steady(s, left, walls: [plainWall], at: 0, blown: 0) else { return XCTFail() }
+    let rightBlown = T.camera(at: [1.5, 1.4, 2.6], lookingAt: [1.5, 1.4, 0])
+    guard case .keep = steady(s, rightBlown, walls: [plainWall], at: 10, blown: 0.5) else {
+      return XCTFail("better a blown photo of the right half than none")
+    }
+    // A clean shot of that half then replaces it.
+    let rightClean = T.camera(at: [1.0, 1.4, 1.5], lookingAt: [1.0, 1.4, 0])
+    guard case let .keep(_, _, evicted) = steady(s, rightClean, walls: [plainWall], at: 20, blown: 0) else {
+      return XCTFail()
+    }
+    XCTAssertEqual(evicted.count, 1)
+    XCTAssertEqual(s.kept[plainWall.id]?.count, 2)
+    XCTAssertTrue(s.kept[plainWall.id]?.allSatisfy { !$0.blown } ?? false)
+  }
+
+  func testOnAShortWallABlownShotIsDroppedForACleanOne() {
+    let s = WallFrameSelector()
+    let wall = WallFrameSelectorTests().wallA
+    let clean = T.camera(at: [-1, 1.4, 2], lookingAt: [-1, 1.4, 0])
+    let blown = T.camera(at: [1, 1.4, 2.6], lookingAt: [1, 1.4, 0])
+    guard case .keep = steady(s, clean, walls: [wall], at: 0, blown: 0) else { return XCTFail() }
+    XCTAssertEqual(steady(s, blown, walls: [wall], at: 10, blown: 0.4), .skip)
+    XCTAssertEqual(s.kept[wall.id]?.count, 1)
+  }
+}
+
 /// Apple's system-language coaching text inside RoomCaptureView is hidden
 /// (mixed Russian and Uzbek at the start of the owner's scan, 2026-12-11).
 final class AppleCoachingTextTests: XCTestCase {

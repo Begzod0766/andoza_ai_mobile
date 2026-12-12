@@ -1213,6 +1213,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roomDefaultName => 'Room';
 
   @override
+  String get myRoomDefaultName => 'My room';
+
+  @override
   String get ceilingHeightLabel => 'Ceiling height';
 
   @override
@@ -2188,7 +2191,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get roomBolalar => 'Kids\' room';
 
   @override
-  String get roomKabinet => 'Study';
+  String get roomKabinet => 'Home study';
 
   @override
   String get wizardRoomTypeQuestion => 'What room is it?';
@@ -2199,6 +2202,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanReviewRoomType => 'Room type';
+
+  @override
+  String get scanReviewRoomTypeChange => 'Change';
 
   @override
   String get roomDahliz => 'Hallway';
@@ -3609,4 +3615,192 @@ class AppLocalizationsEn extends AppLocalizations {
   String scanReviewArea(String area) {
     return '$area m²';
   }
+
+  @override
+  String get furnitureTypeOshxona => 'Kitchen';
+
+  @override
+  String get furnitureTypeKaravot => 'Bedroom';
+
+  @override
+  String get furnitureTypeDivan => 'Sofa / armchair';
+
+  @override
+  String get furnitureTypeStol => 'Table';
+
+  @override
+  String get furnitureTypeStul => 'Chair';
+
+  @override
+  String get furnitureTypeShkaf => 'Wardrobe / shelving';
+
+  @override
+  String get furnitureTypeBolalar => 'Kids';
+
+  @override
+  String get furnitureTypeOfis => 'Office';
+
+  @override
+  String get furnitureTypeHammom => 'Bathroom';
+
+  @override
+  String get furnitureTypeLampa => 'Lighting';
+
+  @override
+  String get furnitureTypeBoshqa => 'Other';
+
+  @override
+  String get addProductType => 'What kind of furniture?';
+
+  @override
+  String get addProductNeedType => 'Pick the furniture type';
+
+  @override
+  String get finishAddTileTitle => 'Add tile';
+
+  @override
+  String get finishAddBoardTitle => 'Add parquet / laminate';
+
+  @override
+  String get finishEditTitle => 'Edit product';
+
+  @override
+  String get finishPhotoHint =>
+      'Photograph the surface up close, in even light';
+
+  @override
+  String get finishNeedPhoto => 'Add a photo';
+
+  @override
+  String get finishFinish => 'Finish';
+
+  @override
+  String get finishGlossy => 'Glossy';
+
+  @override
+  String get finishMatte => 'Matte';
+
+  @override
+  String get finishNeedFinish => 'Pick the finish';
+
+  @override
+  String get finishSize => 'Size';
+
+  @override
+  String get finishSizeOther => 'Other';
+
+  @override
+  String get finishSizeW => 'Width, cm';
+
+  @override
+  String get finishSizeH => 'Length, cm';
+
+  @override
+  String get finishNeedSize => 'Pick the size';
+
+  @override
+  String get finishSizeInvalid => '5 to 200 cm';
+
+  @override
+  String get finishWhere => 'Where';
+
+  @override
+  String get finishPol => 'Floor';
+
+  @override
+  String get finishDevor => 'Wall';
+
+  @override
+  String get finishBoth => 'Floor and wall';
+
+  @override
+  String get finishNeedWhere => 'Pick where it goes';
+
+  @override
+  String get finishPrice => 'Price, so\'m/m²';
+
+  @override
+  String get finishNeedPrice => 'Enter the price';
+
+  @override
+  String get finishPriceInvalid => '1,000 to 20,000,000 so\'m';
+
+  @override
+  String get finishBoardType => 'Type';
+
+  @override
+  String get finishParket => 'Parquet';
+
+  @override
+  String get finishLaminat => 'Laminate';
+
+  @override
+  String get finishNeedBoardType => 'Pick the type';
+
+  @override
+  String get finishThickness => 'Thickness, mm (optional)';
+
+  @override
+  String get finishThicknessInvalid => '2 to 30 mm';
+
+  @override
+  String get finishSentForReview => 'Sent for review';
+
+  @override
+  String get finishUpdated => 'Saved';
+
+  @override
+  String get finishPhotoLocked =>
+      'An approved product\'s photo cannot change — add a new one.';
+
+  @override
+  String get finishRejectedResubmit =>
+      'Rejected. Saving sends it back for review.';
+
+  @override
+  String get finishRecheckTitle => 'Review again';
+
+  @override
+  String get finishRecheckBody =>
+      'Changing the price or a property sends the product back for review';
+
+  @override
+  String get finishRecheckConfirm => 'Continue';
+
+  @override
+  String get finishFailed => 'Could not save. Try again.';
+
+  @override
+  String get addTypeTile => 'Tile';
+
+  @override
+  String get addTypeTileHint => 'Glossy or matte, size, price per m²';
+
+  @override
+  String get addTypeBoard => 'Parquet / laminate';
+
+  @override
+  String get addTypeBoardHint => 'Parquet or laminate, price per m²';
+
+  @override
+  String get shopTabFinishes => 'Tile and parquet';
+
+  @override
+  String get shopFinishesEmpty => 'No tile or parquet yet';
+
+  @override
+  String shopFinishSize(String w, String h) {
+    return '$w×$h cm';
+  }
+
+  @override
+  String shopFinishThickness(String mm) {
+    return '$mm mm';
+  }
+
+  @override
+  String get shopFinishDeleteTitle => 'Delete this product?';
+
+  @override
+  String get shopFinishAdd => 'Tile or parquet';
 }

@@ -8,13 +8,11 @@ import '../providers/room_provider.dart';
 import '../screens/home/home_empty_screen.dart';
 import '../utils/room_geometry_mapper.dart';
 
-/// The historical name every drawn room has always carried. Kept constant so
-/// the persisted room name (and the Home project name) don't change when the
-/// in-app source of truth is the polygon plan.
-const _drawnRoomName = 'Mening xonam';
-
 /// Maps a [RoomPlan] onto the existing room pipeline and persists it, returning
-/// the backend room id (or null when offline).
+/// the backend room id (or null when offline). The room (and its Home project)
+/// is called [name]: the caller gives it in the app's language
+/// (`myRoomDefaultName`); until 2026-12-12 it was always «Mening xonam», even
+/// in a Russian or English app.
 ///
 /// Local display: the polygon plan is the source of truth
 /// ([activeRoomPlanProvider]) — so estimates are accurate for
@@ -28,7 +26,11 @@ const _drawnRoomName = 'Mening xonam';
 ///   with its true [RoomGeometryCreate.vertices] + one wall per edge (ids
 ///   `'0'..'N-1'`), so the web 3D Studio's N-wall renderer draws the actual
 ///   shape instead of a box.
-Future<String?> handoffRoomPlan(WidgetRef ref, RoomPlan plan) async {
+Future<String?> handoffRoomPlan(
+  WidgetRef ref,
+  RoomPlan plan, {
+  required String name,
+}) async {
   // Polygon source of truth. The derived bounding room (named as before) feeds
   // display widgets and the rectangle-persistence path, so backend behavior is
   // unchanged; the true plan feeds estimates.
@@ -36,9 +38,9 @@ Future<String?> handoffRoomPlan(WidgetRef ref, RoomPlan plan) async {
   ref.read(activeRoomPlanProvider.notifier).setPlan(
         plan,
         legacyRoomId: roomId,
-        legacyName: _drawnRoomName,
+        legacyName: name,
       );
-  _registerDesignAndHome(ref, roomId, _drawnRoomName);
+  _registerDesignAndHome(ref, roomId, name);
 
   // Rectangles → legacy A–D bounding body; real polygons → true vertices + N
   // non-ABCD walls so the studio renders the actual shape.
@@ -47,7 +49,7 @@ Future<String?> handoffRoomPlan(WidgetRef ref, RoomPlan plan) async {
       ? null
       : roomPlanToPolygonRoomCreate(
           plan,
-          name: ref.read(activeRoomProvider)?.name ?? 'Xona',
+          name: ref.read(activeRoomProvider)?.name ?? name,
         );
 
   await ref

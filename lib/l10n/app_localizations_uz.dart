@@ -1206,6 +1206,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get roomDefaultName => 'Xona';
 
   @override
+  String get myRoomDefaultName => 'Mening xonam';
+
+  @override
   String get ceilingHeightLabel => 'Shift balandligi';
 
   @override
@@ -2189,7 +2192,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get roomBolalar => 'Bolalar xonasi';
 
   @override
-  String get roomKabinet => 'Kabinet';
+  String get roomKabinet => 'Uy kabineti';
 
   @override
   String get wizardRoomTypeQuestion => 'Qanday xona?';
@@ -2200,6 +2203,9 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get scanReviewRoomType => 'Xona turi';
+
+  @override
+  String get scanReviewRoomTypeChange => 'O\'zgartirish';
 
   @override
   String get roomDahliz => 'Dahliz';
@@ -3619,4 +3625,192 @@ class AppLocalizationsUz extends AppLocalizations {
   String scanReviewArea(String area) {
     return '$area m²';
   }
+
+  @override
+  String get furnitureTypeOshxona => 'Oshxona mebeli';
+
+  @override
+  String get furnitureTypeKaravot => 'Yotoqxona mebeli';
+
+  @override
+  String get furnitureTypeDivan => 'Divan / kreslo';
+
+  @override
+  String get furnitureTypeStol => 'Stol';
+
+  @override
+  String get furnitureTypeStul => 'Stul';
+
+  @override
+  String get furnitureTypeShkaf => 'Shkaf / javon';
+
+  @override
+  String get furnitureTypeBolalar => 'Bolalar mebeli';
+
+  @override
+  String get furnitureTypeOfis => 'Ofis mebeli';
+
+  @override
+  String get furnitureTypeHammom => 'Hammom mebeli';
+
+  @override
+  String get furnitureTypeLampa => 'Yoritish';
+
+  @override
+  String get furnitureTypeBoshqa => 'Boshqa';
+
+  @override
+  String get addProductType => 'Qanday mebel?';
+
+  @override
+  String get addProductNeedType => 'Mebel turini tanlang';
+
+  @override
+  String get finishAddTileTitle => 'Kafel qo\'shish';
+
+  @override
+  String get finishAddBoardTitle => 'Parket / laminat qo\'shish';
+
+  @override
+  String get finishEditTitle => 'Mahsulotni tahrirlash';
+
+  @override
+  String get finishPhotoHint =>
+      'Yuzasini yaqindan, tekis yorug\'likda suratga oling';
+
+  @override
+  String get finishNeedPhoto => 'Rasm qo\'shing';
+
+  @override
+  String get finishFinish => 'Yuzasi';
+
+  @override
+  String get finishGlossy => 'Glyanets';
+
+  @override
+  String get finishMatte => 'Mat';
+
+  @override
+  String get finishNeedFinish => 'Yuzasini tanlang';
+
+  @override
+  String get finishSize => 'O\'lchami';
+
+  @override
+  String get finishSizeOther => 'Boshqa';
+
+  @override
+  String get finishSizeW => 'Eni, sm';
+
+  @override
+  String get finishSizeH => 'Bo\'yi, sm';
+
+  @override
+  String get finishNeedSize => 'O\'lchamini tanlang';
+
+  @override
+  String get finishSizeInvalid => '5 dan 200 sm gacha';
+
+  @override
+  String get finishWhere => 'Qayerga';
+
+  @override
+  String get finishPol => 'Pol';
+
+  @override
+  String get finishDevor => 'Devor';
+
+  @override
+  String get finishBoth => 'Ikkalasiga';
+
+  @override
+  String get finishNeedWhere => 'Qayerga ekanini tanlang';
+
+  @override
+  String get finishPrice => 'Narxi, so\'m/m²';
+
+  @override
+  String get finishNeedPrice => 'Narxini kiriting';
+
+  @override
+  String get finishPriceInvalid => '1 000 dan 20 000 000 so\'mgacha';
+
+  @override
+  String get finishBoardType => 'Turi';
+
+  @override
+  String get finishParket => 'Parket';
+
+  @override
+  String get finishLaminat => 'Laminat';
+
+  @override
+  String get finishNeedBoardType => 'Turini tanlang';
+
+  @override
+  String get finishThickness => 'Qalinligi, mm (ixtiyoriy)';
+
+  @override
+  String get finishThicknessInvalid => '2 dan 30 mm gacha';
+
+  @override
+  String get finishSentForReview => 'Tekshiruvga yuborildi';
+
+  @override
+  String get finishUpdated => 'Saqlandi';
+
+  @override
+  String get finishPhotoLocked =>
+      'Tasdiqlangan mahsulot rasmini almashtirib bo\'lmaydi — yangisini qo\'shing.';
+
+  @override
+  String get finishRejectedResubmit =>
+      'Rad etilgan. Saqlasangiz, qayta tekshiruvga yuboriladi.';
+
+  @override
+  String get finishRecheckTitle => 'Qayta tekshiruv';
+
+  @override
+  String get finishRecheckBody =>
+      'Narx yoki xususiyat o\'zgarsa, mahsulot qayta tekshiruvga tushadi';
+
+  @override
+  String get finishRecheckConfirm => 'Davom etish';
+
+  @override
+  String get finishFailed => 'Saqlab bo\'lmadi. Qayta urinib ko\'ring.';
+
+  @override
+  String get addTypeTile => 'Kafel';
+
+  @override
+  String get addTypeTileHint => 'Glyanets yoki mat, o\'lcham, m² narx';
+
+  @override
+  String get addTypeBoard => 'Parket / laminat';
+
+  @override
+  String get addTypeBoardHint => 'Parket yoki laminat, m² narx';
+
+  @override
+  String get shopTabFinishes => 'Kafel va parket';
+
+  @override
+  String get shopFinishesEmpty => 'Hali kafel yoki parket yo\'q';
+
+  @override
+  String shopFinishSize(String w, String h) {
+    return '$w×$h sm';
+  }
+
+  @override
+  String shopFinishThickness(String mm) {
+    return '$mm mm';
+  }
+
+  @override
+  String get shopFinishDeleteTitle => 'Mahsulotni o\'chirasizmi?';
+
+  @override
+  String get shopFinishAdd => 'Kafel yoki parket';
 }

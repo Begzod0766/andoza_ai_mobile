@@ -143,6 +143,17 @@ void main() {
       expect([for (final m in out) m.wallIndex], [0, 0, 2]);
     });
 
+    test('a wall with more matches than its limit keeps the ones with least window', () {
+      final w = walls(boxRoom());
+      final front = camera(centre, [0, 1.4, 0]);
+      ScanFrame g(String name, double? share) =>
+          ScanFrame(path: name, camera: front, windowShare: share);
+      final out = matchFramesToWalls(
+          w, [g('glass', 0.8), g('solid', 0.1), g('unknown', null), g('side', 0.3)]);
+      // Unknown counts as no window; the order taken is kept.
+      expect([for (final m in out) m.frame.path], ['solid', 'unknown']);
+    });
+
     test('never more than maxTotal', () {
       final json = [for (var i = 0; i < 20; i++) wallJson(i * 10.0, 1.35, 0)];
       final w = walls(json);
@@ -184,6 +195,21 @@ void main() {
       expect(ScanFrame.fromMap({'path': '/tmp/a.jpg', 'camera': [1, 2]}), isNull);
       expect(ScanFrame.fromMap({'camera': List.filled(16, 0)}), isNull);
       expect(ScanFrame.fromMap('x'), isNull);
+      expect(ok?.windowShare, isNull);
+    });
+
+    test('reads windowShare, clamped to 0…1; a bad one is ignored, not fatal', () {
+      Map<String, Object?> m(Object? share) => {
+            'path': '/tmp/a.jpg',
+            'camera': List.filled(16, 0),
+            'windowShare': share,
+          };
+      expect(ScanFrame.fromMap(m(0.25))?.windowShare, 0.25);
+      expect(ScanFrame.fromMap(m(1))?.windowShare, 1.0);
+      expect(ScanFrame.fromMap(m(1.7))?.windowShare, 1.0);
+      expect(ScanFrame.fromMap(m(-0.2))?.windowShare, 0.0);
+      expect(ScanFrame.fromMap(m('x'))?.windowShare, isNull);
+      expect(ScanFrame.fromMap(m(double.nan))?.windowShare, isNull);
     });
   });
   group('floor and ceiling frames', () {

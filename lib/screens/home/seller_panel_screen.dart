@@ -38,6 +38,7 @@ class SellerPanelScreen extends ConsumerWidget {
       ref.invalidate(myStatsProvider);
       ref.invalidate(myProductsProvider);
       ref.invalidate(shopWallpapersProvider);
+      ref.invalidate(shopMaterialsProvider);
       ref.invalidate(mySellerOrdersProvider);
     }
 
@@ -65,6 +66,7 @@ class SellerPanelScreen extends ConsumerWidget {
                     if (await showAddProductTypeSheet(context) != null) {
                       ref.invalidate(myProductsProvider);
                       ref.invalidate(shopWallpapersProvider);
+                      ref.invalidate(shopMaterialsProvider);
                       ref.invalidate(myStatsProvider);
                     }
                   },
@@ -196,13 +198,14 @@ class _StatsSection extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _StatTile(
-              value: s.visible,
+              // The server counts furniture; tile and parquet are added here.
+              value: s.visible + materialCount(ref, ModerationStatus.approved),
               label: l10n.sellerStatCatalog,
               onTap: () => context.push('/business/products?status=approved'),
             ),
             const SizedBox(width: DesignTokens.spacingSm),
             _StatTile(
-              value: s.productsPending,
+              value: s.productsPending + materialCount(ref, ModerationStatus.pending),
               label: l10n.sellerStatReview,
               onTap: () => context.push('/business/products?status=pending'),
             ),
