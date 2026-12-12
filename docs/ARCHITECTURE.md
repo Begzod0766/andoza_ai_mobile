@@ -342,6 +342,14 @@ yonida), xona turi va shift balandligi — bir qatorli kichik chiplar (`RoomType
 (`ScanWallLengths`, 0.8 m dan qisqalari xira). Pastda doim ko'rinadigan «Qayta skanerlash» va
 «Davom etish». «Smetani ko'rish» olib tashlandi: smeta 3D Studiyada.
 
+**Xona turi majburiy (2026-12-12):** RoomPlan faqat yotoqxona, oshxona, mehmonxona, hammom va ovqat xonasini
+taniydi; kompyuter sinfi `unidentified` bo'lib, xona turisiz saqlangan edi. Endi skan turi aniqlanmasa (yoki
+ARCore o'lchovida), «Qanday xona?» kartasi rejadan ham tepada chiqadi («Skaner xona turini aniqlay olmadi…»),
+tur tanlanmaguncha «Davom etish» saqlamaydi — karta qizaradi va ko'rinadigan joyga suriladi. RoomPlan bilgan tur
+oldindan tanlanadi va pastdagi oddiy chip qatorida turadi. Turlar (`kRoomTypes`, backend `ROOM_TYPES` bilan bir
+tartibda): eski yettitasi + `dahliz` (Dahliz/Прихожая/Hallway), `ofis` (Ofis/Офис/Office), `sinf` (O'quv
+xonasi/Учебный класс/Classroom). Yangilarida santexnika bosqichlari yo'q (8 bosqich).
+
 **Ko'p xonali skaner** (`multiRoom == true` bo'lsa, skaner ekrani "Bitta xona" / "Bir nechta xona" tanlovini ko'rsatadi, aks holda tanlov yo'q):
 1. Bitta ARSession ichida xonalar ketma-ket skanerlanadi ("Keyingi xona", "Tugatish"), shuning uchun hammasi bitta dunyo koordinatasida. Oxirida `StructureBuilder` ularni birga tozalaydi; xato bersa, olingan xonalar o'zi ishlatiladi. Ilova fonga o'tsa, tugagan xonalar saqlanadi (`partial`).
 2. Har bir xona odatdagidek o'giriladi; `RoomScanDraft.worldOrigin` xonaning dunyodagi o'rnini saqlaydi, `flatLayoutPositions` (`features/room_scan/flat_layout.dart`) undan `state.layoutPos` ni (xona markazi, metr) hisoblaydi — web studiya xonalarni shu bo'yicha joylaydi.

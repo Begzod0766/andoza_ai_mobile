@@ -18,6 +18,7 @@ import 'package:tamir_uy_mobile_flutter/repositories/apartment_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/scan_openings_editor.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
+import '../fixtures/typed_plan.dart';
 
 /// The server re-converts the uploaded RoomPlan JSON and overwrites the room's
 /// geometry; these tests pin that the review's edits are written back after.
@@ -84,11 +85,11 @@ class _OkScanService implements RoomScanService {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-RoomPlan _room() => RoomPlan.fromCorners(
+RoomPlan _room() => typedPlan(RoomPlan.fromCorners(
       const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 3), Vec2(0, 3)],
       ceilingHeightM: 2.8,
       source: RoomSource.lidar,
-    );
+    ));
 
 /// [_room] with a TV on wall 1 that RoomPlan reported as a window (office re-scan 2026-12-11).
 RoomPlan _roomWithTv() => withWallOpenings(_room(), 0, const [

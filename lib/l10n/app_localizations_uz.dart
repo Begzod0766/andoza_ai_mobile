@@ -2186,6 +2186,22 @@ class AppLocalizationsUz extends AppLocalizations {
   String get scanReviewRoomType => 'Xona turi';
 
   @override
+  String get roomDahliz => 'Dahliz';
+
+  @override
+  String get roomOfis => 'Ofis';
+
+  @override
+  String get roomSinf => 'O\'quv xonasi';
+
+  @override
+  String get scanReviewRoomTypeUnknown =>
+      'Skaner xona turini aniqlay olmadi. Qanday xona ekanini tanlang.';
+
+  @override
+  String get scanReviewRoomTypeRequired => 'Avval xona turini tanlang';
+
+  @override
   String get placementPol => 'Polda';
 
   @override

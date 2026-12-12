@@ -15,6 +15,7 @@ import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart
 import 'package:tamir_uy_mobile_flutter/providers/room_provider.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/scan_openings_editor.dart';
+import '../fixtures/typed_plan.dart';
 
 final l10n = AppLocalizationsUz();
 
@@ -166,7 +167,7 @@ void main() {
   });
 
   testWidgets('continue saves the edited openings', (tester) async {
-    final container = await _pump(tester);
+    final container = await _pump(tester, plan: typedPlan(_plan()));
     await _tapVisible(tester, _row);
     await tester.enterText(find.byKey(const Key('opening-width')), '90');
     await tester.pump();

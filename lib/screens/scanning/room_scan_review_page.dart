@@ -44,6 +44,12 @@ const List<double> _ceilingChips = [2.5, 2.7, 2.8, 3.0, 3.2];
 /// studio; the estimate lives there, so this screen has no smeta button
 /// (redesign 2026-12-11).
 ///
+/// The room type is required. When the scan could not tell it (RoomPlan has
+/// no office or classroom; a computer classroom came back `unidentified` and
+/// was saved untyped, 2026-12-12) the question comes first, above the plan,
+/// and «Davom etish» waits for an answer. A type RoomPlan knew starts picked
+/// further down, where it can still be changed.
+///
 /// Windows shaped like a TV start out of the plan ([setAsideScreens]): the
 /// office TVs were saved as windows even when flagged (re-scan 2026-12-11).
 class RoomScanReviewPage extends ConsumerStatefulWidget {
@@ -66,6 +72,13 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
   /// TV-shaped windows kept out of [_plan] until the user says «Bu deraza».
   late List<SetAsideScreen> _screens;
 
+  /// The scan gave no room type: ask for it at the top of the screen.
+  late final bool _askType = widget.args.draft.plan.roomType == null;
+
+  /// «Davom etish» was tapped with no type picked: the question says so.
+  bool _typeMissing = false;
+  final _askKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -82,6 +95,15 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
 
   /// Saves the scanned room, then opens the Studio.
   Future<void> _continue() async {
+    if (_plan.roomType == null) {
+      setState(() => _typeMissing = true);
+      // The list may be scrolled to the walls: bring the question back.
+      final ask = _askKey.currentContext;
+      if (ask != null) {
+        unawaited(Scrollable.ensureVisible(ask, duration: const Duration(milliseconds: 250)));
+      }
+      return;
+    }
     setState(() => _busy = true);
     final l10n = AppLocalizations.of(context)!;
     final messenger = ScaffoldMessenger.of(context);
@@ -202,6 +224,50 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
         floorPolygon: _plan.floorPolygon,
       ));
 
+  /// The room type chips under their label; when the scan could not tell the
+  /// type, framed and with a line saying so (red once Continue was tried).
+  Widget _roomTypeSection(AppLocalizations l10n) {
+    final picker = RoomTypePicker(value: _plan.roomType, onChanged: _setRoomType, compact: true);
+    if (!_askType) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.scanReviewRoomType, style: DesignTokens.subtitle2),
+          const SizedBox(height: DesignTokens.spacingSm),
+          picker,
+        ],
+      );
+    }
+    final missing = _typeMissing && _plan.roomType == null;
+    return Container(
+      key: const Key('scan-room-type-ask'),
+      padding: const EdgeInsets.all(DesignTokens.spacingMd),
+      decoration: BoxDecoration(
+        color: DesignTokens.white,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+        border: Border.all(
+          color: missing ? DesignTokens.errorRed : DesignTokens.primaryBlue,
+          width: missing ? 1.5 : 1,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.wizardRoomTypeQuestion, style: DesignTokens.subtitle2),
+          const SizedBox(height: DesignTokens.spacingXs),
+          Text(
+            missing ? l10n.scanReviewRoomTypeRequired : l10n.scanReviewRoomTypeUnknown,
+            style: DesignTokens.body2.copyWith(
+              color: missing ? DesignTokens.errorText : DesignTokens.textGray,
+            ),
+          ),
+          const SizedBox(height: DesignTokens.spacingSm),
+          picker,
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -219,6 +285,11 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
                 DesignTokens.spacingLg,
               ),
               children: [
+                // An unknown type is the one thing the person must answer.
+                if (_askType) ...[
+                  KeyedSubtree(key: _askKey, child: _roomTypeSection(l10n)),
+                  const SizedBox(height: DesignTokens.spacingLg),
+                ],
                 // The plan is the screen's subject: what was found sits on it,
                 // and a tap on a wall adds a door or window the scan missed.
                 Container(
@@ -256,10 +327,10 @@ class _RoomScanReviewPageState extends ConsumerState<RoomScanReviewPage> {
                 const SizedBox(height: DesignTokens.spacingLg),
 
                 // Room type: sent with the room; a scan's walls stay as measured.
-                Text(l10n.scanReviewRoomType, style: DesignTokens.subtitle2),
-                const SizedBox(height: DesignTokens.spacingSm),
-                RoomTypePicker(value: _plan.roomType, onChanged: _setRoomType, compact: true),
-                const SizedBox(height: DesignTokens.spacingLg),
+                if (!_askType) ...[
+                  _roomTypeSection(l10n),
+                  const SizedBox(height: DesignTokens.spacingLg),
+                ],
 
                 ScanCeilingPicker(
                   scannedM: _plan.ceilingHeightM,
