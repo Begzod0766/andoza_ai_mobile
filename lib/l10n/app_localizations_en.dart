@@ -3595,4 +3595,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String scanReviewArea(String area) {
     return '$area m²';
   }
+
+  @override
+  String get furnitureTypeOshxona => 'Kitchen';
+
+  @override
+  String get furnitureTypeKaravot => 'Bedroom';
+
+  @override
+  String get furnitureTypeDivan => 'Sofa / armchair';
+
+  @override
+  String get furnitureTypeStol => 'Table';
+
+  @override
+  String get furnitureTypeStul => 'Chair';
+
+  @override
+  String get furnitureTypeShkaf => 'Wardrobe / shelving';
+
+  @override
+  String get furnitureTypeBolalar => 'Kids';
+
+  @override
+  String get furnitureTypeOfis => 'Office';
+
+  @override
+  String get furnitureTypeHammom => 'Bathroom';
+
+  @override
+  String get furnitureTypeLampa => 'Lighting';
+
+  @override
+  String get furnitureTypeBoshqa => 'Other';
+
+  @override
+  String get addProductType => 'What kind of furniture?';
+
+  @override
+  String get addProductNeedType => 'Pick the furniture type';
 }

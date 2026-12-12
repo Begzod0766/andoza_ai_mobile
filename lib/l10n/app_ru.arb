@@ -2832,5 +2832,57 @@
   "scanReviewScreensNote": "Окна, похожие на телевизор ({count}), не добавлены в план. Если это настоящее окно, нажмите «Это окно».",
   "scanReviewKeepWindow": "Это окно",
   "scanReviewCeilingScanned": "Скан: {value}",
-  "scanReviewArea": "{area} м²"
+  "scanReviewArea": "{area} м²",
+  "furnitureTypeOshxona": "Кухонная мебель",
+  "@furnitureTypeOshxona": {
+    "description": "Seller add-furniture form: furniture type tile (kitchen furniture). Code oshxona."
+  },
+  "furnitureTypeKaravot": "Мебель для спальни",
+  "@furnitureTypeKaravot": {
+    "description": "Seller add-furniture form: furniture type tile (bedroom furniture, beds). Code karavot."
+  },
+  "furnitureTypeDivan": "Диван / кресло",
+  "@furnitureTypeDivan": {
+    "description": "Seller add-furniture form: furniture type tile (sofas, armchairs). Code divan."
+  },
+  "furnitureTypeStol": "Стол",
+  "@furnitureTypeStol": {
+    "description": "Seller add-furniture form: furniture type tile (tables). Code stol."
+  },
+  "furnitureTypeStul": "Стул",
+  "@furnitureTypeStul": {
+    "description": "Seller add-furniture form: furniture type tile (chairs). Code stul."
+  },
+  "furnitureTypeShkaf": "Шкаф / стеллаж",
+  "@furnitureTypeShkaf": {
+    "description": "Seller add-furniture form: furniture type tile (wardrobes, shelves, dressers). Code shkaf."
+  },
+  "furnitureTypeBolalar": "Детская мебель",
+  "@furnitureTypeBolalar": {
+    "description": "Seller add-furniture form: furniture type tile (children's furniture). Code bolalar."
+  },
+  "furnitureTypeOfis": "Офисная мебель",
+  "@furnitureTypeOfis": {
+    "description": "Seller add-furniture form: furniture type tile (office furniture). Code ofis."
+  },
+  "furnitureTypeHammom": "Мебель для ванной",
+  "@furnitureTypeHammom": {
+    "description": "Seller add-furniture form: furniture type tile (bathroom furniture). Code hammom."
+  },
+  "furnitureTypeLampa": "Освещение",
+  "@furnitureTypeLampa": {
+    "description": "Seller add-furniture form: furniture type tile (lamps, chandeliers). Code lampa."
+  },
+  "furnitureTypeBoshqa": "Другое",
+  "@furnitureTypeBoshqa": {
+    "description": "Seller add-furniture form: furniture type tile (anything else). Code boshqa."
+  },
+  "addProductType": "Какая мебель?",
+  "@addProductType": {
+    "description": "Seller add-furniture form: heading above the furniture type grid."
+  },
+  "addProductNeedType": "Выберите тип мебели",
+  "@addProductNeedType": {
+    "description": "Seller add-furniture form: error when submitting without picking a furniture type."
+  }
 }

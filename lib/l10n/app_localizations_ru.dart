@@ -3601,4 +3601,43 @@ class AppLocalizationsRu extends AppLocalizations {
   String scanReviewArea(String area) {
     return '$area м²';
   }
+
+  @override
+  String get furnitureTypeOshxona => 'Кухонная мебель';
+
+  @override
+  String get furnitureTypeKaravot => 'Мебель для спальни';
+
+  @override
+  String get furnitureTypeDivan => 'Диван / кресло';
+
+  @override
+  String get furnitureTypeStol => 'Стол';
+
+  @override
+  String get furnitureTypeStul => 'Стул';
+
+  @override
+  String get furnitureTypeShkaf => 'Шкаф / стеллаж';
+
+  @override
+  String get furnitureTypeBolalar => 'Детская мебель';
+
+  @override
+  String get furnitureTypeOfis => 'Офисная мебель';
+
+  @override
+  String get furnitureTypeHammom => 'Мебель для ванной';
+
+  @override
+  String get furnitureTypeLampa => 'Освещение';
+
+  @override
+  String get furnitureTypeBoshqa => 'Другое';
+
+  @override
+  String get addProductType => 'Какая мебель?';
+
+  @override
+  String get addProductNeedType => 'Выберите тип мебели';
 }

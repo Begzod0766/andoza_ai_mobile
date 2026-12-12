@@ -6597,6 +6597,84 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{area} m²'**
   String scanReviewArea(String area);
+
+  /// Seller add-furniture form: furniture type tile (kitchen furniture). Code oshxona.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oshxona mebeli'**
+  String get furnitureTypeOshxona;
+
+  /// Seller add-furniture form: furniture type tile (bedroom furniture, beds). Code karavot.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yotoqxona mebeli'**
+  String get furnitureTypeKaravot;
+
+  /// Seller add-furniture form: furniture type tile (sofas, armchairs). Code divan.
+  ///
+  /// In uz, this message translates to:
+  /// **'Divan / kreslo'**
+  String get furnitureTypeDivan;
+
+  /// Seller add-furniture form: furniture type tile (tables). Code stol.
+  ///
+  /// In uz, this message translates to:
+  /// **'Stol'**
+  String get furnitureTypeStol;
+
+  /// Seller add-furniture form: furniture type tile (chairs). Code stul.
+  ///
+  /// In uz, this message translates to:
+  /// **'Stul'**
+  String get furnitureTypeStul;
+
+  /// Seller add-furniture form: furniture type tile (wardrobes, shelves, dressers). Code shkaf.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shkaf / javon'**
+  String get furnitureTypeShkaf;
+
+  /// Seller add-furniture form: furniture type tile (children's furniture). Code bolalar.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bolalar mebeli'**
+  String get furnitureTypeBolalar;
+
+  /// Seller add-furniture form: furniture type tile (office furniture). Code ofis.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ofis mebeli'**
+  String get furnitureTypeOfis;
+
+  /// Seller add-furniture form: furniture type tile (bathroom furniture). Code hammom.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hammom mebeli'**
+  String get furnitureTypeHammom;
+
+  /// Seller add-furniture form: furniture type tile (lamps, chandeliers). Code lampa.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yoritish'**
+  String get furnitureTypeLampa;
+
+  /// Seller add-furniture form: furniture type tile (anything else). Code boshqa.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boshqa'**
+  String get furnitureTypeBoshqa;
+
+  /// Seller add-furniture form: heading above the furniture type grid.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qanday mebel?'**
+  String get addProductType;
+
+  /// Seller add-furniture form: error when submitting without picking a furniture type.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mebel turini tanlang'**
+  String get addProductNeedType;
 }
 
 class _AppLocalizationsDelegate

@@ -3843,5 +3843,57 @@
         "type": "String"
       }
     }
+  },
+  "furnitureTypeOshxona": "Oshxona mebeli",
+  "@furnitureTypeOshxona": {
+    "description": "Seller add-furniture form: furniture type tile (kitchen furniture). Code oshxona."
+  },
+  "furnitureTypeKaravot": "Yotoqxona mebeli",
+  "@furnitureTypeKaravot": {
+    "description": "Seller add-furniture form: furniture type tile (bedroom furniture, beds). Code karavot."
+  },
+  "furnitureTypeDivan": "Divan / kreslo",
+  "@furnitureTypeDivan": {
+    "description": "Seller add-furniture form: furniture type tile (sofas, armchairs). Code divan."
+  },
+  "furnitureTypeStol": "Stol",
+  "@furnitureTypeStol": {
+    "description": "Seller add-furniture form: furniture type tile (tables). Code stol."
+  },
+  "furnitureTypeStul": "Stul",
+  "@furnitureTypeStul": {
+    "description": "Seller add-furniture form: furniture type tile (chairs). Code stul."
+  },
+  "furnitureTypeShkaf": "Shkaf / javon",
+  "@furnitureTypeShkaf": {
+    "description": "Seller add-furniture form: furniture type tile (wardrobes, shelves, dressers). Code shkaf."
+  },
+  "furnitureTypeBolalar": "Bolalar mebeli",
+  "@furnitureTypeBolalar": {
+    "description": "Seller add-furniture form: furniture type tile (children's furniture). Code bolalar."
+  },
+  "furnitureTypeOfis": "Ofis mebeli",
+  "@furnitureTypeOfis": {
+    "description": "Seller add-furniture form: furniture type tile (office furniture). Code ofis."
+  },
+  "furnitureTypeHammom": "Hammom mebeli",
+  "@furnitureTypeHammom": {
+    "description": "Seller add-furniture form: furniture type tile (bathroom furniture). Code hammom."
+  },
+  "furnitureTypeLampa": "Yoritish",
+  "@furnitureTypeLampa": {
+    "description": "Seller add-furniture form: furniture type tile (lamps, chandeliers). Code lampa."
+  },
+  "furnitureTypeBoshqa": "Boshqa",
+  "@furnitureTypeBoshqa": {
+    "description": "Seller add-furniture form: furniture type tile (anything else). Code boshqa."
+  },
+  "addProductType": "Qanday mebel?",
+  "@addProductType": {
+    "description": "Seller add-furniture form: heading above the furniture type grid."
+  },
+  "addProductNeedType": "Mebel turini tanlang",
+  "@addProductNeedType": {
+    "description": "Seller add-furniture form: error when submitting without picking a furniture type."
   }
 }
