@@ -80,7 +80,7 @@ void main() {
     expect(find.textContaining('Yaqinroqdan, sekinroq'), findsOneWidget);
     // The rescan affordance the hint points at is on this screen.
     final rescan = find.text('Qayta skanerlash');
-    await tester.scrollUntilVisible(rescan, 300);
+    await tester.scrollUntilVisible(rescan, 300, scrollable: find.byType(Scrollable).first);
     expect(rescan, findsOneWidget);
   });
 

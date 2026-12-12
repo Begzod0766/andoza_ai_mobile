@@ -4012,6 +4012,36 @@ abstract class AppLocalizations {
   /// **'Xona turi'**
   String get scanReviewRoomType;
 
+  /// Room type: hallway / entrance hall
+  ///
+  /// In uz, this message translates to:
+  /// **'Dahliz'**
+  String get roomDahliz;
+
+  /// Room type: office (a workplace, not a home study)
+  ///
+  /// In uz, this message translates to:
+  /// **'Ofis'**
+  String get roomOfis;
+
+  /// Room type: classroom, training or computer class
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'quv xonasi'**
+  String get roomSinf;
+
+  /// Scan review: shown above the room type chips when the LiDAR scan could not tell the room type
+  ///
+  /// In uz, this message translates to:
+  /// **'Skaner xona turini aniqlay olmadi. Qanday xona ekanini tanlang.'**
+  String get scanReviewRoomTypeUnknown;
+
+  /// Scan review: error when Continue is tapped with no room type picked
+  ///
+  /// In uz, this message translates to:
+  /// **'Avval xona turini tanlang'**
+  String get scanReviewRoomTypeRequired;
+
   /// No description provided for @placementPol.
   ///
   /// In uz, this message translates to:

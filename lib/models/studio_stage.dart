@@ -40,6 +40,9 @@ const List<String> _kRoomTypes = [
   'kabinet',
   'hammom',
   'balkon',
+  'dahliz',
+  'ofis',
+  'sinf',
 ];
 
 /// Web `GUESS_RULES` (backend `app/services/room_type.py`): first match wins,
@@ -51,11 +54,14 @@ const List<(String, List<String>)> _kGuessRules = [
   ('kabinet', ['kabinet', 'ish xona', 'кабинет']),
   ('hammom', ['hammom', 'vanna', 'ванн', 'санузел']),
   ('balkon', ['balkon', 'балкон']),
+  ('dahliz', ['dahliz', 'koridor', 'коридор', 'прихож', 'hallway']),
+  ('ofis', ['ofis', 'офис', 'office']),
+  ('sinf', ['sinf', 'класс', 'classroom', "o'quv", 'oʻquv', 'o‘quv']),
   ('mehmonxona', ['mehmon', 'zal', 'гостин']),
 ];
 
 /// The room's kind as the Studio decides it (web `effectiveRoomType`): its own
-/// `room_type` when that is one of the seven, else a guess from its name.
+/// `room_type` when that is one of [kRoomTypes]' ids, else a guess from its name.
 String? effectiveRoomType(String? roomType, String? roomName) {
   if (roomType != null && _kRoomTypes.contains(roomType)) return roomType;
   final low = (roomName ?? '').toLowerCase();

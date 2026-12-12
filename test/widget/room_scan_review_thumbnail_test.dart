@@ -13,6 +13,7 @@ import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 
 import '../fixtures/scanned_room.dart';
+import '../fixtures/typed_plan.dart';
 
 /// The real measured scan (5 walls, one door, one window, 16 objects).
 CapturedRoom _room() => CapturedRoom(
@@ -81,6 +82,12 @@ class _ThumbnailFailingScanService implements RoomScanService {
   Future<void> discardWallFrames(ScanResult scan) async {}
 }
 
+/// The converted scan, typed: the review asks for a type before it saves.
+RoomScanDraft _typedDraft() {
+  final d = RoomScanConverter.toRoomDraft(_room());
+  return RoomScanDraft(plan: typedPlan(d.plan), objects: d.objects);
+}
+
 void main() {
   testWidgets('the scan renders a real 512×512 PNG thumbnail off-screen',
       (tester) async {
@@ -119,7 +126,7 @@ void main() {
           path: '/review',
           builder: (_, _) => RoomScanReviewPage(
             args: RoomScanReviewArgs(
-              draft: RoomScanConverter.toRoomDraft(_room()),
+              draft: _typedDraft(),
               scan: ScanResult(
                 room: _room(),
                 rawJson: '{}',

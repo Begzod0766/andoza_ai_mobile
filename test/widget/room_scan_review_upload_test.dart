@@ -14,6 +14,7 @@ import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
 import 'package:tamir_uy_mobile_flutter/utils/error_mapper.dart';
+import '../fixtures/typed_plan.dart';
 
 /// Persists nothing but reports a server room id, so the review page's handoff
 /// succeeds and the flow reaches the artifact upload.
@@ -93,7 +94,7 @@ RoomScanReviewArgs _args() {
     source: RoomSource.lidar,
   );
   return RoomScanReviewArgs(
-    draft: RoomScanDraft(plan: plan, objects: const []),
+    draft: RoomScanDraft(plan: typedPlan(plan), objects: const []),
     scan: const ScanResult(
       room: CapturedRoom(),
       rawJson: '{}',

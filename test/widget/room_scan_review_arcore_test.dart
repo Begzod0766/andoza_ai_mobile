@@ -10,6 +10,7 @@ import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
 import 'package:tamir_uy_mobile_flutter/models/room_plan.dart';
 import 'package:tamir_uy_mobile_flutter/providers/room_persistence_provider.dart';
 import 'package:tamir_uy_mobile_flutter/screens/scanning/room_scan_review_page.dart';
+import '../fixtures/typed_plan.dart';
 
 class _FakePersistence extends RoomPersistenceNotifier {
   _FakePersistence(super.ref);
@@ -41,11 +42,11 @@ class _RecordingScanService implements RoomScanService {
 
 RoomScanReviewArgs _args() => RoomScanReviewArgs(
       draft: RoomScanDraft(
-        plan: RoomPlan.fromCorners(
+        plan: typedPlan(RoomPlan.fromCorners(
           const [Vec2(0, 0), Vec2(4, 0), Vec2(4, 3), Vec2(0, 3)],
           ceilingHeightM: 2.7,
           source: RoomSource.arcore,
-        ),
+        )),
         objects: const [],
       ),
       scan: null,

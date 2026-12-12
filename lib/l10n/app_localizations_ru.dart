@@ -2191,6 +2191,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanReviewRoomType => 'Тип комнаты';
 
   @override
+  String get roomDahliz => 'Прихожая';
+
+  @override
+  String get roomOfis => 'Офис';
+
+  @override
+  String get roomSinf => 'Учебный класс';
+
+  @override
+  String get scanReviewRoomTypeUnknown =>
+      'Сканер не определил тип комнаты. Выберите, что это за комната.';
+
+  @override
+  String get scanReviewRoomTypeRequired => 'Сначала выберите тип комнаты';
+
+  @override
   String get placementPol => 'На полу';
 
   @override
