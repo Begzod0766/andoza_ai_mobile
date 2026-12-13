@@ -6568,10 +6568,10 @@ abstract class AppLocalizations {
   /// **'Hammom mebeli'**
   String get furnitureTypeHammom;
 
-  /// Seller add-furniture form: furniture type tile (lamps, chandeliers). Code lampa.
+  /// Seller add-furniture form: furniture type tile for chandeliers and lamps; names chandeliers so a seller finds them. Code lampa; the form places it on the ceiling unless the name says floor/table lamp or sconce.
   ///
   /// In uz, this message translates to:
-  /// **'Yoritish'**
+  /// **'Lyustra va chiroqlar'**
   String get furnitureTypeLampa;
 
   /// Seller add-furniture form: furniture type tile (anything else). Code boshqa.

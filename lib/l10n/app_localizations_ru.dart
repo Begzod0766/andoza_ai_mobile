@@ -3581,7 +3581,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get furnitureTypeHammom => 'Мебель для ванной';
 
   @override
-  String get furnitureTypeLampa => 'Освещение';
+  String get furnitureTypeLampa => 'Люстры и светильники';
 
   @override
   String get furnitureTypeBoshqa => 'Другое';

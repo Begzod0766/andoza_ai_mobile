@@ -37,12 +37,27 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   String? _category;
   final _typeKey = GlobalKey();
   String _placement = 'pol';
+  // Set once the seller picks a placement by hand; until then it follows the type and
+  // the name (placementFor), so a chandelier hangs from the ceiling without a second tap.
+  bool _placementPicked = false;
   List<String> _styles = const [];
   String? _step; // null: idle; else what is in progress
   String? _error;
   bool _cancelled = false;
   // Set once the product is uploaded, so leaving no longer asks.
   bool _saved = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _name.addListener(_autoPlace);
+  }
+
+  void _autoPlace() {
+    if (_placementPicked) return;
+    final p = placementFor(_category, _name.text);
+    if (p != _placement && mounted) setState(() => _placement = p);
+  }
 
   @override
   void dispose() {
@@ -268,6 +283,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
             enabled: !busy,
             onChanged: (v) => setState(() {
               _category = v;
+              if (!_placementPicked) _placement = placementFor(v, _name.text);
               if (_error == l10n.addProductNeedType) _error = null;
             }),
           ),
@@ -331,10 +347,15 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
           ),
           const SizedBox(height: DesignTokens.spacingSm),
           DropdownButtonFormField<String>(
+            // Keyed on the value: initialValue is read once, and the type or the name can change it.
+            key: ValueKey('placement_$_placement'),
             initialValue: _placement,
             decoration: InputDecoration(labelText: l10n.addProductPlacement),
             items: [for (final p in _placements) DropdownMenuItem(value: p, child: Text(_placementLabel(l10n, p)))],
-            onChanged: busy ? null : (v) => setState(() => _placement = v ?? _placement),
+            onChanged: busy ? null : (v) => setState(() {
+                      _placement = v ?? _placement;
+                      _placementPicked = true;
+                    }),
           ),
           const SizedBox(height: DesignTokens.spacingMd),
           StyleChips(

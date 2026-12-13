@@ -3584,7 +3584,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get furnitureTypeHammom => 'Hammom mebeli';
 
   @override
-  String get furnitureTypeLampa => 'Yoritish';
+  String get furnitureTypeLampa => 'Lyustra va chiroqlar';
 
   @override
   String get furnitureTypeBoshqa => 'Boshqa';
