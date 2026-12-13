@@ -58,7 +58,7 @@ void main() {
     await _pump(tester, value: null, onChanged: (_) {});
     for (final label in [
       'Oshxona mebeli', 'Yotoqxona mebeli', 'Divan / kreslo', 'Stol', 'Stul', 'Shkaf / javon',
-      'Bolalar mebeli', 'Ofis mebeli', 'Hammom mebeli', 'Yoritish', 'Boshqa',
+      'Bolalar mebeli', 'Ofis mebeli', 'Hammom mebeli', 'Lyustra va chiroqlar', 'Boshqa',
     ]) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
@@ -120,5 +120,38 @@ void formTests() {
     await tester.tap(find.widgetWithText(FilledButton, '3D model yaratish va qo\'shish'));
     await tester.pumpAndSettle();
     expect(find.text('Mebel turini tanlang'), findsOneWidget);
+  });
+
+  testWidgets('choosing «Lyustra va chiroqlar» sets Joylashuv to the ceiling', (tester) async {
+    await _pumpForm(tester);
+    expect(find.text('Polda'), findsOneWidget);
+    await tester.tap(find.text('Lyustra va chiroqlar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Shiftda'), findsOneWidget);
+    expect(find.text('Polda'), findsNothing);
+
+    // The name moves it too: a torsher stands on the floor, a bra hangs on the wall.
+    await tester.enterText(find.widgetWithText(TextField, 'Nomi'), 'Torsher');
+    await tester.pumpAndSettle();
+    expect(find.text('Polda'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, 'Torsher'), 'Bra loft');
+    await tester.pumpAndSettle();
+    expect(find.text('Devorda'), findsOneWidget);
+  });
+
+  testWidgets('a placement picked by hand stays when the name changes', (tester) async {
+    await _pumpForm(tester);
+    await tester.tap(find.text('Lyustra va chiroqlar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Shiftda'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Polda').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Polda'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).first, 'Lyustra klassik');
+    await tester.pumpAndSettle();
+    expect(find.text('Polda'), findsOneWidget);
+    expect(find.text('Shiftda'), findsNothing);
   });
 }

@@ -3801,9 +3801,9 @@
   "@furnitureTypeHammom": {
     "description": "Seller add-furniture form: furniture type tile (bathroom furniture). Code hammom."
   },
-  "furnitureTypeLampa": "Yoritish",
+  "furnitureTypeLampa": "Lyustra va chiroqlar",
   "@furnitureTypeLampa": {
-    "description": "Seller add-furniture form: furniture type tile (lamps, chandeliers). Code lampa."
+    "description": "Seller add-furniture form: furniture type tile for chandeliers and lamps; names chandeliers so a seller finds them. Code lampa; the form places it on the ceiling unless the name says floor/table lamp or sconce."
   },
   "furnitureTypeBoshqa": "Boshqa",
   "@furnitureTypeBoshqa": {

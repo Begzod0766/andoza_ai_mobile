@@ -3577,7 +3577,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get furnitureTypeHammom => 'Bathroom';
 
   @override
-  String get furnitureTypeLampa => 'Lighting';
+  String get furnitureTypeLampa => 'Chandeliers & lamps';
 
   @override
   String get furnitureTypeBoshqa => 'Other';
