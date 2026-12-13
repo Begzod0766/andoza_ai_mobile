@@ -129,10 +129,14 @@ Xatolar: 409 (takror rasm), 429 (kutayotgan oboylar > 50), `detail` matni foydal
 ko'rsatiladi (`mapErrorWithServerDetail`).
 
 **Mebel turlari** (`category`, 2026-12-12): `oshxona`, `karavot` («Yotoqxona mebeli»),
-`divan`, `stol`, `stul`, `shkaf`, `bolalar`, `ofis`, `hammom`, `lampa` («Yoritish»),
+`divan`, `stol`, `stul`, `shkaf`, `bolalar`, `ofis`, `hammom`, `lampa` («Lyustra va chiroqlar»),
 `boshqa` (`furnitureTypes`). Forma xonani so'ramaydi: `POST /seller/furniture`ga
 `room_type` turdan chiqariladi (`oshxona`→`oshxona`, `karavot`→`yotoqxona`,
 `hammom`→`hammom`, qolganlari — yo'q = hamma xonaga). Tahrirda `room_type` yuborilmaydi.
+`placement` (`pol` | `devor` | `shift`) «Joylashuv»dan; sotuvchi qo'lda tanlamaguncha u
+tur va nomdan to'ladi (`placementFor`, saytdagi andoza_ai#555 bilan bir xil qoidalar):
+`lampa` — `shift`, nomida torsher/stol chiroq → `pol`, bra/devor → `devor`; boshqa turda
+lyustra/qandil/люстра → `shift`, ko'zgu va osma javon → `devor`, qolgani → `pol` (2026-12-13).
 
 **Do'kon kafeli va parketi** (`/seller/materials`, 2026-12-12): do'konning o'z
 `materials` qatorlari (`category` `plitka` | `parket` | `laminat`, narx so'm/m²).
