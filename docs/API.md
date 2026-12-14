@@ -159,6 +159,18 @@ yoki bo'sh `coverage_m2` — o'chirish; rang, yuza, banka yoki sarf o'zgarsa `ap
 `pending`. Bo'yoq kafel/parketga aylanmaydi (422). Tasdiqlangan bo'yoq Studio devor
 ro'yxatida (do'kon nomi va banka narxi bilan) va smetada: devor butun bankalar bilan
 hisoblanadi. Ilovada: `addPaint` / `updatePaint`, forma `/business/add-paint`.
+**Do'kon eshigi va derazasi** (`/seller/materials`, `category=eshik|deraza`, 2026-12-14):
+dona bilan sotiladi (`unit=dona`), `file` majburiy. Ikkalasi: `width_mm` × `height_mm`
+(eshik 300–3000 × 1500–3000, deraza 300–3000 × 300–3000), ixtiyoriy `color_hex`, `brand`.
+Eshik: `door_kind` `hinged`|`double_hinged`|`sliding`|`double_sliding`, `door_use`
+`ichki`|`kirish`. Deraza: `window_opening` `fixed`|`casement`|`tilt_turn`|`sliding`,
+`frame_material` `pvc`|`aluminum`|`wood`, `glazing` 1–3. Boshqa tur maydonlari bilan 422;
+`PATCH`da bo'sh `brand`/`color_hex` — o'chirish; o'lcham yoki tur o'zgarsa `approved` →
+`pending`; eshik derazaga aylanmaydi. Tasdiqlangani Studio'da eshik/deraza varag'ida
+«Do'kondan tanlang» ro'yxatida (o'lchami ±100 mm mos kelsa) chiqadi; tanlangani
+`WallElement.shop_material_id` / `shop_photo_url` ga yoziladi va smetada «Eshik: …» /
+«Deraza: …» dona narxida hisoblanadi. Ilovada: `addOpening` / `updateOpening`, forma
+`/business/add-door` va `/business/add-window` (`AddOpeningScreen`).
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
 `thickness_mm` maydonlarini qaytaradi.

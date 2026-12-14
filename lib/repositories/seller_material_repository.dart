@@ -1,7 +1,7 @@
 import '../models/seller_material.dart';
 import '../services/api_client.dart';
 
-/// A shop's own tile and parquet/laminate (`/seller/materials`, 2026-12-12) and paint (2026-12-14). Kept out
+/// A shop's own tile and parquet/laminate (`/seller/materials`, 2026-12-12), paint, doors and windows (2026-12-14). Kept out
 /// of BusinessRepository on purpose: the wallpaper-cleanup PR edits that file.
 class SellerMaterialRepository {
   SellerMaterialRepository(this._client);
@@ -152,6 +152,45 @@ class SellerMaterialRepository {
         'coverage_m2': ?_num(coverageM2),
         'brand': ?brand,
       };
+
+  /// A shop's door or window (2026-12-14), sold by the piece; the photo is required.
+  /// [fields] are the kind's own form fields (width_mm, height_mm, door_kind, …).
+  Future<SellerMaterial> addOpening({
+    required SellerMaterialCategory category,
+    required String name,
+    required int priceUzs,
+    required List<int> bytes,
+    required String filename,
+    required String contentType,
+    Map<String, String> fields = const {},
+  }) =>
+      _client.uploadFiles<SellerMaterial>(
+        _path,
+        files: [('file', bytes, filename, contentType)],
+        fields: {'category': category.name, 'name': name, 'price_uzs': priceUzs.toString(), ...fields},
+        fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
+      );
+
+  /// Changes only what is passed; an empty `brand` or `color_hex` in [fields] clears it.
+  /// A price, size, kind or scheme change on an approved row sends it back to review.
+  Future<SellerMaterial> updateOpening(
+    String id, {
+    String? name,
+    int? priceUzs,
+    Map<String, String> fields = const {},
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+  }) =>
+      _client.uploadFiles<SellerMaterial>(
+        '$_path/$id',
+        method: 'PATCH',
+        files: [
+          if (bytes != null) ('file', bytes, filename ?? 'photo.jpg', contentType ?? 'image/jpeg'),
+        ],
+        fields: {'name': ?name, 'price_uzs': ?priceUzs?.toString(), ...fields},
+        fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
+      );
 
   Future<void> delete(String id) => _client.delete('$_path/$id');
 

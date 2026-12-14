@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/add_product_type_sheet.dart';
 
-/// «Nima qo'shasiz?» (2026-12-12): furniture, wallpaper, tile, parquet, and paint (2026-12-14).
+/// «Nima qo'shasiz?» (2026-12-12): furniture, wallpaper, tile, parquet, paint, door and window (2026-12-14).
 Future<GoRouter> _pump(WidgetTester t) async {
   await t.binding.setSurfaceSize(const Size(390, 844));
   addTearDown(() => t.binding.setSurfaceSize(null));
@@ -20,7 +20,7 @@ Future<GoRouter> _pump(WidgetTester t) async {
         ),
       ),
     ),
-    for (final p in ['/business/products/new', '/business/add-wallpaper', '/business/add-tile', '/business/add-board', '/business/add-paint'])
+    for (final p in ['/business/products/new', '/business/add-wallpaper', '/business/add-tile', '/business/add-board', '/business/add-paint', '/business/add-door', '/business/add-window'])
       GoRoute(path: p, builder: (_, _) => Scaffold(body: Text('page $p'))),
   ]);
   await t.pumpWidget(MaterialApp.router(
@@ -35,9 +35,9 @@ Future<GoRouter> _pump(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('the sheet offers five kinds', (t) async {
+  testWidgets('the sheet offers seven kinds', (t) async {
     await _pump(t);
-    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq"]) {
+    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza']) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
     expect(t.takeException(), isNull);
@@ -63,6 +63,23 @@ void main() {
     await t.tap(find.text("Bo'yoq"));
     await t.pumpAndSettle();
     expect(find.text('page /business/add-paint'), findsOneWidget);
+  });
+
+  testWidgets('Eshik opens the door form and Deraza the window form', (t) async {
+    await _pump(t);
+    await t.ensureVisible(find.text('Eshik'));
+    await t.tap(find.text('Eshik'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-door'), findsOneWidget);
+    final router = GoRouter.of(t.element(find.text('page /business/add-door')));
+    router.pop();
+    await t.pumpAndSettle();
+    await t.tap(find.text('open'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('Deraza'));
+    await t.tap(find.text('Deraza'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-window'), findsOneWidget);
   });
 
   testWidgets('fits a 320 pt phone in Russian at text scale 1.3', (t) async {

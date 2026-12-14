@@ -496,14 +496,37 @@ class _FinishList extends ConsumerWidget {
   }
 }
 
-/// «Kafel · 60×60 sm · Glyanets · Pol», «Laminat · 8 mm» or «Bo'yoq · Polisan · #F5F0E8 · Yarim mat».
+/// «Kafel · 60×60 sm · Glyanets · Pol», «Laminat · 8 mm», «Bo'yoq · Polisan · #F5F0E8 · Yarim mat»,
+/// «Eshik · 800×2000 mm · Ko'chma · Kirish» or «Deraza · 1200×1400 mm · PVX · 2 qavat».
 String finishDetails(AppLocalizations l10n, SellerMaterial m) {
   final kind = switch (m.category) {
     SellerMaterialCategory.plitka => l10n.addTypeTile,
     SellerMaterialCategory.parket => l10n.finishParket,
     SellerMaterialCategory.laminat => l10n.finishLaminat,
     SellerMaterialCategory.boyoq => l10n.addTypePaint,
+    SellerMaterialCategory.eshik => l10n.addTypeDoor,
+    SellerMaterialCategory.deraza => l10n.addTypeWindow,
   };
+  if (m.isOpening) {
+    return [
+      kind,
+      if (m.widthMm != null && m.heightMm != null) '${m.widthMm}×${m.heightMm} mm',
+      if ((m.brand ?? '').isNotEmpty) m.brand!,
+      ...switch (m.doorKind) {
+        'hinged' => [l10n.doorKindHinged],
+        'double_hinged' => [l10n.doorKindDoubleHinged],
+        'sliding' => [l10n.doorKindSliding],
+        'double_sliding' => [l10n.doorKindDoubleSliding],
+        _ => <String>[],
+      },
+      if (m.doorUse == 'ichki') l10n.doorUseInterior,
+      if (m.doorUse == 'kirish') l10n.doorUseEntrance,
+      if (m.frameMaterial == 'pvc') l10n.frameMaterialPvc,
+      if (m.frameMaterial == 'aluminum') l10n.frameMaterialAluminum,
+      if (m.frameMaterial == 'wood') l10n.frameMaterialWood,
+      if (m.glazing != null) l10n.openingGlazingN(m.glazing!),
+    ].join(' · ');
+  }
   if (m.isPaint) {
     return [
       kind,
@@ -531,6 +554,8 @@ String finishDetails(AppLocalizations l10n, SellerMaterial m) {
 IconData sellerMaterialIcon(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.plitka => Icons.grid_on_outlined,
       SellerMaterialCategory.boyoq => Icons.format_paint_outlined,
+      SellerMaterialCategory.eshik => Icons.door_front_door_outlined,
+      SellerMaterialCategory.deraza => Icons.window_outlined,
       _ => Icons.view_week_outlined,
     };
 
@@ -542,13 +567,14 @@ Color? paintColor(SellerMaterial m) {
   return v == null ? null : Color(0xFF000000 | v);
 }
 
-/// «150 000 so'm/m²», or a paint's price per can: «99 000 so'm / 2.5 litr».
+/// «150 000 so'm/m²», a paint's price per can: «99 000 so'm / 2.5 litr», or a door's
+/// or window's per piece.
 String sellerMaterialPrice(AppLocalizations l10n, SellerMaterial m) {
   if (m.isPaint && m.packQty != null) {
     final unit = m.packUnit == 'kg' ? l10n.paintKg : l10n.paintLitre;
     return '${formatSom(m.priceUzs, l10n)} / ${_num(m.packQty!)} $unit';
   }
-  return formatPricePerUnit(l10n, m.priceUzs, 'm2');
+  return formatPricePerUnit(l10n, m.priceUzs, m.isOpening ? 'dona' : 'm2');
 }
 
 class _FinishTile extends ConsumerWidget {

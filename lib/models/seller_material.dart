@@ -1,19 +1,23 @@
 import 'business_profile.dart';
 
 /// What a shop adds besides furniture and wallpaper: tile, parquet, laminate
-/// (2026-12-12) and wall paint (2026-12-14). The wire name is the enum name
-/// (`materials.category` on the server).
+/// (2026-12-12), wall paint, doors and windows (2026-12-14). The wire name is the
+/// enum name (`materials.category` on the server).
 enum SellerMaterialCategory {
   plitka,
   parket,
   laminat,
-  boyoq;
+  boyoq,
+  eshik,
+  deraza;
 
   static SellerMaterialCategory? parse(Object? raw) => switch (raw) {
         'plitka' => plitka,
         'parket' => parket,
         'laminat' => laminat,
         'boyoq' => boyoq,
+        'eshik' => eshik,
+        'deraza' => deraza,
         _ => null,
       };
 }
@@ -22,6 +26,8 @@ enum SellerMaterialCategory {
 String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.plitka => '/business/add-tile',
       SellerMaterialCategory.boyoq => '/business/add-paint',
+      SellerMaterialCategory.eshik => '/business/add-door',
+      SellerMaterialCategory.deraza => '/business/add-window',
       _ => '/business/add-board',
     };
 
@@ -30,7 +36,11 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
 /// [surface] (pol|devor|both); boards may carry [thicknessMm]. A paint is sold by the
 /// can: [priceUzs] is the can's price, the can holds [packQty] [packUnit] (litr|kg);
 /// it has a [colorHex], a [finish] (matte|satin|glossy) and maybe [coverageM2] (m² one
-/// litre/kg covers in one coat) and a [brand].
+/// litre/kg covers in one coat) and a [brand]. A door or window is sold by the piece
+/// and has its size ([widthMm]×[heightMm]); a door its [doorKind] (hinged |
+/// double_hinged | sliding | double_sliding) and [doorUse] (ichki | kirish), a window
+/// its [windowOpening] (fixed | casement | tilt_turn | sliding), [frameMaterial] (pvc |
+/// aluminum | wood) and [glazing] (1–3 panes); both may have a [colorHex] and [brand].
 class SellerMaterial {
   const SellerMaterial({
     required this.id,
@@ -51,6 +61,13 @@ class SellerMaterial {
     this.packUnit,
     this.coverageM2,
     this.brand,
+    this.widthMm,
+    this.heightMm,
+    this.doorKind,
+    this.doorUse,
+    this.windowOpening,
+    this.frameMaterial,
+    this.glazing,
   });
 
   final String id;
@@ -71,10 +88,18 @@ class SellerMaterial {
   final String? packUnit;
   final double? coverageM2;
   final String? brand;
+  final int? widthMm;
+  final int? heightMm;
+  final String? doorKind;
+  final String? doorUse;
+  final String? windowOpening;
+  final String? frameMaterial;
+  final int? glazing;
   final DateTime createdAt;
 
   bool get isTile => category == SellerMaterialCategory.plitka;
   bool get isPaint => category == SellerMaterialCategory.boyoq;
+  bool get isOpening => category == SellerMaterialCategory.eshik || category == SellerMaterialCategory.deraza;
 
   factory SellerMaterial.fromJson(Map<String, dynamic> json) => SellerMaterial(
         id: json['id'] as String,
@@ -94,6 +119,13 @@ class SellerMaterial {
         packUnit: json['pack_unit'] as String?,
         coverageM2: (json['coverage_m2'] as num?)?.toDouble(),
         brand: json['brand'] as String?,
+        widthMm: (json['width_mm'] as num?)?.toInt(),
+        heightMm: (json['height_mm'] as num?)?.toInt(),
+        doorKind: json['door_kind'] as String?,
+        doorUse: json['door_use'] as String?,
+        windowOpening: json['window_opening'] as String?,
+        frameMaterial: json['frame_material'] as String?,
+        glazing: (json['glazing'] as num?)?.toInt(),
         createdAt: DateTime.parse(json['created_at'] as String),
       );
 }

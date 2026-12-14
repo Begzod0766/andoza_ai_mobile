@@ -33,6 +33,7 @@ import '../screens/business/business_apply_screen.dart';
 import '../screens/business/business_screen.dart';
 import '../screens/business/add_product_screen.dart';
 import '../screens/business/add_finish_screen.dart';
+import '../screens/business/add_opening_screen.dart';
 import '../screens/business/add_paint_screen.dart';
 import '../screens/business/add_wallpaper_screen.dart';
 import '../screens/business/edit_shop_screen.dart';
@@ -410,6 +411,18 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/business/add-paint',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddPaintScreen(material: state.extra as SellerMaterial?),
+      ),
+      GoRoute(
+        path: '/business/add-door',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            AddOpeningScreen(kind: SellerMaterialCategory.eshik, material: state.extra as SellerMaterial?),
+      ),
+      GoRoute(
+        path: '/business/add-window',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) =>
+            AddOpeningScreen(kind: SellerMaterialCategory.deraza, material: state.extra as SellerMaterial?),
       ),
       GoRoute(
         path: '/business/apply/:kind',

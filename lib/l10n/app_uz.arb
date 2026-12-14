@@ -4109,5 +4109,186 @@
   "paintCoverageInvalid": "1 dan 30 m² gacha bo'lsin",
   "@paintCoverageInvalid": {
     "description": "Paint form: coverage out of bounds."
+  },
+  "addTypeDoor": "Eshik",
+  "@addTypeDoor": {
+    "description": "Add-product sheet: door card title."
+  },
+  "addTypeDoorHint": "Rasm, o'lcham, turi, narx",
+  "@addTypeDoorHint": {
+    "description": "Add-product sheet: door card hint."
+  },
+  "addTypeWindow": "Deraza",
+  "@addTypeWindow": {
+    "description": "Add-product sheet: window card title."
+  },
+  "addTypeWindowHint": "Rasm, o'lcham, rom, narx",
+  "@addTypeWindowHint": {
+    "description": "Add-product sheet: window card hint."
+  },
+  "openingDoorAddTitle": "Eshik qo'shish",
+  "@openingDoorAddTitle": {
+    "description": "Door form title (new)."
+  },
+  "openingDoorEditTitle": "Eshikni tahrirlash",
+  "@openingDoorEditTitle": {
+    "description": "Door form title (edit)."
+  },
+  "openingWindowAddTitle": "Deraza qo'shish",
+  "@openingWindowAddTitle": {
+    "description": "Window form title (new)."
+  },
+  "openingWindowEditTitle": "Derazani tahrirlash",
+  "@openingWindowEditTitle": {
+    "description": "Window form title (edit)."
+  },
+  "openingDoorPhotoHint": "Eshikni old tomondan, to'liq ko'rinadigan qilib suratga oling: Studio shu rasmni eshik tabaqasiga qo'yadi",
+  "@openingDoorPhotoHint": {
+    "description": "Door form: photo hint."
+  },
+  "openingWindowPhotoHint": "Derazani old tomondan, to'liq ko'rinadigan qilib suratga oling: Studio shu rasmni derazaga qo'yadi",
+  "@openingWindowPhotoHint": {
+    "description": "Window form: photo hint."
+  },
+  "openingSizeHint": "Studio buni shu o'lchamga (±10 sm) yaqin teshiklarga taklif qiladi",
+  "@openingSizeHint": {
+    "description": "Door/window form: size helper."
+  },
+  "openingWidth": "Eni, mm",
+  "@openingWidth": {
+    "description": "Door/window form: width field."
+  },
+  "openingHeight": "Bo'yi, mm",
+  "@openingHeight": {
+    "description": "Door/window form: height field."
+  },
+  "openingNeedWidth": "Enini kiriting",
+  "@openingNeedWidth": {
+    "description": "Door/window form: width missing."
+  },
+  "openingNeedHeight": "Bo'yini kiriting",
+  "@openingNeedHeight": {
+    "description": "Door/window form: height missing."
+  },
+  "openingSizeInvalid": "{min} dan {max} mm gacha bo'lsin",
+  "@openingSizeInvalid": {
+    "description": "Door/window form: size out of bounds.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "openingDoorKind": "Ochilishi",
+  "@openingDoorKind": {
+    "description": "Door form: door kind label."
+  },
+  "doorKindHinged": "Bir tabaqali",
+  "@doorKindHinged": {
+    "description": "Door kind: one hinged leaf."
+  },
+  "doorKindDoubleHinged": "Ikki tabaqali",
+  "@doorKindDoubleHinged": {
+    "description": "Door kind: two hinged leaves."
+  },
+  "doorKindSliding": "Ko'chma",
+  "@doorKindSliding": {
+    "description": "Door kind: one sliding panel."
+  },
+  "doorKindDoubleSliding": "Ikki tabaqali ko'chma",
+  "@doorKindDoubleSliding": {
+    "description": "Door kind: two sliding panels."
+  },
+  "openingNeedDoorKind": "Ochilishini tanlang",
+  "@openingNeedDoorKind": {
+    "description": "Door form: kind missing."
+  },
+  "openingDoorUse": "Qaysi eshik",
+  "@openingDoorUse": {
+    "description": "Door form: interior/entrance label."
+  },
+  "doorUseInterior": "Ichki",
+  "@doorUseInterior": {
+    "description": "Door use: interior."
+  },
+  "doorUseEntrance": "Kirish",
+  "@doorUseEntrance": {
+    "description": "Door use: entrance."
+  },
+  "openingNeedDoorUse": "Ichki yoki kirish eshik ekanini tanlang",
+  "@openingNeedDoorUse": {
+    "description": "Door form: use missing."
+  },
+  "openingWindowScheme": "Ochilish sxemasi",
+  "@openingWindowScheme": {
+    "description": "Window form: scheme label."
+  },
+  "windowSchemeFixed": "Ochilmaydigan",
+  "@windowSchemeFixed": {
+    "description": "Window scheme: fixed."
+  },
+  "windowSchemeCasement": "Ochiladigan",
+  "@windowSchemeCasement": {
+    "description": "Window scheme: casement."
+  },
+  "windowSchemeTiltTurn": "Burilib-qayriladigan",
+  "@windowSchemeTiltTurn": {
+    "description": "Window scheme: tilt and turn."
+  },
+  "windowSchemeSliding": "Surma",
+  "@windowSchemeSliding": {
+    "description": "Window scheme: sliding."
+  },
+  "openingNeedScheme": "Ochilish sxemasini tanlang",
+  "@openingNeedScheme": {
+    "description": "Window form: scheme missing."
+  },
+  "openingFrame": "Rom",
+  "@openingFrame": {
+    "description": "Window form: frame material label."
+  },
+  "frameMaterialPvc": "PVX",
+  "@frameMaterialPvc": {
+    "description": "Window frame: PVC."
+  },
+  "frameMaterialAluminum": "Alyuminiy",
+  "@frameMaterialAluminum": {
+    "description": "Window frame: aluminium."
+  },
+  "frameMaterialWood": "Yog'och",
+  "@frameMaterialWood": {
+    "description": "Window frame: wood."
+  },
+  "openingNeedFrame": "Romini tanlang",
+  "@openingNeedFrame": {
+    "description": "Window form: frame missing."
+  },
+  "openingGlazing": "Oyna qavati",
+  "@openingGlazing": {
+    "description": "Window form: panes label."
+  },
+  "openingGlazingN": "{n} qavat",
+  "@openingGlazingN": {
+    "description": "Window form: panes chip.",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "openingNeedGlazing": "Oyna qavatini tanlang",
+  "@openingNeedGlazing": {
+    "description": "Window form: panes missing."
+  },
+  "openingColor": "Rang (ixtiyoriy)",
+  "@openingColor": {
+    "description": "Door/window form: colour label."
+  },
+  "openingPrice": "Bir dona narxi, so'm",
+  "@openingPrice": {
+    "description": "Door/window form: price field."
   }
 }
