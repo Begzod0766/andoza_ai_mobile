@@ -24,7 +24,8 @@ Future<GoRouter> _pump(WidgetTester t) async {
       for (final k in ['natyajnoy', 'gipsokarton', 'profil', 'led_lenta', 'galtel']) '/business/add-ceiling/$k',
       for (final k in ['rozetka', 'vyklyuchatel', 'kabel', 'shchit', 'chiroq']) '/business/add-electrical/$k',
       for (final k in ['smesitel', 'sifon', 'sochiq_quritgich', 'boyler', 'installyatsiya', 'santex_qism'])
-        '/business/add-plumbing/$k'])
+        '/business/add-plumbing/$k',
+      for (final k in ['plintus', 'radiator']) '/business/add-plinth-radiator/$k'])
       GoRoute(path: p, builder: (_, _) => Scaffold(body: Text('page $p'))),
   ]);
   await t.pumpWidget(MaterialApp.router(
@@ -39,9 +40,10 @@ Future<GoRouter> _pump(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('the sheet offers ten kinds', (t) async {
+  testWidgets('the sheet offers twelve kinds', (t) async {
     await _pump(t);
-    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza', 'Shift', 'Elektr', 'Santexnika']) {
+    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza', 'Shift', 'Elektr', 'Santexnika',
+      'Plintus', 'Radiator']) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
     expect(t.takeException(), isNull);
@@ -123,6 +125,22 @@ void main() {
     await t.tap(find.text('Sochiq quritgich'));
     await t.pumpAndSettle();
     expect(find.text('page /business/add-plumbing/sochiq_quritgich'), findsOneWidget);
+  });
+
+  testWidgets('Plintus and Radiator open their forms straight away (2026-12-14)', (t) async {
+    final router = await _pump(t);
+    await t.ensureVisible(find.text('Plintus'));
+    await t.tap(find.text('Plintus'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-plinth-radiator/plintus'), findsOneWidget);
+    router.pop();
+    await t.pumpAndSettle();
+    await t.tap(find.text('open'));
+    await t.pumpAndSettle();
+    await t.ensureVisible(find.text('Radiator'));
+    await t.tap(find.text('Radiator'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-plinth-radiator/radiator'), findsOneWidget);
   });
 
   testWidgets('closing the ceiling sheet opens nothing', (t) async {

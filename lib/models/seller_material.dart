@@ -28,7 +28,10 @@ enum SellerMaterialCategory {
   sochiqQuritgich,
   boyler,
   installyatsiya,
-  santexQism;
+  santexQism,
+  // Skirting boards and radiators (seller catalogue step 6, 2026-12-14).
+  plintus,
+  radiator;
 
   /// The category as the server names it.
   String get apiName => switch (this) {
@@ -41,6 +44,7 @@ enum SellerMaterialCategory {
   bool get isCeiling => ceilingKinds.contains(this);
   bool get isElectrical => electricalKinds.contains(this);
   bool get isPlumbing => plumbingKinds.contains(this);
+  bool get isPlinthRadiator => this == plintus || this == radiator;
 
   /// The plumbing parts, in the order the «Santexnika» sheet offers them.
   static const plumbingKinds = [smesitel, sifon, sochiqQuritgich, boyler, installyatsiya, santexQism];
@@ -83,6 +87,8 @@ enum SellerMaterialCategory {
         'boyler' => boyler,
         'installyatsiya' => installyatsiya,
         'santex_qism' => santexQism,
+        'plintus' => plintus,
+        'radiator' => radiator,
         _ => null,
       };
 }
@@ -96,6 +102,7 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
       final c when c.isCeiling => '/business/add-ceiling/${c.apiName}',
       final c when c.isElectrical => '/business/add-electrical/${c.apiName}',
       final c when c.isPlumbing => '/business/add-plumbing/${c.apiName}',
+      final c when c.isPlinthRadiator => '/business/add-plinth-radiator/${c.apiName}',
       _ => '/business/add-board',
     };
 
@@ -120,6 +127,10 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
 /// Plumbing parts (2026-12-14), by the piece: [smetaKey] is the variant (a kitchen mixer, a bath
 /// trap, a reducer…); a mixer or towel rail may have a [colorHex]; a rail has its size
 /// ([widthMm]×[heightMm]), a water heater its tank ([volumeL], litres).
+/// Skirting boards and radiators (2026-12-14), by the piece, with their [bodyMaterial]: a plinth
+/// has its height × thickness ([heightMm]×[widthMm]) and a piece's length ([packQty] m); a
+/// radiator either its [sections] as sold (aluminium, bimetal) or its size (a steel panel), and
+/// maybe its [heatW] (W). Both may have a [colorHex] and [brand].
 class SellerMaterial {
   const SellerMaterial({
     required this.id,
@@ -151,6 +162,9 @@ class SellerMaterial {
     this.cableMm2,
     this.panelModules,
     this.volumeL,
+    this.bodyMaterial,
+    this.sections,
+    this.heatW,
   });
 
   final String id;
@@ -182,6 +196,9 @@ class SellerMaterial {
   final double? cableMm2;
   final int? panelModules;
   final int? volumeL;
+  final String? bodyMaterial;
+  final int? sections;
+  final int? heatW;
   final DateTime createdAt;
 
   bool get isTile => category == SellerMaterialCategory.plitka;
@@ -189,6 +206,7 @@ class SellerMaterial {
   bool get isCeiling => category.isCeiling;
   bool get isElectrical => category.isElectrical;
   bool get isPlumbing => category.isPlumbing;
+  bool get isPlinthRadiator => category.isPlinthRadiator;
   bool get isOpening => category == SellerMaterialCategory.eshik || category == SellerMaterialCategory.deraza;
 
   factory SellerMaterial.fromJson(Map<String, dynamic> json) => SellerMaterial(
@@ -220,6 +238,9 @@ class SellerMaterial {
         cableMm2: (json['cable_mm2'] as num?)?.toDouble(),
         panelModules: (json['panel_modules'] as num?)?.toInt(),
         volumeL: (json['volume_l'] as num?)?.toInt(),
+        bodyMaterial: json['body_material'] as String?,
+        sections: (json['sections'] as num?)?.toInt(),
+        heatW: (json['heat_w'] as num?)?.toInt(),
         createdAt: DateTime.parse(json['created_at'] as String),
       );
 }

@@ -4363,4 +4363,132 @@ class AppLocalizationsRu extends AppLocalizations {
   String plumbVolumeN(int n) {
     return '$n л';
   }
+
+  @override
+  String get addTypePlinth => 'Плинтус';
+
+  @override
+  String get addTypePlinthHint => 'МДФ, ПВХ, дерево, алюминий';
+
+  @override
+  String get addTypeRadiator => 'Радиатор';
+
+  @override
+  String get addTypeRadiatorHint => 'Алюминий, биметалл, стальной панельный';
+
+  @override
+  String get prMaterial => 'Материал';
+
+  @override
+  String get prNeedMaterial => 'Выберите материал';
+
+  @override
+  String get prBodyMdf => 'МДФ';
+
+  @override
+  String get prBodyPvc => 'ПВХ';
+
+  @override
+  String get prBodyWood => 'Дерево';
+
+  @override
+  String get prBodyAluminum => 'Алюминий';
+
+  @override
+  String get prBodyPolyurethane => 'Полиуретан';
+
+  @override
+  String get prBodyBimetal => 'Биметалл';
+
+  @override
+  String get prBodySteel => 'Стальной панельный';
+
+  @override
+  String get prHeight => 'Высота, мм';
+
+  @override
+  String get prThickness => 'Толщина, мм';
+
+  @override
+  String get prWidth => 'Ширина, мм';
+
+  @override
+  String get prLength => 'Длина одной штуки, м';
+
+  @override
+  String get prPlinthHint =>
+      'В Студии плинтус рисуется этого размера. Продаёте на метры — укажите длину 1.';
+
+  @override
+  String get prNeedHeight => 'Укажите высоту';
+
+  @override
+  String get prNeedThickness => 'Укажите толщину';
+
+  @override
+  String get prNeedWidth => 'Укажите ширину';
+
+  @override
+  String get prNeedLength => 'Укажите длину';
+
+  @override
+  String prRangeMm(int min, int max) {
+    return 'Должно быть $min–$max мм';
+  }
+
+  @override
+  String get prLengthInvalid => 'Должно быть 0,5–4 м';
+
+  @override
+  String get prSections => 'Количество секций';
+
+  @override
+  String get prSectionsHint =>
+      'Сколько секций в одной штуке. Продаёте по секциям — укажите 1: смета считает по секциям.';
+
+  @override
+  String get prNeedSections => 'Укажите количество секций';
+
+  @override
+  String get prSectionsInvalid => 'Должно быть 1–40';
+
+  @override
+  String get prPanelHint => 'В Студии радиатор рисуется этой ширины.';
+
+  @override
+  String get prHeat => 'Теплоотдача, Вт (необязательно)';
+
+  @override
+  String get prHeatInvalid => 'Должно быть 50–10000 Вт';
+
+  @override
+  String get prColorWhite => 'Белый';
+
+  @override
+  String get prColorCream => 'Кремовый';
+
+  @override
+  String get prColorWalnut => 'Орех';
+
+  @override
+  String get prColorWenge => 'Венге';
+
+  @override
+  String get prColorGrey => 'Серый';
+
+  @override
+  String get prColorBlack => 'Чёрный';
+
+  @override
+  String get prColorAnthracite => 'Антрацит';
+
+  @override
+  String prSectionsN(int n) {
+    return '$n секц.';
+  }
+
+  @override
+  String prHeatN(int n) {
+    return '$n Вт';
+  }
 }

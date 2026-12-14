@@ -8067,6 +8067,246 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{n} l'**
   String plumbVolumeN(int n);
+
+  /// Product type card: skirting board.
+  ///
+  /// In uz, this message translates to:
+  /// **'Plintus'**
+  String get addTypePlinth;
+
+  /// Hint under the skirting card.
+  ///
+  /// In uz, this message translates to:
+  /// **'MDF, PVX, yog\'och, alyuminiy'**
+  String get addTypePlinthHint;
+
+  /// Product type card: radiator.
+  ///
+  /// In uz, this message translates to:
+  /// **'Radiator'**
+  String get addTypeRadiator;
+
+  /// Hint under the radiator card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Alyuminiy, bimetall, po\'lat panel'**
+  String get addTypeRadiatorHint;
+
+  /// Plinth/radiator form: the body material chips' label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Materiali'**
+  String get prMaterial;
+
+  /// Plinth/radiator form: no material chosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Materialini tanlang'**
+  String get prNeedMaterial;
+
+  /// Plinth material.
+  ///
+  /// In uz, this message translates to:
+  /// **'MDF'**
+  String get prBodyMdf;
+
+  /// Plinth material.
+  ///
+  /// In uz, this message translates to:
+  /// **'PVX'**
+  String get prBodyPvc;
+
+  /// Plinth material.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yog\'och'**
+  String get prBodyWood;
+
+  /// Plinth or radiator material.
+  ///
+  /// In uz, this message translates to:
+  /// **'Alyuminiy'**
+  String get prBodyAluminum;
+
+  /// Plinth material.
+  ///
+  /// In uz, this message translates to:
+  /// **'Poliuretan'**
+  String get prBodyPolyurethane;
+
+  /// Radiator material.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bimetall'**
+  String get prBodyBimetal;
+
+  /// Radiator material: a steel panel radiator.
+  ///
+  /// In uz, this message translates to:
+  /// **'Po\'lat panel'**
+  String get prBodySteel;
+
+  /// Plinth/panel form: height field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Balandligi, mm'**
+  String get prHeight;
+
+  /// Plinth form: thickness field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qalinligi, mm'**
+  String get prThickness;
+
+  /// Panel radiator form: width field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni, mm'**
+  String get prWidth;
+
+  /// Plinth form: a piece's length.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir dona uzunligi, m'**
+  String get prLength;
+
+  /// Plinth form: hint under the sizes.
+  ///
+  /// In uz, this message translates to:
+  /// **'Studioda plintus shu o\'lchamda chiziladi. Metrlab sotsangiz uzunlikka 1 yozing.'**
+  String get prPlinthHint;
+
+  /// Plinth/panel form: no height.
+  ///
+  /// In uz, this message translates to:
+  /// **'Balandligini yozing'**
+  String get prNeedHeight;
+
+  /// Plinth form: no thickness.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qalinligini yozing'**
+  String get prNeedThickness;
+
+  /// Panel form: no width.
+  ///
+  /// In uz, this message translates to:
+  /// **'Enini yozing'**
+  String get prNeedWidth;
+
+  /// Plinth form: no length.
+  ///
+  /// In uz, this message translates to:
+  /// **'Uzunligini yozing'**
+  String get prNeedLength;
+
+  /// Plinth/panel form: a size out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'{min}–{max} mm bo\'lishi kerak'**
+  String prRangeMm(int min, int max);
+
+  /// Plinth form: length out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'0.5–4 m bo\'lishi kerak'**
+  String get prLengthInvalid;
+
+  /// Radiator form: sections field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Seksiyalar soni'**
+  String get prSections;
+
+  /// Radiator form: hint under the sections.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir dona necha seksiyadan iborat. Seksiyalab sotsangiz 1 yozing — smeta seksiya bo\'yicha hisoblanadi.'**
+  String get prSectionsHint;
+
+  /// Radiator form: no sections.
+  ///
+  /// In uz, this message translates to:
+  /// **'Seksiyalar sonini yozing'**
+  String get prNeedSections;
+
+  /// Radiator form: sections out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'1–40 bo\'lishi kerak'**
+  String get prSectionsInvalid;
+
+  /// Panel radiator form: hint under the size.
+  ///
+  /// In uz, this message translates to:
+  /// **'Studioda radiator shu enida chiziladi.'**
+  String get prPanelHint;
+
+  /// Radiator form: heat output field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Issiqlik quvvati, Vt (ixtiyoriy)'**
+  String get prHeat;
+
+  /// Radiator form: heat output out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'50–10000 Vt bo\'lishi kerak'**
+  String get prHeatInvalid;
+
+  /// Plinth/radiator colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oq'**
+  String get prColorWhite;
+
+  /// Plinth colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Krem'**
+  String get prColorCream;
+
+  /// Plinth colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yong\'oq'**
+  String get prColorWalnut;
+
+  /// Plinth colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Venge'**
+  String get prColorWenge;
+
+  /// Plinth colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kulrang'**
+  String get prColorGrey;
+
+  /// Plinth/radiator colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qora'**
+  String get prColorBlack;
+
+  /// Radiator colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Antrasit'**
+  String get prColorAnthracite;
+
+  /// Shop list: a radiator's sections.
+  ///
+  /// In uz, this message translates to:
+  /// **'{n} seksiya'**
+  String prSectionsN(int n);
+
+  /// Shop list: a radiator's heat output.
+  ///
+  /// In uz, this message translates to:
+  /// **'{n} Vt'**
+  String prHeatN(int n);
 }
 
 class _AppLocalizationsDelegate
