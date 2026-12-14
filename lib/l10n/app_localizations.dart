@@ -7011,6 +7011,258 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'1 dan 30 m² gacha bo\'lsin'**
   String get paintCoverageInvalid;
+
+  /// Add-product sheet: door card title.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik'**
+  String get addTypeDoor;
+
+  /// Add-product sheet: door card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm, o\'lcham, turi, narx'**
+  String get addTypeDoorHint;
+
+  /// Add-product sheet: window card title.
+  ///
+  /// In uz, this message translates to:
+  /// **'Deraza'**
+  String get addTypeWindow;
+
+  /// Add-product sheet: window card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm, o\'lcham, rom, narx'**
+  String get addTypeWindowHint;
+
+  /// Door form title (new).
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik qo\'shish'**
+  String get openingDoorAddTitle;
+
+  /// Door form title (edit).
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshikni tahrirlash'**
+  String get openingDoorEditTitle;
+
+  /// Window form title (new).
+  ///
+  /// In uz, this message translates to:
+  /// **'Deraza qo\'shish'**
+  String get openingWindowAddTitle;
+
+  /// Window form title (edit).
+  ///
+  /// In uz, this message translates to:
+  /// **'Derazani tahrirlash'**
+  String get openingWindowEditTitle;
+
+  /// Door form: photo hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshikni old tomondan, to\'liq ko\'rinadigan qilib suratga oling: Studio shu rasmni eshik tabaqasiga qo\'yadi'**
+  String get openingDoorPhotoHint;
+
+  /// Window form: photo hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Derazani old tomondan, to\'liq ko\'rinadigan qilib suratga oling: Studio shu rasmni derazaga qo\'yadi'**
+  String get openingWindowPhotoHint;
+
+  /// Door/window form: size helper.
+  ///
+  /// In uz, this message translates to:
+  /// **'Studio buni shu o\'lchamga (±10 sm) yaqin teshiklarga taklif qiladi'**
+  String get openingSizeHint;
+
+  /// Door/window form: width field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni, mm'**
+  String get openingWidth;
+
+  /// Door/window form: height field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yi, mm'**
+  String get openingHeight;
+
+  /// Door/window form: width missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Enini kiriting'**
+  String get openingNeedWidth;
+
+  /// Door/window form: height missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yini kiriting'**
+  String get openingNeedHeight;
+
+  /// Door/window form: size out of bounds.
+  ///
+  /// In uz, this message translates to:
+  /// **'{min} dan {max} mm gacha bo\'lsin'**
+  String openingSizeInvalid(int min, int max);
+
+  /// Door form: door kind label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochilishi'**
+  String get openingDoorKind;
+
+  /// Door kind: one hinged leaf.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir tabaqali'**
+  String get doorKindHinged;
+
+  /// Door kind: two hinged leaves.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tabaqali'**
+  String get doorKindDoubleHinged;
+
+  /// Door kind: one sliding panel.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ko\'chma'**
+  String get doorKindSliding;
+
+  /// Door kind: two sliding panels.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikki tabaqali ko\'chma'**
+  String get doorKindDoubleSliding;
+
+  /// Door form: kind missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochilishini tanlang'**
+  String get openingNeedDoorKind;
+
+  /// Door form: interior/entrance label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi eshik'**
+  String get openingDoorUse;
+
+  /// Door use: interior.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ichki'**
+  String get doorUseInterior;
+
+  /// Door use: entrance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kirish'**
+  String get doorUseEntrance;
+
+  /// Door form: use missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ichki yoki kirish eshik ekanini tanlang'**
+  String get openingNeedDoorUse;
+
+  /// Window form: scheme label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochilish sxemasi'**
+  String get openingWindowScheme;
+
+  /// Window scheme: fixed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochilmaydigan'**
+  String get windowSchemeFixed;
+
+  /// Window scheme: casement.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochiladigan'**
+  String get windowSchemeCasement;
+
+  /// Window scheme: tilt and turn.
+  ///
+  /// In uz, this message translates to:
+  /// **'Burilib-qayriladigan'**
+  String get windowSchemeTiltTurn;
+
+  /// Window scheme: sliding.
+  ///
+  /// In uz, this message translates to:
+  /// **'Surma'**
+  String get windowSchemeSliding;
+
+  /// Window form: scheme missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ochilish sxemasini tanlang'**
+  String get openingNeedScheme;
+
+  /// Window form: frame material label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rom'**
+  String get openingFrame;
+
+  /// Window frame: PVC.
+  ///
+  /// In uz, this message translates to:
+  /// **'PVX'**
+  String get frameMaterialPvc;
+
+  /// Window frame: aluminium.
+  ///
+  /// In uz, this message translates to:
+  /// **'Alyuminiy'**
+  String get frameMaterialAluminum;
+
+  /// Window frame: wood.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yog\'och'**
+  String get frameMaterialWood;
+
+  /// Window form: frame missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Romini tanlang'**
+  String get openingNeedFrame;
+
+  /// Window form: panes label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oyna qavati'**
+  String get openingGlazing;
+
+  /// Window form: panes chip.
+  ///
+  /// In uz, this message translates to:
+  /// **'{n} qavat'**
+  String openingGlazingN(int n);
+
+  /// Window form: panes missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oyna qavatini tanlang'**
+  String get openingNeedGlazing;
+
+  /// Door/window form: colour label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rang (ixtiyoriy)'**
+  String get openingColor;
+
+  /// Door/window form: price field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir dona narxi, so\'m'**
+  String get openingPrice;
 }
 
 class _AppLocalizationsDelegate

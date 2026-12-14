@@ -3815,4 +3815,137 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get paintCoverageInvalid => '1 dan 30 m² gacha bo\'lsin';
+
+  @override
+  String get addTypeDoor => 'Eshik';
+
+  @override
+  String get addTypeDoorHint => 'Rasm, o\'lcham, turi, narx';
+
+  @override
+  String get addTypeWindow => 'Deraza';
+
+  @override
+  String get addTypeWindowHint => 'Rasm, o\'lcham, rom, narx';
+
+  @override
+  String get openingDoorAddTitle => 'Eshik qo\'shish';
+
+  @override
+  String get openingDoorEditTitle => 'Eshikni tahrirlash';
+
+  @override
+  String get openingWindowAddTitle => 'Deraza qo\'shish';
+
+  @override
+  String get openingWindowEditTitle => 'Derazani tahrirlash';
+
+  @override
+  String get openingDoorPhotoHint =>
+      'Eshikni old tomondan, to\'liq ko\'rinadigan qilib suratga oling: Studio shu rasmni eshik tabaqasiga qo\'yadi';
+
+  @override
+  String get openingWindowPhotoHint =>
+      'Derazani old tomondan, to\'liq ko\'rinadigan qilib suratga oling: Studio shu rasmni derazaga qo\'yadi';
+
+  @override
+  String get openingSizeHint =>
+      'Studio buni shu o\'lchamga (±10 sm) yaqin teshiklarga taklif qiladi';
+
+  @override
+  String get openingWidth => 'Eni, mm';
+
+  @override
+  String get openingHeight => 'Bo\'yi, mm';
+
+  @override
+  String get openingNeedWidth => 'Enini kiriting';
+
+  @override
+  String get openingNeedHeight => 'Bo\'yini kiriting';
+
+  @override
+  String openingSizeInvalid(int min, int max) {
+    return '$min dan $max mm gacha bo\'lsin';
+  }
+
+  @override
+  String get openingDoorKind => 'Ochilishi';
+
+  @override
+  String get doorKindHinged => 'Bir tabaqali';
+
+  @override
+  String get doorKindDoubleHinged => 'Ikki tabaqali';
+
+  @override
+  String get doorKindSliding => 'Ko\'chma';
+
+  @override
+  String get doorKindDoubleSliding => 'Ikki tabaqali ko\'chma';
+
+  @override
+  String get openingNeedDoorKind => 'Ochilishini tanlang';
+
+  @override
+  String get openingDoorUse => 'Qaysi eshik';
+
+  @override
+  String get doorUseInterior => 'Ichki';
+
+  @override
+  String get doorUseEntrance => 'Kirish';
+
+  @override
+  String get openingNeedDoorUse => 'Ichki yoki kirish eshik ekanini tanlang';
+
+  @override
+  String get openingWindowScheme => 'Ochilish sxemasi';
+
+  @override
+  String get windowSchemeFixed => 'Ochilmaydigan';
+
+  @override
+  String get windowSchemeCasement => 'Ochiladigan';
+
+  @override
+  String get windowSchemeTiltTurn => 'Burilib-qayriladigan';
+
+  @override
+  String get windowSchemeSliding => 'Surma';
+
+  @override
+  String get openingNeedScheme => 'Ochilish sxemasini tanlang';
+
+  @override
+  String get openingFrame => 'Rom';
+
+  @override
+  String get frameMaterialPvc => 'PVX';
+
+  @override
+  String get frameMaterialAluminum => 'Alyuminiy';
+
+  @override
+  String get frameMaterialWood => 'Yog\'och';
+
+  @override
+  String get openingNeedFrame => 'Romini tanlang';
+
+  @override
+  String get openingGlazing => 'Oyna qavati';
+
+  @override
+  String openingGlazingN(int n) {
+    return '$n qavat';
+  }
+
+  @override
+  String get openingNeedGlazing => 'Oyna qavatini tanlang';
+
+  @override
+  String get openingColor => 'Rang (ixtiyoriy)';
+
+  @override
+  String get openingPrice => 'Bir dona narxi, so\'m';
 }

@@ -3809,4 +3809,137 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paintCoverageInvalid => 'От 1 до 30 м²';
+
+  @override
+  String get addTypeDoor => 'Дверь';
+
+  @override
+  String get addTypeDoorHint => 'Фото, размер, тип, цена';
+
+  @override
+  String get addTypeWindow => 'Окно';
+
+  @override
+  String get addTypeWindowHint => 'Фото, размер, рама, цена';
+
+  @override
+  String get openingDoorAddTitle => 'Добавить дверь';
+
+  @override
+  String get openingDoorEditTitle => 'Изменить дверь';
+
+  @override
+  String get openingWindowAddTitle => 'Добавить окно';
+
+  @override
+  String get openingWindowEditTitle => 'Изменить окно';
+
+  @override
+  String get openingDoorPhotoHint =>
+      'Снимите дверь спереди целиком: Studio положит это фото на полотно двери';
+
+  @override
+  String get openingWindowPhotoHint =>
+      'Снимите окно спереди целиком: Studio положит это фото в оконный проём';
+
+  @override
+  String get openingSizeHint =>
+      'Studio предложит товар для проёмов близкого размера (±10 см)';
+
+  @override
+  String get openingWidth => 'Ширина, мм';
+
+  @override
+  String get openingHeight => 'Высота, мм';
+
+  @override
+  String get openingNeedWidth => 'Введите ширину';
+
+  @override
+  String get openingNeedHeight => 'Введите высоту';
+
+  @override
+  String openingSizeInvalid(int min, int max) {
+    return 'От $min до $max мм';
+  }
+
+  @override
+  String get openingDoorKind => 'Открывание';
+
+  @override
+  String get doorKindHinged => 'Распашная';
+
+  @override
+  String get doorKindDoubleHinged => 'Двустворчатая';
+
+  @override
+  String get doorKindSliding => 'Раздвижная';
+
+  @override
+  String get doorKindDoubleSliding => 'Двойная раздвижная';
+
+  @override
+  String get openingNeedDoorKind => 'Выберите тип открывания';
+
+  @override
+  String get openingDoorUse => 'Назначение';
+
+  @override
+  String get doorUseInterior => 'Межкомнатная';
+
+  @override
+  String get doorUseEntrance => 'Входная';
+
+  @override
+  String get openingNeedDoorUse => 'Выберите: межкомнатная или входная';
+
+  @override
+  String get openingWindowScheme => 'Схема открывания';
+
+  @override
+  String get windowSchemeFixed => 'Глухое';
+
+  @override
+  String get windowSchemeCasement => 'Поворотное';
+
+  @override
+  String get windowSchemeTiltTurn => 'Поворотно-откидное';
+
+  @override
+  String get windowSchemeSliding => 'Раздвижное';
+
+  @override
+  String get openingNeedScheme => 'Выберите схему открывания';
+
+  @override
+  String get openingFrame => 'Рама';
+
+  @override
+  String get frameMaterialPvc => 'ПВХ';
+
+  @override
+  String get frameMaterialAluminum => 'Алюминий';
+
+  @override
+  String get frameMaterialWood => 'Дерево';
+
+  @override
+  String get openingNeedFrame => 'Выберите раму';
+
+  @override
+  String get openingGlazing => 'Стеклопакет';
+
+  @override
+  String openingGlazingN(int n) {
+    return '$n-камерный';
+  }
+
+  @override
+  String get openingNeedGlazing => 'Выберите стеклопакет';
+
+  @override
+  String get openingColor => 'Цвет (необязательно)';
+
+  @override
+  String get openingPrice => 'Цена за штуку, сум';
 }

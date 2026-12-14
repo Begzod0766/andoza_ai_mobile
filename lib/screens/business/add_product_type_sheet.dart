@@ -5,10 +5,10 @@ import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper, tile, board, paint }
+enum AddProductType { furniture, wallpaper, tile, board, paint, door, window }
 
 /// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile,
-/// parquet/laminate (2026-12-12) or wall paint (2026-12-14), then opens that form. Furniture and wallpaper are different forms (a 3D
+/// parquet/laminate (2026-12-12), wall paint, a door or a window (2026-12-14), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -18,7 +18,7 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
   final type = await showModalBottomSheet<AddProductType>(
     context: context,
     showDragHandle: true,
-    // Five cards do not fit the default 9/16-height sheet on a small phone at a
+    // Seven cards do not fit the default 9/16-height sheet on a small phone at a
     // large text size: let it grow, and scroll past the screen's height.
     isScrollControlled: true,
     builder: (ctx) => const _AddProductTypeSheet(),
@@ -30,6 +30,8 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     AddProductType.tile => '/business/add-tile',
     AddProductType.board => '/business/add-board',
     AddProductType.paint => '/business/add-paint',
+    AddProductType.door => '/business/add-door',
+    AddProductType.window => '/business/add-window',
   });
   return type;
 }
@@ -80,13 +82,28 @@ class _AddProductTypeSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: DesignTokens.spacingSm),
-            // The fifth card alone on its row, half wide like the others.
             _pair(
               _TypeCard(
                 icon: Icons.format_paint_outlined,
                 title: l10n.addTypePaint,
                 hint: l10n.addTypePaintHint,
                 onTap: () => Navigator.of(context).pop(AddProductType.paint),
+              ),
+              _TypeCard(
+                icon: Icons.door_front_door_outlined,
+                title: l10n.addTypeDoor,
+                hint: l10n.addTypeDoorHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.door),
+              ),
+            ),
+            const SizedBox(height: DesignTokens.spacingSm),
+            // The seventh card alone on its row, half wide like the others.
+            _pair(
+              _TypeCard(
+                icon: Icons.window_outlined,
+                title: l10n.addTypeWindow,
+                hint: l10n.addTypeWindowHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.window),
               ),
               const SizedBox.shrink(),
             ),

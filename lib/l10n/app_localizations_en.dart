@@ -3806,4 +3806,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paintCoverageInvalid => 'From 1 to 30 m²';
+
+  @override
+  String get addTypeDoor => 'Door';
+
+  @override
+  String get addTypeDoorHint => 'Photo, size, type, price';
+
+  @override
+  String get addTypeWindow => 'Window';
+
+  @override
+  String get addTypeWindowHint => 'Photo, size, frame, price';
+
+  @override
+  String get openingDoorAddTitle => 'Add a door';
+
+  @override
+  String get openingDoorEditTitle => 'Edit door';
+
+  @override
+  String get openingWindowAddTitle => 'Add a window';
+
+  @override
+  String get openingWindowEditTitle => 'Edit window';
+
+  @override
+  String get openingDoorPhotoHint =>
+      'Photograph the door straight on, all of it: the Studio lays this photo on the door leaf';
+
+  @override
+  String get openingWindowPhotoHint =>
+      'Photograph the window straight on, all of it: the Studio lays this photo in the window';
+
+  @override
+  String get openingSizeHint =>
+      'The Studio offers it on openings of about this size (±10 cm)';
+
+  @override
+  String get openingWidth => 'Width, mm';
+
+  @override
+  String get openingHeight => 'Height, mm';
+
+  @override
+  String get openingNeedWidth => 'Enter the width';
+
+  @override
+  String get openingNeedHeight => 'Enter the height';
+
+  @override
+  String openingSizeInvalid(int min, int max) {
+    return '$min to $max mm';
+  }
+
+  @override
+  String get openingDoorKind => 'How it opens';
+
+  @override
+  String get doorKindHinged => 'Single hinged';
+
+  @override
+  String get doorKindDoubleHinged => 'Double hinged';
+
+  @override
+  String get doorKindSliding => 'Sliding';
+
+  @override
+  String get doorKindDoubleSliding => 'Double sliding';
+
+  @override
+  String get openingNeedDoorKind => 'Pick how it opens';
+
+  @override
+  String get openingDoorUse => 'Door type';
+
+  @override
+  String get doorUseInterior => 'Interior';
+
+  @override
+  String get doorUseEntrance => 'Entrance';
+
+  @override
+  String get openingNeedDoorUse => 'Pick interior or entrance';
+
+  @override
+  String get openingWindowScheme => 'Opening scheme';
+
+  @override
+  String get windowSchemeFixed => 'Fixed';
+
+  @override
+  String get windowSchemeCasement => 'Casement';
+
+  @override
+  String get windowSchemeTiltTurn => 'Tilt and turn';
+
+  @override
+  String get windowSchemeSliding => 'Sliding';
+
+  @override
+  String get openingNeedScheme => 'Pick the opening scheme';
+
+  @override
+  String get openingFrame => 'Frame';
+
+  @override
+  String get frameMaterialPvc => 'PVC';
+
+  @override
+  String get frameMaterialAluminum => 'Aluminium';
+
+  @override
+  String get frameMaterialWood => 'Wood';
+
+  @override
+  String get openingNeedFrame => 'Pick the frame';
+
+  @override
+  String get openingGlazing => 'Glazing';
+
+  @override
+  String openingGlazingN(int n) {
+    return '$n panes';
+  }
+
+  @override
+  String get openingNeedGlazing => 'Pick the glazing';
+
+  @override
+  String get openingColor => 'Colour (optional)';
+
+  @override
+  String get openingPrice => 'Price per piece, so\'m';
 }

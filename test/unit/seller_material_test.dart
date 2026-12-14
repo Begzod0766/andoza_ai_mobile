@@ -138,6 +138,53 @@ void main() {
     expect(Map.fromEntries((adapter.last!.data as FormData).fields), {'color_hex': '#112233', 'brand': ''});
   });
 
+  test('a door and a window read their size and kind, and edit in their own form (2026-12-14)', () {
+    final door = SellerMaterial.fromJson({
+      ..._tile, 'category': 'eshik', 'unit': 'dona', 'finish': null, 'tile_w_mm': null, 'tile_h_mm': null,
+      'surface': null, 'width_mm': 800, 'height_mm': 2000, 'door_kind': 'sliding', 'door_use': 'kirish',
+      'color_hex': '#F2EFE8', 'brand': 'Porta',
+    });
+    expect(door.category, SellerMaterialCategory.eshik);
+    expect((door.widthMm, door.heightMm, door.doorKind, door.doorUse), (800, 2000, 'sliding', 'kirish'));
+    expect(door.isOpening, isTrue);
+    expect(sellerMaterialRoute(door), '/business/add-door');
+    final win = SellerMaterial.fromJson({
+      ..._tile, 'category': 'deraza', 'width_mm': 1200, 'height_mm': 1400, 'window_opening': 'tilt_turn',
+      'frame_material': 'pvc', 'glazing': 2,
+    });
+    expect(win.category, SellerMaterialCategory.deraza);
+    expect((win.windowOpening, win.frameMaterial, win.glazing), ('tilt_turn', 'pvc', 2));
+    expect(sellerMaterialRoute(win), '/business/add-window');
+    expect(SellerMaterial.fromJson(_tile).isOpening, isFalse);
+  });
+
+  test('addOpening sends the category, photo and the door fields', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).addOpening(
+      category: SellerMaterialCategory.eshik, name: 'MDF eshik', priceUzs: 1450000,
+      bytes: [1], filename: 'd.jpg', contentType: 'image/jpeg',
+      fields: {'width_mm': '800', 'height_mm': '2000', 'door_kind': 'hinged', 'door_use': 'ichki'},
+    );
+    final form = adapter.last!.data as FormData;
+    expect(Map.fromEntries(form.fields), {
+      'category': 'eshik', 'name': 'MDF eshik', 'price_uzs': '1450000', 'width_mm': '800',
+      'height_mm': '2000', 'door_kind': 'hinged', 'door_use': 'ichki',
+    });
+    expect(form.files.single.key, 'file');
+  });
+
+  test('updateOpening sends only what changed', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).updateOpening('d1', priceUzs: 1500000, fields: {'brand': ''});
+    expect(adapter.last!.method, 'PATCH');
+    expect(Map.fromEntries((adapter.last!.data as FormData).fields), {'price_uzs': '1500000', 'brand': ''});
+    expect((adapter.last!.data as FormData).files, isEmpty);
+  });
+
   test('a backend without the endpoint yet gives an empty list, not an error', () async {
     final c = ProviderContainer(overrides: [
       sellerMaterialRepositoryProvider.overrideWithValue(_FailingRepo(ApiException(message: 'nf', statusCode: 404))),
