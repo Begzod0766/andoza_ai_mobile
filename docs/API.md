@@ -183,6 +183,18 @@ maydonlar o'zgarsa `approved` → `pending`; tur boshqasiga aylanmaydi. Tasdiqla
 tanlangan plyonka shiftga o'z rangi va yuzasini beradi va smetada «Natyajnoy shift: …» o'z
 m² narxida hisoblanadi. Ilovada: `addCeiling` / `updateCeiling`, kartochka «Shift» → tur
 varag'i → `/business/add-ceiling/<category>` (`AddCeilingScreen`).
+**Do'kon elektr mahsulotlari** (`/seller/materials`, 2026-12-14, katalog 4-qadam): `category`
+`rozetka`, `vyklyuchatel`, `kabel`, `shchit`, `chiroq`; `file` va `brand` ixtiyoriy. Turini
+sotuvchi tanlaydi — u qatorning smeta kaliti (`smeta_key` maydoni, javobda ham qaytadi):
+rozetka `rozetka`|`rozetka_2`|`rozetka_media`|`rozetka_kuch`|`rozetka_ip44`, kalit
+`vyklyuchatel`|`vyklyuchatel_2`, chiroq `light:<tur>` (Studiodagi 13 tur); bularda ixtiyoriy
+`color_hex`, `unit=dona`. `kabel` — metr narxi (`unit=m`), `cable_mm2` 1.5|2.5|4|6 majburiy,
+`smeta_key`ni server beradi (6 → `kabel_kuch`, qolgani `kabel`). `shchit` — dona,
+`panel_modules` 2–72 majburiy. Narx, tur, kesim yoki modul o'zgarsa `approved` → `pending`.
+Tasdiqlangani Studio «Montaj» ro'yxatida har qurilma turi ostida, kabel ro'yxatida va tanlangan
+chiroq sozlamalarida «Do'kondan tanlang» bo'lib chiqadi; tanlangani smetada o'sha qator narxini
+beradi. Ilovada: `addElectrical` / `updateElectrical`, kartochka «Elektr» → tur varag'i →
+`/business/add-electrical/<category>` (`AddElectricalScreen`).
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
 `thickness_mm` maydonlarini qaytaradi.

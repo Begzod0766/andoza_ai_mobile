@@ -4056,4 +4056,147 @@ class AppLocalizationsUz extends AppLocalizations {
   String ceilingLengthInvalid(String min, String max) {
     return '$min dan $max m gacha bo\'lsin';
   }
+
+  @override
+  String get addTypeElectrical => 'Elektr';
+
+  @override
+  String get addTypeElectricalHint => 'Rozetka, kalit, kabel, shchit, chiroq';
+
+  @override
+  String get elecTypeTitle => 'Qaysi elektr mahsuloti?';
+
+  @override
+  String get elecSocket => 'Rozetka';
+
+  @override
+  String get elecSocketHint => 'Turi, rangi, narxi';
+
+  @override
+  String get elecSwitch => 'Kalit (vyklyuchatel)';
+
+  @override
+  String get elecSwitchHint => '1 yoki 2 tugmali, narxi';
+
+  @override
+  String get elecCable => 'Kabel';
+
+  @override
+  String get elecCableHint => 'Kesimi, 1 metr narxi';
+
+  @override
+  String get elecPanel => 'Elektr shchiti';
+
+  @override
+  String get elecPanelHint => 'Modullar soni, narxi';
+
+  @override
+  String get elecLight => 'Chiroq';
+
+  @override
+  String get elecLightHint => 'Studiodagi chiroq turi, narxi';
+
+  @override
+  String get elecVariant => 'Turi';
+
+  @override
+  String get elecNeedVariant => 'Turini tanlang';
+
+  @override
+  String get elecSocketSingle => 'Bitta';
+
+  @override
+  String get elecSocketDouble => 'Ikkitalik (qo\'sh)';
+
+  @override
+  String get elecSocketMedia => 'Media (TV, internet)';
+
+  @override
+  String get elecSocketPower => 'Plita uchun (32 A)';
+
+  @override
+  String get elecSocketIp44 => 'Namga chidamli (IP44)';
+
+  @override
+  String get elecSwitchOne => '1 tugmali';
+
+  @override
+  String get elecSwitchTwo => '2 tugmali';
+
+  @override
+  String get elecCableSection => 'Kesimi (3 tomirli kabel)';
+
+  @override
+  String get elecNeedSection => 'Kesimini tanlang';
+
+  @override
+  String get elecCableSectionHint =>
+      '3×6 mm² plita liniyasiga, qolganlari xonadagi oddiy simlarga hisoblanadi.';
+
+  @override
+  String get elecPanelModules => 'Modullar soni';
+
+  @override
+  String get elecNeedModules => 'Modullar sonini kiriting';
+
+  @override
+  String get elecModulesInvalid => '2 dan 72 gacha bo\'lsin';
+
+  @override
+  String get elecLightType => 'Chiroq turi';
+
+  @override
+  String get elecLightTypeHint =>
+      'Studioda shu turdagi chiroq qo\'yilganda xaridor sizning chirog\'ingizni tanlay oladi.';
+
+  @override
+  String get elecPricePerMetre => 'Narxi, so\'m/metr';
+
+  @override
+  String get elecPhotoHint =>
+      'Rasm ixtiyoriy: Studioda nomi, narxi va do\'koningiz ko\'rinadi.';
+
+  @override
+  String elecModulesN(int n) {
+    return '$n modul';
+  }
+
+  @override
+  String get lightPendant => 'Osma chiroq';
+
+  @override
+  String get lightChandelier => 'Qandil';
+
+  @override
+  String get lightCeiling => 'Shift chirog\'i';
+
+  @override
+  String get lightDownlight => 'Downlight';
+
+  @override
+  String get lightSpotlight => 'Spot chiroq';
+
+  @override
+  String get lightIes => 'IES spot';
+
+  @override
+  String get lightLedPanel => 'LED panel';
+
+  @override
+  String get lightLedLinear => 'LED chiziqli';
+
+  @override
+  String get lightTrack => 'Trek (shina)';
+
+  @override
+  String get lightLedTrack => 'LED trek chirog\'i';
+
+  @override
+  String get lightBra => 'Bra';
+
+  @override
+  String get lightBath => 'Vanna chirog\'i';
+
+  @override
+  String get lightFloorLamp => 'Torsher';
 }

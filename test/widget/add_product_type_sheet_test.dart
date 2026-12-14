@@ -21,7 +21,8 @@ Future<GoRouter> _pump(WidgetTester t) async {
       ),
     ),
     for (final p in ['/business/products/new', '/business/add-wallpaper', '/business/add-tile', '/business/add-board', '/business/add-paint', '/business/add-door', '/business/add-window',
-      for (final k in ['natyajnoy', 'gipsokarton', 'profil', 'led_lenta', 'galtel']) '/business/add-ceiling/$k'])
+      for (final k in ['natyajnoy', 'gipsokarton', 'profil', 'led_lenta', 'galtel']) '/business/add-ceiling/$k',
+      for (final k in ['rozetka', 'vyklyuchatel', 'kabel', 'shchit', 'chiroq']) '/business/add-electrical/$k'])
       GoRoute(path: p, builder: (_, _) => Scaffold(body: Text('page $p'))),
   ]);
   await t.pumpWidget(MaterialApp.router(
@@ -36,9 +37,9 @@ Future<GoRouter> _pump(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('the sheet offers eight kinds', (t) async {
+  testWidgets('the sheet offers nine kinds', (t) async {
     await _pump(t);
-    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza', 'Shift']) {
+    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza', 'Shift', 'Elektr']) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
     expect(t.takeException(), isNull);
@@ -94,6 +95,19 @@ void main() {
     await t.tap(find.text('LED lenta'));
     await t.pumpAndSettle();
     expect(find.text('page /business/add-ceiling/led_lenta'), findsOneWidget);
+  });
+
+  testWidgets('Elektr asks which electrical product, then opens its form (2026-12-14)', (t) async {
+    await _pump(t);
+    await t.ensureVisible(find.text('Elektr'));
+    await t.tap(find.text('Elektr'));
+    await t.pumpAndSettle();
+    for (final title in ['Rozetka', 'Kalit (vyklyuchatel)', 'Kabel', 'Elektr shchiti', 'Chiroq']) {
+      expect(find.text(title), findsOneWidget, reason: title);
+    }
+    await t.tap(find.text('Kabel'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-electrical/kabel'), findsOneWidget);
   });
 
   testWidgets('closing the ceiling sheet opens nothing', (t) async {

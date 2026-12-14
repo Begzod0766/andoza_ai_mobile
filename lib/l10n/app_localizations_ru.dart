@@ -4050,4 +4050,148 @@ class AppLocalizationsRu extends AppLocalizations {
   String ceilingLengthInvalid(String min, String max) {
     return 'От $min до $max м';
   }
+
+  @override
+  String get addTypeElectrical => 'Электрика';
+
+  @override
+  String get addTypeElectricalHint =>
+      'Розетки, выключатели, кабель, щит, светильники';
+
+  @override
+  String get elecTypeTitle => 'Какой электротовар?';
+
+  @override
+  String get elecSocket => 'Розетка';
+
+  @override
+  String get elecSocketHint => 'Тип, цвет, цена';
+
+  @override
+  String get elecSwitch => 'Выключатель';
+
+  @override
+  String get elecSwitchHint => '1 или 2 клавиши, цена';
+
+  @override
+  String get elecCable => 'Кабель';
+
+  @override
+  String get elecCableHint => 'Сечение, цена за метр';
+
+  @override
+  String get elecPanel => 'Электрощит';
+
+  @override
+  String get elecPanelHint => 'Число модулей, цена';
+
+  @override
+  String get elecLight => 'Светильник';
+
+  @override
+  String get elecLightHint => 'Тип светильника в Студии, цена';
+
+  @override
+  String get elecVariant => 'Тип';
+
+  @override
+  String get elecNeedVariant => 'Выберите тип';
+
+  @override
+  String get elecSocketSingle => 'Одинарная';
+
+  @override
+  String get elecSocketDouble => 'Двойная';
+
+  @override
+  String get elecSocketMedia => 'Медиа (TV, интернет)';
+
+  @override
+  String get elecSocketPower => 'Для плиты (32 А)';
+
+  @override
+  String get elecSocketIp44 => 'Влагозащищённая (IP44)';
+
+  @override
+  String get elecSwitchOne => '1 клавиша';
+
+  @override
+  String get elecSwitchTwo => '2 клавиши';
+
+  @override
+  String get elecCableSection => 'Сечение (3-жильный кабель)';
+
+  @override
+  String get elecNeedSection => 'Выберите сечение';
+
+  @override
+  String get elecCableSectionHint =>
+      '3×6 мм² идёт в линию плиты, остальные — в обычную проводку комнаты.';
+
+  @override
+  String get elecPanelModules => 'Число модулей';
+
+  @override
+  String get elecNeedModules => 'Укажите число модулей';
+
+  @override
+  String get elecModulesInvalid => 'От 2 до 72';
+
+  @override
+  String get elecLightType => 'Тип светильника';
+
+  @override
+  String get elecLightTypeHint =>
+      'Когда в Студии ставят светильник этого типа, покупатель сможет выбрать ваш.';
+
+  @override
+  String get elecPricePerMetre => 'Цена, сум/м';
+
+  @override
+  String get elecPhotoHint =>
+      'Фото необязательно: в Студии видны название, цена и ваш магазин.';
+
+  @override
+  String elecModulesN(int n) {
+    return '$n мод.';
+  }
+
+  @override
+  String get lightPendant => 'Подвесной';
+
+  @override
+  String get lightChandelier => 'Люстра';
+
+  @override
+  String get lightCeiling => 'Потолочный';
+
+  @override
+  String get lightDownlight => 'Даунлайт';
+
+  @override
+  String get lightSpotlight => 'Спот';
+
+  @override
+  String get lightIes => 'IES спот';
+
+  @override
+  String get lightLedPanel => 'LED панель';
+
+  @override
+  String get lightLedLinear => 'LED линейный';
+
+  @override
+  String get lightTrack => 'Трековый (шина)';
+
+  @override
+  String get lightLedTrack => 'LED трековый';
+
+  @override
+  String get lightBra => 'Бра';
+
+  @override
+  String get lightBath => 'Для ванной';
+
+  @override
+  String get lightFloorLamp => 'Торшер';
 }

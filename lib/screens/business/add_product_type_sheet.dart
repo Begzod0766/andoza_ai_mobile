@@ -5,13 +5,15 @@ import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/seller_material.dart';
 import 'add_ceiling_screen.dart' show ceilingKindIcon;
+import 'add_electrical_screen.dart' show electricalKindIcon;
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling }
+enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling, electrical }
 
 /// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile,
 /// parquet/laminate (2026-12-12), wall paint, a door or a window (2026-12-14) or a ceiling material
-/// (2026-12-14: «Shift» asks which one in a second sheet), then opens that form. Furniture and wallpaper are different forms (a 3D
+/// (2026-12-14: «Shift» asks which one in a second sheet) or an electrical product (2026-12-14:
+/// «Elektr» asks socket, switch, cable, panel or light in a second sheet), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -38,6 +40,17 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     await context.push('/business/add-ceiling/${kind.apiName}');
     return type;
   }
+  if (type == AddProductType.electrical) {
+    final kind = await showModalBottomSheet<SellerMaterialCategory>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => const _ElectricalTypeSheet(),
+    );
+    if (kind == null || !context.mounted) return null;
+    await context.push('/business/add-electrical/${kind.apiName}');
+    return type;
+  }
   await context.push(switch (type) {
     AddProductType.furniture => '/business/products/new',
     AddProductType.wallpaper => '/business/add-wallpaper',
@@ -46,7 +59,7 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     AddProductType.paint => '/business/add-paint',
     AddProductType.door => '/business/add-door',
     AddProductType.window => '/business/add-window',
-    AddProductType.ceiling => throw StateError('opened above'),
+    AddProductType.ceiling || AddProductType.electrical => throw StateError('opened above'),
   });
   return type;
 }
@@ -126,6 +139,16 @@ class _AddProductTypeSheet extends StatelessWidget {
                 onTap: () => Navigator.of(context).pop(AddProductType.ceiling),
               ),
             ),
+            const SizedBox(height: DesignTokens.spacingSm),
+            _pair(
+              _TypeCard(
+                icon: Icons.electrical_services_outlined,
+                title: l10n.addTypeElectrical,
+                hint: l10n.addTypeElectricalHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.electrical),
+              ),
+              const SizedBox.shrink(),
+            ),
           ],
         ),
       ),
@@ -164,6 +187,49 @@ class _CeilingTypeSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l10n.ceilingTypeTitle, style: DesignTokens.heading3),
+            const SizedBox(height: DesignTokens.spacingMd),
+            for (var i = 0; i < cards.length; i += 2) ...[
+              if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
+              _pair(cards[i], i + 1 < cards.length ? cards[i + 1] : const SizedBox.shrink()),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// «Qaysi elektr mahsuloti?»: socket, switch, cable, panel or light fixture (2026-12-14).
+class _ElectricalTypeSheet extends StatelessWidget {
+  const _ElectricalTypeSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final cards = [
+      for (final (kind, title, hint) in [
+        (SellerMaterialCategory.rozetka, l10n.elecSocket, l10n.elecSocketHint),
+        (SellerMaterialCategory.vyklyuchatel, l10n.elecSwitch, l10n.elecSwitchHint),
+        (SellerMaterialCategory.kabel, l10n.elecCable, l10n.elecCableHint),
+        (SellerMaterialCategory.shchit, l10n.elecPanel, l10n.elecPanelHint),
+        (SellerMaterialCategory.chiroq, l10n.elecLight, l10n.elecLightHint),
+      ])
+        _TypeCard(
+          icon: electricalKindIcon(kind),
+          title: title,
+          hint: hint,
+          onTap: () => Navigator.of(context).pop(kind),
+        ),
+    ];
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(DesignTokens.screenPaddingHorizontal, 0,
+            DesignTokens.screenPaddingHorizontal, DesignTokens.spacingLg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.elecTypeTitle, style: DesignTokens.heading3),
             const SizedBox(height: DesignTokens.spacingMd),
             for (var i = 0; i < cards.length; i += 2) ...[
               if (i > 0) const SizedBox(height: DesignTokens.spacingSm),

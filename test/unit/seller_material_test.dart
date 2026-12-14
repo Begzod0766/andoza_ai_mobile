@@ -215,6 +215,33 @@ void main() {
     expect(form.files, isEmpty);
   });
 
+  test('electrical products parse with their variant, section and modules (2026-12-14)', () {
+    for (final raw in ['rozetka', 'vyklyuchatel', 'kabel', 'shchit', 'chiroq']) {
+      final m = SellerMaterial.fromJson({..._tile, 'category': raw});
+      expect(m.category.apiName, raw);
+      expect(m.isElectrical, isTrue);
+      expect(m.isCeiling, isFalse);
+      expect(sellerMaterialRoute(m), '/business/add-electrical/$raw');
+    }
+    final cable = SellerMaterial.fromJson({..._tile, 'category': 'kabel', 'smeta_key': 'kabel_kuch', 'cable_mm2': 6});
+    expect((cable.smetaKey, cable.cableMm2), ('kabel_kuch', 6.0));
+    final panel = SellerMaterial.fromJson({..._tile, 'category': 'shchit', 'smeta_key': 'shchit', 'panel_modules': 12});
+    expect(panel.panelModules, 12);
+    expect(SellerMaterial.fromJson(_tile).isElectrical, isFalse);
+  });
+
+  test('addElectrical sends the variant as smeta_key', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).addElectrical(
+      category: SellerMaterialCategory.chiroq, name: 'Loft', priceUzs: 320000, fields: {'smeta_key': 'light:pendant'},
+    );
+    final form = adapter.last!.data as FormData;
+    expect(Map.fromEntries(form.fields),
+        {'category': 'chiroq', 'name': 'Loft', 'price_uzs': '320000', 'smeta_key': 'light:pendant'});
+  });
+
   test('a backend without the endpoint yet gives an empty list, not an error', () async {
     final c = ProviderContainer(overrides: [
       sellerMaterialRepositoryProvider.overrideWithValue(_FailingRepo(ApiException(message: 'nf', statusCode: 404))),

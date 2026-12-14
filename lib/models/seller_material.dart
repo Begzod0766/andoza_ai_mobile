@@ -15,12 +15,22 @@ enum SellerMaterialCategory {
   gipsokarton,
   profil,
   ledLenta,
-  galtel;
+  galtel,
+  // Electrical products (seller catalogue step 4, 2026-12-14).
+  rozetka,
+  vyklyuchatel,
+  kabel,
+  shchit,
+  chiroq;
 
   /// The category as the server names it.
   String get apiName => this == ledLenta ? 'led_lenta' : name;
 
   bool get isCeiling => ceilingKinds.contains(this);
+  bool get isElectrical => electricalKinds.contains(this);
+
+  /// The electrical products, in the order the «Elektr» sheet offers them.
+  static const electricalKinds = [rozetka, vyklyuchatel, kabel, shchit, chiroq];
 
   /// The ceiling materials, in the order the «Shift» sheet offers them.
   static const ceilingKinds = [natyajnoy, gipsokarton, profil, ledLenta, galtel];
@@ -37,6 +47,11 @@ enum SellerMaterialCategory {
         'profil' => profil,
         'led_lenta' => ledLenta,
         'galtel' => galtel,
+        'rozetka' => rozetka,
+        'vyklyuchatel' => vyklyuchatel,
+        'kabel' => kabel,
+        'shchit' => shchit,
+        'chiroq' => chiroq,
         _ => null,
       };
 }
@@ -48,6 +63,7 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.eshik => '/business/add-door',
       SellerMaterialCategory.deraza => '/business/add-window',
       final c when c.isCeiling => '/business/add-ceiling/${c.apiName}',
+      final c when c.isElectrical => '/business/add-electrical/${c.apiName}',
       _ => '/business/add-board',
     };
 
@@ -65,6 +81,10 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
 /// and [colorHex]; a gypsum board by the sheet, [widthMm]×[heightMm] and maybe
 /// [thicknessMm]; a profile, LED strip or cornice by the piece, [packQty] metres long (a
 /// cornice may have a [colorHex]).
+/// Electrical products (2026-12-14): [smetaKey] is the estimate line it prices — the variant
+/// the seller chose (`rozetka_2`, `vyklyuchatel`, `light:pendant`, …) or, for a cable, the one
+/// its [cableMm2] section gives; a panel has its [panelModules]. Socket, switch and light may
+/// have a [colorHex]; a cable is priced per metre.
 class SellerMaterial {
   const SellerMaterial({
     required this.id,
@@ -92,6 +112,9 @@ class SellerMaterial {
     this.windowOpening,
     this.frameMaterial,
     this.glazing,
+    this.smetaKey,
+    this.cableMm2,
+    this.panelModules,
   });
 
   final String id;
@@ -119,11 +142,15 @@ class SellerMaterial {
   final String? windowOpening;
   final String? frameMaterial;
   final int? glazing;
+  final String? smetaKey;
+  final double? cableMm2;
+  final int? panelModules;
   final DateTime createdAt;
 
   bool get isTile => category == SellerMaterialCategory.plitka;
   bool get isPaint => category == SellerMaterialCategory.boyoq;
   bool get isCeiling => category.isCeiling;
+  bool get isElectrical => category.isElectrical;
   bool get isOpening => category == SellerMaterialCategory.eshik || category == SellerMaterialCategory.deraza;
 
   factory SellerMaterial.fromJson(Map<String, dynamic> json) => SellerMaterial(
@@ -151,6 +178,9 @@ class SellerMaterial {
         windowOpening: json['window_opening'] as String?,
         frameMaterial: json['frame_material'] as String?,
         glazing: (json['glazing'] as num?)?.toInt(),
+        smetaKey: json['smeta_key'] as String?,
+        cableMm2: (json['cable_mm2'] as num?)?.toDouble(),
+        panelModules: (json['panel_modules'] as num?)?.toInt(),
         createdAt: DateTime.parse(json['created_at'] as String),
       );
 }
