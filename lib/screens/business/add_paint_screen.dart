@@ -442,7 +442,7 @@ class _AddPaintScreenState extends ConsumerState<AddPaintScreen> {
                 (v) => _finish = v,
               ),
               _errorLine(_submitted && _finish == null ? l10n.finishNeedFinish : null),
-              _label(l10n.paintPack),
+              const SizedBox(height: DesignTokens.spacingMd),
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(
                   child: TextField(
