@@ -210,6 +210,18 @@ narxini beradi, tanlangan sochiq quritgich rangi 3D'da ko'rinadi. Ilovada: `addP
 `updatePlumbing`, kartochka «Santexnika» → tur varag'i → `/business/add-plumbing/<category>`
 (`AddPlumbingScreen`). Do'kon ro'yxatida narx har tur o'z birligida: m² (kafel, parket, plyonka),
 list (gipsokarton), m (kabel), qolgani dona.
+**Do'kon plintus va radiatorlari** (`/seller/materials`, 2026-12-14, katalog 6-qadam): `category`
+`plintus` yoki `radiator`, ikkalasi dona, `file`, `brand`, `color_hex` ixtiyoriy, `body_material` majburiy.
+Plintus: `body_material` `mdf`|`pvc`|`wood`|`aluminum`|`polyurethane`, `height_mm` 30–200 ×
+`width_mm` (qalinlik) 10–40 (Studio slayderlari), `pack_qty` bir dona uzunligi 0.5–4 m + `pack_unit=m`;
+kalit `plintus` — smetada plintus qatorini narxlaydi (tanlangani, bo'lmasa eng arzoni). Radiator:
+`body_material` `aluminum`|`bimetal` + `sections` 1–40 (bir donadagi seksiya; seksiyalab sotsa 1) yoki
+`steel` + `width_mm` 300–3000 × `height_mm` 200–1000; `heat_w` 50–10000 ixtiyoriy; yangi kalit
+`radiator` — faqat Studio'da tanlansa narxlaydi (seksiyali: xonadagi seksiyalar × narx ÷ seksiya,
+panel: radiatorlar soni × narx). Tahrirda `sections`/`width_mm`/`height_mm`/`heat_w` bo'sh yuborilsa
+tozalanadi (bimetall ↔ panel). Material, o'lcham, uzunlik yoki seksiya o'zgarsa `approved` → `pending`.
+Ilovada: `addPlinthRadiator` / `updatePlinthRadiator`, ikki kartochka «Plintus» va «Radiator» →
+`/business/add-plinth-radiator/<category>` (`AddPlinthRadiatorScreen`).
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
 `thickness_mm` maydonlarini qaytaradi.

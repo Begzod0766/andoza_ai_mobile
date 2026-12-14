@@ -12,6 +12,7 @@ import '../../utils/error_mapper.dart';
 import 'add_ceiling_screen.dart' show ceilingKindIcon, ceilingKindTitle;
 import 'add_electrical_screen.dart'
     show cableSectionText, electricalKindIcon, electricalKindTitle, electricalVariantName;
+import 'add_plinth_radiator_screen.dart' show bodyMaterialName, plinthRadiatorIcon, plinthRadiatorTitle;
 import 'add_plumbing_screen.dart' show plumbingKindIcon, plumbingKindTitle, plumbingVariantName, railSizeText;
 import 'business_labels.dart';
 import '../../widgets/common/app_image.dart';
@@ -513,8 +514,24 @@ String finishDetails(AppLocalizations l10n, SellerMaterial m) {
     final c when c.isCeiling => ceilingKindTitle(l10n, c),
     final c when c.isElectrical => electricalKindTitle(l10n, c),
     final c when c.isPlumbing => plumbingKindTitle(l10n, c),
+    final c when c.isPlinthRadiator => plinthRadiatorTitle(l10n, c),
     _ => '',
   };
+  if (m.isPlinthRadiator) {
+    // «Plintus · PVX · 85×22 mm · 2.5 m», «Radiator · Bimetall · 10 seksiya · 2040 Vt», «Radiator · Po'lat panel · 800×500 mm».
+    final plinth = m.category == SellerMaterialCategory.plintus;
+    return [
+      kind,
+      ?bodyMaterialName(l10n, m.bodyMaterial),
+      if (m.widthMm != null && m.heightMm != null)
+        plinth ? '${m.heightMm}×${m.widthMm} mm' : '${m.widthMm}×${m.heightMm} mm',
+      if (plinth && m.packQty != null) '${_num(m.packQty!)} m',
+      if (m.sections != null) l10n.prSectionsN(m.sections!),
+      if (m.heatW != null) l10n.prHeatN(m.heatW!),
+      if ((m.brand ?? '').isNotEmpty) m.brand!,
+      if (m.colorHex != null) m.colorHex!,
+    ].join(' · ');
+  }
   if (m.isPlumbing) {
     // «Smesitel · Oshxona (moyka) · Grohe · #C9CDD2», «Sochiq quritgich · Elektr · 500×800 mm», «Boyler · 80 l».
     return [
@@ -601,6 +618,7 @@ IconData sellerMaterialIcon(SellerMaterial m) => switch (m.category) {
       final c when c.isCeiling => ceilingKindIcon(c),
       final c when c.isElectrical => electricalKindIcon(c),
       final c when c.isPlumbing => plumbingKindIcon(c),
+      final c when c.isPlinthRadiator => plinthRadiatorIcon(c),
       _ => Icons.view_week_outlined,
     };
 

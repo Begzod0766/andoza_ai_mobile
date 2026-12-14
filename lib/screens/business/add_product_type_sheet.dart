@@ -6,16 +6,19 @@ import '../../l10n/app_localizations.dart';
 import '../../models/seller_material.dart';
 import 'add_ceiling_screen.dart' show ceilingKindIcon;
 import 'add_electrical_screen.dart' show electricalKindIcon;
+import 'add_plinth_radiator_screen.dart' show plinthRadiatorIcon;
 import 'add_plumbing_screen.dart' show plumbingKindIcon;
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling, electrical, plumbing }
+enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling, electrical, plumbing, plinth, radiator }
 
 /// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile,
 /// parquet/laminate (2026-12-12), wall paint, a door or a window (2026-12-14) or a ceiling material
 /// (2026-12-14: «Shift» asks which one in a second sheet) or an electrical product (2026-12-14:
 /// «Elektr» asks socket, switch, cable, panel or light in a second sheet) or a plumbing part
-/// (2026-12-14: «Santexnika» asks mixer, trap, rail, heater, frame or other part), then opens that form. Furniture and wallpaper are different forms (a 3D
+/// (2026-12-14: «Santexnika» asks mixer, trap, rail, heater, frame or other part) or a skirting board
+/// or a radiator (2026-12-14: two cards of their own, so the grid stays six even pairs and each
+/// form is one tap away), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -72,6 +75,8 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     AddProductType.paint => '/business/add-paint',
     AddProductType.door => '/business/add-door',
     AddProductType.window => '/business/add-window',
+    AddProductType.plinth => '/business/add-plinth-radiator/plintus',
+    AddProductType.radiator => '/business/add-plinth-radiator/radiator',
     AddProductType.ceiling || AddProductType.electrical || AddProductType.plumbing => throw StateError('opened above'),
   });
   return type;
@@ -165,6 +170,21 @@ class _AddProductTypeSheet extends StatelessWidget {
                 title: l10n.addTypePlumbing,
                 hint: l10n.addTypePlumbingHint,
                 onTap: () => Navigator.of(context).pop(AddProductType.plumbing),
+              ),
+            ),
+            const SizedBox(height: DesignTokens.spacingSm),
+            _pair(
+              _TypeCard(
+                icon: plinthRadiatorIcon(SellerMaterialCategory.plintus),
+                title: l10n.addTypePlinth,
+                hint: l10n.addTypePlinthHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.plinth),
+              ),
+              _TypeCard(
+                icon: plinthRadiatorIcon(SellerMaterialCategory.radiator),
+                title: l10n.addTypeRadiator,
+                hint: l10n.addTypeRadiatorHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.radiator),
               ),
             ),
           ],

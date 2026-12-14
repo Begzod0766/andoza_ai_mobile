@@ -4358,4 +4358,132 @@ class AppLocalizationsEn extends AppLocalizations {
   String plumbVolumeN(int n) {
     return '$n L';
   }
+
+  @override
+  String get addTypePlinth => 'Skirting board';
+
+  @override
+  String get addTypePlinthHint => 'MDF, PVC, wood, aluminium';
+
+  @override
+  String get addTypeRadiator => 'Radiator';
+
+  @override
+  String get addTypeRadiatorHint => 'Aluminium, bimetal, steel panel';
+
+  @override
+  String get prMaterial => 'Material';
+
+  @override
+  String get prNeedMaterial => 'Choose the material';
+
+  @override
+  String get prBodyMdf => 'MDF';
+
+  @override
+  String get prBodyPvc => 'PVC';
+
+  @override
+  String get prBodyWood => 'Wood';
+
+  @override
+  String get prBodyAluminum => 'Aluminium';
+
+  @override
+  String get prBodyPolyurethane => 'Polyurethane';
+
+  @override
+  String get prBodyBimetal => 'Bimetal';
+
+  @override
+  String get prBodySteel => 'Steel panel';
+
+  @override
+  String get prHeight => 'Height, mm';
+
+  @override
+  String get prThickness => 'Thickness, mm';
+
+  @override
+  String get prWidth => 'Width, mm';
+
+  @override
+  String get prLength => 'Length of one piece, m';
+
+  @override
+  String get prPlinthHint =>
+      'The Studio draws the skirting at this size. Selling by the metre? Enter a length of 1.';
+
+  @override
+  String get prNeedHeight => 'Enter the height';
+
+  @override
+  String get prNeedThickness => 'Enter the thickness';
+
+  @override
+  String get prNeedWidth => 'Enter the width';
+
+  @override
+  String get prNeedLength => 'Enter the length';
+
+  @override
+  String prRangeMm(int min, int max) {
+    return 'Must be $min–$max mm';
+  }
+
+  @override
+  String get prLengthInvalid => 'Must be 0.5–4 m';
+
+  @override
+  String get prSections => 'Number of sections';
+
+  @override
+  String get prSectionsHint =>
+      'How many sections one piece has. Selling per section? Enter 1: the estimate counts sections.';
+
+  @override
+  String get prNeedSections => 'Enter the number of sections';
+
+  @override
+  String get prSectionsInvalid => 'Must be 1–40';
+
+  @override
+  String get prPanelHint => 'The Studio draws the radiator this wide.';
+
+  @override
+  String get prHeat => 'Heat output, W (optional)';
+
+  @override
+  String get prHeatInvalid => 'Must be 50–10000 W';
+
+  @override
+  String get prColorWhite => 'White';
+
+  @override
+  String get prColorCream => 'Cream';
+
+  @override
+  String get prColorWalnut => 'Walnut';
+
+  @override
+  String get prColorWenge => 'Wenge';
+
+  @override
+  String get prColorGrey => 'Grey';
+
+  @override
+  String get prColorBlack => 'Black';
+
+  @override
+  String get prColorAnthracite => 'Anthracite';
+
+  @override
+  String prSectionsN(int n) {
+    return '$n sections';
+  }
+
+  @override
+  String prHeatN(int n) {
+    return '$n W';
+  }
 }

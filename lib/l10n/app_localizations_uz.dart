@@ -4367,4 +4367,132 @@ class AppLocalizationsUz extends AppLocalizations {
   String plumbVolumeN(int n) {
     return '$n l';
   }
+
+  @override
+  String get addTypePlinth => 'Plintus';
+
+  @override
+  String get addTypePlinthHint => 'MDF, PVX, yog\'och, alyuminiy';
+
+  @override
+  String get addTypeRadiator => 'Radiator';
+
+  @override
+  String get addTypeRadiatorHint => 'Alyuminiy, bimetall, po\'lat panel';
+
+  @override
+  String get prMaterial => 'Materiali';
+
+  @override
+  String get prNeedMaterial => 'Materialini tanlang';
+
+  @override
+  String get prBodyMdf => 'MDF';
+
+  @override
+  String get prBodyPvc => 'PVX';
+
+  @override
+  String get prBodyWood => 'Yog\'och';
+
+  @override
+  String get prBodyAluminum => 'Alyuminiy';
+
+  @override
+  String get prBodyPolyurethane => 'Poliuretan';
+
+  @override
+  String get prBodyBimetal => 'Bimetall';
+
+  @override
+  String get prBodySteel => 'Po\'lat panel';
+
+  @override
+  String get prHeight => 'Balandligi, mm';
+
+  @override
+  String get prThickness => 'Qalinligi, mm';
+
+  @override
+  String get prWidth => 'Eni, mm';
+
+  @override
+  String get prLength => 'Bir dona uzunligi, m';
+
+  @override
+  String get prPlinthHint =>
+      'Studioda plintus shu o\'lchamda chiziladi. Metrlab sotsangiz uzunlikka 1 yozing.';
+
+  @override
+  String get prNeedHeight => 'Balandligini yozing';
+
+  @override
+  String get prNeedThickness => 'Qalinligini yozing';
+
+  @override
+  String get prNeedWidth => 'Enini yozing';
+
+  @override
+  String get prNeedLength => 'Uzunligini yozing';
+
+  @override
+  String prRangeMm(int min, int max) {
+    return '$min–$max mm bo\'lishi kerak';
+  }
+
+  @override
+  String get prLengthInvalid => '0.5–4 m bo\'lishi kerak';
+
+  @override
+  String get prSections => 'Seksiyalar soni';
+
+  @override
+  String get prSectionsHint =>
+      'Bir dona necha seksiyadan iborat. Seksiyalab sotsangiz 1 yozing — smeta seksiya bo\'yicha hisoblanadi.';
+
+  @override
+  String get prNeedSections => 'Seksiyalar sonini yozing';
+
+  @override
+  String get prSectionsInvalid => '1–40 bo\'lishi kerak';
+
+  @override
+  String get prPanelHint => 'Studioda radiator shu enida chiziladi.';
+
+  @override
+  String get prHeat => 'Issiqlik quvvati, Vt (ixtiyoriy)';
+
+  @override
+  String get prHeatInvalid => '50–10000 Vt bo\'lishi kerak';
+
+  @override
+  String get prColorWhite => 'Oq';
+
+  @override
+  String get prColorCream => 'Krem';
+
+  @override
+  String get prColorWalnut => 'Yong\'oq';
+
+  @override
+  String get prColorWenge => 'Venge';
+
+  @override
+  String get prColorGrey => 'Kulrang';
+
+  @override
+  String get prColorBlack => 'Qora';
+
+  @override
+  String get prColorAnthracite => 'Antrasit';
+
+  @override
+  String prSectionsN(int n) {
+    return '$n seksiya';
+  }
+
+  @override
+  String prHeatN(int n) {
+    return '$n Vt';
+  }
 }
