@@ -426,6 +426,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopUnitPiece => 'шт.';
 
   @override
+  String get shopUnitSheet => 'лист';
+
+  @override
   String get shopUnitLitre => 'л';
 
   @override
@@ -4194,4 +4197,170 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lightFloorLamp => 'Торшер';
+
+  @override
+  String get addTypePlumbing => 'Сантехника';
+
+  @override
+  String get addTypePlumbingHint =>
+      'Смеситель, сифон, бойлер, полотенцесушитель';
+
+  @override
+  String get plumbTypeTitle => 'Какая сантехническая деталь?';
+
+  @override
+  String get plumbMixer => 'Смеситель';
+
+  @override
+  String get plumbMixerHint => 'Раковина, кухня, ванна, душ, биде';
+
+  @override
+  String get plumbTrap => 'Сифон и трап';
+
+  @override
+  String get plumbTrapHint => 'Сифон, трап, гофра унитаза';
+
+  @override
+  String get plumbRail => 'Полотенцесушитель';
+
+  @override
+  String get plumbRailHint => 'Водяной или электрический, с размером';
+
+  @override
+  String get plumbHeater => 'Бойлер';
+
+  @override
+  String get plumbHeaterHint => 'Водонагреватель, объём в литрах';
+
+  @override
+  String get plumbFrame => 'Инсталляция';
+
+  @override
+  String get plumbFrameHint => 'Рама для подвесного унитаза';
+
+  @override
+  String get plumbPart => 'Краны и другие детали';
+
+  @override
+  String get plumbPartHint => 'Кран, шланг, коллектор, счётчик, фильтр';
+
+  @override
+  String get plumbVariant => 'Для чего';
+
+  @override
+  String get plumbVariantHint => 'В смете даёт цену именно этой строки';
+
+  @override
+  String get plumbMixerBasin => 'Раковина';
+
+  @override
+  String get plumbMixerKitchen => 'Кухня (мойка)';
+
+  @override
+  String get plumbMixerBath => 'Ванна и душ';
+
+  @override
+  String get plumbMixerShower => 'Душ';
+
+  @override
+  String get plumbMixerBidet => 'Гигиенический (биде)';
+
+  @override
+  String get plumbTrapBasin => 'Сифон раковины';
+
+  @override
+  String get plumbTrapKitchen => 'Сифон мойки';
+
+  @override
+  String get plumbTrapBath => 'Сифон ванны';
+
+  @override
+  String get plumbTrapShower => 'Сифон поддона';
+
+  @override
+  String get plumbTrapFloor => 'Трап в пол';
+
+  @override
+  String get plumbTrapToilet => 'Гофра унитаза';
+
+  @override
+  String get plumbTrapWasher => 'Сифон стиральной машины';
+
+  @override
+  String get plumbTrapDish => 'Сифон посудомойки';
+
+  @override
+  String get plumbRailWater => 'Водяной';
+
+  @override
+  String get plumbRailElectric => 'Электрический';
+
+  @override
+  String get plumbPartTapWasher => 'Кран стиральной машины';
+
+  @override
+  String get plumbPartTapDish => 'Кран посудомойки';
+
+  @override
+  String get plumbPartHose => 'Подводка';
+
+  @override
+  String get plumbPartCollector => 'Коллектор';
+
+  @override
+  String get plumbPartMeter => 'Счётчик воды';
+
+  @override
+  String get plumbPartFilter => 'Фильтр грубой очистки';
+
+  @override
+  String get plumbPartReducer => 'Редуктор давления';
+
+  @override
+  String get plumbPartCheckValve => 'Обратный клапан';
+
+  @override
+  String get plumbRailSize => 'Размер (ширина × высота, мм)';
+
+  @override
+  String get plumbRailSizeHint => 'Размеры полотенцесушителя в Студии';
+
+  @override
+  String get plumbNeedSize => 'Выберите размер';
+
+  @override
+  String get plumbVolume => 'Объём, л';
+
+  @override
+  String get plumbNeedVolume => 'Укажите объём';
+
+  @override
+  String get plumbVolumeInvalid => 'Должно быть 10–300 л';
+
+  @override
+  String get plumbPhotoHint =>
+      'Фото по желанию: в Студии видны название, цена и ваш магазин';
+
+  @override
+  String get plumbColorChrome => 'Хром';
+
+  @override
+  String get plumbColorBlack => 'Чёрный';
+
+  @override
+  String get plumbColorGold => 'Золото';
+
+  @override
+  String get plumbColorWhite => 'Белый';
+
+  @override
+  String get plumbColorBronze => 'Бронза';
+
+  @override
+  String get plumbColorGraphite => 'Графит';
+
+  @override
+  String plumbVolumeN(int n) {
+    return '$n л';
+  }
 }

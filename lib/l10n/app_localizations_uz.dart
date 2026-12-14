@@ -428,6 +428,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopUnitPiece => 'dona';
 
   @override
+  String get shopUnitSheet => 'list';
+
+  @override
   String get shopUnitLitre => 'litr';
 
   @override
@@ -4199,4 +4202,169 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get lightFloorLamp => 'Torsher';
+
+  @override
+  String get addTypePlumbing => 'Santexnika';
+
+  @override
+  String get addTypePlumbingHint => 'Smesitel, sifon, boyler, sochiq quritgich';
+
+  @override
+  String get plumbTypeTitle => 'Qaysi santexnika qismi?';
+
+  @override
+  String get plumbMixer => 'Smesitel';
+
+  @override
+  String get plumbMixerHint => 'Rakovina, oshxona, vanna, dush, bide';
+
+  @override
+  String get plumbTrap => 'Sifon va trap';
+
+  @override
+  String get plumbTrapHint => 'Sifon, pol trapi, unitaz gofrasi';
+
+  @override
+  String get plumbRail => 'Sochiq quritgich';
+
+  @override
+  String get plumbRailHint => 'Suvli yoki elektr, o\'lchami bilan';
+
+  @override
+  String get plumbHeater => 'Boyler';
+
+  @override
+  String get plumbHeaterHint => 'Suv isitgich, hajmi litrda';
+
+  @override
+  String get plumbFrame => 'Installyatsiya';
+
+  @override
+  String get plumbFrameHint => 'Osma unitaz uchun rama';
+
+  @override
+  String get plumbPart => 'Kran va boshqa qismlar';
+
+  @override
+  String get plumbPartHint => 'Kran, shlang, kollektor, hisoblagich, filtr';
+
+  @override
+  String get plumbVariant => 'Qaysi biri uchun';
+
+  @override
+  String get plumbVariantHint => 'Smetada aynan shu qator narxini beradi';
+
+  @override
+  String get plumbMixerBasin => 'Rakovina';
+
+  @override
+  String get plumbMixerKitchen => 'Oshxona (moyka)';
+
+  @override
+  String get plumbMixerBath => 'Vanna va dush';
+
+  @override
+  String get plumbMixerShower => 'Dush';
+
+  @override
+  String get plumbMixerBidet => 'Gigiyenik (bide)';
+
+  @override
+  String get plumbTrapBasin => 'Rakovina sifoni';
+
+  @override
+  String get plumbTrapKitchen => 'Oshxona sifoni';
+
+  @override
+  String get plumbTrapBath => 'Vanna sifoni';
+
+  @override
+  String get plumbTrapShower => 'Dush poddoni sifoni';
+
+  @override
+  String get plumbTrapFloor => 'Pol trapi';
+
+  @override
+  String get plumbTrapToilet => 'Unitaz gofrasi';
+
+  @override
+  String get plumbTrapWasher => 'Kir yuvish mashinasi sifoni';
+
+  @override
+  String get plumbTrapDish => 'Idish yuvish mashinasi sifoni';
+
+  @override
+  String get plumbRailWater => 'Suvli';
+
+  @override
+  String get plumbRailElectric => 'Elektr';
+
+  @override
+  String get plumbPartTapWasher => 'Kir yuvish mashinasi krani';
+
+  @override
+  String get plumbPartTapDish => 'Idish yuvish mashinasi krani';
+
+  @override
+  String get plumbPartHose => 'Ulash shlangi (podvodka)';
+
+  @override
+  String get plumbPartCollector => 'Suv kollektori';
+
+  @override
+  String get plumbPartMeter => 'Suv hisoblagichi';
+
+  @override
+  String get plumbPartFilter => 'Dag\'al filtr';
+
+  @override
+  String get plumbPartReducer => 'Bosim reduktori';
+
+  @override
+  String get plumbPartCheckValve => 'Teskari klapan';
+
+  @override
+  String get plumbRailSize => 'O\'lchami (eni × bo\'yi, mm)';
+
+  @override
+  String get plumbRailSizeHint => 'Studiodagi sochiq quritgich o\'lchamlari';
+
+  @override
+  String get plumbNeedSize => 'O\'lchamni tanlang';
+
+  @override
+  String get plumbVolume => 'Hajmi, litr';
+
+  @override
+  String get plumbNeedVolume => 'Hajmini yozing';
+
+  @override
+  String get plumbVolumeInvalid => '10–300 litr bo\'lishi kerak';
+
+  @override
+  String get plumbPhotoHint =>
+      'Rasm ixtiyoriy: Studioda nomi, narxi va do\'koningiz ko\'rinadi';
+
+  @override
+  String get plumbColorChrome => 'Xrom';
+
+  @override
+  String get plumbColorBlack => 'Qora';
+
+  @override
+  String get plumbColorGold => 'Oltin';
+
+  @override
+  String get plumbColorWhite => 'Oq';
+
+  @override
+  String get plumbColorBronze => 'Bronza';
+
+  @override
+  String get plumbColorGraphite => 'Grafit';
+
+  @override
+  String plumbVolumeN(int n) {
+    return '$n l';
+  }
 }

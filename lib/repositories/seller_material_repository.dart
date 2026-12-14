@@ -253,6 +253,34 @@ class SellerMaterialRepository {
       updateOpening(id, name: name, priceUzs: priceUzs, fields: fields, bytes: bytes, filename: filename,
           contentType: contentType);
 
+  /// A shop's plumbing part (2026-12-14): mixer, trap, towel rail, water heater, WC frame, tap or
+  /// other part; the photo is optional. [fields] are the kind's own form fields (smeta_key,
+  /// color_hex, width_mm, height_mm, volume_l, brand). Same request as a ceiling material.
+  Future<SellerMaterial> addPlumbing({
+    required SellerMaterialCategory category,
+    required String name,
+    required int priceUzs,
+    Map<String, String> fields = const {},
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+  }) =>
+      addCeiling(category: category, name: name, priceUzs: priceUzs, fields: fields, bytes: bytes,
+          filename: filename, contentType: contentType);
+
+  /// Changes only what is passed; an empty `brand` or `color_hex` in [fields] clears it.
+  Future<SellerMaterial> updatePlumbing(
+    String id, {
+    String? name,
+    int? priceUzs,
+    Map<String, String> fields = const {},
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+  }) =>
+      updateOpening(id, name: name, priceUzs: priceUzs, fields: fields, bytes: bytes, filename: filename,
+          contentType: contentType);
+
   Future<void> delete(String id) => _client.delete('$_path/$id');
 
   static Map<String, String> _fields({

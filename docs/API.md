@@ -195,6 +195,21 @@ Tasdiqlangani Studio «Montaj» ro'yxatida har qurilma turi ostida, kabel ro'yxa
 chiroq sozlamalarida «Do'kondan tanlang» bo'lib chiqadi; tanlangani smetada o'sha qator narxini
 beradi. Ilovada: `addElectrical` / `updateElectrical`, kartochka «Elektr» → tur varag'i →
 `/business/add-electrical/<category>` (`AddElectricalScreen`).
+**Do'kon santexnika qismlari** (`/seller/materials`, 2026-12-14, katalog 5-qadam): `category`
+`smesitel`, `sifon`, `sochiq_quritgich`, `boyler`, `installyatsiya`, `santex_qism`; hammasi dona
+(`unit=dona`), `file` va `brand` ixtiyoriy. Turini sotuvchi tanlaydi (`smeta_key`): smesitel
+`smesitel_rakovina`|`_oshxona`|`_vanna`|`_dush`|`_bide` (+ ixtiyoriy `color_hex`); sifon
+`sifon_rakovina`|`sifon_oshxona`|`sifon_vanna`|`sifon_dush`|`trap_pol`|`gofra_unitaz`|`sifon_kir`|`sifon_idish`;
+sochiq quritgich `sochiq_quritgich` (suvli)|`sochiq_quritgich_el` (elektr) + `width_mm`×`height_mm`
+Studio o'lchamlaridan biri (500×500, 500×600, 500×800, 600×800, 600×1000) majburiy, `color_hex`
+ixtiyoriy; santex_qism `kran_kir`|`kran_idish`|`podvodka`|`kollektor`|`hisoblagich_suv`|`filtr_suv`|`reduktor`|`klapan_teskari`.
+`boyler` — `volume_l` 10–300 majburiy, kalitni server beradi; `installyatsiya` — faqat brend.
+Narx, tur, o'lcham yoki hajm o'zgarsa `approved` → `pending`. Tasdiqlangani Studio santexnika
+panelida xonaga kerakli qism ostida «Do'kondan: …» bo'lib chiqadi; tanlangani smetada o'sha qator
+narxini beradi, tanlangan sochiq quritgich rangi 3D'da ko'rinadi. Ilovada: `addPlumbing` /
+`updatePlumbing`, kartochka «Santexnika» → tur varag'i → `/business/add-plumbing/<category>`
+(`AddPlumbingScreen`). Do'kon ro'yxatida narx har tur o'z birligida: m² (kafel, parket, plyonka),
+list (gipsokarton), m (kabel), qolgani dona.
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
 `thickness_mm` maydonlarini qaytaradi.

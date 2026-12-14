@@ -868,6 +868,12 @@ abstract class AppLocalizations {
   /// **'dona'**
   String get shopUnitPiece;
 
+  /// Selling unit: a sheet, e.g. a gypsum board (catalog value list).
+  ///
+  /// In uz, this message translates to:
+  /// **'list'**
+  String get shopUnitSheet;
+
   /// Selling unit: litre (catalog value litr).
   ///
   /// In uz, this message translates to:
@@ -7737,6 +7743,330 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Torsher'**
   String get lightFloorLamp;
+
+  /// Product type card: plumbing parts (mixers, traps, rails, heaters...).
+  ///
+  /// In uz, this message translates to:
+  /// **'Santexnika'**
+  String get addTypePlumbing;
+
+  /// Hint under the plumbing card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Smesitel, sifon, boyler, sochiq quritgich'**
+  String get addTypePlumbingHint;
+
+  /// Second sheet title: which plumbing part the shop adds.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi santexnika qismi?'**
+  String get plumbTypeTitle;
+
+  /// Plumbing kind: mixer tap.
+  ///
+  /// In uz, this message translates to:
+  /// **'Smesitel'**
+  String get plumbMixer;
+
+  /// Hint under the mixer card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rakovina, oshxona, vanna, dush, bide'**
+  String get plumbMixerHint;
+
+  /// Plumbing kind: traps, floor drain, toilet connector.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sifon va trap'**
+  String get plumbTrap;
+
+  /// Hint under the trap card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sifon, pol trapi, unitaz gofrasi'**
+  String get plumbTrapHint;
+
+  /// Plumbing kind: heated towel rail.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sochiq quritgich'**
+  String get plumbRail;
+
+  /// Hint under the towel rail card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suvli yoki elektr, o\'lchami bilan'**
+  String get plumbRailHint;
+
+  /// Plumbing kind: water heater.
+  ///
+  /// In uz, this message translates to:
+  /// **'Boyler'**
+  String get plumbHeater;
+
+  /// Hint under the water heater card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suv isitgich, hajmi litrda'**
+  String get plumbHeaterHint;
+
+  /// Plumbing kind: frame for a wall-hung toilet.
+  ///
+  /// In uz, this message translates to:
+  /// **'Installyatsiya'**
+  String get plumbFrame;
+
+  /// Hint under the WC frame card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Osma unitaz uchun rama'**
+  String get plumbFrameHint;
+
+  /// Plumbing kind: taps, hoses, collector, inlet parts.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kran va boshqa qismlar'**
+  String get plumbPart;
+
+  /// Hint under the other parts card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kran, shlang, kollektor, hisoblagich, filtr'**
+  String get plumbPartHint;
+
+  /// Plumbing form: label over the variant chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi biri uchun'**
+  String get plumbVariant;
+
+  /// Plumbing form: hint under the variant chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'Smetada aynan shu qator narxini beradi'**
+  String get plumbVariantHint;
+
+  /// Mixer variant: basin.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rakovina'**
+  String get plumbMixerBasin;
+
+  /// Mixer variant: kitchen sink.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oshxona (moyka)'**
+  String get plumbMixerKitchen;
+
+  /// Mixer variant: bath with shower.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vanna va dush'**
+  String get plumbMixerBath;
+
+  /// Mixer variant: shower.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dush'**
+  String get plumbMixerShower;
+
+  /// Mixer variant: bidet / hygienic shower.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gigiyenik (bide)'**
+  String get plumbMixerBidet;
+
+  /// Trap variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rakovina sifoni'**
+  String get plumbTrapBasin;
+
+  /// Trap variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oshxona sifoni'**
+  String get plumbTrapKitchen;
+
+  /// Trap variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vanna sifoni'**
+  String get plumbTrapBath;
+
+  /// Trap variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dush poddoni sifoni'**
+  String get plumbTrapShower;
+
+  /// Trap variant: floor drain for a tray-less shower.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pol trapi'**
+  String get plumbTrapFloor;
+
+  /// Trap variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Unitaz gofrasi'**
+  String get plumbTrapToilet;
+
+  /// Trap variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kir yuvish mashinasi sifoni'**
+  String get plumbTrapWasher;
+
+  /// Trap variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Idish yuvish mashinasi sifoni'**
+  String get plumbTrapDish;
+
+  /// Towel rail variant: heated by water.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suvli'**
+  String get plumbRailWater;
+
+  /// Towel rail variant: electric.
+  ///
+  /// In uz, this message translates to:
+  /// **'Elektr'**
+  String get plumbRailElectric;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kir yuvish mashinasi krani'**
+  String get plumbPartTapWasher;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Idish yuvish mashinasi krani'**
+  String get plumbPartTapDish;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ulash shlangi (podvodka)'**
+  String get plumbPartHose;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suv kollektori'**
+  String get plumbPartCollector;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suv hisoblagichi'**
+  String get plumbPartMeter;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dag\'al filtr'**
+  String get plumbPartFilter;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bosim reduktori'**
+  String get plumbPartReducer;
+
+  /// Part variant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Teskari klapan'**
+  String get plumbPartCheckValve;
+
+  /// Towel rail form: label over the size chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'lchami (eni × bo\'yi, mm)'**
+  String get plumbRailSize;
+
+  /// Towel rail form: hint under the size chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'Studiodagi sochiq quritgich o\'lchamlari'**
+  String get plumbRailSizeHint;
+
+  /// Towel rail form: error when no size picked.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'lchamni tanlang'**
+  String get plumbNeedSize;
+
+  /// Water heater form: tank field label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hajmi, litr'**
+  String get plumbVolume;
+
+  /// Water heater form: error when empty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Hajmini yozing'**
+  String get plumbNeedVolume;
+
+  /// Water heater form: error when out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'10–300 litr bo\'lishi kerak'**
+  String get plumbVolumeInvalid;
+
+  /// Plumbing form: hint under the photo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm ixtiyoriy: Studioda nomi, narxi va do\'koningiz ko\'rinadi'**
+  String get plumbPhotoHint;
+
+  /// Plumbing colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Xrom'**
+  String get plumbColorChrome;
+
+  /// Plumbing colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qora'**
+  String get plumbColorBlack;
+
+  /// Plumbing colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oltin'**
+  String get plumbColorGold;
+
+  /// Plumbing colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oq'**
+  String get plumbColorWhite;
+
+  /// Plumbing colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bronza'**
+  String get plumbColorBronze;
+
+  /// Plumbing colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Grafit'**
+  String get plumbColorGraphite;
+
+  /// Shop list: a water heater's tank in litres.
+  ///
+  /// In uz, this message translates to:
+  /// **'{n} l'**
+  String plumbVolumeN(int n);
 }
 
 class _AppLocalizationsDelegate

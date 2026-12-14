@@ -11,6 +11,7 @@ String shopUnitLabel(AppLocalizations l10n, String raw) {
     'rulon' => l10n.shopUnitRoll,
     'qop' => l10n.shopUnitBag,
     'dona' => l10n.shopUnitPiece,
+    'list' => l10n.shopUnitSheet,
     'litr' || 'l' => l10n.shopUnitLitre,
     'komplekt' => l10n.shopUnitSet,
     'kg' => l10n.shopUnitKg,
