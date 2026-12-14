@@ -6,14 +6,16 @@ import '../../l10n/app_localizations.dart';
 import '../../models/seller_material.dart';
 import 'add_ceiling_screen.dart' show ceilingKindIcon;
 import 'add_electrical_screen.dart' show electricalKindIcon;
+import 'add_plumbing_screen.dart' show plumbingKindIcon;
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling, electrical }
+enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling, electrical, plumbing }
 
 /// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile,
 /// parquet/laminate (2026-12-12), wall paint, a door or a window (2026-12-14) or a ceiling material
 /// (2026-12-14: «Shift» asks which one in a second sheet) or an electrical product (2026-12-14:
-/// «Elektr» asks socket, switch, cable, panel or light in a second sheet), then opens that form. Furniture and wallpaper are different forms (a 3D
+/// «Elektr» asks socket, switch, cable, panel or light in a second sheet) or a plumbing part
+/// (2026-12-14: «Santexnika» asks mixer, trap, rail, heater, frame or other part), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -51,6 +53,17 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     await context.push('/business/add-electrical/${kind.apiName}');
     return type;
   }
+  if (type == AddProductType.plumbing) {
+    final kind = await showModalBottomSheet<SellerMaterialCategory>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => const _PlumbingTypeSheet(),
+    );
+    if (kind == null || !context.mounted) return null;
+    await context.push('/business/add-plumbing/${kind.apiName}');
+    return type;
+  }
   await context.push(switch (type) {
     AddProductType.furniture => '/business/products/new',
     AddProductType.wallpaper => '/business/add-wallpaper',
@@ -59,7 +72,7 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     AddProductType.paint => '/business/add-paint',
     AddProductType.door => '/business/add-door',
     AddProductType.window => '/business/add-window',
-    AddProductType.ceiling || AddProductType.electrical => throw StateError('opened above'),
+    AddProductType.ceiling || AddProductType.electrical || AddProductType.plumbing => throw StateError('opened above'),
   });
   return type;
 }
@@ -147,7 +160,12 @@ class _AddProductTypeSheet extends StatelessWidget {
                 hint: l10n.addTypeElectricalHint,
                 onTap: () => Navigator.of(context).pop(AddProductType.electrical),
               ),
-              const SizedBox.shrink(),
+              _TypeCard(
+                icon: Icons.plumbing_outlined,
+                title: l10n.addTypePlumbing,
+                hint: l10n.addTypePlumbingHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.plumbing),
+              ),
             ),
           ],
         ),
@@ -230,6 +248,50 @@ class _ElectricalTypeSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(l10n.elecTypeTitle, style: DesignTokens.heading3),
+            const SizedBox(height: DesignTokens.spacingMd),
+            for (var i = 0; i < cards.length; i += 2) ...[
+              if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
+              _pair(cards[i], i + 1 < cards.length ? cards[i + 1] : const SizedBox.shrink()),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// «Qaysi santexnika qismi?»: mixer, trap, towel rail, water heater, WC frame or other part (2026-12-14).
+class _PlumbingTypeSheet extends StatelessWidget {
+  const _PlumbingTypeSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final cards = [
+      for (final (kind, title, hint) in [
+        (SellerMaterialCategory.smesitel, l10n.plumbMixer, l10n.plumbMixerHint),
+        (SellerMaterialCategory.sifon, l10n.plumbTrap, l10n.plumbTrapHint),
+        (SellerMaterialCategory.sochiqQuritgich, l10n.plumbRail, l10n.plumbRailHint),
+        (SellerMaterialCategory.boyler, l10n.plumbHeater, l10n.plumbHeaterHint),
+        (SellerMaterialCategory.installyatsiya, l10n.plumbFrame, l10n.plumbFrameHint),
+        (SellerMaterialCategory.santexQism, l10n.plumbPart, l10n.plumbPartHint),
+      ])
+        _TypeCard(
+          icon: plumbingKindIcon(kind),
+          title: title,
+          hint: hint,
+          onTap: () => Navigator.of(context).pop(kind),
+        ),
+    ];
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(DesignTokens.screenPaddingHorizontal, 0,
+            DesignTokens.screenPaddingHorizontal, DesignTokens.spacingLg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.plumbTypeTitle, style: DesignTokens.heading3),
             const SizedBox(height: DesignTokens.spacingMd),
             for (var i = 0; i < cards.length; i += 2) ...[
               if (i > 0) const SizedBox(height: DesignTokens.spacingSm),

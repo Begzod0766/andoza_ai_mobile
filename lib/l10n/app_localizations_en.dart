@@ -433,6 +433,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopUnitPiece => 'pc';
 
   @override
+  String get shopUnitSheet => 'sheet';
+
+  @override
   String get shopUnitLitre => 'L';
 
   @override
@@ -4190,4 +4193,169 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lightFloorLamp => 'Floor lamp';
+
+  @override
+  String get addTypePlumbing => 'Plumbing';
+
+  @override
+  String get addTypePlumbingHint => 'Mixer, trap, water heater, towel rail';
+
+  @override
+  String get plumbTypeTitle => 'Which plumbing part?';
+
+  @override
+  String get plumbMixer => 'Mixer';
+
+  @override
+  String get plumbMixerHint => 'Basin, kitchen, bath, shower, bidet';
+
+  @override
+  String get plumbTrap => 'Trap and drain';
+
+  @override
+  String get plumbTrapHint => 'Traps, floor drain, toilet connector';
+
+  @override
+  String get plumbRail => 'Towel rail';
+
+  @override
+  String get plumbRailHint => 'Water or electric, with its size';
+
+  @override
+  String get plumbHeater => 'Water heater';
+
+  @override
+  String get plumbHeaterHint => 'Its tank in litres';
+
+  @override
+  String get plumbFrame => 'WC frame';
+
+  @override
+  String get plumbFrameHint => 'For a wall-hung toilet';
+
+  @override
+  String get plumbPart => 'Taps and other parts';
+
+  @override
+  String get plumbPartHint => 'Tap, hose, collector, meter, filter';
+
+  @override
+  String get plumbVariant => 'What it is for';
+
+  @override
+  String get plumbVariantHint => 'Prices exactly this line of the estimate';
+
+  @override
+  String get plumbMixerBasin => 'Basin';
+
+  @override
+  String get plumbMixerKitchen => 'Kitchen sink';
+
+  @override
+  String get plumbMixerBath => 'Bath and shower';
+
+  @override
+  String get plumbMixerShower => 'Shower';
+
+  @override
+  String get plumbMixerBidet => 'Hygienic (bidet)';
+
+  @override
+  String get plumbTrapBasin => 'Basin trap';
+
+  @override
+  String get plumbTrapKitchen => 'Kitchen sink trap';
+
+  @override
+  String get plumbTrapBath => 'Bath trap';
+
+  @override
+  String get plumbTrapShower => 'Shower tray trap';
+
+  @override
+  String get plumbTrapFloor => 'Floor drain';
+
+  @override
+  String get plumbTrapToilet => 'Toilet pan connector';
+
+  @override
+  String get plumbTrapWasher => 'Washing machine trap';
+
+  @override
+  String get plumbTrapDish => 'Dishwasher trap';
+
+  @override
+  String get plumbRailWater => 'Water';
+
+  @override
+  String get plumbRailElectric => 'Electric';
+
+  @override
+  String get plumbPartTapWasher => 'Washing machine tap';
+
+  @override
+  String get plumbPartTapDish => 'Dishwasher tap';
+
+  @override
+  String get plumbPartHose => 'Supply hose';
+
+  @override
+  String get plumbPartCollector => 'Water collector';
+
+  @override
+  String get plumbPartMeter => 'Water meter';
+
+  @override
+  String get plumbPartFilter => 'Coarse filter';
+
+  @override
+  String get plumbPartReducer => 'Pressure reducer';
+
+  @override
+  String get plumbPartCheckValve => 'Check valve';
+
+  @override
+  String get plumbRailSize => 'Size (width × height, mm)';
+
+  @override
+  String get plumbRailSizeHint => 'The Studio\'s towel rail sizes';
+
+  @override
+  String get plumbNeedSize => 'Choose the size';
+
+  @override
+  String get plumbVolume => 'Tank, litres';
+
+  @override
+  String get plumbNeedVolume => 'Enter the tank size';
+
+  @override
+  String get plumbVolumeInvalid => 'Must be 10–300 litres';
+
+  @override
+  String get plumbPhotoHint =>
+      'Photo optional: the Studio shows the name, price and your shop';
+
+  @override
+  String get plumbColorChrome => 'Chrome';
+
+  @override
+  String get plumbColorBlack => 'Black';
+
+  @override
+  String get plumbColorGold => 'Gold';
+
+  @override
+  String get plumbColorWhite => 'White';
+
+  @override
+  String get plumbColorBronze => 'Bronze';
+
+  @override
+  String get plumbColorGraphite => 'Graphite';
+
+  @override
+  String plumbVolumeN(int n) {
+    return '$n L';
+  }
 }

@@ -21,13 +21,38 @@ enum SellerMaterialCategory {
   vyklyuchatel,
   kabel,
   shchit,
-  chiroq;
+  chiroq,
+  // Plumbing parts (seller catalogue step 5, 2026-12-14).
+  smesitel,
+  sifon,
+  sochiqQuritgich,
+  boyler,
+  installyatsiya,
+  santexQism;
 
   /// The category as the server names it.
-  String get apiName => this == ledLenta ? 'led_lenta' : name;
+  String get apiName => switch (this) {
+        ledLenta => 'led_lenta',
+        sochiqQuritgich => 'sochiq_quritgich',
+        santexQism => 'santex_qism',
+        _ => name,
+      };
 
   bool get isCeiling => ceilingKinds.contains(this);
   bool get isElectrical => electricalKinds.contains(this);
+  bool get isPlumbing => plumbingKinds.contains(this);
+
+  /// The plumbing parts, in the order the «Santexnika» sheet offers them.
+  static const plumbingKinds = [smesitel, sifon, sochiqQuritgich, boyler, installyatsiya, santexQism];
+
+  /// What one [SellerMaterial.priceUzs] buys, as the server sells the kind (`seller_kinds.py`):
+  /// `m2` (tile, boards, stretch film), `m` (cable), `list` (a gypsum board's sheet), `dona` else.
+  String get saleUnit => switch (this) {
+        plitka || parket || laminat || natyajnoy => 'm2',
+        kabel => 'm',
+        gipsokarton => 'list',
+        _ => 'dona',
+      };
 
   /// The electrical products, in the order the «Elektr» sheet offers them.
   static const electricalKinds = [rozetka, vyklyuchatel, kabel, shchit, chiroq];
@@ -52,6 +77,12 @@ enum SellerMaterialCategory {
         'kabel' => kabel,
         'shchit' => shchit,
         'chiroq' => chiroq,
+        'smesitel' => smesitel,
+        'sifon' => sifon,
+        'sochiq_quritgich' => sochiqQuritgich,
+        'boyler' => boyler,
+        'installyatsiya' => installyatsiya,
+        'santex_qism' => santexQism,
         _ => null,
       };
 }
@@ -64,6 +95,7 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.deraza => '/business/add-window',
       final c when c.isCeiling => '/business/add-ceiling/${c.apiName}',
       final c when c.isElectrical => '/business/add-electrical/${c.apiName}',
+      final c when c.isPlumbing => '/business/add-plumbing/${c.apiName}',
       _ => '/business/add-board',
     };
 
@@ -85,6 +117,9 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
 /// the seller chose (`rozetka_2`, `vyklyuchatel`, `light:pendant`, …) or, for a cable, the one
 /// its [cableMm2] section gives; a panel has its [panelModules]. Socket, switch and light may
 /// have a [colorHex]; a cable is priced per metre.
+/// Plumbing parts (2026-12-14), by the piece: [smetaKey] is the variant (a kitchen mixer, a bath
+/// trap, a reducer…); a mixer or towel rail may have a [colorHex]; a rail has its size
+/// ([widthMm]×[heightMm]), a water heater its tank ([volumeL], litres).
 class SellerMaterial {
   const SellerMaterial({
     required this.id,
@@ -115,6 +150,7 @@ class SellerMaterial {
     this.smetaKey,
     this.cableMm2,
     this.panelModules,
+    this.volumeL,
   });
 
   final String id;
@@ -145,12 +181,14 @@ class SellerMaterial {
   final String? smetaKey;
   final double? cableMm2;
   final int? panelModules;
+  final int? volumeL;
   final DateTime createdAt;
 
   bool get isTile => category == SellerMaterialCategory.plitka;
   bool get isPaint => category == SellerMaterialCategory.boyoq;
   bool get isCeiling => category.isCeiling;
   bool get isElectrical => category.isElectrical;
+  bool get isPlumbing => category.isPlumbing;
   bool get isOpening => category == SellerMaterialCategory.eshik || category == SellerMaterialCategory.deraza;
 
   factory SellerMaterial.fromJson(Map<String, dynamic> json) => SellerMaterial(
@@ -181,6 +219,7 @@ class SellerMaterial {
         smetaKey: json['smeta_key'] as String?,
         cableMm2: (json['cable_mm2'] as num?)?.toDouble(),
         panelModules: (json['panel_modules'] as num?)?.toInt(),
+        volumeL: (json['volume_l'] as num?)?.toInt(),
         createdAt: DateTime.parse(json['created_at'] as String),
       );
 }

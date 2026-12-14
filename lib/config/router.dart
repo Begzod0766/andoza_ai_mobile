@@ -35,6 +35,7 @@ import '../screens/business/add_product_screen.dart';
 import '../screens/business/add_finish_screen.dart';
 import '../screens/business/add_ceiling_screen.dart';
 import '../screens/business/add_electrical_screen.dart';
+import '../screens/business/add_plumbing_screen.dart';
 import '../screens/business/add_opening_screen.dart';
 import '../screens/business/add_paint_screen.dart';
 import '../screens/business/add_wallpaper_screen.dart';
@@ -439,6 +440,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddElectricalScreen(
           kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.rozetka,
+          material: state.extra as SellerMaterial?,
+        ),
+      ),
+      GoRoute(
+        path: '/business/add-plumbing/:kind',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => AddPlumbingScreen(
+          kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.smesitel,
           material: state.extra as SellerMaterial?,
         ),
       ),

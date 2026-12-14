@@ -12,6 +12,7 @@ import '../../utils/error_mapper.dart';
 import 'add_ceiling_screen.dart' show ceilingKindIcon, ceilingKindTitle;
 import 'add_electrical_screen.dart'
     show cableSectionText, electricalKindIcon, electricalKindTitle, electricalVariantName;
+import 'add_plumbing_screen.dart' show plumbingKindIcon, plumbingKindTitle, plumbingVariantName, railSizeText;
 import 'business_labels.dart';
 import '../../widgets/common/app_image.dart';
 import 'style_chips.dart';
@@ -511,8 +512,20 @@ String finishDetails(AppLocalizations l10n, SellerMaterial m) {
     SellerMaterialCategory.deraza => l10n.addTypeWindow,
     final c when c.isCeiling => ceilingKindTitle(l10n, c),
     final c when c.isElectrical => electricalKindTitle(l10n, c),
+    final c when c.isPlumbing => plumbingKindTitle(l10n, c),
     _ => '',
   };
+  if (m.isPlumbing) {
+    // «Smesitel · Oshxona (moyka) · Grohe · #C9CDD2», «Sochiq quritgich · Elektr · 500×800 mm», «Boyler · 80 l».
+    return [
+      kind,
+      ?plumbingVariantName(l10n, m.category, m.smetaKey),
+      if (m.widthMm != null && m.heightMm != null) railSizeText(m.widthMm!, m.heightMm!),
+      if (m.volumeL != null) l10n.plumbVolumeN(m.volumeL!),
+      if ((m.brand ?? '').isNotEmpty) m.brand!,
+      if (m.colorHex != null) m.colorHex!,
+    ].join(' · ');
+  }
   if (m.isElectrical) {
     // «Rozetka · Ikkitalik (qo'sh) · Schneider · #FFFFFF», «Kabel · 3×2.5 mm²», «Elektr shchiti · 12 modul».
     return [
@@ -587,6 +600,7 @@ IconData sellerMaterialIcon(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.deraza => Icons.window_outlined,
       final c when c.isCeiling => ceilingKindIcon(c),
       final c when c.isElectrical => electricalKindIcon(c),
+      final c when c.isPlumbing => plumbingKindIcon(c),
       _ => Icons.view_week_outlined,
     };
 
@@ -605,8 +619,8 @@ String sellerMaterialPrice(AppLocalizations l10n, SellerMaterial m) {
     final unit = m.packUnit == 'kg' ? l10n.paintKg : l10n.paintLitre;
     return '${formatSom(m.priceUzs, l10n)} / ${_num(m.packQty!)} $unit';
   }
-  if (m.isElectrical) return formatPricePerUnit(l10n, m.priceUzs, m.category == SellerMaterialCategory.kabel ? 'm' : 'dona');
-  return formatPricePerUnit(l10n, m.priceUzs, m.isOpening ? 'dona' : 'm2');
+  // Each kind's own selling unit (2026-12-14: a ceiling board is per sheet, a profile per piece).
+  return formatPricePerUnit(l10n, m.priceUzs, m.category.saleUnit);
 }
 
 class _FinishTile extends ConsumerWidget {
