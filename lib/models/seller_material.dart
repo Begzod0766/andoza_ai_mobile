@@ -1,23 +1,36 @@
 import 'business_profile.dart';
 
-/// What a shop adds besides furniture and wallpaper (2026-12-12): tile, parquet,
-/// laminate. The wire name is the enum name (`materials.category` on the server).
+/// What a shop adds besides furniture and wallpaper: tile, parquet, laminate
+/// (2026-12-12) and wall paint (2026-12-14). The wire name is the enum name
+/// (`materials.category` on the server).
 enum SellerMaterialCategory {
   plitka,
   parket,
-  laminat;
+  laminat,
+  boyoq;
 
   static SellerMaterialCategory? parse(Object? raw) => switch (raw) {
         'plitka' => plitka,
         'parket' => parket,
         'laminat' => laminat,
+        'boyoq' => boyoq,
         _ => null,
       };
 }
 
+/// The form that edits [m].
+String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
+      SellerMaterialCategory.plitka => '/business/add-tile',
+      SellerMaterialCategory.boyoq => '/business/add-paint',
+      _ => '/business/add-board',
+    };
+
 /// A shop's own tile or parquet/laminate (`/seller/materials`), in any review status.
 /// Tile rows carry [finish] (glossy|matte), [tileWMm]×[tileHMm] (short side first) and
-/// [surface] (pol|devor|both); boards may carry [thicknessMm].
+/// [surface] (pol|devor|both); boards may carry [thicknessMm]. A paint is sold by the
+/// can: [priceUzs] is the can's price, the can holds [packQty] [packUnit] (litr|kg);
+/// it has a [colorHex], a [finish] (matte|satin|glossy) and maybe [coverageM2] (m² one
+/// litre/kg covers in one coat) and a [brand].
 class SellerMaterial {
   const SellerMaterial({
     required this.id,
@@ -33,12 +46,17 @@ class SellerMaterial {
     this.tileHMm,
     this.surface,
     this.thicknessMm,
+    this.colorHex,
+    this.packQty,
+    this.packUnit,
+    this.coverageM2,
+    this.brand,
   });
 
   final String id;
   final SellerMaterialCategory category;
   final String name;
-  /// So'm per m².
+  /// So'm per m² (tile, board) or per can (paint).
   final int priceUzs;
   final String? imageUrl;
   final ModerationStatus status;
@@ -48,9 +66,15 @@ class SellerMaterial {
   final int? tileHMm;
   final String? surface;
   final double? thicknessMm;
+  final String? colorHex;
+  final double? packQty;
+  final String? packUnit;
+  final double? coverageM2;
+  final String? brand;
   final DateTime createdAt;
 
   bool get isTile => category == SellerMaterialCategory.plitka;
+  bool get isPaint => category == SellerMaterialCategory.boyoq;
 
   factory SellerMaterial.fromJson(Map<String, dynamic> json) => SellerMaterial(
         id: json['id'] as String,
@@ -65,6 +89,11 @@ class SellerMaterial {
         tileHMm: (json['tile_h_mm'] as num?)?.toInt(),
         surface: json['surface'] as String?,
         thicknessMm: (json['thickness_mm'] as num?)?.toDouble(),
+        colorHex: json['color_hex'] as String?,
+        packQty: (json['pack_qty'] as num?)?.toDouble(),
+        packUnit: json['pack_unit'] as String?,
+        coverageM2: (json['coverage_m2'] as num?)?.toDouble(),
+        brand: json['brand'] as String?,
         createdAt: DateTime.parse(json['created_at'] as String),
       );
 }

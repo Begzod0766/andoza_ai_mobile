@@ -3981,11 +3981,11 @@
   "@addTypeBoardHint": {
     "description": "Add-product sheet: parquet/laminate card hint."
   },
-  "shopTabFinishes": "Kafel va parket",
+  "shopTabFinishes": "Kafel, parket, bo'yoq",
   "@shopTabFinishes": {
     "description": "Seller «My products»: third tab with the shop's tiles, parquet and laminate."
   },
-  "shopFinishesEmpty": "Hali kafel yoki parket yo'q",
+  "shopFinishesEmpty": "Hali kafel, parket yoki bo'yoq yo'q",
   "@shopFinishesEmpty": {
     "description": "Seller «My products», tile/parquet tab: empty list."
   },
@@ -4014,8 +4014,100 @@
   "@shopFinishDeleteTitle": {
     "description": "Seller product list: confirm before deleting a tile or parquet."
   },
-  "shopFinishAdd": "Kafel yoki parket",
+  "shopFinishAdd": "Kafel, parket, bo'yoq",
   "@shopFinishAdd": {
     "description": "Seller «My products», tile/parquet tab: the add button (opens a choice of tile or parquet/laminate)."
+  },
+  "addTypePaint": "Bo'yoq",
+  "@addTypePaint": {
+    "description": "Add-product sheet: wall paint card title (2026-12-14)."
+  },
+  "addTypePaintHint": "Devor bo'yog'i: rang, banka, narx",
+  "@addTypePaintHint": {
+    "description": "Add-product sheet: wall paint card hint."
+  },
+  "paintAddTitle": "Bo'yoq qo'shish",
+  "@paintAddTitle": {
+    "description": "Paint form title when adding."
+  },
+  "paintEditTitle": "Bo'yoqni tahrirlash",
+  "@paintEditTitle": {
+    "description": "Paint form title when editing."
+  },
+  "paintPhotoHint": "Banka rasmi — ixtiyoriy",
+  "@paintPhotoHint": {
+    "description": "Paint form: the photo is optional."
+  },
+  "paintColor": "Rang",
+  "@paintColor": {
+    "description": "Paint form: colour section label."
+  },
+  "paintColorHex": "Rang kodi (#RRGGBB)",
+  "@paintColorHex": {
+    "description": "Paint form: hex colour field label."
+  },
+  "paintNeedColor": "Rangini tanlang",
+  "@paintNeedColor": {
+    "description": "Paint form: no colour picked."
+  },
+  "paintHexInvalid": "Kod #RRGGBB ko'rinishida bo'lsin, masalan #F5F0E8",
+  "@paintHexInvalid": {
+    "description": "Paint form: the hex code is malformed."
+  },
+  "paintFinish": "Yuzasi",
+  "@paintFinish": {
+    "description": "Paint form: finish (sheen) label."
+  },
+  "paintSatin": "Yarim mat",
+  "@paintSatin": {
+    "description": "Paint finish: satin (semi-matte)."
+  },
+  "paintPack": "Banka hajmi",
+  "@paintPack": {
+    "description": "Paint form: can size field label."
+  },
+  "paintNeedPack": "Banka hajmini kiriting",
+  "@paintNeedPack": {
+    "description": "Paint form: no can size."
+  },
+  "paintPackInvalid": "0.1 dan 100 gacha bo'lsin",
+  "@paintPackInvalid": {
+    "description": "Paint form: can size out of bounds."
+  },
+  "paintLitre": "litr",
+  "@paintLitre": {
+    "description": "Paint can unit: litre."
+  },
+  "paintKg": "kg",
+  "@paintKg": {
+    "description": "Paint can unit: kilogram."
+  },
+  "paintPrice": "Bir banka narxi, so'm",
+  "@paintPrice": {
+    "description": "Paint form: price per can field label."
+  },
+  "paintBrand": "Brend (ixtiyoriy)",
+  "@paintBrand": {
+    "description": "Paint form: brand field label."
+  },
+  "paintCoverageLitre": "1 litr necha m² bo'yaydi (ixtiyoriy)",
+  "@paintCoverageLitre": {
+    "description": "Paint form: coverage per litre, one coat, optional."
+  },
+  "paintCoverageKg": "1 kg necha m² bo'yaydi",
+  "@paintCoverageKg": {
+    "description": "Paint form: coverage per kg, one coat, required for kg cans."
+  },
+  "paintCoverageHint": "Banka yorlig'ida yozilgan, bir qatlam uchun. Smeta shu bilan hisoblanadi",
+  "@paintCoverageHint": {
+    "description": "Paint form: coverage helper text."
+  },
+  "paintNeedCoverage": "Kg bankada 1 kg necha m² bo'yashini kiriting",
+  "@paintNeedCoverage": {
+    "description": "Paint form: a kg can needs its coverage."
+  },
+  "paintCoverageInvalid": "1 dan 30 m² gacha bo'lsin",
+  "@paintCoverageInvalid": {
+    "description": "Paint form: coverage out of bounds."
   }
 }

@@ -3716,10 +3716,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addTypeBoardHint => 'Parquet or laminate, price per m²';
 
   @override
-  String get shopTabFinishes => 'Tile and parquet';
+  String get shopTabFinishes => 'Tile, parquet, paint';
 
   @override
-  String get shopFinishesEmpty => 'No tile or parquet yet';
+  String get shopFinishesEmpty => 'No tile, parquet or paint yet';
 
   @override
   String shopFinishSize(String w, String h) {
@@ -3735,5 +3735,75 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopFinishDeleteTitle => 'Delete this product?';
 
   @override
-  String get shopFinishAdd => 'Tile or parquet';
+  String get shopFinishAdd => 'Tile, parquet, paint';
+
+  @override
+  String get addTypePaint => 'Paint';
+
+  @override
+  String get addTypePaintHint => 'Wall paint: colour, can, price';
+
+  @override
+  String get paintAddTitle => 'Add paint';
+
+  @override
+  String get paintEditTitle => 'Edit paint';
+
+  @override
+  String get paintPhotoHint => 'A photo of the can — optional';
+
+  @override
+  String get paintColor => 'Colour';
+
+  @override
+  String get paintColorHex => 'Colour code (#RRGGBB)';
+
+  @override
+  String get paintNeedColor => 'Pick the colour';
+
+  @override
+  String get paintHexInvalid => 'Use #RRGGBB, e.g. #F5F0E8';
+
+  @override
+  String get paintFinish => 'Finish';
+
+  @override
+  String get paintSatin => 'Satin';
+
+  @override
+  String get paintPack => 'Can size';
+
+  @override
+  String get paintNeedPack => 'Enter the can size';
+
+  @override
+  String get paintPackInvalid => 'From 0.1 to 100';
+
+  @override
+  String get paintLitre => 'litre';
+
+  @override
+  String get paintKg => 'kg';
+
+  @override
+  String get paintPrice => 'Price per can, so\'m';
+
+  @override
+  String get paintBrand => 'Brand (optional)';
+
+  @override
+  String get paintCoverageLitre => 'm² per litre (optional)';
+
+  @override
+  String get paintCoverageKg => 'm² per kg';
+
+  @override
+  String get paintCoverageHint =>
+      'From the can\'s label, for one coat. The estimate uses it';
+
+  @override
+  String get paintNeedCoverage => 'For a kg can, enter m² per kg';
+
+  @override
+  String get paintCoverageInvalid => 'From 1 to 30 m²';
 }

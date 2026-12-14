@@ -5,10 +5,10 @@ import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper, tile, board }
+enum AddProductType { furniture, wallpaper, tile, board, paint }
 
-/// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile
-/// or parquet/laminate (2026-12-12), then opens that form. Furniture and wallpaper are different forms (a 3D
+/// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile,
+/// parquet/laminate (2026-12-12) or wall paint (2026-12-14), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -18,7 +18,7 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
   final type = await showModalBottomSheet<AddProductType>(
     context: context,
     showDragHandle: true,
-    // Four cards do not fit the default 9/16-height sheet on a small phone at a
+    // Five cards do not fit the default 9/16-height sheet on a small phone at a
     // large text size: let it grow, and scroll past the screen's height.
     isScrollControlled: true,
     builder: (ctx) => const _AddProductTypeSheet(),
@@ -29,6 +29,7 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     AddProductType.wallpaper => '/business/add-wallpaper',
     AddProductType.tile => '/business/add-tile',
     AddProductType.board => '/business/add-board',
+    AddProductType.paint => '/business/add-paint',
   });
   return type;
 }
@@ -77,6 +78,17 @@ class _AddProductTypeSheet extends StatelessWidget {
                 hint: l10n.addTypeBoardHint,
                 onTap: () => Navigator.of(context).pop(AddProductType.board),
               ),
+            ),
+            const SizedBox(height: DesignTokens.spacingSm),
+            // The fifth card alone on its row, half wide like the others.
+            _pair(
+              _TypeCard(
+                icon: Icons.format_paint_outlined,
+                title: l10n.addTypePaint,
+                hint: l10n.addTypePaintHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.paint),
+              ),
+              const SizedBox.shrink(),
             ),
           ],
         ),

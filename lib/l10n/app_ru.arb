@@ -2951,11 +2951,11 @@
   "@addTypeBoardHint": {
     "description": "Add-product sheet: parquet/laminate card hint."
   },
-  "shopTabFinishes": "Плитка и паркет",
+  "shopTabFinishes": "Плитка, паркет, краска",
   "@shopTabFinishes": {
     "description": "Seller «My products»: third tab with the shop's tiles, parquet and laminate."
   },
-  "shopFinishesEmpty": "Пока нет плитки или паркета",
+  "shopFinishesEmpty": "Пока нет плитки, паркета или краски",
   "@shopFinishesEmpty": {
     "description": "Seller «My products», tile/parquet tab: empty list."
   },
@@ -2984,8 +2984,31 @@
   "@shopFinishDeleteTitle": {
     "description": "Seller product list: confirm before deleting a tile or parquet."
   },
-  "shopFinishAdd": "Плитка или паркет",
+  "shopFinishAdd": "Плитка, паркет, краска",
   "@shopFinishAdd": {
     "description": "Seller «My products», tile/parquet tab: the add button (opens a choice of tile or parquet/laminate)."
-  }
+  },
+  "addTypePaint": "Краска",
+  "addTypePaintHint": "Для стен: цвет, банка, цена",
+  "paintAddTitle": "Добавить краску",
+  "paintEditTitle": "Изменить краску",
+  "paintPhotoHint": "Фото банки — по желанию",
+  "paintColor": "Цвет",
+  "paintColorHex": "Код цвета (#RRGGBB)",
+  "paintNeedColor": "Выберите цвет",
+  "paintHexInvalid": "Код в виде #RRGGBB, например #F5F0E8",
+  "paintFinish": "Поверхность",
+  "paintSatin": "Полуматовая",
+  "paintPack": "Объём банки",
+  "paintNeedPack": "Укажите объём банки",
+  "paintPackInvalid": "От 0,1 до 100",
+  "paintLitre": "литр",
+  "paintKg": "кг",
+  "paintPrice": "Цена за банку, сум",
+  "paintBrand": "Бренд (по желанию)",
+  "paintCoverageLitre": "Сколько м² на 1 литр (по желанию)",
+  "paintCoverageKg": "Сколько м² на 1 кг",
+  "paintCoverageHint": "Указано на этикетке, на один слой. По нему считается смета",
+  "paintNeedCoverage": "Для банки в кг укажите, сколько м² на 1 кг",
+  "paintCoverageInvalid": "От 1 до 30 м²"
 }

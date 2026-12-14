@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/add_product_type_sheet.dart';
 
-/// «Nima qo'shasiz?» (2026-12-12): four cards — furniture, wallpaper, tile, parquet.
+/// «Nima qo'shasiz?» (2026-12-12): furniture, wallpaper, tile, parquet, and paint (2026-12-14).
 Future<GoRouter> _pump(WidgetTester t) async {
   await t.binding.setSurfaceSize(const Size(390, 844));
   addTearDown(() => t.binding.setSurfaceSize(null));
@@ -20,7 +20,7 @@ Future<GoRouter> _pump(WidgetTester t) async {
         ),
       ),
     ),
-    for (final p in ['/business/products/new', '/business/add-wallpaper', '/business/add-tile', '/business/add-board'])
+    for (final p in ['/business/products/new', '/business/add-wallpaper', '/business/add-tile', '/business/add-board', '/business/add-paint'])
       GoRoute(path: p, builder: (_, _) => Scaffold(body: Text('page $p'))),
   ]);
   await t.pumpWidget(MaterialApp.router(
@@ -35,9 +35,9 @@ Future<GoRouter> _pump(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('the sheet offers four kinds', (t) async {
+  testWidgets('the sheet offers five kinds', (t) async {
     await _pump(t);
-    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat']) {
+    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq"]) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
     expect(t.takeException(), isNull);
@@ -55,6 +55,14 @@ void main() {
     await t.tap(find.text('Parket / laminat'));
     await t.pumpAndSettle();
     expect(find.text('page /business/add-board'), findsOneWidget);
+  });
+
+  testWidgets("Bo'yoq opens the paint form", (t) async {
+    await _pump(t);
+    await t.ensureVisible(find.text("Bo'yoq"));
+    await t.tap(find.text("Bo'yoq"));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-paint'), findsOneWidget);
   });
 
   testWidgets('fits a 320 pt phone in Russian at text scale 1.3', (t) async {

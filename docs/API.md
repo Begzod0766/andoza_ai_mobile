@@ -149,6 +149,16 @@ admin tasdiqlagach katalogda, Studio pol ro'yxatida va smetada ko'rinadi. `PATCH
 o'zgarsa `pending`ga qaytadi (ilova oldin so'raydi), faqat nom — qolmaydi; rasm
 `approved`da 409; `plitka`↔parket 422. `DELETE`: `pending`/`rejected` qator o'chadi; `approved` qator esa yashiriladi (`is_active=false`, `moderation_note="Do'kon olib tashladi"`) — uni tanlagan xonalar narxini yo'qotmaydi, ro'yxatdan esa chiqadi. 429 — kutayotganlar
 > 50. Eski backendda 404 → ilova bo'sh ro'yxat ko'rsatadi (`shopMaterialsProvider`).
+**Do'kon bo'yog'i** (`/seller/materials`, `category=boyoq`, 2026-12-14): banka bilan
+sotiladi (`unit=dona`, `price_uzs` — bitta banka narxi). `POST` maydonlari: `color_hex`
+`#RRGGBB` (majburiy, katta harfga o'tadi), `finish` `matte`|`satin`|`glossy`, `pack_qty`
+0.1–100 va `pack_unit` `litr`|`kg`, ixtiyoriy `coverage_m2` 1–30 (1 litr/kg bir qatlamda
+necha m²; **kg bankada majburiy**), ixtiyoriy `brand` ≤80; `file` ixtiyoriy (kafel va
+parketda majburiy qoladi). Kafel/parket maydonlari bilan 422. `PATCH`da bo'sh `brand`
+yoki bo'sh `coverage_m2` — o'chirish; rang, yuza, banka yoki sarf o'zgarsa `approved` →
+`pending`. Bo'yoq kafel/parketga aylanmaydi (422). Tasdiqlangan bo'yoq Studio devor
+ro'yxatida (do'kon nomi va banka narxi bilan) va smetada: devor butun bankalar bilan
+hisoblanadi. Ilovada: `addPaint` / `updatePaint`, forma `/business/add-paint`.
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
 `thickness_mm` maydonlarini qaytaradi.

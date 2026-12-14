@@ -3723,10 +3723,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get addTypeBoardHint => 'Parket yoki laminat, m² narx';
 
   @override
-  String get shopTabFinishes => 'Kafel va parket';
+  String get shopTabFinishes => 'Kafel, parket, bo\'yoq';
 
   @override
-  String get shopFinishesEmpty => 'Hali kafel yoki parket yo\'q';
+  String get shopFinishesEmpty => 'Hali kafel, parket yoki bo\'yoq yo\'q';
 
   @override
   String shopFinishSize(String w, String h) {
@@ -3742,5 +3742,77 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopFinishDeleteTitle => 'Mahsulotni o\'chirasizmi?';
 
   @override
-  String get shopFinishAdd => 'Kafel yoki parket';
+  String get shopFinishAdd => 'Kafel, parket, bo\'yoq';
+
+  @override
+  String get addTypePaint => 'Bo\'yoq';
+
+  @override
+  String get addTypePaintHint => 'Devor bo\'yog\'i: rang, banka, narx';
+
+  @override
+  String get paintAddTitle => 'Bo\'yoq qo\'shish';
+
+  @override
+  String get paintEditTitle => 'Bo\'yoqni tahrirlash';
+
+  @override
+  String get paintPhotoHint => 'Banka rasmi — ixtiyoriy';
+
+  @override
+  String get paintColor => 'Rang';
+
+  @override
+  String get paintColorHex => 'Rang kodi (#RRGGBB)';
+
+  @override
+  String get paintNeedColor => 'Rangini tanlang';
+
+  @override
+  String get paintHexInvalid =>
+      'Kod #RRGGBB ko\'rinishida bo\'lsin, masalan #F5F0E8';
+
+  @override
+  String get paintFinish => 'Yuzasi';
+
+  @override
+  String get paintSatin => 'Yarim mat';
+
+  @override
+  String get paintPack => 'Banka hajmi';
+
+  @override
+  String get paintNeedPack => 'Banka hajmini kiriting';
+
+  @override
+  String get paintPackInvalid => '0.1 dan 100 gacha bo\'lsin';
+
+  @override
+  String get paintLitre => 'litr';
+
+  @override
+  String get paintKg => 'kg';
+
+  @override
+  String get paintPrice => 'Bir banka narxi, so\'m';
+
+  @override
+  String get paintBrand => 'Brend (ixtiyoriy)';
+
+  @override
+  String get paintCoverageLitre => '1 litr necha m² bo\'yaydi (ixtiyoriy)';
+
+  @override
+  String get paintCoverageKg => '1 kg necha m² bo\'yaydi';
+
+  @override
+  String get paintCoverageHint =>
+      'Banka yorlig\'ida yozilgan, bir qatlam uchun. Smeta shu bilan hisoblanadi';
+
+  @override
+  String get paintNeedCoverage =>
+      'Kg bankada 1 kg necha m² bo\'yashini kiriting';
+
+  @override
+  String get paintCoverageInvalid => '1 dan 30 m² gacha bo\'lsin';
 }

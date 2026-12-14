@@ -84,6 +84,60 @@ void main() {
     expect(form.files.single.key, 'file');
   });
 
+  test('a paint reads its colour, can, coverage and brand (2026-12-14)', () {
+    final m = SellerMaterial.fromJson({
+      ..._tile, 'category': 'boyoq', 'unit': 'dona', 'price_uzs': 99000, 'image_url': null,
+      'finish': 'satin', 'tile_w_mm': null, 'tile_h_mm': null, 'surface': null,
+      'color_hex': '#F5F0E8', 'pack_qty': 2.5, 'pack_unit': 'litr', 'coverage_m2': 10, 'brand': 'Polisan',
+    });
+    expect(m.category, SellerMaterialCategory.boyoq);
+    expect(m.isPaint, isTrue);
+    expect(m.isTile, isFalse);
+    expect((m.colorHex, m.packQty, m.packUnit, m.coverageM2, m.brand), ('#F5F0E8', 2.5, 'litr', 10.0, 'Polisan'));
+    expect(sellerMaterialRoute(m), '/business/add-paint');
+    expect(sellerMaterialRoute(SellerMaterial.fromJson(_tile)), '/business/add-tile');
+  });
+
+  test('addPaint sends the paint fields, with no file when there is no photo', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).addPaint(
+      name: 'Interyer oq', priceUzs: 99000, colorHex: '#F5F0E8', finish: 'matte',
+      packQty: 2.5, packUnit: 'litr', brand: 'Polisan',
+    );
+    final form = adapter.last!.data as FormData;
+    expect(Map.fromEntries(form.fields), {
+      'category': 'boyoq', 'name': 'Interyer oq', 'price_uzs': '99000', 'color_hex': '#F5F0E8',
+      'finish': 'matte', 'pack_qty': '2.5', 'pack_unit': 'litr', 'brand': 'Polisan',
+    });
+    expect(form.files, isEmpty);
+  });
+
+  test('addPaint sends a photo and a kg coverage when given', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).addPaint(
+      name: 'Fasad', priceUzs: 180000, colorHex: '#FFFFFF', finish: 'matte', packQty: 14,
+      packUnit: 'kg', coverageM2: 6, bytes: [1], filename: 'p.jpg', contentType: 'image/jpeg',
+    );
+    final form = adapter.last!.data as FormData;
+    final fields = Map.fromEntries(form.fields);
+    expect((fields['pack_qty'], fields['pack_unit'], fields['coverage_m2']), ('14', 'kg', '6'));
+    expect(fields.containsKey('brand'), isFalse);
+    expect(form.files.single.key, 'file');
+  });
+
+  test('updatePaint sends an empty brand to clear it', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).updatePaint('p1', brand: '', colorHex: '#112233');
+    expect(adapter.last!.method, 'PATCH');
+    expect(Map.fromEntries((adapter.last!.data as FormData).fields), {'color_hex': '#112233', 'brand': ''});
+  });
+
   test('a backend without the endpoint yet gives an empty list, not an error', () async {
     final c = ProviderContainer(overrides: [
       sellerMaterialRepositoryProvider.overrideWithValue(_FailingRepo(ApiException(message: 'nf', statusCode: 404))),

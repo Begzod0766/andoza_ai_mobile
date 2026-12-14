@@ -3719,10 +3719,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addTypeBoardHint => 'Паркет или ламинат, цена за м²';
 
   @override
-  String get shopTabFinishes => 'Плитка и паркет';
+  String get shopTabFinishes => 'Плитка, паркет, краска';
 
   @override
-  String get shopFinishesEmpty => 'Пока нет плитки или паркета';
+  String get shopFinishesEmpty => 'Пока нет плитки, паркета или краски';
 
   @override
   String shopFinishSize(String w, String h) {
@@ -3738,5 +3738,75 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopFinishDeleteTitle => 'Удалить товар?';
 
   @override
-  String get shopFinishAdd => 'Плитка или паркет';
+  String get shopFinishAdd => 'Плитка, паркет, краска';
+
+  @override
+  String get addTypePaint => 'Краска';
+
+  @override
+  String get addTypePaintHint => 'Для стен: цвет, банка, цена';
+
+  @override
+  String get paintAddTitle => 'Добавить краску';
+
+  @override
+  String get paintEditTitle => 'Изменить краску';
+
+  @override
+  String get paintPhotoHint => 'Фото банки — по желанию';
+
+  @override
+  String get paintColor => 'Цвет';
+
+  @override
+  String get paintColorHex => 'Код цвета (#RRGGBB)';
+
+  @override
+  String get paintNeedColor => 'Выберите цвет';
+
+  @override
+  String get paintHexInvalid => 'Код в виде #RRGGBB, например #F5F0E8';
+
+  @override
+  String get paintFinish => 'Поверхность';
+
+  @override
+  String get paintSatin => 'Полуматовая';
+
+  @override
+  String get paintPack => 'Объём банки';
+
+  @override
+  String get paintNeedPack => 'Укажите объём банки';
+
+  @override
+  String get paintPackInvalid => 'От 0,1 до 100';
+
+  @override
+  String get paintLitre => 'литр';
+
+  @override
+  String get paintKg => 'кг';
+
+  @override
+  String get paintPrice => 'Цена за банку, сум';
+
+  @override
+  String get paintBrand => 'Бренд (по желанию)';
+
+  @override
+  String get paintCoverageLitre => 'Сколько м² на 1 литр (по желанию)';
+
+  @override
+  String get paintCoverageKg => 'Сколько м² на 1 кг';
+
+  @override
+  String get paintCoverageHint =>
+      'Указано на этикетке, на один слой. По нему считается смета';
+
+  @override
+  String get paintNeedCoverage => 'Для банки в кг укажите, сколько м² на 1 кг';
+
+  @override
+  String get paintCoverageInvalid => 'От 1 до 30 м²';
 }

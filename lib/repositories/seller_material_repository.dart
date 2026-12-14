@@ -1,7 +1,7 @@
 import '../models/seller_material.dart';
 import '../services/api_client.dart';
 
-/// A shop's own tile and parquet/laminate (`/seller/materials`, 2026-12-12). Kept out
+/// A shop's own tile and parquet/laminate (`/seller/materials`, 2026-12-12) and paint (2026-12-14). Kept out
 /// of BusinessRepository on purpose: the wallpaper-cleanup PR edits that file.
 class SellerMaterialRepository {
   SellerMaterialRepository(this._client);
@@ -81,6 +81,77 @@ class SellerMaterialRepository {
         ),
         fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
       );
+
+  /// A shop's wall paint (2026-12-14), sold by the can; the photo is optional.
+  Future<SellerMaterial> addPaint({
+    required String name,
+    required int priceUzs,
+    required String colorHex,
+    required String finish,
+    required double packQty,
+    required String packUnit,
+    double? coverageM2,
+    String? brand,
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+  }) =>
+      _client.uploadFiles<SellerMaterial>(
+        _path,
+        files: [
+          if (bytes != null) ('file', bytes, filename ?? 'paint.jpg', contentType ?? 'image/jpeg'),
+        ],
+        fields: {
+          'category': SellerMaterialCategory.boyoq.name,
+          'name': name,
+          'price_uzs': priceUzs.toString(),
+          ..._paintFields(colorHex, finish, packQty, packUnit, coverageM2, brand),
+        },
+        fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
+      );
+
+  /// Changes only what is passed. An empty [brand] or [clearCoverage] clears that field;
+  /// a colour, finish, can or coverage change on an approved paint sends it back to review.
+  Future<SellerMaterial> updatePaint(
+    String id, {
+    String? name,
+    int? priceUzs,
+    String? colorHex,
+    String? finish,
+    double? packQty,
+    String? packUnit,
+    double? coverageM2,
+    bool clearCoverage = false,
+    String? brand,
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+  }) =>
+      _client.uploadFiles<SellerMaterial>(
+        '$_path/$id',
+        method: 'PATCH',
+        files: [
+          if (bytes != null) ('file', bytes, filename ?? 'paint.jpg', contentType ?? 'image/jpeg'),
+        ],
+        fields: {
+          'name': ?name,
+          'price_uzs': ?priceUzs?.toString(),
+          ..._paintFields(colorHex, finish, packQty, packUnit, coverageM2, brand),
+          if (clearCoverage) 'coverage_m2': '',
+        },
+        fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
+      );
+
+  static Map<String, String> _paintFields(String? colorHex, String? finish, double? packQty,
+          String? packUnit, double? coverageM2, String? brand) =>
+      {
+        'color_hex': ?colorHex,
+        'finish': ?finish,
+        'pack_qty': ?_num(packQty),
+        'pack_unit': ?packUnit,
+        'coverage_m2': ?_num(coverageM2),
+        'brand': ?brand,
+      };
 
   Future<void> delete(String id) => _client.delete('$_path/$id');
 
