@@ -31,13 +31,27 @@ enum SellerMaterialCategory {
   santexQism,
   // Skirting boards and radiators (seller catalogue step 6, 2026-12-14).
   plintus,
-  radiator;
+  radiator,
+  // Building materials (seller catalogue step 7, 2026-12-14): each named as the estimate key it prices.
+  suvoq,
+  shpatlyovka,
+  grunt,
+  plitkaYelimi,
+  zatirka,
+  gidroMastika,
+  gidroLenta,
+  skinali,
+  styajka,
+  silikon;
 
   /// The category as the server names it.
   String get apiName => switch (this) {
         ledLenta => 'led_lenta',
         sochiqQuritgich => 'sochiq_quritgich',
         santexQism => 'santex_qism',
+        plitkaYelimi => 'plitka_yelimi',
+        gidroMastika => 'gidro_mastika',
+        gidroLenta => 'gidro_lenta',
         _ => name,
       };
 
@@ -45,14 +59,21 @@ enum SellerMaterialCategory {
   bool get isElectrical => electricalKinds.contains(this);
   bool get isPlumbing => plumbingKinds.contains(this);
   bool get isPlinthRadiator => this == plintus || this == radiator;
+  bool get isBuilding => buildingKinds.contains(this);
+
+  /// The building materials, in the order the «Qurilish materiallari» sheet offers them.
+  static const buildingKinds = [suvoq, shpatlyovka, grunt, plitkaYelimi, zatirka, gidroMastika, gidroLenta, skinali, styajka, silikon];
 
   /// The plumbing parts, in the order the «Santexnika» sheet offers them.
   static const plumbingKinds = [smesitel, sifon, sochiqQuritgich, boyler, installyatsiya, santexQism];
 
   /// What one [SellerMaterial.priceUzs] buys, as the server sells the kind (`seller_kinds.py`):
-  /// `m2` (tile, boards, stretch film), `m` (cable), `list` (a gypsum board's sheet), `dona` else.
+  /// `m2` (tile, boards, stretch film, skinali), `m` (cable), `list` (a gypsum board's sheet), `qop` (a
+  /// bag of plaster, putty, tile adhesive), `rulon` (waterproofing tape), `dona` else.
   String get saleUnit => switch (this) {
-        plitka || parket || laminat || natyajnoy => 'm2',
+        plitka || parket || laminat || natyajnoy || skinali => 'm2',
+        suvoq || shpatlyovka || plitkaYelimi => 'qop',
+        gidroLenta => 'rulon',
         kabel => 'm',
         gipsokarton => 'list',
         _ => 'dona',
@@ -89,6 +110,16 @@ enum SellerMaterialCategory {
         'santex_qism' => santexQism,
         'plintus' => plintus,
         'radiator' => radiator,
+        'suvoq' => suvoq,
+        'shpatlyovka' => shpatlyovka,
+        'grunt' => grunt,
+        'plitka_yelimi' => plitkaYelimi,
+        'zatirka' => zatirka,
+        'gidro_mastika' => gidroMastika,
+        'gidro_lenta' => gidroLenta,
+        'skinali' => skinali,
+        'styajka' => styajka,
+        'silikon' => silikon,
         _ => null,
       };
 }
@@ -103,6 +134,7 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
       final c when c.isElectrical => '/business/add-electrical/${c.apiName}',
       final c when c.isPlumbing => '/business/add-plumbing/${c.apiName}',
       final c when c.isPlinthRadiator => '/business/add-plinth-radiator/${c.apiName}',
+      final c when c.isBuilding => '/business/add-building/${c.apiName}',
       _ => '/business/add-board',
     };
 
@@ -131,6 +163,10 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
 /// has its height × thickness ([heightMm]×[widthMm]) and a piece's length ([packQty] m); a
 /// radiator either its [sections] as sold (aluminium, bimetal) or its size (a steel panel), and
 /// maybe its [heatW] (W). Both may have a [colorHex] and [brand].
+/// Building materials (2026-12-14): a mix sold by the pack ([packQty] [packUnit]: kg, a primer also
+/// litr) with maybe its [consumptionM2] (how much of the pack unit one m² takes; plaster for a 10 mm
+/// layer); tape by the roll ([packQty] m); skinali per m², silicone per tube. Grout, skinali and
+/// silicone may have a [colorHex].
 class SellerMaterial {
   const SellerMaterial({
     required this.id,
@@ -150,6 +186,7 @@ class SellerMaterial {
     this.packQty,
     this.packUnit,
     this.coverageM2,
+    this.consumptionM2,
     this.brand,
     this.widthMm,
     this.heightMm,
@@ -184,6 +221,7 @@ class SellerMaterial {
   final double? packQty;
   final String? packUnit;
   final double? coverageM2;
+  final double? consumptionM2;
   final String? brand;
   final int? widthMm;
   final int? heightMm;
@@ -207,6 +245,7 @@ class SellerMaterial {
   bool get isElectrical => category.isElectrical;
   bool get isPlumbing => category.isPlumbing;
   bool get isPlinthRadiator => category.isPlinthRadiator;
+  bool get isBuilding => category.isBuilding;
   bool get isOpening => category == SellerMaterialCategory.eshik || category == SellerMaterialCategory.deraza;
 
   factory SellerMaterial.fromJson(Map<String, dynamic> json) => SellerMaterial(
@@ -226,6 +265,7 @@ class SellerMaterial {
         packQty: (json['pack_qty'] as num?)?.toDouble(),
         packUnit: json['pack_unit'] as String?,
         coverageM2: (json['coverage_m2'] as num?)?.toDouble(),
+        consumptionM2: (json['consumption_m2'] as num?)?.toDouble(),
         brand: json['brand'] as String?,
         widthMm: (json['width_mm'] as num?)?.toInt(),
         heightMm: (json['height_mm'] as num?)?.toInt(),

@@ -25,6 +25,10 @@ const paintPresets = [
   '#DDE8D3', '#A8BF9A', '#6E8B5E', '#F3D9C9', '#E4B7A0', '#B5654A',
 ];
 
+/// An enamel (alkyd, ПФ-115) is for metal and wood: the Studio leaves a paint whose name says so out of the
+/// wall paint list (andoza_ai frontend lib/wallPaint.ts ENAMEL, the same pattern), so the form says so.
+final enamelName = RegExp(r'enamel|emal|эмал|alkyd|алкид|пф-?\s?115|pf-?\s?115', caseSensitive: false);
+
 /// Same bounds as the server (`app.services.seller_kinds`).
 const _minPrice = 1000;
 const _maxPrice = 20000000;
@@ -400,6 +404,10 @@ class _AddPaintScreenState extends ConsumerState<AddPaintScreen> {
                   errorText: _name.text.trim().isEmpty && _submitted ? l10n.addProductNeedName : null,
                 ),
               ),
+              if (enamelName.hasMatch(_name.text)) ...[
+                _Note(l10n.paintEnamelNote, key: const ValueKey('paintEnamelNote')),
+                const SizedBox(height: DesignTokens.spacingSm),
+              ],
               TextField(
                 key: const ValueKey('paintBrand'),
                 controller: _brand,
@@ -512,7 +520,7 @@ final _decimalFormatters = <TextInputFormatter>[
 ];
 
 class _Note extends StatelessWidget {
-  const _Note(this.text);
+  const _Note(this.text, {super.key});
 
   final String text;
 

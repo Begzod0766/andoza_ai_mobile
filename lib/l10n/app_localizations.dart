@@ -8307,6 +8307,288 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{n} Vt'**
   String prHeatN(int n);
+
+  /// Product type card: plaster, putty, primer, tile adhesive, grout, waterproofing, skinali, screed, silicone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qurilish materiallari'**
+  String get addTypeBuilding;
+
+  /// Hint under the building materials card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suvoq, shpaklyovka, grunt, kafel yelimi, zatirka, gidroizolyatsiya…'**
+  String get addTypeBuildingHint;
+
+  /// Building materials sheet title: which kind to add.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi material?'**
+  String get bmTypeTitle;
+
+  /// Building material kind: plaster.
+  ///
+  /// In uz, this message translates to:
+  /// **'Suvoq (shtukaturka)'**
+  String get bmPlaster;
+
+  /// Hint under the plaster card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qop, kg'**
+  String get bmPlasterHint;
+
+  /// Building material kind: putty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shpaklyovka'**
+  String get bmPutty;
+
+  /// Hint under the putty card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qop, kg'**
+  String get bmPuttyHint;
+
+  /// Building material kind: primer.
+  ///
+  /// In uz, this message translates to:
+  /// **'Grunt'**
+  String get bmPrimer;
+
+  /// Hint under the primer card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kanistra yoki qop, l yoki kg'**
+  String get bmPrimerHint;
+
+  /// Building material kind: tile adhesive.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kafel yelimi'**
+  String get bmTileGlue;
+
+  /// Hint under the tile adhesive card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qop, kg'**
+  String get bmTileGlueHint;
+
+  /// Building material kind: grout.
+  ///
+  /// In uz, this message translates to:
+  /// **'Zatirka'**
+  String get bmGrout;
+
+  /// Hint under the grout card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoq, kg, rangi bilan'**
+  String get bmGroutHint;
+
+  /// Building material kind: waterproofing mastic.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gidroizolyatsiya mastikasi'**
+  String get bmMastic;
+
+  /// Hint under the mastic card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chelak, kg'**
+  String get bmMasticHint;
+
+  /// Building material kind: waterproofing tape.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gidroizolyatsiya lentasi'**
+  String get bmTape;
+
+  /// Hint under the tape card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rulon, m'**
+  String get bmTapeHint;
+
+  /// Building material kind: kitchen glass backsplash.
+  ///
+  /// In uz, this message translates to:
+  /// **'Skinali (shisha fartuk)'**
+  String get bmSkinali;
+
+  /// Hint under the skinali card.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 m² narxi'**
+  String get bmSkinaliHint;
+
+  /// Building material kind: dry screed mix.
+  ///
+  /// In uz, this message translates to:
+  /// **'Styajka aralashmasi'**
+  String get bmScreed;
+
+  /// Hint under the screed mix card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qop, kg'**
+  String get bmScreedHint;
+
+  /// Building material kind: sanitary silicone.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sanitariya silikoni'**
+  String get bmSilicone;
+
+  /// Hint under the silicone card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tyubik'**
+  String get bmSiliconeHint;
+
+  /// Building material form: under the photo.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm ixtiyoriy: Studio ro\'yxatida nomi, qadog\'i, do\'kon va narx ko\'rinadi.'**
+  String get bmPhotoHint;
+
+  /// Building material form: pack size field in kg.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoq hajmi, kg'**
+  String get bmPackKg;
+
+  /// Building material form (primer): pack size field, its unit chosen by chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoq hajmi'**
+  String get bmPackSize;
+
+  /// Building material form: tape roll length.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rulon uzunligi, m'**
+  String get bmTapeLength;
+
+  /// Building material form: pack size missing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoq hajmini kiriting'**
+  String get bmNeedPack;
+
+  /// Building material form: pack size or consumption out of range.
+  ///
+  /// In uz, this message translates to:
+  /// **'{min}–{max} {unit} bo\'lishi kerak'**
+  String bmPackInvalid(String min, String max, String unit);
+
+  /// Building material form: consumption per m², optional.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 m² ga sarf, {unit} (ixtiyoriy)'**
+  String bmConsumption(String unit);
+
+  /// Plaster form: consumption per m² for a 10 mm layer.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)'**
+  String get bmConsumptionPlaster;
+
+  /// Primer form: litres per m², required for a litre can.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 m² ga sarf, l'**
+  String get bmConsumptionLitre;
+
+  /// Building material form: under the consumption field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoqda yoziladi. Bo\'sh qolsa, smeta o\'z me\'yorini oladi.'**
+  String get bmConsumptionHint;
+
+  /// Primer form: litre can without consumption.
+  ///
+  /// In uz, this message translates to:
+  /// **'Litrli grunt uchun 1 m² ga necha litr ketishini yozing'**
+  String get bmNeedConsumptionLitre;
+
+  /// Building material form: price of one bag.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qop narxi'**
+  String get bmPricePerBag;
+
+  /// Building material form: price of one pack (can, bucket, pack).
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoq narxi'**
+  String get bmPricePerPack;
+
+  /// Building material form: price of one roll.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rulon narxi'**
+  String get bmPricePerRoll;
+
+  /// Building material form: price per square metre (skinali).
+  ///
+  /// In uz, this message translates to:
+  /// **'1 m² narxi'**
+  String get bmPricePerM2;
+
+  /// Building material form: price of one silicone tube.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tyubik narxi'**
+  String get bmPricePerTube;
+
+  /// Grout/skinali/silicone colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Oq'**
+  String get bmColorWhite;
+
+  /// Grout/skinali/silicone colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Och kulrang'**
+  String get bmColorLightGrey;
+
+  /// Grout/skinali/silicone colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kulrang'**
+  String get bmColorGrey;
+
+  /// Grout/skinali/silicone colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Antratsit'**
+  String get bmColorAnthracite;
+
+  /// Grout/skinali/silicone colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bej'**
+  String get bmColorBeige;
+
+  /// Grout/skinali/silicone colour preset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qora'**
+  String get bmColorBlack;
+
+  /// Shop list: a building material's consumption per m².
+  ///
+  /// In uz, this message translates to:
+  /// **'{n} {unit}/m²'**
+  String bmConsumptionN(String n, String unit);
+
+  /// Paint form: shown when the name looks like an enamel, which the Studio hides from wall paints.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nomida «emal» yoki «ПФ-115» bor: bunday emal metall va yog\'och uchun, Studio uni devor bo\'yoqlari ro\'yxatida ko\'rsatmaydi.'**
+  String get paintEnamelNote;
 }
 
 class _AppLocalizationsDelegate

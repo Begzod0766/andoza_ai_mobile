@@ -4491,4 +4491,157 @@ class AppLocalizationsRu extends AppLocalizations {
   String prHeatN(int n) {
     return '$n Вт';
   }
+
+  @override
+  String get addTypeBuilding => 'Стройматериалы';
+
+  @override
+  String get addTypeBuildingHint =>
+      'Штукатурка, шпаклёвка, грунт, плиточный клей, затирка, гидроизоляция…';
+
+  @override
+  String get bmTypeTitle => 'Какой материал?';
+
+  @override
+  String get bmPlaster => 'Штукатурка';
+
+  @override
+  String get bmPlasterHint => 'Мешок, кг';
+
+  @override
+  String get bmPutty => 'Шпаклёвка';
+
+  @override
+  String get bmPuttyHint => 'Мешок, кг';
+
+  @override
+  String get bmPrimer => 'Грунтовка';
+
+  @override
+  String get bmPrimerHint => 'Канистра или мешок, л или кг';
+
+  @override
+  String get bmTileGlue => 'Плиточный клей';
+
+  @override
+  String get bmTileGlueHint => 'Мешок, кг';
+
+  @override
+  String get bmGrout => 'Затирка';
+
+  @override
+  String get bmGroutHint => 'Упаковка, кг, с цветом';
+
+  @override
+  String get bmMastic => 'Гидроизоляционная мастика';
+
+  @override
+  String get bmMasticHint => 'Ведро, кг';
+
+  @override
+  String get bmTape => 'Гидроизоляционная лента';
+
+  @override
+  String get bmTapeHint => 'Рулон, м';
+
+  @override
+  String get bmSkinali => 'Скинали (стеклянный фартук)';
+
+  @override
+  String get bmSkinaliHint => 'Цена за 1 м²';
+
+  @override
+  String get bmScreed => 'Смесь для стяжки';
+
+  @override
+  String get bmScreedHint => 'Мешок, кг';
+
+  @override
+  String get bmSilicone => 'Санитарный силикон';
+
+  @override
+  String get bmSiliconeHint => 'Тюбик';
+
+  @override
+  String get bmPhotoHint =>
+      'Фото по желанию: в списке Студии видны название, упаковка, магазин и цена.';
+
+  @override
+  String get bmPackKg => 'Объём упаковки, кг';
+
+  @override
+  String get bmPackSize => 'Объём упаковки';
+
+  @override
+  String get bmTapeLength => 'Длина рулона, м';
+
+  @override
+  String get bmNeedPack => 'Укажите объём упаковки';
+
+  @override
+  String bmPackInvalid(String min, String max, String unit) {
+    return 'Должно быть $min–$max $unit';
+  }
+
+  @override
+  String bmConsumption(String unit) {
+    return 'Расход на 1 м², $unit (необязательно)';
+  }
+
+  @override
+  String get bmConsumptionPlaster =>
+      'Расход на 1 м² при слое 10 мм, кг (необязательно)';
+
+  @override
+  String get bmConsumptionLitre => 'Расход на 1 м², л';
+
+  @override
+  String get bmConsumptionHint =>
+      'Указан на упаковке. Если пусто, смета берёт свою норму.';
+
+  @override
+  String get bmNeedConsumptionLitre =>
+      'Для грунта в литрах укажите расход на 1 м²';
+
+  @override
+  String get bmPricePerBag => 'Цена за мешок';
+
+  @override
+  String get bmPricePerPack => 'Цена за упаковку';
+
+  @override
+  String get bmPricePerRoll => 'Цена за рулон';
+
+  @override
+  String get bmPricePerM2 => 'Цена за 1 м²';
+
+  @override
+  String get bmPricePerTube => 'Цена за тюбик';
+
+  @override
+  String get bmColorWhite => 'Белый';
+
+  @override
+  String get bmColorLightGrey => 'Светло-серый';
+
+  @override
+  String get bmColorGrey => 'Серый';
+
+  @override
+  String get bmColorAnthracite => 'Антрацит';
+
+  @override
+  String get bmColorBeige => 'Бежевый';
+
+  @override
+  String get bmColorBlack => 'Чёрный';
+
+  @override
+  String bmConsumptionN(String n, String unit) {
+    return '$n $unit/м²';
+  }
+
+  @override
+  String get paintEnamelNote =>
+      'В названии есть «эмаль» или «ПФ-115»: такая эмаль для металла и дерева, Студия не покажет её в списке красок для стен.';
 }

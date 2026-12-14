@@ -13,6 +13,7 @@ import 'add_ceiling_screen.dart' show ceilingKindIcon, ceilingKindTitle;
 import 'add_electrical_screen.dart'
     show cableSectionText, electricalKindIcon, electricalKindTitle, electricalVariantName;
 import 'add_plinth_radiator_screen.dart' show bodyMaterialName, plinthRadiatorIcon, plinthRadiatorTitle;
+import 'add_building_material_screen.dart' show buildingKindIcon, buildingKindTitle;
 import 'add_plumbing_screen.dart' show plumbingKindIcon, plumbingKindTitle, plumbingVariantName, railSizeText;
 import 'business_labels.dart';
 import '../../widgets/common/app_image.dart';
@@ -515,8 +516,20 @@ String finishDetails(AppLocalizations l10n, SellerMaterial m) {
     final c when c.isElectrical => electricalKindTitle(l10n, c),
     final c when c.isPlumbing => plumbingKindTitle(l10n, c),
     final c when c.isPlinthRadiator => plinthRadiatorTitle(l10n, c),
+    final c when c.isBuilding => buildingKindTitle(l10n, c),
     _ => '',
   };
+  if (m.isBuilding) {
+    // «Suvoq (shtukaturka) · Knauf · 30 kg · 8.5 kg/m²», «Grunt · 10 l · 0.1 l/m²», «Zatirka · 2 kg · #D9D6CF».
+    final unit = m.packUnit == 'litr' ? 'l' : m.packUnit;
+    return [
+      kind,
+      if ((m.brand ?? '').isNotEmpty) m.brand!,
+      if (m.packQty != null && unit != null) '${_num(m.packQty!)} $unit',
+      if (m.consumptionM2 != null && unit != null) l10n.bmConsumptionN(_num(m.consumptionM2!), unit),
+      if (m.colorHex != null) m.colorHex!,
+    ].join(' · ');
+  }
   if (m.isPlinthRadiator) {
     // «Plintus · PVX · 85×22 mm · 2.5 m», «Radiator · Bimetall · 10 seksiya · 2040 Vt», «Radiator · Po'lat panel · 800×500 mm».
     final plinth = m.category == SellerMaterialCategory.plintus;
@@ -619,6 +632,7 @@ IconData sellerMaterialIcon(SellerMaterial m) => switch (m.category) {
       final c when c.isElectrical => electricalKindIcon(c),
       final c when c.isPlumbing => plumbingKindIcon(c),
       final c when c.isPlinthRadiator => plinthRadiatorIcon(c),
+      final c when c.isBuilding => buildingKindIcon(c),
       _ => Icons.view_week_outlined,
     };
 
