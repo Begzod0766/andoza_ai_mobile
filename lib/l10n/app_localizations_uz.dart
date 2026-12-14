@@ -3948,4 +3948,112 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get openingPrice => 'Bir dona narxi, so\'m';
+
+  @override
+  String get addTypeCeiling => 'Shift';
+
+  @override
+  String get addTypeCeilingHint =>
+      'Plyonka, gipsokarton, profil, lenta, galtel';
+
+  @override
+  String get ceilingTypeTitle => 'Qaysi shift materiali?';
+
+  @override
+  String get ceilingFilm => 'Natyajnoy plyonka';
+
+  @override
+  String get ceilingFilmHint => 'm² narxi, yuza, rang';
+
+  @override
+  String get ceilingBoard => 'Gipsokarton';
+
+  @override
+  String get ceilingBoardHint => 'List o\'lchami, list narxi';
+
+  @override
+  String get ceilingProfile => 'Profil';
+
+  @override
+  String get ceilingProfileHint => 'Uzunligi, dona narxi';
+
+  @override
+  String get ceilingStrip => 'LED lenta';
+
+  @override
+  String get ceilingStripHint => 'O\'ram uzunligi, narxi';
+
+  @override
+  String get ceilingCornice => 'Galtel';
+
+  @override
+  String get ceilingCorniceHint => 'Polosa uzunligi, rang, narx';
+
+  @override
+  String get ceilingFinish => 'Yuzasi';
+
+  @override
+  String get ceilingFilmMatte => 'Mat';
+
+  @override
+  String get ceilingFilmGlossy => 'Yaltiroq';
+
+  @override
+  String get ceilingNeedFinish => 'Yuzasini tanlang';
+
+  @override
+  String get ceilingColor => 'Rangi';
+
+  @override
+  String get ceilingColorOptional => 'Rangi (ixtiyoriy)';
+
+  @override
+  String get ceilingNeedColor => 'Rangini tanlang';
+
+  @override
+  String get ceilingSheetHint => 'Bitta list o\'lchami, mm. Odatda 1200×2500.';
+
+  @override
+  String get ceilingThickness => 'Qalinligi, mm (ixtiyoriy)';
+
+  @override
+  String get ceilingThicknessInvalid => '6 dan 25 mm gacha bo\'lsin';
+
+  @override
+  String get ceilingLength => 'Uzunligi, m';
+
+  @override
+  String get ceilingLengthHint =>
+      'Bitta dona (o\'ram, polosa) uzunligi. Metrlab sotsangiz 1 yozing.';
+
+  @override
+  String get ceilingNeedLength => 'Uzunligini kiriting';
+
+  @override
+  String get ceilingPricePerM2 => 'Narxi, so\'m/m²';
+
+  @override
+  String get ceilingPricePerSheet => 'Narxi, so\'m/list';
+
+  @override
+  String get ceilingPricePerPiece => 'Narxi, so\'m/dona';
+
+  @override
+  String get ceilingPhotoHint =>
+      'Rasm ixtiyoriy: Studioda nomi, narxi va rangi ko\'rinadi.';
+
+  @override
+  String ceilingAddTitle(String kind) {
+    return '$kind qo\'shish';
+  }
+
+  @override
+  String ceilingEditTitle(String kind) {
+    return '${kind}ni tahrirlash';
+  }
+
+  @override
+  String ceilingLengthInvalid(String min, String max) {
+    return '$min dan $max m gacha bo\'lsin';
+  }
 }

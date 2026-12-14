@@ -20,7 +20,8 @@ Future<GoRouter> _pump(WidgetTester t) async {
         ),
       ),
     ),
-    for (final p in ['/business/products/new', '/business/add-wallpaper', '/business/add-tile', '/business/add-board', '/business/add-paint', '/business/add-door', '/business/add-window'])
+    for (final p in ['/business/products/new', '/business/add-wallpaper', '/business/add-tile', '/business/add-board', '/business/add-paint', '/business/add-door', '/business/add-window',
+      for (final k in ['natyajnoy', 'gipsokarton', 'profil', 'led_lenta', 'galtel']) '/business/add-ceiling/$k'])
       GoRoute(path: p, builder: (_, _) => Scaffold(body: Text('page $p'))),
   ]);
   await t.pumpWidget(MaterialApp.router(
@@ -35,9 +36,9 @@ Future<GoRouter> _pump(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('the sheet offers seven kinds', (t) async {
+  testWidgets('the sheet offers eight kinds', (t) async {
     await _pump(t);
-    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza']) {
+    for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza', 'Shift']) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
     expect(t.takeException(), isNull);
@@ -80,6 +81,29 @@ void main() {
     await t.tap(find.text('Deraza'));
     await t.pumpAndSettle();
     expect(find.text('page /business/add-window'), findsOneWidget);
+  });
+
+  testWidgets('Shift asks which ceiling material, then opens its form (2026-12-14)', (t) async {
+    await _pump(t);
+    await t.ensureVisible(find.text('Shift'));
+    await t.tap(find.text('Shift'));
+    await t.pumpAndSettle();
+    for (final title in ['Natyajnoy plyonka', 'Gipsokarton', 'Profil', 'LED lenta', 'Galtel']) {
+      expect(find.text(title), findsOneWidget, reason: title);
+    }
+    await t.tap(find.text('LED lenta'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-ceiling/led_lenta'), findsOneWidget);
+  });
+
+  testWidgets('closing the ceiling sheet opens nothing', (t) async {
+    final router = await _pump(t);
+    await t.ensureVisible(find.text('Shift'));
+    await t.tap(find.text('Shift'));
+    await t.pumpAndSettle();
+    await t.tapAt(const Offset(10, 10));
+    await t.pumpAndSettle();
+    expect(router.routerDelegate.currentConfiguration.uri.path, '/');
   });
 
   testWidgets('fits a 320 pt phone in Russian at text scale 1.3', (t) async {

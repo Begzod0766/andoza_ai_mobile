@@ -185,6 +185,36 @@ void main() {
     expect((adapter.last!.data as FormData).files, isEmpty);
   });
 
+  test('ceiling materials parse by their server name and edit in the ceiling form (2026-12-14)', () {
+    const names = {
+      'natyajnoy': SellerMaterialCategory.natyajnoy,
+      'gipsokarton': SellerMaterialCategory.gipsokarton,
+      'profil': SellerMaterialCategory.profil,
+      'led_lenta': SellerMaterialCategory.ledLenta,
+      'galtel': SellerMaterialCategory.galtel,
+    };
+    for (final MapEntry(key: raw, value: kind) in names.entries) {
+      final m = SellerMaterial.fromJson({..._tile, 'category': raw, 'pack_qty': 3, 'pack_unit': 'm'});
+      expect(m.category, kind);
+      expect(kind.apiName, raw);
+      expect(m.isCeiling, isTrue);
+      expect(sellerMaterialRoute(m), '/business/add-ceiling/$raw');
+    }
+    expect(SellerMaterial.fromJson(_tile).isCeiling, isFalse);
+  });
+
+  test('addCeiling sends the server category name, with or without a photo', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).addCeiling(
+      category: SellerMaterialCategory.ledLenta, name: 'LED', priceUzs: 230000, fields: {'pack_qty': '5'},
+    );
+    final form = adapter.last!.data as FormData;
+    expect(Map.fromEntries(form.fields), {'category': 'led_lenta', 'name': 'LED', 'price_uzs': '230000', 'pack_qty': '5'});
+    expect(form.files, isEmpty);
+  });
+
   test('a backend without the endpoint yet gives an empty list, not an error', () async {
     final c = ProviderContainer(overrides: [
       sellerMaterialRepositoryProvider.overrideWithValue(_FailingRepo(ApiException(message: 'nf', statusCode: 404))),

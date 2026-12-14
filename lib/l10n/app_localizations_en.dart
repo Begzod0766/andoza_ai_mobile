@@ -3939,4 +3939,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openingPrice => 'Price per piece, so\'m';
+
+  @override
+  String get addTypeCeiling => 'Ceiling';
+
+  @override
+  String get addTypeCeilingHint =>
+      'Film, plasterboard, profile, strip, cornice';
+
+  @override
+  String get ceilingTypeTitle => 'Which ceiling material?';
+
+  @override
+  String get ceilingFilm => 'Stretch film';
+
+  @override
+  String get ceilingFilmHint => 'Price per m², finish, colour';
+
+  @override
+  String get ceilingBoard => 'Plasterboard';
+
+  @override
+  String get ceilingBoardHint => 'Sheet size, price per sheet';
+
+  @override
+  String get ceilingProfile => 'Profile';
+
+  @override
+  String get ceilingProfileHint => 'Length, price per piece';
+
+  @override
+  String get ceilingStrip => 'LED strip';
+
+  @override
+  String get ceilingStripHint => 'Roll length, price';
+
+  @override
+  String get ceilingCornice => 'Cornice';
+
+  @override
+  String get ceilingCorniceHint => 'Strip length, colour, price';
+
+  @override
+  String get ceilingFinish => 'Finish';
+
+  @override
+  String get ceilingFilmMatte => 'Matte';
+
+  @override
+  String get ceilingFilmGlossy => 'Glossy';
+
+  @override
+  String get ceilingNeedFinish => 'Choose the finish';
+
+  @override
+  String get ceilingColor => 'Colour';
+
+  @override
+  String get ceilingColorOptional => 'Colour (optional)';
+
+  @override
+  String get ceilingNeedColor => 'Choose the colour';
+
+  @override
+  String get ceilingSheetHint => 'One sheet\'s size, mm. Usually 1200×2500.';
+
+  @override
+  String get ceilingThickness => 'Thickness, mm (optional)';
+
+  @override
+  String get ceilingThicknessInvalid => 'Between 6 and 25 mm';
+
+  @override
+  String get ceilingLength => 'Length, m';
+
+  @override
+  String get ceilingLengthHint =>
+      'The length of one piece (roll, strip). If you sell by the metre, enter 1.';
+
+  @override
+  String get ceilingNeedLength => 'Enter the length';
+
+  @override
+  String get ceilingPricePerM2 => 'Price, so\'m/m²';
+
+  @override
+  String get ceilingPricePerSheet => 'Price, so\'m/sheet';
+
+  @override
+  String get ceilingPricePerPiece => 'Price, so\'m/piece';
+
+  @override
+  String get ceilingPhotoHint =>
+      'A photo is optional: the Studio shows the name, price and colour.';
+
+  @override
+  String ceilingAddTitle(String kind) {
+    return 'Add: $kind';
+  }
+
+  @override
+  String ceilingEditTitle(String kind) {
+    return 'Edit: $kind';
+  }
+
+  @override
+  String ceilingLengthInvalid(String min, String max) {
+    return 'Between $min and $max m';
+  }
 }

@@ -9,7 +9,21 @@ enum SellerMaterialCategory {
   laminat,
   boyoq,
   eshik,
-  deraza;
+  deraza,
+  // Ceiling materials (seller catalogue step 3, 2026-12-14).
+  natyajnoy,
+  gipsokarton,
+  profil,
+  ledLenta,
+  galtel;
+
+  /// The category as the server names it.
+  String get apiName => this == ledLenta ? 'led_lenta' : name;
+
+  bool get isCeiling => ceilingKinds.contains(this);
+
+  /// The ceiling materials, in the order the «Shift» sheet offers them.
+  static const ceilingKinds = [natyajnoy, gipsokarton, profil, ledLenta, galtel];
 
   static SellerMaterialCategory? parse(Object? raw) => switch (raw) {
         'plitka' => plitka,
@@ -18,6 +32,11 @@ enum SellerMaterialCategory {
         'boyoq' => boyoq,
         'eshik' => eshik,
         'deraza' => deraza,
+        'natyajnoy' => natyajnoy,
+        'gipsokarton' => gipsokarton,
+        'profil' => profil,
+        'led_lenta' => ledLenta,
+        'galtel' => galtel,
         _ => null,
       };
 }
@@ -28,6 +47,7 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.boyoq => '/business/add-paint',
       SellerMaterialCategory.eshik => '/business/add-door',
       SellerMaterialCategory.deraza => '/business/add-window',
+      final c when c.isCeiling => '/business/add-ceiling/${c.apiName}',
       _ => '/business/add-board',
     };
 
@@ -41,6 +61,10 @@ String sellerMaterialRoute(SellerMaterial m) => switch (m.category) {
 /// double_hinged | sliding | double_sliding) and [doorUse] (ichki | kirish), a window
 /// its [windowOpening] (fixed | casement | tilt_turn | sliding), [frameMaterial] (pvc |
 /// aluminum | wood) and [glazing] (1–3 panes); both may have a [colorHex] and [brand].
+/// Ceiling materials (2026-12-14): a stretch film per m² with its [finish] (matte|glossy)
+/// and [colorHex]; a gypsum board by the sheet, [widthMm]×[heightMm] and maybe
+/// [thicknessMm]; a profile, LED strip or cornice by the piece, [packQty] metres long (a
+/// cornice may have a [colorHex]).
 class SellerMaterial {
   const SellerMaterial({
     required this.id,
@@ -99,6 +123,7 @@ class SellerMaterial {
 
   bool get isTile => category == SellerMaterialCategory.plitka;
   bool get isPaint => category == SellerMaterialCategory.boyoq;
+  bool get isCeiling => category.isCeiling;
   bool get isOpening => category == SellerMaterialCategory.eshik || category == SellerMaterialCategory.deraza;
 
   factory SellerMaterial.fromJson(Map<String, dynamic> json) => SellerMaterial(

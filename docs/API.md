@@ -171,6 +171,18 @@ Eshik: `door_kind` `hinged`|`double_hinged`|`sliding`|`double_sliding`, `door_us
 `WallElement.shop_material_id` / `shop_photo_url` ga yoziladi va smetada «Eshik: …» /
 «Deraza: …» dona narxida hisoblanadi. Ilovada: `addOpening` / `updateOpening`, forma
 `/business/add-door` va `/business/add-window` (`AddOpeningScreen`).
+**Do'kon shift materiallari** (`/seller/materials`, 2026-12-14, katalog 3-qadam): har biri
+o'z `category`si, u smeta kaliti ham (`smeta_key`); `file` ixtiyoriy, `brand` ixtiyoriy.
+`natyajnoy` — m² bilan (`unit=m2`), `finish` `matte`|`glossy` va `color_hex` majburiy.
+`gipsokarton` — list bilan (`unit=dona`), `width_mm` × `height_mm` (500–1500 × 1500–4000),
+ixtiyoriy `thickness_mm` (6–25); server `pack_qty` = list maydoni m², `pack_unit=m2` qo'yadi.
+`profil` (0.5–6 m), `led_lenta` (0.5–100 m), `galtel` (0.5–4 m) — dona bilan, `pack_qty` =
+bitta dona uzunligi (`pack_unit=m`); `galtel`da ixtiyoriy `color_hex`. Narx yoki shu
+maydonlar o'zgarsa `approved` → `pending`; tur boshqasiga aylanmaydi. Tasdiqlangani Studio
+«Shift» panelidagi do'kon ro'yxatlarida (do'kon nomi, narxi, o'lchami/uzunligi, rangi bilan);
+tanlangan plyonka shiftga o'z rangi va yuzasini beradi va smetada «Natyajnoy shift: …» o'z
+m² narxida hisoblanadi. Ilovada: `addCeiling` / `updateCeiling`, kartochka «Shift» → tur
+varag'i → `/business/add-ceiling/<category>` (`AddCeilingScreen`).
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
 `thickness_mm` maydonlarini qaytaradi.

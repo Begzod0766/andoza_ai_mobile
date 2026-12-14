@@ -3942,4 +3942,112 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get openingPrice => 'Цена за штуку, сум';
+
+  @override
+  String get addTypeCeiling => 'Потолок';
+
+  @override
+  String get addTypeCeilingHint =>
+      'Плёнка, гипсокартон, профиль, лента, галтель';
+
+  @override
+  String get ceilingTypeTitle => 'Какой материал для потолка?';
+
+  @override
+  String get ceilingFilm => 'Натяжная плёнка';
+
+  @override
+  String get ceilingFilmHint => 'Цена за м², фактура, цвет';
+
+  @override
+  String get ceilingBoard => 'Гипсокартон';
+
+  @override
+  String get ceilingBoardHint => 'Размер листа, цена листа';
+
+  @override
+  String get ceilingProfile => 'Профиль';
+
+  @override
+  String get ceilingProfileHint => 'Длина, цена за штуку';
+
+  @override
+  String get ceilingStrip => 'LED-лента';
+
+  @override
+  String get ceilingStripHint => 'Длина катушки, цена';
+
+  @override
+  String get ceilingCornice => 'Галтель';
+
+  @override
+  String get ceilingCorniceHint => 'Длина планки, цвет, цена';
+
+  @override
+  String get ceilingFinish => 'Фактура';
+
+  @override
+  String get ceilingFilmMatte => 'Матовая';
+
+  @override
+  String get ceilingFilmGlossy => 'Глянцевая';
+
+  @override
+  String get ceilingNeedFinish => 'Выберите фактуру';
+
+  @override
+  String get ceilingColor => 'Цвет';
+
+  @override
+  String get ceilingColorOptional => 'Цвет (необязательно)';
+
+  @override
+  String get ceilingNeedColor => 'Выберите цвет';
+
+  @override
+  String get ceilingSheetHint => 'Размер одного листа, мм. Обычно 1200×2500.';
+
+  @override
+  String get ceilingThickness => 'Толщина, мм (необязательно)';
+
+  @override
+  String get ceilingThicknessInvalid => 'От 6 до 25 мм';
+
+  @override
+  String get ceilingLength => 'Длина, м';
+
+  @override
+  String get ceilingLengthHint =>
+      'Длина одной штуки (катушки, планки). Если продаёте метрами, укажите 1.';
+
+  @override
+  String get ceilingNeedLength => 'Укажите длину';
+
+  @override
+  String get ceilingPricePerM2 => 'Цена, сум/м²';
+
+  @override
+  String get ceilingPricePerSheet => 'Цена, сум/лист';
+
+  @override
+  String get ceilingPricePerPiece => 'Цена, сум/шт.';
+
+  @override
+  String get ceilingPhotoHint =>
+      'Фото необязательно: в Студии видны название, цена и цвет.';
+
+  @override
+  String ceilingAddTitle(String kind) {
+    return 'Добавить: $kind';
+  }
+
+  @override
+  String ceilingEditTitle(String kind) {
+    return 'Изменить: $kind';
+  }
+
+  @override
+  String ceilingLengthInvalid(String min, String max) {
+    return 'От $min до $max м';
+  }
 }
