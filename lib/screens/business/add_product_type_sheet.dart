@@ -3,12 +3,15 @@ import 'package:go_router/go_router.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
+import '../../models/seller_material.dart';
+import 'add_ceiling_screen.dart' show ceilingKindIcon;
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper, tile, board, paint, door, window }
+enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling }
 
 /// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile,
-/// parquet/laminate (2026-12-12), wall paint, a door or a window (2026-12-14), then opens that form. Furniture and wallpaper are different forms (a 3D
+/// parquet/laminate (2026-12-12), wall paint, a door or a window (2026-12-14) or a ceiling material
+/// (2026-12-14: «Shift» asks which one in a second sheet), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -24,6 +27,17 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     builder: (ctx) => const _AddProductTypeSheet(),
   );
   if (type == null || !context.mounted) return type;
+  if (type == AddProductType.ceiling) {
+    final kind = await showModalBottomSheet<SellerMaterialCategory>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => const _CeilingTypeSheet(),
+    );
+    if (kind == null || !context.mounted) return null;
+    await context.push('/business/add-ceiling/${kind.apiName}');
+    return type;
+  }
   await context.push(switch (type) {
     AddProductType.furniture => '/business/products/new',
     AddProductType.wallpaper => '/business/add-wallpaper',
@@ -32,6 +46,7 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     AddProductType.paint => '/business/add-paint',
     AddProductType.door => '/business/add-door',
     AddProductType.window => '/business/add-window',
+    AddProductType.ceiling => throw StateError('opened above'),
   });
   return type;
 }
@@ -97,7 +112,6 @@ class _AddProductTypeSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: DesignTokens.spacingSm),
-            // The seventh card alone on its row, half wide like the others.
             _pair(
               _TypeCard(
                 icon: Icons.window_outlined,
@@ -105,8 +119,56 @@ class _AddProductTypeSheet extends StatelessWidget {
                 hint: l10n.addTypeWindowHint,
                 onTap: () => Navigator.of(context).pop(AddProductType.window),
               ),
-              const SizedBox.shrink(),
+              _TypeCard(
+                icon: Icons.roofing_outlined,
+                title: l10n.addTypeCeiling,
+                hint: l10n.addTypeCeilingHint,
+                onTap: () => Navigator.of(context).pop(AddProductType.ceiling),
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// «Qaysi shift materiali?»: film, board, profile, LED strip or cornice (2026-12-14).
+class _CeilingTypeSheet extends StatelessWidget {
+  const _CeilingTypeSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final cards = [
+      for (final (kind, title, hint) in [
+        (SellerMaterialCategory.natyajnoy, l10n.ceilingFilm, l10n.ceilingFilmHint),
+        (SellerMaterialCategory.gipsokarton, l10n.ceilingBoard, l10n.ceilingBoardHint),
+        (SellerMaterialCategory.profil, l10n.ceilingProfile, l10n.ceilingProfileHint),
+        (SellerMaterialCategory.ledLenta, l10n.ceilingStrip, l10n.ceilingStripHint),
+        (SellerMaterialCategory.galtel, l10n.ceilingCornice, l10n.ceilingCorniceHint),
+      ])
+        _TypeCard(
+          icon: ceilingKindIcon(kind),
+          title: title,
+          hint: hint,
+          onTap: () => Navigator.of(context).pop(kind),
+        ),
+    ];
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(DesignTokens.screenPaddingHorizontal, 0,
+            DesignTokens.screenPaddingHorizontal, DesignTokens.spacingLg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.ceilingTypeTitle, style: DesignTokens.heading3),
+            const SizedBox(height: DesignTokens.spacingMd),
+            for (var i = 0; i < cards.length; i += 2) ...[
+              if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
+              _pair(cards[i], i + 1 < cards.length ? cards[i + 1] : const SizedBox.shrink()),
+            ],
           ],
         ),
       ),

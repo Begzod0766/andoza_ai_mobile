@@ -9,6 +9,7 @@ import '../../models/business_profile.dart';
 import '../../models/seller_material.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
+import 'add_ceiling_screen.dart' show ceilingKindIcon, ceilingKindTitle;
 import 'business_labels.dart';
 import '../../widgets/common/app_image.dart';
 import 'style_chips.dart';
@@ -506,7 +507,21 @@ String finishDetails(AppLocalizations l10n, SellerMaterial m) {
     SellerMaterialCategory.boyoq => l10n.addTypePaint,
     SellerMaterialCategory.eshik => l10n.addTypeDoor,
     SellerMaterialCategory.deraza => l10n.addTypeWindow,
+    final c when c.isCeiling => ceilingKindTitle(l10n, c),
+    _ => '',
   };
+  if (m.isCeiling) {
+    return [
+      kind,
+      if ((m.brand ?? '').isNotEmpty) m.brand!,
+      if (m.colorHex != null) m.colorHex!,
+      if (m.finish == 'matte') l10n.ceilingFilmMatte,
+      if (m.finish == 'glossy') l10n.ceilingFilmGlossy,
+      if (m.widthMm != null && m.heightMm != null) '${m.widthMm}×${m.heightMm} mm',
+      if (m.thicknessMm != null) l10n.shopFinishThickness(_num(m.thicknessMm!)),
+      if (m.packUnit == 'm' && m.packQty != null) '${_num(m.packQty!)} m',
+    ].join(' · ');
+  }
   if (m.isOpening) {
     return [
       kind,
@@ -556,6 +571,7 @@ IconData sellerMaterialIcon(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.boyoq => Icons.format_paint_outlined,
       SellerMaterialCategory.eshik => Icons.door_front_door_outlined,
       SellerMaterialCategory.deraza => Icons.window_outlined,
+      final c when c.isCeiling => ceilingKindIcon(c),
       _ => Icons.view_week_outlined,
     };
 

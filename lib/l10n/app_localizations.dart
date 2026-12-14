@@ -7263,6 +7263,204 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Bir dona narxi, so\'m'**
   String get openingPrice;
+
+  /// «Nima qo'shasiz?» card: ceiling materials.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shift'**
+  String get addTypeCeiling;
+
+  /// Ceiling card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Plyonka, gipsokarton, profil, lenta, galtel'**
+  String get addTypeCeilingHint;
+
+  /// Second sheet after the Shift card.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi shift materiali?'**
+  String get ceilingTypeTitle;
+
+  /// Ceiling kind: stretch film.
+  ///
+  /// In uz, this message translates to:
+  /// **'Natyajnoy plyonka'**
+  String get ceilingFilm;
+
+  /// Stretch film card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'m² narxi, yuza, rang'**
+  String get ceilingFilmHint;
+
+  /// Ceiling kind: gypsum board.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gipsokarton'**
+  String get ceilingBoard;
+
+  /// Gypsum board card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'List o\'lchami, list narxi'**
+  String get ceilingBoardHint;
+
+  /// Ceiling kind: frame profile.
+  ///
+  /// In uz, this message translates to:
+  /// **'Profil'**
+  String get ceilingProfile;
+
+  /// Profile card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Uzunligi, dona narxi'**
+  String get ceilingProfileHint;
+
+  /// Ceiling kind: LED strip.
+  ///
+  /// In uz, this message translates to:
+  /// **'LED lenta'**
+  String get ceilingStrip;
+
+  /// LED strip card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'O\'ram uzunligi, narxi'**
+  String get ceilingStripHint;
+
+  /// Ceiling kind: cornice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Galtel'**
+  String get ceilingCornice;
+
+  /// Cornice card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Polosa uzunligi, rang, narx'**
+  String get ceilingCorniceHint;
+
+  /// Film form: matte or glossy.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuzasi'**
+  String get ceilingFinish;
+
+  /// Film finish chip.
+  ///
+  /// In uz, this message translates to:
+  /// **'Mat'**
+  String get ceilingFilmMatte;
+
+  /// Film finish chip.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yaltiroq'**
+  String get ceilingFilmGlossy;
+
+  /// Film form error.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuzasini tanlang'**
+  String get ceilingNeedFinish;
+
+  /// Film form: colour.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rangi'**
+  String get ceilingColor;
+
+  /// Cornice form: colour.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rangi (ixtiyoriy)'**
+  String get ceilingColorOptional;
+
+  /// Film form error.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rangini tanlang'**
+  String get ceilingNeedColor;
+
+  /// Board form: size hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bitta list o\'lchami, mm. Odatda 1200×2500.'**
+  String get ceilingSheetHint;
+
+  /// Board form: thickness.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qalinligi, mm (ixtiyoriy)'**
+  String get ceilingThickness;
+
+  /// Board form: thickness out of bounds.
+  ///
+  /// In uz, this message translates to:
+  /// **'6 dan 25 mm gacha bo\'lsin'**
+  String get ceilingThicknessInvalid;
+
+  /// Profile/strip/cornice form: length of one piece.
+  ///
+  /// In uz, this message translates to:
+  /// **'Uzunligi, m'**
+  String get ceilingLength;
+
+  /// Length hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bitta dona (o\'ram, polosa) uzunligi. Metrlab sotsangiz 1 yozing.'**
+  String get ceilingLengthHint;
+
+  /// Length error.
+  ///
+  /// In uz, this message translates to:
+  /// **'Uzunligini kiriting'**
+  String get ceilingNeedLength;
+
+  /// Film price label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxi, so\'m/m²'**
+  String get ceilingPricePerM2;
+
+  /// Board price label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxi, so\'m/list'**
+  String get ceilingPricePerSheet;
+
+  /// Profile/strip/cornice price label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxi, so\'m/dona'**
+  String get ceilingPricePerPiece;
+
+  /// Ceiling form photo hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm ixtiyoriy: Studioda nomi, narxi va rangi ko\'rinadi.'**
+  String get ceilingPhotoHint;
+
+  /// Ceiling form title (new).
+  ///
+  /// In uz, this message translates to:
+  /// **'{kind} qo\'shish'**
+  String ceilingAddTitle(String kind);
+
+  /// Ceiling form title (edit).
+  ///
+  /// In uz, this message translates to:
+  /// **'{kind}ni tahrirlash'**
+  String ceilingEditTitle(String kind);
+
+  /// Length out of bounds.
+  ///
+  /// In uz, this message translates to:
+  /// **'{min} dan {max} m gacha bo\'lsin'**
+  String ceilingLengthInvalid(String min, String max);
 }
 
 class _AppLocalizationsDelegate

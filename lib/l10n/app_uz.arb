@@ -4290,5 +4290,147 @@
   "openingPrice": "Bir dona narxi, so'm",
   "@openingPrice": {
     "description": "Door/window form: price field."
+  },
+  "addTypeCeiling": "Shift",
+  "@addTypeCeiling": {
+    "description": "«Nima qo'shasiz?» card: ceiling materials."
+  },
+  "addTypeCeilingHint": "Plyonka, gipsokarton, profil, lenta, galtel",
+  "@addTypeCeilingHint": {
+    "description": "Ceiling card hint."
+  },
+  "ceilingTypeTitle": "Qaysi shift materiali?",
+  "@ceilingTypeTitle": {
+    "description": "Second sheet after the Shift card."
+  },
+  "ceilingFilm": "Natyajnoy plyonka",
+  "@ceilingFilm": {
+    "description": "Ceiling kind: stretch film."
+  },
+  "ceilingFilmHint": "m² narxi, yuza, rang",
+  "@ceilingFilmHint": {
+    "description": "Stretch film card hint."
+  },
+  "ceilingBoard": "Gipsokarton",
+  "@ceilingBoard": {
+    "description": "Ceiling kind: gypsum board."
+  },
+  "ceilingBoardHint": "List o'lchami, list narxi",
+  "@ceilingBoardHint": {
+    "description": "Gypsum board card hint."
+  },
+  "ceilingProfile": "Profil",
+  "@ceilingProfile": {
+    "description": "Ceiling kind: frame profile."
+  },
+  "ceilingProfileHint": "Uzunligi, dona narxi",
+  "@ceilingProfileHint": {
+    "description": "Profile card hint."
+  },
+  "ceilingStrip": "LED lenta",
+  "@ceilingStrip": {
+    "description": "Ceiling kind: LED strip."
+  },
+  "ceilingStripHint": "O'ram uzunligi, narxi",
+  "@ceilingStripHint": {
+    "description": "LED strip card hint."
+  },
+  "ceilingCornice": "Galtel",
+  "@ceilingCornice": {
+    "description": "Ceiling kind: cornice."
+  },
+  "ceilingCorniceHint": "Polosa uzunligi, rang, narx",
+  "@ceilingCorniceHint": {
+    "description": "Cornice card hint."
+  },
+  "ceilingFinish": "Yuzasi",
+  "@ceilingFinish": {
+    "description": "Film form: matte or glossy."
+  },
+  "ceilingFilmMatte": "Mat",
+  "@ceilingFilmMatte": {
+    "description": "Film finish chip."
+  },
+  "ceilingFilmGlossy": "Yaltiroq",
+  "@ceilingFilmGlossy": {
+    "description": "Film finish chip."
+  },
+  "ceilingNeedFinish": "Yuzasini tanlang",
+  "@ceilingNeedFinish": {
+    "description": "Film form error."
+  },
+  "ceilingColor": "Rangi",
+  "@ceilingColor": {
+    "description": "Film form: colour."
+  },
+  "ceilingColorOptional": "Rangi (ixtiyoriy)",
+  "@ceilingColorOptional": {
+    "description": "Cornice form: colour."
+  },
+  "ceilingNeedColor": "Rangini tanlang",
+  "@ceilingNeedColor": {
+    "description": "Film form error."
+  },
+  "ceilingSheetHint": "Bitta list o'lchami, mm. Odatda 1200×2500.",
+  "@ceilingSheetHint": {
+    "description": "Board form: size hint."
+  },
+  "ceilingThickness": "Qalinligi, mm (ixtiyoriy)",
+  "@ceilingThickness": {
+    "description": "Board form: thickness."
+  },
+  "ceilingThicknessInvalid": "6 dan 25 mm gacha bo'lsin",
+  "@ceilingThicknessInvalid": {
+    "description": "Board form: thickness out of bounds."
+  },
+  "ceilingLength": "Uzunligi, m",
+  "@ceilingLength": {
+    "description": "Profile/strip/cornice form: length of one piece."
+  },
+  "ceilingLengthHint": "Bitta dona (o'ram, polosa) uzunligi. Metrlab sotsangiz 1 yozing.",
+  "@ceilingLengthHint": {
+    "description": "Length hint."
+  },
+  "ceilingNeedLength": "Uzunligini kiriting",
+  "@ceilingNeedLength": {
+    "description": "Length error."
+  },
+  "ceilingPricePerM2": "Narxi, so'm/m²",
+  "@ceilingPricePerM2": {
+    "description": "Film price label."
+  },
+  "ceilingPricePerSheet": "Narxi, so'm/list",
+  "@ceilingPricePerSheet": {
+    "description": "Board price label."
+  },
+  "ceilingPricePerPiece": "Narxi, so'm/dona",
+  "@ceilingPricePerPiece": {
+    "description": "Profile/strip/cornice price label."
+  },
+  "ceilingPhotoHint": "Rasm ixtiyoriy: Studioda nomi, narxi va rangi ko'rinadi.",
+  "@ceilingPhotoHint": {
+    "description": "Ceiling form photo hint."
+  },
+  "ceilingAddTitle": "{kind} qo'shish",
+  "@ceilingAddTitle": {
+    "description": "Ceiling form title (new).",
+    "placeholders": {
+      "kind": { "type": "String" }
+    }
+  },
+  "ceilingEditTitle": "{kind}ni tahrirlash",
+  "@ceilingEditTitle": {
+    "description": "Ceiling form title (edit).",
+    "placeholders": {
+      "kind": { "type": "String" }
+    }
+  },
+  "ceilingLengthInvalid": "{min} dan {max} m gacha bo'lsin",
+  "@ceilingLengthInvalid": {
+    "description": "Length out of bounds.",
+    "placeholders": {
+      "min": { "type": "String" },
+      "max": { "type": "String" }
+    }
   }
 }

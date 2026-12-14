@@ -167,7 +167,7 @@ class SellerMaterialRepository {
       _client.uploadFiles<SellerMaterial>(
         _path,
         files: [('file', bytes, filename, contentType)],
-        fields: {'category': category.name, 'name': name, 'price_uzs': priceUzs.toString(), ...fields},
+        fields: {'category': category.apiName, 'name': name, 'price_uzs': priceUzs.toString(), ...fields},
         fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
       );
 
@@ -192,6 +192,39 @@ class SellerMaterialRepository {
         fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
       );
 
+  /// A shop's ceiling material (2026-12-14): film, board, profile, LED strip or cornice; the
+  /// photo is optional. [fields] are the kind's own form fields (finish, width_mm, pack_qty, …).
+  Future<SellerMaterial> addCeiling({
+    required SellerMaterialCategory category,
+    required String name,
+    required int priceUzs,
+    Map<String, String> fields = const {},
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+  }) =>
+      _client.uploadFiles<SellerMaterial>(
+        _path,
+        files: [
+          if (bytes != null) ('file', bytes, filename ?? 'photo.jpg', contentType ?? 'image/jpeg'),
+        ],
+        fields: {'category': category.apiName, 'name': name, 'price_uzs': priceUzs.toString(), ...fields},
+        fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
+      );
+
+  /// Changes only what is passed; an empty `brand` or `color_hex` in [fields] clears it.
+  Future<SellerMaterial> updateCeiling(
+    String id, {
+    String? name,
+    int? priceUzs,
+    Map<String, String> fields = const {},
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+  }) =>
+      updateOpening(id, name: name, priceUzs: priceUzs, fields: fields, bytes: bytes, filename: filename,
+          contentType: contentType);
+
   Future<void> delete(String id) => _client.delete('$_path/$id');
 
   static Map<String, String> _fields({
@@ -205,7 +238,7 @@ class SellerMaterialRepository {
     double? thicknessMm,
   }) =>
       {
-        'category': ?category?.name,
+        'category': ?category?.apiName,
         'name': ?name,
         'price_uzs': ?priceUzs?.toString(),
         'finish': ?finish,
