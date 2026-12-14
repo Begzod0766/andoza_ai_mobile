@@ -4047,4 +4047,147 @@ class AppLocalizationsEn extends AppLocalizations {
   String ceilingLengthInvalid(String min, String max) {
     return 'Between $min and $max m';
   }
+
+  @override
+  String get addTypeElectrical => 'Electrical';
+
+  @override
+  String get addTypeElectricalHint => 'Sockets, switches, cable, panel, lights';
+
+  @override
+  String get elecTypeTitle => 'Which electrical product?';
+
+  @override
+  String get elecSocket => 'Socket';
+
+  @override
+  String get elecSocketHint => 'Type, colour, price';
+
+  @override
+  String get elecSwitch => 'Switch';
+
+  @override
+  String get elecSwitchHint => '1 or 2 keys, price';
+
+  @override
+  String get elecCable => 'Cable';
+
+  @override
+  String get elecCableHint => 'Cross-section, price per metre';
+
+  @override
+  String get elecPanel => 'Distribution panel';
+
+  @override
+  String get elecPanelHint => 'Modules, price';
+
+  @override
+  String get elecLight => 'Light fixture';
+
+  @override
+  String get elecLightHint => 'Studio light type, price';
+
+  @override
+  String get elecVariant => 'Type';
+
+  @override
+  String get elecNeedVariant => 'Choose the type';
+
+  @override
+  String get elecSocketSingle => 'Single';
+
+  @override
+  String get elecSocketDouble => 'Double';
+
+  @override
+  String get elecSocketMedia => 'Media (TV, internet)';
+
+  @override
+  String get elecSocketPower => 'Cooker (32 A)';
+
+  @override
+  String get elecSocketIp44 => 'Moisture-proof (IP44)';
+
+  @override
+  String get elecSwitchOne => '1 key';
+
+  @override
+  String get elecSwitchTwo => '2 keys';
+
+  @override
+  String get elecCableSection => 'Cross-section (3-core cable)';
+
+  @override
+  String get elecNeedSection => 'Choose the cross-section';
+
+  @override
+  String get elecCableSectionHint =>
+      '3×6 mm² prices the cooker line; the others the room\'s ordinary wiring.';
+
+  @override
+  String get elecPanelModules => 'Number of modules';
+
+  @override
+  String get elecNeedModules => 'Enter the number of modules';
+
+  @override
+  String get elecModulesInvalid => 'Between 2 and 72';
+
+  @override
+  String get elecLightType => 'Light type';
+
+  @override
+  String get elecLightTypeHint =>
+      'When someone places this light type in the Studio, they can pick yours.';
+
+  @override
+  String get elecPricePerMetre => 'Price, so\'m/metre';
+
+  @override
+  String get elecPhotoHint =>
+      'A photo is optional: the Studio shows the name, price and your shop.';
+
+  @override
+  String elecModulesN(int n) {
+    return '$n modules';
+  }
+
+  @override
+  String get lightPendant => 'Pendant';
+
+  @override
+  String get lightChandelier => 'Chandelier';
+
+  @override
+  String get lightCeiling => 'Ceiling light';
+
+  @override
+  String get lightDownlight => 'Downlight';
+
+  @override
+  String get lightSpotlight => 'Spotlight';
+
+  @override
+  String get lightIes => 'IES spot';
+
+  @override
+  String get lightLedPanel => 'LED panel';
+
+  @override
+  String get lightLedLinear => 'LED linear';
+
+  @override
+  String get lightTrack => 'Track';
+
+  @override
+  String get lightLedTrack => 'LED track light';
+
+  @override
+  String get lightBra => 'Wall sconce';
+
+  @override
+  String get lightBath => 'Bathroom light';
+
+  @override
+  String get lightFloorLamp => 'Floor lamp';
 }

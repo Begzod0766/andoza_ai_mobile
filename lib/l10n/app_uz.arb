@@ -4432,5 +4432,192 @@
       "min": { "type": "String" },
       "max": { "type": "String" }
     }
+  },
+  "addTypeElectrical": "Elektr",
+  "@addTypeElectrical": {
+    "description": "Seller \u00abwhat are you adding\u00bb sheet: card for sockets, switches, cable, panels and light fixtures."
+  },
+  "addTypeElectricalHint": "Rozetka, kalit, kabel, shchit, chiroq",
+  "@addTypeElectricalHint": {
+    "description": "Electrical card hint."
+  },
+  "elecTypeTitle": "Qaysi elektr mahsuloti?",
+  "@elecTypeTitle": {
+    "description": "Second sheet after \u00abElektr\u00bb: which kind."
+  },
+  "elecSocket": "Rozetka",
+  "@elecSocket": {
+    "description": "Socket kind name."
+  },
+  "elecSocketHint": "Turi, rangi, narxi",
+  "@elecSocketHint": {
+    "description": "Socket card hint."
+  },
+  "elecSwitch": "Kalit (vyklyuchatel)",
+  "@elecSwitch": {
+    "description": "Switch kind name."
+  },
+  "elecSwitchHint": "1 yoki 2 tugmali, narxi",
+  "@elecSwitchHint": {
+    "description": "Switch card hint."
+  },
+  "elecCable": "Kabel",
+  "@elecCable": {
+    "description": "Cable kind name."
+  },
+  "elecCableHint": "Kesimi, 1 metr narxi",
+  "@elecCableHint": {
+    "description": "Cable card hint."
+  },
+  "elecPanel": "Elektr shchiti",
+  "@elecPanel": {
+    "description": "Panel kind name."
+  },
+  "elecPanelHint": "Modullar soni, narxi",
+  "@elecPanelHint": {
+    "description": "Panel card hint."
+  },
+  "elecLight": "Chiroq",
+  "@elecLight": {
+    "description": "Light fixture kind name (the Studio's light layer types, not 3D lamp models)."
+  },
+  "elecLightHint": "Studiodagi chiroq turi, narxi",
+  "@elecLightHint": {
+    "description": "Light card hint."
+  },
+  "elecVariant": "Turi",
+  "@elecVariant": {
+    "description": "Electrical form: which variant (single/double socket, 1/2-key switch)."
+  },
+  "elecNeedVariant": "Turini tanlang",
+  "@elecNeedVariant": {
+    "description": "Electrical form: no variant chosen."
+  },
+  "elecSocketSingle": "Bitta",
+  "@elecSocketSingle": {
+    "description": "Socket variant: single (smeta rozetka)."
+  },
+  "elecSocketDouble": "Ikkitalik (qo'sh)",
+  "@elecSocketDouble": {
+    "description": "Socket variant: double (smeta rozetka_2)."
+  },
+  "elecSocketMedia": "Media (TV, internet)",
+  "@elecSocketMedia": {
+    "description": "Socket variant: TV/internet (smeta rozetka_media)."
+  },
+  "elecSocketPower": "Plita uchun (32 A)",
+  "@elecSocketPower": {
+    "description": "Socket variant: cooker power socket (smeta rozetka_kuch)."
+  },
+  "elecSocketIp44": "Namga chidamli (IP44)",
+  "@elecSocketIp44": {
+    "description": "Socket variant: IP44 (smeta rozetka_ip44)."
+  },
+  "elecSwitchOne": "1 tugmali",
+  "@elecSwitchOne": {
+    "description": "Switch variant (smeta vyklyuchatel)."
+  },
+  "elecSwitchTwo": "2 tugmali",
+  "@elecSwitchTwo": {
+    "description": "Switch variant (smeta vyklyuchatel_2)."
+  },
+  "elecCableSection": "Kesimi (3 tomirli kabel)",
+  "@elecCableSection": {
+    "description": "Cable form: core cross-section chips."
+  },
+  "elecNeedSection": "Kesimini tanlang",
+  "@elecNeedSection": {
+    "description": "Cable form: none chosen."
+  },
+  "elecCableSectionHint": "3×6 mm² plita liniyasiga, qolganlari xonadagi oddiy simlarga hisoblanadi.",
+  "@elecCableSectionHint": {
+    "description": "Cable form: which estimate line each section prices."
+  },
+  "elecPanelModules": "Modullar soni",
+  "@elecPanelModules": {
+    "description": "Panel form: module count field."
+  },
+  "elecNeedModules": "Modullar sonini kiriting",
+  "@elecNeedModules": {
+    "description": "Panel form: empty."
+  },
+  "elecModulesInvalid": "2 dan 72 gacha bo'lsin",
+  "@elecModulesInvalid": {
+    "description": "Panel form: out of bounds."
+  },
+  "elecLightType": "Chiroq turi",
+  "@elecLightType": {
+    "description": "Light form: which of the Studio's 13 light types."
+  },
+  "elecLightTypeHint": "Studioda shu turdagi chiroq qo'yilganda xaridor sizning chirog'ingizni tanlay oladi.",
+  "@elecLightTypeHint": {
+    "description": "Light form: hint under the type chips."
+  },
+  "elecPricePerMetre": "Narxi, so'm/metr",
+  "@elecPricePerMetre": {
+    "description": "Cable form: price label."
+  },
+  "elecPhotoHint": "Rasm ixtiyoriy: Studioda nomi, narxi va do'koningiz ko'rinadi.",
+  "@elecPhotoHint": {
+    "description": "Electrical form: photo hint."
+  },
+  "elecModulesN": "{n} modul",
+  "@elecModulesN": {
+    "description": "Product list: a panel's module count.",
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "lightPendant": "Osma chiroq",
+  "@lightPendant": {
+    "description": "Studio light type pendant."
+  },
+  "lightChandelier": "Qandil",
+  "@lightChandelier": {
+    "description": "Studio light type chandelier."
+  },
+  "lightCeiling": "Shift chirog'i",
+  "@lightCeiling": {
+    "description": "Studio light type ceiling."
+  },
+  "lightDownlight": "Downlight",
+  "@lightDownlight": {
+    "description": "Studio light type downlight."
+  },
+  "lightSpotlight": "Spot chiroq",
+  "@lightSpotlight": {
+    "description": "Studio light type spotlight."
+  },
+  "lightIes": "IES spot",
+  "@lightIes": {
+    "description": "Studio light type ies."
+  },
+  "lightLedPanel": "LED panel",
+  "@lightLedPanel": {
+    "description": "Studio light type led_panel."
+  },
+  "lightLedLinear": "LED chiziqli",
+  "@lightLedLinear": {
+    "description": "Studio light type led_linear."
+  },
+  "lightTrack": "Trek (shina)",
+  "@lightTrack": {
+    "description": "Studio light type track."
+  },
+  "lightLedTrack": "LED trek chirog'i",
+  "@lightLedTrack": {
+    "description": "Studio light type led_track."
+  },
+  "lightBra": "Bra",
+  "@lightBra": {
+    "description": "Studio light type bra."
+  },
+  "lightBath": "Vanna chirog'i",
+  "@lightBath": {
+    "description": "Studio light type bath."
+  },
+  "lightFloorLamp": "Torsher",
+  "@lightFloorLamp": {
+    "description": "Studio light type floor_lamp."
   }
 }

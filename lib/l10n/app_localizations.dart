@@ -7461,6 +7461,282 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'{min} dan {max} m gacha bo\'lsin'**
   String ceilingLengthInvalid(String min, String max);
+
+  /// Seller «what are you adding» sheet: card for sockets, switches, cable, panels and light fixtures.
+  ///
+  /// In uz, this message translates to:
+  /// **'Elektr'**
+  String get addTypeElectrical;
+
+  /// Electrical card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rozetka, kalit, kabel, shchit, chiroq'**
+  String get addTypeElectricalHint;
+
+  /// Second sheet after «Elektr»: which kind.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaysi elektr mahsuloti?'**
+  String get elecTypeTitle;
+
+  /// Socket kind name.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rozetka'**
+  String get elecSocket;
+
+  /// Socket card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Turi, rangi, narxi'**
+  String get elecSocketHint;
+
+  /// Switch kind name.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kalit (vyklyuchatel)'**
+  String get elecSwitch;
+
+  /// Switch card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 yoki 2 tugmali, narxi'**
+  String get elecSwitchHint;
+
+  /// Cable kind name.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kabel'**
+  String get elecCable;
+
+  /// Cable card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kesimi, 1 metr narxi'**
+  String get elecCableHint;
+
+  /// Panel kind name.
+  ///
+  /// In uz, this message translates to:
+  /// **'Elektr shchiti'**
+  String get elecPanel;
+
+  /// Panel card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Modullar soni, narxi'**
+  String get elecPanelHint;
+
+  /// Light fixture kind name (the Studio's light layer types, not 3D lamp models).
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiroq'**
+  String get elecLight;
+
+  /// Light card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Studiodagi chiroq turi, narxi'**
+  String get elecLightHint;
+
+  /// Electrical form: which variant (single/double socket, 1/2-key switch).
+  ///
+  /// In uz, this message translates to:
+  /// **'Turi'**
+  String get elecVariant;
+
+  /// Electrical form: no variant chosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Turini tanlang'**
+  String get elecNeedVariant;
+
+  /// Socket variant: single (smeta rozetka).
+  ///
+  /// In uz, this message translates to:
+  /// **'Bitta'**
+  String get elecSocketSingle;
+
+  /// Socket variant: double (smeta rozetka_2).
+  ///
+  /// In uz, this message translates to:
+  /// **'Ikkitalik (qo\'sh)'**
+  String get elecSocketDouble;
+
+  /// Socket variant: TV/internet (smeta rozetka_media).
+  ///
+  /// In uz, this message translates to:
+  /// **'Media (TV, internet)'**
+  String get elecSocketMedia;
+
+  /// Socket variant: cooker power socket (smeta rozetka_kuch).
+  ///
+  /// In uz, this message translates to:
+  /// **'Plita uchun (32 A)'**
+  String get elecSocketPower;
+
+  /// Socket variant: IP44 (smeta rozetka_ip44).
+  ///
+  /// In uz, this message translates to:
+  /// **'Namga chidamli (IP44)'**
+  String get elecSocketIp44;
+
+  /// Switch variant (smeta vyklyuchatel).
+  ///
+  /// In uz, this message translates to:
+  /// **'1 tugmali'**
+  String get elecSwitchOne;
+
+  /// Switch variant (smeta vyklyuchatel_2).
+  ///
+  /// In uz, this message translates to:
+  /// **'2 tugmali'**
+  String get elecSwitchTwo;
+
+  /// Cable form: core cross-section chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kesimi (3 tomirli kabel)'**
+  String get elecCableSection;
+
+  /// Cable form: none chosen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kesimini tanlang'**
+  String get elecNeedSection;
+
+  /// Cable form: which estimate line each section prices.
+  ///
+  /// In uz, this message translates to:
+  /// **'3×6 mm² plita liniyasiga, qolganlari xonadagi oddiy simlarga hisoblanadi.'**
+  String get elecCableSectionHint;
+
+  /// Panel form: module count field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Modullar soni'**
+  String get elecPanelModules;
+
+  /// Panel form: empty.
+  ///
+  /// In uz, this message translates to:
+  /// **'Modullar sonini kiriting'**
+  String get elecNeedModules;
+
+  /// Panel form: out of bounds.
+  ///
+  /// In uz, this message translates to:
+  /// **'2 dan 72 gacha bo\'lsin'**
+  String get elecModulesInvalid;
+
+  /// Light form: which of the Studio's 13 light types.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chiroq turi'**
+  String get elecLightType;
+
+  /// Light form: hint under the type chips.
+  ///
+  /// In uz, this message translates to:
+  /// **'Studioda shu turdagi chiroq qo\'yilganda xaridor sizning chirog\'ingizni tanlay oladi.'**
+  String get elecLightTypeHint;
+
+  /// Cable form: price label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Narxi, so\'m/metr'**
+  String get elecPricePerMetre;
+
+  /// Electrical form: photo hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm ixtiyoriy: Studioda nomi, narxi va do\'koningiz ko\'rinadi.'**
+  String get elecPhotoHint;
+
+  /// Product list: a panel's module count.
+  ///
+  /// In uz, this message translates to:
+  /// **'{n} modul'**
+  String elecModulesN(int n);
+
+  /// Studio light type pendant.
+  ///
+  /// In uz, this message translates to:
+  /// **'Osma chiroq'**
+  String get lightPendant;
+
+  /// Studio light type chandelier.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qandil'**
+  String get lightChandelier;
+
+  /// Studio light type ceiling.
+  ///
+  /// In uz, this message translates to:
+  /// **'Shift chirog\'i'**
+  String get lightCeiling;
+
+  /// Studio light type downlight.
+  ///
+  /// In uz, this message translates to:
+  /// **'Downlight'**
+  String get lightDownlight;
+
+  /// Studio light type spotlight.
+  ///
+  /// In uz, this message translates to:
+  /// **'Spot chiroq'**
+  String get lightSpotlight;
+
+  /// Studio light type ies.
+  ///
+  /// In uz, this message translates to:
+  /// **'IES spot'**
+  String get lightIes;
+
+  /// Studio light type led_panel.
+  ///
+  /// In uz, this message translates to:
+  /// **'LED panel'**
+  String get lightLedPanel;
+
+  /// Studio light type led_linear.
+  ///
+  /// In uz, this message translates to:
+  /// **'LED chiziqli'**
+  String get lightLedLinear;
+
+  /// Studio light type track.
+  ///
+  /// In uz, this message translates to:
+  /// **'Trek (shina)'**
+  String get lightTrack;
+
+  /// Studio light type led_track.
+  ///
+  /// In uz, this message translates to:
+  /// **'LED trek chirog\'i'**
+  String get lightLedTrack;
+
+  /// Studio light type bra.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bra'**
+  String get lightBra;
+
+  /// Studio light type bath.
+  ///
+  /// In uz, this message translates to:
+  /// **'Vanna chirog\'i'**
+  String get lightBath;
+
+  /// Studio light type floor_lamp.
+  ///
+  /// In uz, this message translates to:
+  /// **'Torsher'**
+  String get lightFloorLamp;
 }
 
 class _AppLocalizationsDelegate

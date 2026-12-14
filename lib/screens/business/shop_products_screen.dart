@@ -10,6 +10,8 @@ import '../../models/seller_material.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
 import 'add_ceiling_screen.dart' show ceilingKindIcon, ceilingKindTitle;
+import 'add_electrical_screen.dart'
+    show cableSectionText, electricalKindIcon, electricalKindTitle, electricalVariantName;
 import 'business_labels.dart';
 import '../../widgets/common/app_image.dart';
 import 'style_chips.dart';
@@ -508,8 +510,20 @@ String finishDetails(AppLocalizations l10n, SellerMaterial m) {
     SellerMaterialCategory.eshik => l10n.addTypeDoor,
     SellerMaterialCategory.deraza => l10n.addTypeWindow,
     final c when c.isCeiling => ceilingKindTitle(l10n, c),
+    final c when c.isElectrical => electricalKindTitle(l10n, c),
     _ => '',
   };
+  if (m.isElectrical) {
+    // «Rozetka · Ikkitalik (qo'sh) · Schneider · #FFFFFF», «Kabel · 3×2.5 mm²», «Elektr shchiti · 12 modul».
+    return [
+      kind,
+      ?electricalVariantName(l10n, m.category, m.smetaKey),
+      if (m.cableMm2 != null) cableSectionText(m.cableMm2!),
+      if (m.panelModules != null) l10n.elecModulesN(m.panelModules!),
+      if ((m.brand ?? '').isNotEmpty) m.brand!,
+      if (m.colorHex != null) m.colorHex!,
+    ].join(' · ');
+  }
   if (m.isCeiling) {
     return [
       kind,
@@ -572,6 +586,7 @@ IconData sellerMaterialIcon(SellerMaterial m) => switch (m.category) {
       SellerMaterialCategory.eshik => Icons.door_front_door_outlined,
       SellerMaterialCategory.deraza => Icons.window_outlined,
       final c when c.isCeiling => ceilingKindIcon(c),
+      final c when c.isElectrical => electricalKindIcon(c),
       _ => Icons.view_week_outlined,
     };
 
@@ -590,6 +605,7 @@ String sellerMaterialPrice(AppLocalizations l10n, SellerMaterial m) {
     final unit = m.packUnit == 'kg' ? l10n.paintKg : l10n.paintLitre;
     return '${formatSom(m.priceUzs, l10n)} / ${_num(m.packQty!)} $unit';
   }
+  if (m.isElectrical) return formatPricePerUnit(l10n, m.priceUzs, m.category == SellerMaterialCategory.kabel ? 'm' : 'dona');
   return formatPricePerUnit(l10n, m.priceUzs, m.isOpening ? 'dona' : 'm2');
 }
 
