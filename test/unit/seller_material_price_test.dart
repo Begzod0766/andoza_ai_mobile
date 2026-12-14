@@ -32,6 +32,12 @@ void main() {
       SellerMaterialCategory.natyajnoy: l.shopUnitM2,
       SellerMaterialCategory.gipsokarton: l.shopUnitSheet,
       SellerMaterialCategory.kabel: l.shopUnitM,
+      // Building materials (step 7): bags, a roll of tape, skinali per m²; the rest by the piece.
+      SellerMaterialCategory.suvoq: l.shopUnitBag,
+      SellerMaterialCategory.shpatlyovka: l.shopUnitBag,
+      SellerMaterialCategory.plitkaYelimi: l.shopUnitBag,
+      SellerMaterialCategory.gidroLenta: l.shopUnitRoll,
+      SellerMaterialCategory.skinali: l.shopUnitM2,
     };
     for (final c in C) {
       if (c == SellerMaterialCategory.boyoq) continue;

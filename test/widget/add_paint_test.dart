@@ -131,6 +131,21 @@ final _approved = SellerMaterial(
 );
 
 void main() {
+  testWidgets('an enamel name (emal, эмаль, ПФ-115) gets a note that the Studio wall list hides it', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, const AddPaintScreen(pickImage: _pick));
+    final note = find.byKey(const ValueKey('paintEnamelNote'));
+    await t.enterText(find.byKey(const ValueKey('paintName')), 'Polisan Ultra Mat');
+    await t.pumpAndSettle();
+    expect(note, findsNothing);
+    for (final name in ['Emal oq', 'ЭМАЛЬ ПФ белая', 'Krasitel ПФ-115', 'Alkyd enamel']) {
+      await t.enterText(find.byKey(const ValueKey('paintName')), name);
+      await t.pumpAndSettle();
+      expect(note, findsOneWidget, reason: name);
+    }
+    expect(enamelName.hasMatch('pf 115'), isTrue);
+  });
+
   testWidgets('an empty submit names every missing field, but not the photo', (t) async {
     final repo = _FakeRepo();
     await _pump(t, repo, const AddPaintScreen(pickImage: _pick));

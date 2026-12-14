@@ -4486,4 +4486,156 @@ class AppLocalizationsEn extends AppLocalizations {
   String prHeatN(int n) {
     return '$n W';
   }
+
+  @override
+  String get addTypeBuilding => 'Building materials';
+
+  @override
+  String get addTypeBuildingHint =>
+      'Plaster, putty, primer, tile adhesive, grout, waterproofing…';
+
+  @override
+  String get bmTypeTitle => 'Which material?';
+
+  @override
+  String get bmPlaster => 'Plaster';
+
+  @override
+  String get bmPlasterHint => 'Bag, kg';
+
+  @override
+  String get bmPutty => 'Putty';
+
+  @override
+  String get bmPuttyHint => 'Bag, kg';
+
+  @override
+  String get bmPrimer => 'Primer';
+
+  @override
+  String get bmPrimerHint => 'Can or bag, l or kg';
+
+  @override
+  String get bmTileGlue => 'Tile adhesive';
+
+  @override
+  String get bmTileGlueHint => 'Bag, kg';
+
+  @override
+  String get bmGrout => 'Grout';
+
+  @override
+  String get bmGroutHint => 'Pack, kg, with its colour';
+
+  @override
+  String get bmMastic => 'Waterproofing mastic';
+
+  @override
+  String get bmMasticHint => 'Bucket, kg';
+
+  @override
+  String get bmTape => 'Waterproofing tape';
+
+  @override
+  String get bmTapeHint => 'Roll, m';
+
+  @override
+  String get bmSkinali => 'Glass backsplash (skinali)';
+
+  @override
+  String get bmSkinaliHint => 'Price per m²';
+
+  @override
+  String get bmScreed => 'Screed mix';
+
+  @override
+  String get bmScreedHint => 'Bag, kg';
+
+  @override
+  String get bmSilicone => 'Sanitary silicone';
+
+  @override
+  String get bmSiliconeHint => 'Tube';
+
+  @override
+  String get bmPhotoHint =>
+      'A photo is optional: the Studio list shows the name, pack, shop and price.';
+
+  @override
+  String get bmPackKg => 'Pack size, kg';
+
+  @override
+  String get bmPackSize => 'Pack size';
+
+  @override
+  String get bmTapeLength => 'Roll length, m';
+
+  @override
+  String get bmNeedPack => 'Enter the pack size';
+
+  @override
+  String bmPackInvalid(String min, String max, String unit) {
+    return 'Must be $min–$max $unit';
+  }
+
+  @override
+  String bmConsumption(String unit) {
+    return 'Per m², $unit (optional)';
+  }
+
+  @override
+  String get bmConsumptionPlaster => 'Per m² for a 10 mm layer, kg (optional)';
+
+  @override
+  String get bmConsumptionLitre => 'Per m², l';
+
+  @override
+  String get bmConsumptionHint =>
+      'It is on the pack. Left empty, the estimate uses its own norm.';
+
+  @override
+  String get bmNeedConsumptionLitre =>
+      'For a primer in litres, enter the litres per m²';
+
+  @override
+  String get bmPricePerBag => 'Price per bag';
+
+  @override
+  String get bmPricePerPack => 'Price per pack';
+
+  @override
+  String get bmPricePerRoll => 'Price per roll';
+
+  @override
+  String get bmPricePerM2 => 'Price per m²';
+
+  @override
+  String get bmPricePerTube => 'Price per tube';
+
+  @override
+  String get bmColorWhite => 'White';
+
+  @override
+  String get bmColorLightGrey => 'Light grey';
+
+  @override
+  String get bmColorGrey => 'Grey';
+
+  @override
+  String get bmColorAnthracite => 'Anthracite';
+
+  @override
+  String get bmColorBeige => 'Beige';
+
+  @override
+  String get bmColorBlack => 'Black';
+
+  @override
+  String bmConsumptionN(String n, String unit) {
+    return '$n $unit/m²';
+  }
+
+  @override
+  String get paintEnamelNote =>
+      'The name says «enamel» or «ПФ-115»: such enamel is for metal and wood, and the Studio leaves it out of the wall paint list.';
 }

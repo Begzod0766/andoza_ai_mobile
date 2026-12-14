@@ -4495,4 +4495,157 @@ class AppLocalizationsUz extends AppLocalizations {
   String prHeatN(int n) {
     return '$n Vt';
   }
+
+  @override
+  String get addTypeBuilding => 'Qurilish materiallari';
+
+  @override
+  String get addTypeBuildingHint =>
+      'Suvoq, shpaklyovka, grunt, kafel yelimi, zatirka, gidroizolyatsiya…';
+
+  @override
+  String get bmTypeTitle => 'Qaysi material?';
+
+  @override
+  String get bmPlaster => 'Suvoq (shtukaturka)';
+
+  @override
+  String get bmPlasterHint => 'Qop, kg';
+
+  @override
+  String get bmPutty => 'Shpaklyovka';
+
+  @override
+  String get bmPuttyHint => 'Qop, kg';
+
+  @override
+  String get bmPrimer => 'Grunt';
+
+  @override
+  String get bmPrimerHint => 'Kanistra yoki qop, l yoki kg';
+
+  @override
+  String get bmTileGlue => 'Kafel yelimi';
+
+  @override
+  String get bmTileGlueHint => 'Qop, kg';
+
+  @override
+  String get bmGrout => 'Zatirka';
+
+  @override
+  String get bmGroutHint => 'Qadoq, kg, rangi bilan';
+
+  @override
+  String get bmMastic => 'Gidroizolyatsiya mastikasi';
+
+  @override
+  String get bmMasticHint => 'Chelak, kg';
+
+  @override
+  String get bmTape => 'Gidroizolyatsiya lentasi';
+
+  @override
+  String get bmTapeHint => 'Rulon, m';
+
+  @override
+  String get bmSkinali => 'Skinali (shisha fartuk)';
+
+  @override
+  String get bmSkinaliHint => '1 m² narxi';
+
+  @override
+  String get bmScreed => 'Styajka aralashmasi';
+
+  @override
+  String get bmScreedHint => 'Qop, kg';
+
+  @override
+  String get bmSilicone => 'Sanitariya silikoni';
+
+  @override
+  String get bmSiliconeHint => 'Tyubik';
+
+  @override
+  String get bmPhotoHint =>
+      'Rasm ixtiyoriy: Studio ro\'yxatida nomi, qadog\'i, do\'kon va narx ko\'rinadi.';
+
+  @override
+  String get bmPackKg => 'Qadoq hajmi, kg';
+
+  @override
+  String get bmPackSize => 'Qadoq hajmi';
+
+  @override
+  String get bmTapeLength => 'Rulon uzunligi, m';
+
+  @override
+  String get bmNeedPack => 'Qadoq hajmini kiriting';
+
+  @override
+  String bmPackInvalid(String min, String max, String unit) {
+    return '$min–$max $unit bo\'lishi kerak';
+  }
+
+  @override
+  String bmConsumption(String unit) {
+    return '1 m² ga sarf, $unit (ixtiyoriy)';
+  }
+
+  @override
+  String get bmConsumptionPlaster =>
+      '1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)';
+
+  @override
+  String get bmConsumptionLitre => '1 m² ga sarf, l';
+
+  @override
+  String get bmConsumptionHint =>
+      'Qadoqda yoziladi. Bo\'sh qolsa, smeta o\'z me\'yorini oladi.';
+
+  @override
+  String get bmNeedConsumptionLitre =>
+      'Litrli grunt uchun 1 m² ga necha litr ketishini yozing';
+
+  @override
+  String get bmPricePerBag => 'Qop narxi';
+
+  @override
+  String get bmPricePerPack => 'Qadoq narxi';
+
+  @override
+  String get bmPricePerRoll => 'Rulon narxi';
+
+  @override
+  String get bmPricePerM2 => '1 m² narxi';
+
+  @override
+  String get bmPricePerTube => 'Tyubik narxi';
+
+  @override
+  String get bmColorWhite => 'Oq';
+
+  @override
+  String get bmColorLightGrey => 'Och kulrang';
+
+  @override
+  String get bmColorGrey => 'Kulrang';
+
+  @override
+  String get bmColorAnthracite => 'Antratsit';
+
+  @override
+  String get bmColorBeige => 'Bej';
+
+  @override
+  String get bmColorBlack => 'Qora';
+
+  @override
+  String bmConsumptionN(String n, String unit) {
+    return '$n $unit/m²';
+  }
+
+  @override
+  String get paintEnamelNote =>
+      'Nomida «emal» yoki «ПФ-115» bor: bunday emal metall va yog\'och uchun, Studio uni devor bo\'yoqlari ro\'yxatida ko\'rsatmaydi.';
 }

@@ -36,6 +36,7 @@ import '../screens/business/add_finish_screen.dart';
 import '../screens/business/add_ceiling_screen.dart';
 import '../screens/business/add_electrical_screen.dart';
 import '../screens/business/add_plumbing_screen.dart';
+import '../screens/business/add_building_material_screen.dart';
 import '../screens/business/add_plinth_radiator_screen.dart';
 import '../screens/business/add_opening_screen.dart';
 import '../screens/business/add_paint_screen.dart';
@@ -457,6 +458,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddPlinthRadiatorScreen(
           kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.plintus,
+          material: state.extra as SellerMaterial?,
+        ),
+      ),
+      GoRoute(
+        path: '/business/add-building/:kind',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => AddBuildingMaterialScreen(
+          kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.suvoq,
           material: state.extra as SellerMaterial?,
         ),
       ),

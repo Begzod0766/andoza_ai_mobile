@@ -222,6 +222,20 @@ panel: radiatorlar soni × narx). Tahrirda `sections`/`width_mm`/`height_mm`/`he
 tozalanadi (bimetall ↔ panel). Material, o'lcham, uzunlik yoki seksiya o'zgarsa `approved` → `pending`.
 Ilovada: `addPlinthRadiator` / `updatePlinthRadiator`, ikki kartochka «Plintus» va «Radiator» →
 `/business/add-plinth-radiator/<category>` (`AddPlinthRadiatorScreen`).
+**Do'kon qurilish materiallari** (`/seller/materials`, 2026-12-14, katalog 7-qadam): `category` =
+smeta kaliti: `suvoq`, `shpatlyovka`, `plitka_yelimi` (qop), `grunt`, `zatirka`, `gidro_mastika`,
+`styajka` (dona — kanistra, chelak, qadoq), `gidro_lenta` (rulon), `skinali` (m²), `silikon` (dona,
+tyubik). Rasm va `brand` ixtiyoriy. Aralashmalar: `pack_qty` + `pack_unit=kg` majburiy (1–60 kg;
+zatirka 0.5–60, styajka 5–60); `grunt` `pack_unit=litr` ham bo'lishi mumkin (1–30 l), unda
+`consumption_m2` (l/m²) majburiy. `consumption_m2` — 1 m² ga qadoq birligidan qancha ketadi
+(suvoq: 10 mm qatlam uchun), ixtiyoriy; bo'lmasa smeta o'z me'yorini oladi (styajkada yo'q — me'yor
+sm bo'yicha). Lenta: `pack_qty` 1–100 + `pack_unit=m`. `color_hex` ixtiyoriy: zatirka, skinali,
+silikon. Qadoq, birlik yoki sarf o'zgarsa `approved` → `pending`; tahrirda `consumption_m2` bo'sh
+yuborilsa tozalanadi. Smeta: Studio'da tanlangani (`surfaces["smeta:<kalit>"]`), bo'lmasa eng arzoni,
+bo'lmasa me'yor — butun qadoqlar do'kon narxida. Ilovada: `addBuilding` / `updateBuilding`,
+kartochka «Qurilish materiallari» → tur varag'i → `/business/add-building/<category>`
+(`AddBuildingMaterialScreen`). Bo'yoq formasida nomida «emal», «эмаль», «ПФ-115» (Studio'ning
+`wallPaint.ts` regex'i) bo'lsa, Studio devor ro'yxatida ko'rsatmasligi haqida eslatma chiqadi.
 `GET /materials` endi `surface=pol|devor` filtrini ham oladi (kafel; `both` va
 belgilanmaganlar ikkalasida chiqadi) va `finish`, `tile_w_mm`, `tile_h_mm`, `surface`,
 `thickness_mm` maydonlarini qaytaradi.

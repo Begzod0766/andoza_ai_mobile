@@ -4,13 +4,14 @@ import 'package:go_router/go_router.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/seller_material.dart';
+import 'add_building_material_screen.dart' show buildingKindHint, buildingKindIcon, buildingKindTitle;
 import 'add_ceiling_screen.dart' show ceilingKindIcon;
 import 'add_electrical_screen.dart' show electricalKindIcon;
 import 'add_plinth_radiator_screen.dart' show plinthRadiatorIcon;
 import 'add_plumbing_screen.dart' show plumbingKindIcon;
 
 /// Which kind of product a shop is about to add.
-enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling, electrical, plumbing, plinth, radiator }
+enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ceiling, electrical, plumbing, plinth, radiator, building }
 
 /// "Nima qo'shasiz?": asks whether the new product is furniture, wallpaper, tile,
 /// parquet/laminate (2026-12-12), wall paint, a door or a window (2026-12-14) or a ceiling material
@@ -18,7 +19,9 @@ enum AddProductType { furniture, wallpaper, tile, board, paint, door, window, ce
 /// «Elektr» asks socket, switch, cable, panel or light in a second sheet) or a plumbing part
 /// (2026-12-14: «Santexnika» asks mixer, trap, rail, heater, frame or other part) or a skirting board
 /// or a radiator (2026-12-14: two cards of their own, so the grid stays six even pairs and each
-/// form is one tap away), then opens that form. Furniture and wallpaper are different forms (a 3D
+/// form is one tap away) or a building material (2026-12-14: «Qurilish materiallari», one card across
+/// the sheet's foot, asks plaster, putty, primer, adhesive, grout, mastic, tape, skinali, screed or
+/// silicone in a second sheet), then opens that form. Furniture and wallpaper are different forms (a 3D
 /// model from a photo vs. a flat texture with a roll size), so the choice is
 /// made before either opens instead of linking one form from the other.
 ///
@@ -67,6 +70,17 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     await context.push('/business/add-plumbing/${kind.apiName}');
     return type;
   }
+  if (type == AddProductType.building) {
+    final kind = await showModalBottomSheet<SellerMaterialCategory>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (ctx) => const _BuildingTypeSheet(),
+    );
+    if (kind == null || !context.mounted) return null;
+    await context.push('/business/add-building/${kind.apiName}');
+    return type;
+  }
   await context.push(switch (type) {
     AddProductType.furniture => '/business/products/new',
     AddProductType.wallpaper => '/business/add-wallpaper',
@@ -77,7 +91,8 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     AddProductType.window => '/business/add-window',
     AddProductType.plinth => '/business/add-plinth-radiator/plintus',
     AddProductType.radiator => '/business/add-plinth-radiator/radiator',
-    AddProductType.ceiling || AddProductType.electrical || AddProductType.plumbing => throw StateError('opened above'),
+    AddProductType.ceiling || AddProductType.electrical || AddProductType.plumbing || AddProductType.building =>
+      throw StateError('opened above'),
   });
   return type;
 }
@@ -186,6 +201,14 @@ class _AddProductTypeSheet extends StatelessWidget {
                 hint: l10n.addTypeRadiatorHint,
                 onTap: () => Navigator.of(context).pop(AddProductType.radiator),
               ),
+            ),
+            const SizedBox(height: DesignTokens.spacingSm),
+            // The thirteenth card (step 7) spans the row: the materials the estimate buys by the pack.
+            _TypeCard(
+              icon: Icons.construction_outlined,
+              title: l10n.addTypeBuilding,
+              hint: l10n.addTypeBuildingHint,
+              onTap: () => Navigator.of(context).pop(AddProductType.building),
             ),
           ],
         ),
@@ -324,6 +347,45 @@ class _PlumbingTypeSheet extends StatelessWidget {
   }
 }
 
+/// «Qaysi material?»: plaster, putty, primer, tile adhesive, grout, mastic, tape, skinali, screed mix or
+/// silicone (2026-12-14).
+class _BuildingTypeSheet extends StatelessWidget {
+  const _BuildingTypeSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final cards = [
+      for (final kind in SellerMaterialCategory.buildingKinds)
+        _TypeCard(
+          key: ValueKey('bmType${kind.apiName}'),
+          icon: buildingKindIcon(kind),
+          title: buildingKindTitle(l10n, kind),
+          hint: buildingKindHint(l10n, kind),
+          onTap: () => Navigator.of(context).pop(kind),
+        ),
+    ];
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(DesignTokens.screenPaddingHorizontal, 0,
+            DesignTokens.screenPaddingHorizontal, DesignTokens.spacingLg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l10n.bmTypeTitle, style: DesignTokens.heading3),
+            const SizedBox(height: DesignTokens.spacingMd),
+            for (var i = 0; i < cards.length; i += 2) ...[
+              if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
+              _pair(cards[i], i + 1 < cards.length ? cards[i + 1] : const SizedBox.shrink()),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 /// Two cards side by side, as tall as the taller one.
 Widget _pair(Widget a, Widget b) => IntrinsicHeight(
       child: Row(
@@ -338,6 +400,7 @@ Widget _pair(Widget a, Widget b) => IntrinsicHeight(
 
 class _TypeCard extends StatelessWidget {
   const _TypeCard({
+    super.key,
     required this.icon,
     required this.title,
     required this.hint,

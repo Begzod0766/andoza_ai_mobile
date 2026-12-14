@@ -25,7 +25,9 @@ Future<GoRouter> _pump(WidgetTester t) async {
       for (final k in ['rozetka', 'vyklyuchatel', 'kabel', 'shchit', 'chiroq']) '/business/add-electrical/$k',
       for (final k in ['smesitel', 'sifon', 'sochiq_quritgich', 'boyler', 'installyatsiya', 'santex_qism'])
         '/business/add-plumbing/$k',
-      for (final k in ['plintus', 'radiator']) '/business/add-plinth-radiator/$k'])
+      for (final k in ['plintus', 'radiator']) '/business/add-plinth-radiator/$k',
+      for (final k in ['suvoq', 'shpatlyovka', 'grunt', 'plitka_yelimi', 'zatirka', 'gidro_mastika', 'gidro_lenta',
+        'skinali', 'styajka', 'silikon']) '/business/add-building/$k'])
       GoRoute(path: p, builder: (_, _) => Scaffold(body: Text('page $p'))),
   ]);
   await t.pumpWidget(MaterialApp.router(
@@ -40,10 +42,10 @@ Future<GoRouter> _pump(WidgetTester t) async {
 }
 
 void main() {
-  testWidgets('the sheet offers twelve kinds', (t) async {
+  testWidgets('the sheet offers thirteen kinds', (t) async {
     await _pump(t);
     for (final title in ['Mebel', 'Oboy', 'Kafel', 'Parket / laminat', "Bo'yoq", 'Eshik', 'Deraza', 'Shift', 'Elektr', 'Santexnika',
-      'Plintus', 'Radiator']) {
+      'Plintus', 'Radiator', 'Qurilish materiallari']) {
       expect(find.text(title), findsOneWidget, reason: title);
     }
     expect(t.takeException(), isNull);
@@ -141,6 +143,22 @@ void main() {
     await t.tap(find.text('Radiator'));
     await t.pumpAndSettle();
     expect(find.text('page /business/add-plinth-radiator/radiator'), findsOneWidget);
+  });
+
+  testWidgets('Qurilish materiallari asks which material, then opens its form (2026-12-14, step 7)', (t) async {
+    await _pump(t);
+    await t.ensureVisible(find.text('Qurilish materiallari'));
+    await t.tap(find.text('Qurilish materiallari'));
+    await t.pumpAndSettle();
+    expect(find.text('Qaysi material?'), findsOneWidget);
+    for (final title in ['Suvoq (shtukaturka)', 'Shpaklyovka', 'Grunt', 'Kafel yelimi', 'Zatirka', 'Gidroizolyatsiya mastikasi',
+      'Gidroizolyatsiya lentasi', 'Skinali (shisha fartuk)', 'Styajka aralashmasi', 'Sanitariya silikoni']) {
+      expect(find.text(title), findsOneWidget, reason: title);
+    }
+    await t.ensureVisible(find.text('Grunt'));
+    await t.tap(find.text('Grunt'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-building/grunt'), findsOneWidget);
   });
 
   testWidgets('closing the ceiling sheet opens nothing', (t) async {
