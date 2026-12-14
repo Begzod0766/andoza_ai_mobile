@@ -134,12 +134,12 @@ class _ProductsRow extends ConsumerWidget {
                     for (final m in finishes)
                       _ModelCard(
                         imageUrl: m.imageUrl,
-                        fallbackIcon: m.isTile ? Icons.grid_on_outlined : Icons.view_week_outlined,
+                        fallbackIcon: sellerMaterialIcon(m),
                         name: m.name,
                         price: m.priceUzs,
                         status: m.status,
                         onTap: () => context
-                            .push(m.isTile ? '/business/add-tile' : '/business/add-board', extra: m)
+                            .push(sellerMaterialRoute(m), extra: m)
                             .then((_) => ref.invalidate(shopMaterialsProvider)),
                       ),
                   ],

@@ -169,6 +169,12 @@ class _ShopProductsScreenState extends ConsumerState<ShopProductsScreen>
             subtitle: Text(l10n.addTypeBoardHint),
             onTap: () => Navigator.of(ctx).pop('/business/add-board'),
           ),
+          ListTile(
+            leading: const Icon(Icons.format_paint_outlined, color: DesignTokens.primaryBlue),
+            title: Text(l10n.addTypePaint),
+            subtitle: Text(l10n.addTypePaintHint),
+            onTap: () => Navigator.of(ctx).pop('/business/add-paint'),
+          ),
         ]),
       ),
     );
@@ -490,13 +496,24 @@ class _FinishList extends ConsumerWidget {
   }
 }
 
-/// «Kafel · 60×60 sm · Glyanets · Pol» or «Laminat · 8 mm».
+/// «Kafel · 60×60 sm · Glyanets · Pol», «Laminat · 8 mm» or «Bo'yoq · Polisan · #F5F0E8 · Yarim mat».
 String finishDetails(AppLocalizations l10n, SellerMaterial m) {
   final kind = switch (m.category) {
     SellerMaterialCategory.plitka => l10n.addTypeTile,
     SellerMaterialCategory.parket => l10n.finishParket,
     SellerMaterialCategory.laminat => l10n.finishLaminat,
+    SellerMaterialCategory.boyoq => l10n.addTypePaint,
   };
+  if (m.isPaint) {
+    return [
+      kind,
+      if ((m.brand ?? '').isNotEmpty) m.brand!,
+      if (m.colorHex != null) m.colorHex!,
+      if (m.finish == 'matte') l10n.finishMatte,
+      if (m.finish == 'satin') l10n.paintSatin,
+      if (m.finish == 'glossy') l10n.finishGlossy,
+    ].join(' · ');
+  }
   return [
     kind,
     if (m.tileWMm != null && m.tileHMm != null)
@@ -510,13 +527,37 @@ String finishDetails(AppLocalizations l10n, SellerMaterial m) {
   ].join(' · ');
 }
 
+/// The icon for a material with no photo.
+IconData sellerMaterialIcon(SellerMaterial m) => switch (m.category) {
+      SellerMaterialCategory.plitka => Icons.grid_on_outlined,
+      SellerMaterialCategory.boyoq => Icons.format_paint_outlined,
+      _ => Icons.view_week_outlined,
+    };
+
+/// A paint's own colour, for its tile when it has no photo.
+Color? paintColor(SellerMaterial m) {
+  final hex = m.colorHex;
+  if (!m.isPaint || hex == null || hex.length != 7) return null;
+  final v = int.tryParse(hex.substring(1), radix: 16);
+  return v == null ? null : Color(0xFF000000 | v);
+}
+
+/// «150 000 so'm/m²», or a paint's price per can: «99 000 so'm / 2.5 litr».
+String sellerMaterialPrice(AppLocalizations l10n, SellerMaterial m) {
+  if (m.isPaint && m.packQty != null) {
+    final unit = m.packUnit == 'kg' ? l10n.paintKg : l10n.paintLitre;
+    return '${formatSom(m.priceUzs, l10n)} / ${_num(m.packQty!)} $unit';
+  }
+  return formatPricePerUnit(l10n, m.priceUzs, 'm2');
+}
+
 class _FinishTile extends ConsumerWidget {
   const _FinishTile({required this.material});
 
   final SellerMaterial material;
 
   Future<void> _open(BuildContext context, WidgetRef ref) => context
-      .push(material.isTile ? '/business/add-tile' : '/business/add-board', extra: material)
+      .push(sellerMaterialRoute(material), extra: material)
       .then((_) => ref.invalidate(shopMaterialsProvider));
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -556,8 +597,7 @@ class _FinishTile extends ConsumerWidget {
       ModerationStatus.rejected => DesignTokens.errorRed,
       ModerationStatus.pending => DesignTokens.accentOrange,
     };
-    final icon = Icon(material.isTile ? Icons.grid_on_outlined : Icons.view_week_outlined,
-        color: DesignTokens.textMuted);
+    final icon = Icon(sellerMaterialIcon(material), color: DesignTokens.textMuted);
     return Material(
       color: DesignTokens.white,
       borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
@@ -574,7 +614,8 @@ class _FinishTile extends ConsumerWidget {
                   width: 56,
                   height: 56,
                   child: material.imageUrl == null
-                      ? ColoredBox(color: DesignTokens.backgroundLight, child: icon)
+                      ? ColoredBox(color: paintColor(material) ?? DesignTokens.backgroundLight,
+                          child: material.isPaint ? null : icon)
                       : AppImage(
                           url: material.imageUrl!,
                           width: 56,
@@ -594,7 +635,7 @@ class _FinishTile extends ConsumerWidget {
                     const SizedBox(height: 2),
                     Text(finishDetails(l10n, material),
                         style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
-                    Text(formatPricePerUnit(l10n, material.priceUzs, 'm2'),
+                    Text(sellerMaterialPrice(l10n, material),
                         style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
                     const SizedBox(height: 4),
                     Text(statusLabel(l10n, status),

@@ -6841,13 +6841,13 @@ abstract class AppLocalizations {
   /// Seller «My products»: third tab with the shop's tiles, parquet and laminate.
   ///
   /// In uz, this message translates to:
-  /// **'Kafel va parket'**
+  /// **'Kafel, parket, bo\'yoq'**
   String get shopTabFinishes;
 
   /// Seller «My products», tile/parquet tab: empty list.
   ///
   /// In uz, this message translates to:
-  /// **'Hali kafel yoki parket yo\'q'**
+  /// **'Hali kafel, parket yoki bo\'yoq yo\'q'**
   String get shopFinishesEmpty;
 
   /// Seller product list: a tile's size in centimetres.
@@ -6871,8 +6871,146 @@ abstract class AppLocalizations {
   /// Seller «My products», tile/parquet tab: the add button (opens a choice of tile or parquet/laminate).
   ///
   /// In uz, this message translates to:
-  /// **'Kafel yoki parket'**
+  /// **'Kafel, parket, bo\'yoq'**
   String get shopFinishAdd;
+
+  /// Add-product sheet: wall paint card title (2026-12-14).
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yoq'**
+  String get addTypePaint;
+
+  /// Add-product sheet: wall paint card hint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Devor bo\'yog\'i: rang, banka, narx'**
+  String get addTypePaintHint;
+
+  /// Paint form title when adding.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yoq qo\'shish'**
+  String get paintAddTitle;
+
+  /// Paint form title when editing.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yoqni tahrirlash'**
+  String get paintEditTitle;
+
+  /// Paint form: the photo is optional.
+  ///
+  /// In uz, this message translates to:
+  /// **'Banka rasmi — ixtiyoriy'**
+  String get paintPhotoHint;
+
+  /// Paint form: colour section label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rang'**
+  String get paintColor;
+
+  /// Paint form: hex colour field label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rang kodi (#RRGGBB)'**
+  String get paintColorHex;
+
+  /// Paint form: no colour picked.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rangini tanlang'**
+  String get paintNeedColor;
+
+  /// Paint form: the hex code is malformed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kod #RRGGBB ko\'rinishida bo\'lsin, masalan #F5F0E8'**
+  String get paintHexInvalid;
+
+  /// Paint form: finish (sheen) label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yuzasi'**
+  String get paintFinish;
+
+  /// Paint finish: satin (semi-matte).
+  ///
+  /// In uz, this message translates to:
+  /// **'Yarim mat'**
+  String get paintSatin;
+
+  /// Paint form: can size field label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Banka hajmi'**
+  String get paintPack;
+
+  /// Paint form: no can size.
+  ///
+  /// In uz, this message translates to:
+  /// **'Banka hajmini kiriting'**
+  String get paintNeedPack;
+
+  /// Paint form: can size out of bounds.
+  ///
+  /// In uz, this message translates to:
+  /// **'0.1 dan 100 gacha bo\'lsin'**
+  String get paintPackInvalid;
+
+  /// Paint can unit: litre.
+  ///
+  /// In uz, this message translates to:
+  /// **'litr'**
+  String get paintLitre;
+
+  /// Paint can unit: kilogram.
+  ///
+  /// In uz, this message translates to:
+  /// **'kg'**
+  String get paintKg;
+
+  /// Paint form: price per can field label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir banka narxi, so\'m'**
+  String get paintPrice;
+
+  /// Paint form: brand field label.
+  ///
+  /// In uz, this message translates to:
+  /// **'Brend (ixtiyoriy)'**
+  String get paintBrand;
+
+  /// Paint form: coverage per litre, one coat, optional.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 litr necha m² bo\'yaydi (ixtiyoriy)'**
+  String get paintCoverageLitre;
+
+  /// Paint form: coverage per kg, one coat, required for kg cans.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 kg necha m² bo\'yaydi'**
+  String get paintCoverageKg;
+
+  /// Paint form: coverage helper text.
+  ///
+  /// In uz, this message translates to:
+  /// **'Banka yorlig\'ida yozilgan, bir qatlam uchun. Smeta shu bilan hisoblanadi'**
+  String get paintCoverageHint;
+
+  /// Paint form: a kg can needs its coverage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Kg bankada 1 kg necha m² bo\'yashini kiriting'**
+  String get paintNeedCoverage;
+
+  /// Paint form: coverage out of bounds.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 dan 30 m² gacha bo\'lsin'**
+  String get paintCoverageInvalid;
 }
 
 class _AppLocalizationsDelegate

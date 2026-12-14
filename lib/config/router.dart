@@ -33,6 +33,7 @@ import '../screens/business/business_apply_screen.dart';
 import '../screens/business/business_screen.dart';
 import '../screens/business/add_product_screen.dart';
 import '../screens/business/add_finish_screen.dart';
+import '../screens/business/add_paint_screen.dart';
 import '../screens/business/add_wallpaper_screen.dart';
 import '../screens/business/edit_shop_screen.dart';
 import '../screens/business/edit_usta_screen.dart';
@@ -404,6 +405,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) =>
             AddFinishScreen(kind: FinishKind.board, material: state.extra as SellerMaterial?),
+      ),
+      GoRoute(
+        path: '/business/add-paint',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => AddPaintScreen(material: state.extra as SellerMaterial?),
       ),
       GoRoute(
         path: '/business/apply/:kind',

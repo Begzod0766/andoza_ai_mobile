@@ -65,13 +65,27 @@ final _laminate = SellerMaterial(
   createdAt: DateTime(2026, 12, 12),
 );
 
+final _paint = SellerMaterial(
+  id: 'p1',
+  category: SellerMaterialCategory.boyoq,
+  name: 'Interyer oq',
+  priceUzs: 99000,
+  status: ModerationStatus.pending,
+  finish: 'satin',
+  colorHex: '#F5F0E8',
+  packQty: 2.5,
+  packUnit: 'litr',
+  brand: 'Polisan',
+  createdAt: DateTime(2026, 12, 14),
+);
+
 Future<void> _pump(WidgetTester t, _Materials materials,
     {Size size = const Size(390, 844), Locale locale = const Locale('uz'), double textScale = 1.0}) async {
   await t.binding.setSurfaceSize(size);
   addTearDown(() => t.binding.setSurfaceSize(null));
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const ShopProductsScreen()),
-    for (final p in ['/business/add-tile', '/business/add-board'])
+    for (final p in ['/business/add-tile', '/business/add-board', '/business/add-paint'])
       GoRoute(path: p, builder: (_, s) => Scaffold(body: Text('page $p ${(s.extra as SellerMaterial?)?.id}'))),
   ]);
   await t.pumpWidget(ProviderScope(
@@ -124,7 +138,18 @@ void main() {
   testWidgets('an empty third tab says so', (t) async {
     await _pump(t, _Materials([]));
     await _openTab(t);
-    expect(find.text("Hali kafel yoki parket yo'q"), findsOneWidget);
+    expect(find.text("Hali kafel, parket yoki bo'yoq yo'q"), findsOneWidget);
+  });
+
+  testWidgets("a paint shows its brand, colour, finish and price per can, and opens the paint form", (t) async {
+    await _pump(t, _Materials([_paint]));
+    await _openTab(t);
+    expect(find.text('Interyer oq'), findsOneWidget);
+    expect(find.textContaining("Bo'yoq · Polisan · #F5F0E8 · Yarim mat"), findsOneWidget);
+    expect(find.textContaining("99 000 so'm / 2.5 litr"), findsOneWidget);
+    await t.tap(find.text('Interyer oq'));
+    await t.pumpAndSettle();
+    expect(find.text('page /business/add-paint p1'), findsOneWidget);
   });
 
   testWidgets('tapping a laminate opens the board form with it', (t) async {
