@@ -812,7 +812,14 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get mastersProjectSummaryTitle => 'Mehmonxona ta\'miri';
+  String get mastersProjectPickTitle => 'Qaysi loyiha bo\'yicha?';
+
+  @override
+  String get mastersNoProjects =>
+      'Sizda hali loyiha yo\'q. So\'rov loyihasiz yuboriladi: usta siz bilan telefonda kelishadi.';
+
+  @override
+  String get mastersProjectsLoadFailed => 'Loyihalarni yuklab bo\'lmadi';
 
   @override
   String mastersProjectSummaryValue(String area, String price) {

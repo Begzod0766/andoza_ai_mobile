@@ -823,9 +823,17 @@
       }
     }
   },
-  "mastersProjectSummaryTitle": "Living room renovation",
-  "@mastersProjectSummaryTitle": {
-    "description": "U5 send-smeta sheet: project summary card title."
+  "mastersProjectPickTitle": "Which project is it about?",
+  "@mastersProjectPickTitle": {
+    "description": "U5 send-smeta sheet: heading over the list of the customer's rooms to send."
+  },
+  "mastersNoProjects": "You have no projects yet. The request goes without one: the usta will agree the details with you by phone.",
+  "@mastersNoProjects": {
+    "description": "U5 send-smeta sheet: the customer has no projects; the request is sent without a room."
+  },
+  "mastersProjectsLoadFailed": "Couldn't load your projects",
+  "@mastersProjectsLoadFailed": {
+    "description": "U5 send-smeta sheet: the customer's projects could not be loaded."
   },
   "mastersProjectSummaryValue": "{area} m² · {price}",
   "@mastersProjectSummaryValue": {

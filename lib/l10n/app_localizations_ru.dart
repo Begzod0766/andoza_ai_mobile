@@ -811,7 +811,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get mastersProjectSummaryTitle => 'Ремонт гостиной';
+  String get mastersProjectPickTitle => 'По какому проекту?';
+
+  @override
+  String get mastersNoProjects =>
+      'У вас пока нет проектов. Заявка уйдёт без проекта: мастер договорится с вами по телефону.';
+
+  @override
+  String get mastersProjectsLoadFailed => 'Не удалось загрузить проекты';
 
   @override
   String mastersProjectSummaryValue(String area, String price) {

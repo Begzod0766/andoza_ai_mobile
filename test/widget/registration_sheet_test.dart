@@ -8,6 +8,7 @@ import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
 import 'package:tamir_uy_mobile_flutter/models/user_model.dart';
 import 'package:tamir_uy_mobile_flutter/providers/ai_provider.dart';
+import 'package:tamir_uy_mobile_flutter/providers/apartment_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/auth_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
 import 'package:tamir_uy_mobile_flutter/providers/masters_provider.dart';
@@ -123,6 +124,8 @@ Future<_Auth> _pump(
   await tester.pumpWidget(ProviderScope(
     overrides: [
       authStateProvider.overrideWith((ref) => notifier),
+      // U5 lists the customer's projects; these tests send without one.
+      apartmentsProvider.overrideWith((ref) async => const <Apartment>[]),
       ...overrides,
     ],
     child: MaterialApp.router(

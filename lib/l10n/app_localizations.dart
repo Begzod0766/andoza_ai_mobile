@@ -1546,11 +1546,23 @@ abstract class AppLocalizations {
   /// **'Loyihangizni {name} akaga yuborasizmi?'**
   String mastersSendConfirmTitle(String name);
 
-  /// U5 send-smeta sheet: project summary card title.
+  /// U5 send-smeta sheet: heading over the list of the customer's rooms to send.
   ///
   /// In uz, this message translates to:
-  /// **'Mehmonxona ta\'miri'**
-  String get mastersProjectSummaryTitle;
+  /// **'Qaysi loyiha bo\'yicha?'**
+  String get mastersProjectPickTitle;
+
+  /// U5 send-smeta sheet: the customer has no projects; the request is sent without a room.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sizda hali loyiha yo\'q. So\'rov loyihasiz yuboriladi: usta siz bilan telefonda kelishadi.'**
+  String get mastersNoProjects;
+
+  /// U5 send-smeta sheet: the customer's projects could not be loaded.
+  ///
+  /// In uz, this message translates to:
+  /// **'Loyihalarni yuklab bo\'lmadi'**
+  String get mastersProjectsLoadFailed;
 
   /// U5 send-smeta sheet: project summary area and price.
   ///
