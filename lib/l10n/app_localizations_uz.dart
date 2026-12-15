@@ -505,6 +505,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopDelivery => 'Yetkazish';
 
   @override
+  String get shopDeliveryByAgreement => 'Do\'kon bilan kelishiladi';
+
+  @override
   String get shopGrandTotal => 'Umumiy summa';
 
   @override

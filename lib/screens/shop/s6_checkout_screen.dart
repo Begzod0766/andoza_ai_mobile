@@ -186,13 +186,10 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final lines = ref.watch(cartProvider);
-    final grouped = ref.watch(cartByDealerProvider);
-    final materialsTotal = cartMaterialsTotal(lines);
-    final deliveryTotal = grouped.keys.fold<int>(
-      0,
-      (sum, dealer) => sum + deliveryFeeFor(dealer),
-    );
-    final grandTotal = materialsTotal + deliveryTotal;
+    // The total is what the orders will say (S7 and the shop's order view
+    // show the server's sum of the lines). Delivery is agreed with the shop
+    // (demo QA 2026-12-15 #5).
+    final grandTotal = cartMaterialsTotal(lines);
 
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -247,12 +244,12 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
                     children: [
                       _Row(
                         label: l10n.shopMaterials,
-                        value: formatSom(materialsTotal, l10n),
+                        value: formatSom(grandTotal, l10n),
                       ),
                       const SizedBox(height: DesignTokens.spacingXs),
                       _Row(
                         label: l10n.shopDelivery,
-                        value: formatSom(deliveryTotal, l10n),
+                        value: l10n.shopDeliveryByAgreement,
                       ),
                     ],
                   ),

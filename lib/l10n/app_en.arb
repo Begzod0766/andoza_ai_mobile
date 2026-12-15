@@ -589,6 +589,10 @@
   "@shopDelivery": {
     "description": "Shop: summary/row label for the delivery fee (S5 dealer block, S5 and S6 summaries)."
   },
+  "shopDeliveryByAgreement": "Agreed with the shop",
+  "@shopDeliveryByAgreement": {
+    "description": "Cart and checkout: delivery has no price in the app; the buyer agrees it with the shop."
+  },
   "shopGrandTotal": "Grand total",
   "@shopGrandTotal": {
     "description": "S5 cart: grand-total label in the footer ('Total')."

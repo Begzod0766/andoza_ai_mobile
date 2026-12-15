@@ -503,6 +503,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopDelivery => 'Доставка';
 
   @override
+  String get shopDeliveryByAgreement => 'По договорённости с магазином';
+
+  @override
   String get shopGrandTotal => 'Итоговая сумма';
 
   @override

@@ -1006,6 +1006,12 @@ abstract class AppLocalizations {
   /// **'Yetkazish'**
   String get shopDelivery;
 
+  /// Cart and checkout: delivery has no price in the app; the buyer agrees it with the shop.
+  ///
+  /// In uz, this message translates to:
+  /// **'Do\'kon bilan kelishiladi'**
+  String get shopDeliveryByAgreement;
+
   /// S5 cart: grand-total label in the footer ('Total').
   ///
   /// In uz, this message translates to:

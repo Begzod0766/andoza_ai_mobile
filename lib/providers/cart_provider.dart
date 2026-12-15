@@ -82,7 +82,3 @@ final cartByDealerProvider = Provider<Map<Dealer, List<CartLine>>>((ref) {
 
 int cartMaterialsTotal(List<CartLine> lines) =>
     lines.fold(0, (sum, l) => sum + l.lineTotal);
-
-/// Flat per-dealer delivery fee — a fixed mock fee per dealer block, since
-/// no real logistics pricing exists yet.
-int deliveryFeeFor(Dealer dealer) => dealer.isOfficial ? 15000 : 25000;

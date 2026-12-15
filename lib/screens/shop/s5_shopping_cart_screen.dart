@@ -20,12 +20,10 @@ class S5ShoppingCartScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final grouped = ref.watch(cartByDealerProvider);
     final lines = ref.watch(cartProvider);
-    final materialsTotal = cartMaterialsTotal(lines);
-    final deliveryTotal = grouped.keys.fold<int>(
-      0,
-      (sum, dealer) => sum + deliveryFeeFor(dealer),
-    );
-    final grandTotal = materialsTotal + deliveryTotal;
+    // The total is what the orders will say: the server sums the lines.
+    // Delivery has no price in the app; the buyer agrees it with the shop
+    // (demo QA 2026-12-15 #5: a made-up fee here made the order look short).
+    final grandTotal = cartMaterialsTotal(lines);
 
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -84,12 +82,12 @@ class S5ShoppingCartScreen extends ConsumerWidget {
                       children: [
                         _SummaryRow(
                           label: l10n.shopMaterials,
-                          value: formatSom(materialsTotal, l10n),
+                          value: formatSom(grandTotal, l10n),
                         ),
                         const SizedBox(height: DesignTokens.spacingXs),
                         _SummaryRow(
                           label: l10n.shopDelivery,
-                          value: formatSom(deliveryTotal, l10n),
+                          value: l10n.shopDeliveryByAgreement,
                         ),
                         const Divider(height: DesignTokens.spacingLg),
                         Row(
@@ -239,7 +237,7 @@ class _DealerBlock extends StatelessWidget {
                 ),
               ),
               Text(
-                formatSom(deliveryFeeFor(dealer), l10n),
+                l10n.shopDeliveryByAgreement,
                 style: DesignTokens.caption.copyWith(
                   color: DesignTokens.textGray,
                 ),

@@ -510,6 +510,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopDelivery => 'Delivery';
 
   @override
+  String get shopDeliveryByAgreement => 'Agreed with the shop';
+
+  @override
   String get shopGrandTotal => 'Grand total';
 
   @override

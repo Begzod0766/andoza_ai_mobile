@@ -11,6 +11,7 @@ import 'package:tamir_uy_mobile_flutter/providers/orders_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/business_repository.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/orders_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/shop_orders_screen.dart';
+import 'package:tamir_uy_mobile_flutter/screens/shop/s5_shopping_cart_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/shop/s6_checkout_screen.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
 import 'package:tamir_uy_mobile_flutter/widgets/periodic_refresh.dart';
@@ -277,6 +278,29 @@ void main() {
     expect(orders.lastLines.single.unitPriceUzs, 90);
     expect(orders.lastPhone, '+998901234567');
   });
+
+  // Demo QA 2026-12-15 #5: cart and checkout added a made-up delivery fee
+  // (15 000 / 25 000 per shop) that is never sent, so the order status and
+  // the shop's order showed 25 000 less than the checkout promised.
+  for (final (name, screen) in [('cart', const S5ShoppingCartScreen()), ('checkout', const S6CheckoutScreen())]) {
+    testWidgets('$name: the total is what the order will say, delivery agreed with the shop', (tester) async {
+      tester.view.physicalSize = const Size(800, 1800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _app([
+          ordersRepositoryProvider.overrideWithValue(_FakeOrders()),
+          cartProvider.overrideWith((ref) => _cart(_uuid, dealerPrice: 90)),
+        ], screen),
+      );
+      await tester.pumpAndSettle();
+      // 2 × 90: the lines the server totals, nothing on top.
+      expect(find.textContaining('15 000'), findsNothing);
+      expect(find.textContaining('180'), findsWidgets);
+      expect(find.textContaining('195'), findsNothing);
+      expect(find.text("Do'kon bilan kelishiladi"), findsWidgets);
+    });
+  }
 
   testWidgets('checkout: a phone that is not Uzbek is refused before sending', (
     tester,

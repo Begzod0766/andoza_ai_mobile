@@ -642,6 +642,10 @@
   "@shopDelivery": {
     "description": "Shop: summary/row label for the delivery fee (S5 dealer block, S5 and S6 summaries)."
   },
+  "shopDeliveryByAgreement": "Do'kon bilan kelishiladi",
+  "@shopDeliveryByAgreement": {
+    "description": "Cart and checkout: delivery has no price in the app; the buyer agrees it with the shop."
+  },
   "shopGrandTotal": "Umumiy summa",
   "@shopGrandTotal": {
     "description": "S5 cart: grand-total label in the footer ('Total')."
