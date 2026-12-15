@@ -8518,11 +8518,17 @@ abstract class AppLocalizations {
   /// **'1 m² ga sarf, {unit} (ixtiyoriy)'**
   String bmConsumption(String unit);
 
-  /// Plaster form: consumption per m² for a 10 mm layer.
+  /// Seller plaster form: hint under the consumption field (the norm is for a 10 mm layer).
   ///
   /// In uz, this message translates to:
-  /// **'1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)'**
-  String get bmConsumptionPlaster;
+  /// **'10 mm qatlam uchun. Qadoqda yoziladi. Bo\'sh qolsa, smeta o\'z me\'yorini oladi.'**
+  String get bmConsumptionPlasterHint;
+
+  /// Seller primer form, litre pack: hint under the consumption field, which is required then.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoqda yoziladi. Litrli grunt uchun majburiy.'**
+  String get bmConsumptionLitreHint;
 
   /// Primer form: litres per m², required for a litre can.
   ///

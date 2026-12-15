@@ -4605,8 +4605,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get bmConsumptionPlaster =>
-      'Расход на 1 м² при слое 10 мм, кг (необязательно)';
+  String get bmConsumptionPlasterHint =>
+      'Для слоя 10 мм. Указан на упаковке. Если пусто, смета берёт свою норму.';
+
+  @override
+  String get bmConsumptionLitreHint =>
+      'Указан на упаковке. Для грунта в литрах обязателен.';
 
   @override
   String get bmConsumptionLitre => 'Расход на 1 м², л';

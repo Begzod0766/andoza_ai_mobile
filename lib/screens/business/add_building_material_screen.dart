@@ -381,11 +381,17 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
         _ => l.bmPricePerPack,
       };
 
-  String _rateLabel(AppLocalizations l) => _kind == SellerMaterialCategory.suvoq
-      ? l.bmConsumptionPlaster
-      : _litre
-          ? l.bmConsumptionLitre
-          : l.bmConsumption(_unitText);
+  // Kept short: a longer label («…10 mm qatlamda…») was cut on a phone, so the
+  // layer goes in the hint.
+  String _rateLabel(AppLocalizations l) => _litre ? l.bmConsumptionLitre : l.bmConsumption(_unitText);
+
+  /// The hint agrees with the server's rule: a litre primer must say its
+  /// consumption (no honest kg→litre), anything else may leave it empty.
+  String _rateHint(AppLocalizations l) => _litre
+      ? l.bmConsumptionLitreHint
+      : _kind == SellerMaterialCategory.suvoq
+          ? l.bmConsumptionPlasterHint
+          : l.bmConsumptionHint;
 
   List<Widget> _packFields(AppLocalizations l) => [
         if (_isPrimer) ...[
@@ -427,7 +433,7 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
           inputFormatters: _decimal,
           decoration: InputDecoration(labelText: _rateLabel(l), errorText: _rateError(l)),
         ),
-        _hint(l.bmConsumptionHint),
+        _hint(_rateHint(l)),
       ];
 
   List<Widget> _colorFields(AppLocalizations l) => [

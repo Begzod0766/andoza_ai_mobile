@@ -4600,7 +4600,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bmConsumptionPlaster => 'Per m² for a 10 mm layer, kg (optional)';
+  String get bmConsumptionPlasterHint =>
+      'For a 10 mm layer. It is on the pack. Left empty, the estimate uses its own norm.';
+
+  @override
+  String get bmConsumptionLitreHint =>
+      'It is on the pack. Required for a primer in litres.';
 
   @override
   String get bmConsumptionLitre => 'Per m², l';

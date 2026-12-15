@@ -106,7 +106,10 @@ void main() {
     await _pump(t, repo, _screen(SellerMaterialCategory.suvoq));
     expect(find.text("Suvoq (shtukaturka) qo'shish"), findsOneWidget);
     expect(find.text('Qop narxi'), findsOneWidget);
-    expect(find.text('1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)'), findsOneWidget);
+    // A short label (it was cut on a phone); the 10 mm layer is in the hint.
+    expect(find.text('1 m² ga sarf, kg (ixtiyoriy)'), findsOneWidget);
+    expect(find.text("10 mm qatlam uchun. Qadoqda yoziladi. Bo'sh qolsa, smeta o'z me'yorini oladi."),
+        findsOneWidget);
     await _fill(t, name: 'Knauf Rotband 30 kg', price: '95000');
     await _tap(t, _save);
     expect(find.text('Qadoq hajmini kiriting'), findsOneWidget);
@@ -134,12 +137,27 @@ void main() {
     expect(find.text("Litrli grunt uchun 1 m² ga necha litr ketishini yozing"), findsOneWidget);
     expect(repo.added, isEmpty);
     expect(find.text('1 m² ga sarf, l'), findsOneWidget);
+    // The hint agrees with the rule: a litre primer's consumption is required.
+    expect(find.textContaining("Bo'sh qolsa"), findsNothing);
+    expect(find.text('Qadoqda yoziladi. Litrli grunt uchun majburiy.'), findsOneWidget);
     await t.enterText(find.byKey(const ValueKey('bmRate')), '0.1');
     await _tap(t, _save);
     expect(repo.added.single, {
       'category': SellerMaterialCategory.grunt, 'name': 'Ceresit CT17', 'price': 210000, 'photo': false,
       'pack_qty': '10', 'pack_unit': 'litr', 'consumption_m2': '0.1',
     });
+  });
+
+  testWidgets('a primer in kg may leave its consumption empty, and says so', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, _screen(SellerMaterialCategory.grunt));
+    await _fill(t, name: 'Ceresit CT17', price: '210000');
+    await _tap(t, find.byKey(const ValueKey('bmUnitkg')));
+    expect(find.text("Qadoqda yoziladi. Bo'sh qolsa, smeta o'z me'yorini oladi."), findsOneWidget);
+    await t.enterText(find.byKey(const ValueKey('bmPack')), '10');
+    await _tap(t, _save);
+    expect(repo.added.single['pack_unit'], 'kg');
+    expect(repo.added.single.containsKey('consumption_m2'), isFalse);
   });
 
   testWidgets('grout keeps a colour; tape is a roll in metres', (t) async {

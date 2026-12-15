@@ -439,6 +439,8 @@ class _AddCeilingScreenState extends ConsumerState<AddCeilingScreen> {
           ),
         ]),
         _hint(l.ceilingSheetHint),
+        // Room for the next field's floating label, which overlapped the hint.
+        const SizedBox(height: DesignTokens.spacingMd),
         TextField(
           key: const ValueKey('ceilingThickness'),
           controller: _thick,

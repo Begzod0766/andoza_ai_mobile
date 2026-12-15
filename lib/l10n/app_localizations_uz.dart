@@ -4609,8 +4609,12 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get bmConsumptionPlaster =>
-      '1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)';
+  String get bmConsumptionPlasterHint =>
+      '10 mm qatlam uchun. Qadoqda yoziladi. Bo\'sh qolsa, smeta o\'z me\'yorini oladi.';
+
+  @override
+  String get bmConsumptionLitreHint =>
+      'Qadoqda yoziladi. Litrli grunt uchun majburiy.';
 
   @override
   String get bmConsumptionLitre => '1 m² ga sarf, l';
