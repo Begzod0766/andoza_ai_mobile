@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../projects/project_menu.dart';
-import '../../features/tour/home_tour_help_button.dart';
+import 'home_guide_buttons.dart';
 import '../../features/tour/home_tour_keys.dart';
 import '../../features/tour/home_tour_launcher.dart';
 import '../../features/tour/home_tour_steps.dart';
@@ -261,7 +261,7 @@ class _ProjectListState extends State<_ProjectList> {
               onTap: () => _setFilter(_ProjectFilter.finished),
             ),
             const Spacer(),
-            const HomeTourHelpButton(),
+            const HomeGuideButtons(),
           ],
         ),
         const SizedBox(height: DesignTokens.spacingMd),

@@ -51,8 +51,10 @@ Native kod: `ios/Runner/RoomScan/` (RoomPlan skaner, Swift), `android/` (Kotlin)
 **Uy ekrani turi** (`features/tour/`): tur birinchi ochilishda avtomatik ishga tushadi
 (`shared_preferences`, bayroq `tour.home.v1.done`). Bayroq har qanday tugatish yoki
 o'tkazib yuborishda (avtomatik yoki qayta boshlangan tur) o'rnatiladi. Uy sahifasidagi
-"?" tugmasi, Profil → Yordam va bo'sh uy sahifasidagi "Demo guide" va "Demo" doiralari
-turni qayta boshlaydi ("How it works" esa `/onboarding/e7` ga o'tadi). Tur
+"?" tugmasi va Profil → Yordam turni qayta boshlaydi. "?" yonidagi video tugmasi
+(`screens/home/home_guide_buttons.dart`, loyiha bor-yo'qligidan qat'i nazar) qo'llanma
+videolarini (`/onboarding/e8`) ochadi; bo'sh uydagi uchta "story" doirasi va E7 ekrani
+olib tashlandi (egasi, 2026-12-15). Tur
 `tutorial_coach_mark` paketida quriladi. Avtomatik boshlash ~1,5 soniya kechikadi, shu
 vaqt ichida startup tekshiruvlari (push so'rovi, tugallanmagan skanerni davom ettirish,
 biznesga yo'naltirish) tugaydi. Agar bu oynalardan biri shu ilova ishga tushishida
@@ -166,7 +168,7 @@ xona yangi loyihaga tushadi. Har yo'l «Smetani ko'rish» bilan tugaydi.
 | Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish (ilovada to'lov yo'q: Payme/Click ulanmaguncha yagona usul «Naqd / kelishuv», `payment_method: "cash"`, tugma «Buyurtma berish», manzil bo'sh boshlanadi), buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
 | Buyurtmalar | `/profile/e6`, `/history` | Buyurtmalar tarixi |
 | Ustalar | `/masters/u1`, `/u3`, `/u4`, `/u5` | Xarita, qidiruv ro'yxati (ism, kasb 3 tilda, tuman; «Xaritada» natijalarni xaritaga qaytaradi), profil, ustaga smeta yuborish |
-| Profil | `/profile`, `/profile/settings`, `/onboarding/e7`, `/onboarding/e8`, `/demo-video/:role` | Til, versiya, maxfiylik, hisobni o'chirish |
+| Profil | `/profile`, `/profile/settings`, `/onboarding/e8`, `/demo-video/:role` | Til, versiya, maxfiylik, hisobni o'chirish |
 | Mebel ustaxonasi | `/mebel` | WebView, pastda batafsil |
 | Biznes (do'kon yoki usta egasi) | `/business` va `/business/*` | Murojaatlar, buyurtmalar, statistika, portfolio, mahsulotlar (Mebel / Oboylar / Kafel, parket, bo'yoq tablari; `/business/products/new` — mebel, 11 turli to'r; `/business/add-wallpaper` — oboy qo'shish va tahrirlash, `ShopWallpaper` `extra` bilan; `/business/add-tile`, `/business/add-board`, `/business/add-paint` — kafel, parket/laminat va bo'yoq, `SellerMaterial` `extra` bilan), ariza |
 

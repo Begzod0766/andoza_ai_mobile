@@ -208,15 +208,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeGreeting => 'Hi! 👋';
 
   @override
-  String get homeStoryHowItWorks => 'How it works?';
-
-  @override
-  String get homeStoryDemoGuide => 'Demo guide';
-
-  @override
-  String get homeStoryDemo => 'Demo';
-
-  @override
   String get homeEmptyTitle => 'Add your first room';
 
   @override
@@ -942,49 +933,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSavedDesignsEmptyMessage => 'Save designs you like here';
-
-  @override
-  String get onboardingSkip => 'Skip';
-
-  @override
-  String get onboardingStart => 'Get started';
-
-  @override
-  String get onboardingMeasureTitle => 'Measure your room';
-
-  @override
-  String get onboardingMeasureBody =>
-      'Get accurate room measurements using your phone\'s camera or LiDAR.';
-
-  @override
-  String get onboardingDeltaTitle => 'We start from the current state';
-
-  @override
-  String get onboardingDeltaBody =>
-      'You don\'t pay for what\'s already in your room — we only calculate what\'s needed.';
-
-  @override
-  String get onboardingDeltaCurrent => 'Current';
-
-  @override
-  String get onboardingDeltaPill => 'only the DIFFERENCE is counted';
-
-  @override
-  String get onboardingDecorateTitle => 'Decorate in 3D';
-
-  @override
-  String get onboardingDecorateBody =>
-      'Drag materials directly onto the room\'s 3D view and see the result instantly.';
-
-  @override
-  String get onboardingPriceTitle => 'See the price, get the materials';
-
-  @override
-  String get onboardingPriceBody =>
-      'Get an approximate estimate and buy the materials you need right from the app.';
-
-  @override
-  String get onboardingPriceSaved => 'You saved 4.2M';
 
   @override
   String get onboardingDemoTitle => 'Demo guide';

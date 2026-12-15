@@ -17,7 +17,8 @@ import 'package:tamir_uy_mobile_flutter/screens/profile/e4_profile_settings_scre
 late ProviderContainer _container;
 late GoRouter _router;
 
-Future<void> _pump(WidgetTester t, String initial, Map<String, Widget> pages) async {
+Future<void> _pump(WidgetTester t, String initial, Map<String, Widget> pages,
+    {List<ProjectItem> projects = const []}) async {
   t.view.physicalSize = const Size(800, 1600);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
@@ -28,7 +29,7 @@ Future<void> _pump(WidgetTester t, String initial, Map<String, Widget> pages) as
     ],
   );
   _container = ProviderContainer(overrides: [
-    projectsProvider.overrideWithValue(const AsyncData([])),
+    projectsProvider.overrideWithValue(AsyncData(projects)),
     currentUserProvider.overrideWith((ref) async => null),
     serverOrdersProvider.overrideWith((ref) async => []),
     accountRolesProvider.overrideWith((ref) async => const AccountRoles()),
@@ -67,21 +68,55 @@ void main() {
     expect(_container.read(homeTourRequestProvider), 1);
   });
 
-  testWidgets('empty-home story circles request the tour, not E8', (t) async {
-    await _pump(t, '/', {
-      '/': const Scaffold(body: HomeEmptyBody()),
-      '/onboarding/e8': const Scaffold(body: Text('E8')),
-      '/onboarding/e7': const Scaffold(body: Text('E7')),
+  // Owner 2026-12-15: the three story circles («Qanday ishlaydi?», «Demo
+  // qo'llanma», «Demo») went; a video button next to «?» opens the guide
+  // videos, with and without projects. «?» still starts the tour.
+  for (final withProjects in [false, true]) {
+    final state = withProjects ? 'with projects' : 'empty';
+    testWidgets('$state home: video button next to «?» opens the guide videos', (t) async {
+      SharedPreferences.setMockInitialValues({homeTourDoneKey: true});
+      await _pump(
+        t,
+        '/',
+        {
+          '/': const Scaffold(body: HomeWithProjectsScreen()),
+          '/onboarding/e8': const Scaffold(body: Text('E8')),
+        },
+        projects: [
+          if (withProjects)
+            ProjectItem(
+              id: 'p-1',
+              name: 'Mening loyiham',
+              location: 'Chilonzor',
+              roomCount: 1,
+              createdAt: DateTime(2026, 1, 1),
+            ),
+        ],
+      );
+      final l = _l(t);
+      for (final story in ['Qanday ishlaydi?', "Demo qo'llanma", 'Demo']) {
+        expect(find.text(story), findsNothing, reason: story);
+      }
+
+      final help = find.byTooltip(l.tourHelpTooltip);
+      final video = find.byTooltip(l.demoVideoSectionTitle);
+      expect(help, findsOneWidget);
+      expect(video, findsOneWidget);
+      // Side by side on one line.
+      expect(t.getCenter(video).dy, closeTo(t.getCenter(help).dy, 1));
+      expect((t.getCenter(video).dx - t.getCenter(help).dx).abs(), lessThan(80));
+
+      await t.tap(help);
+      await t.pump();
+      expect(_container.read(homeTourRequestProvider), 1);
+
+      await t.tap(video);
+      for (var i = 0; i < 4; i++) {
+        await t.pump(const Duration(milliseconds: 300));
+      }
+      expect(find.text('E8'), findsOneWidget);
     });
-    await t.tap(find.text(_l(t).homeStoryDemoGuide));
-    await t.pump();
-    expect(_container.read(homeTourRequestProvider), 1);
-    await t.tap(find.text(_l(t).homeStoryDemo));
-    await t.pump();
-    expect(_container.read(homeTourRequestProvider), 2);
-    expect(find.text('E8'), findsNothing);
-    expect(_router.routeInformationProvider.value.uri.path, '/');
-  });
+  }
 
   testWidgets('help row: the freshly mounted home launcher replays the tour', (t) async {
     SharedPreferences.setMockInitialValues({homeTourDoneKey: true});

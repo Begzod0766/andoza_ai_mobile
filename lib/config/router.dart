@@ -70,7 +70,6 @@ import '../screens/profile/e5_projects_screen.dart';
 import '../screens/profile/e6_orders_screen.dart';
 import '../screens/profile/e11_saved_designs_screen.dart';
 import '../screens/mebel/mebel_webview_screen.dart';
-import '../screens/onboarding/e7_onboarding_welcome_screen.dart';
 import '../screens/onboarding/e8_tutorial_tour_screen.dart';
 import '../screens/onboarding/demo_video_player_screen.dart';
 import '../features/demo_videos/demo_videos.dart';
@@ -489,11 +488,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       // branch still resolves onto the shell's own nested Navigator
       // (AppShell keeps rendering underneath) instead of the root one,
       // regardless of this route being declared outside the ShellRoute.
-      GoRoute(
-        path: '/onboarding/e7',
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => const E7OnboardingWelcomeScreen(),
-      ),
       GoRoute(
         path: '/onboarding/e8',
         parentNavigatorKey: _rootNavigatorKey,

@@ -209,15 +209,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get homeGreeting => 'Salom! 👋';
 
   @override
-  String get homeStoryHowItWorks => 'Qanday ishlaydi?';
-
-  @override
-  String get homeStoryDemoGuide => 'Demo qo\'llanma';
-
-  @override
-  String get homeStoryDemo => 'Demo';
-
-  @override
   String get homeEmptyTitle => 'Birinchi xonangizni qo\'shing';
 
   @override
@@ -934,49 +925,6 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get profileSavedDesignsEmptyMessage =>
       'Yoqqan dizaynlaringizni shu yerda saqlab qo\'ying';
-
-  @override
-  String get onboardingSkip => 'O\'tkazib yuborish';
-
-  @override
-  String get onboardingStart => 'Boshlash';
-
-  @override
-  String get onboardingMeasureTitle => 'Xonangizni o\'lchang';
-
-  @override
-  String get onboardingMeasureBody =>
-      'Telefon kamerasi yoki LiDAR yordamida xonangiz o\'lchamlarini aniq oling.';
-
-  @override
-  String get onboardingDeltaTitle => 'Hozirgi holatdan boshlaymiz';
-
-  @override
-  String get onboardingDeltaBody =>
-      'Xonangizda allaqachon bor narsalar uchun to\'lamaysiz — faqat kerakli qismini hisoblaymiz.';
-
-  @override
-  String get onboardingDeltaCurrent => 'Hozirgi';
-
-  @override
-  String get onboardingDeltaPill => 'faqat FARQ hisoblanadi';
-
-  @override
-  String get onboardingDecorateTitle => '3D\'da bezang';
-
-  @override
-  String get onboardingDecorateBody =>
-      'Materiallarni to\'g\'ridan-to\'g\'ri xonaning 3D ko\'rinishiga sudrab, natijani darhol ko\'ring.';
-
-  @override
-  String get onboardingPriceTitle => 'Narxni ko\'ring, materialni oling';
-
-  @override
-  String get onboardingPriceBody =>
-      'Taxminiy smeta oling va kerakli materiallarni to\'g\'ridan-to\'g\'ri ilovadan xarid qiling.';
-
-  @override
-  String get onboardingPriceSaved => 'Tejaldingiz 4.2 mln';
 
   @override
   String get onboardingDemoTitle => 'Demo qo\'llanma';
