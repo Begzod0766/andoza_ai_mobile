@@ -8673,6 +8673,60 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. «Hammasini ko\'rish»da holat bo\'yicha saralaysiz'**
   String get sellerTourStatusBody;
+
+  /// Heading over the role video cards on the demo screen, and the profile menu row that opens that screen.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qo\'llanma videolari'**
+  String get demoVideoSectionTitle;
+
+  /// Profile menu: subtitle under 'Guide videos' (one video per role).
+  ///
+  /// In uz, this message translates to:
+  /// **'Foydalanuvchi, do\'kon egasi va usta uchun'**
+  String get demoVideoProfileHint;
+
+  /// Demo video card: the video for an ordinary user (homeowner/buyer).
+  ///
+  /// In uz, this message translates to:
+  /// **'Foydalanuvchi'**
+  String get demoVideoRoleUser;
+
+  /// Demo video card: the video for a shop owner who sells materials.
+  ///
+  /// In uz, this message translates to:
+  /// **'Do\'kon egasi (sotuvchi)'**
+  String get demoVideoRoleSeller;
+
+  /// Demo video card: the video for an usta (craftsman/repair master).
+  ///
+  /// In uz, this message translates to:
+  /// **'Usta'**
+  String get demoVideoRoleUsta;
+
+  /// Demo video player: shown when the video fails to load.
+  ///
+  /// In uz, this message translates to:
+  /// **'Videoni yuklab bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.'**
+  String get demoVideoError;
+
+  /// Demo video player: play button tooltip.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ijro etish'**
+  String get demoVideoPlay;
+
+  /// Demo video player: pause button tooltip.
+  ///
+  /// In uz, this message translates to:
+  /// **'Pauza'**
+  String get demoVideoPause;
+
+  /// Seller/usta panel header: tooltip of the button that plays that role's guide video.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qo\'llanma videosi'**
+  String get demoVideoPanelTooltip;
 }
 
 class _AppLocalizationsDelegate

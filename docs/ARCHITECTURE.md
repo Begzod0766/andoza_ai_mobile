@@ -76,9 +76,18 @@ uy turi bilan bir xil.
 formasi, chizish), xona turini tasdiqlash, Studio. 360° skaner va'da qilinmaydi
 (`test/unit/guide_copy_test.dart`).
 
+**Qo'llanma videolari** (`features/demo_videos/demo_videos.dart`): E8 tepasida uchta
+vertikal karta (Foydalanuvchi, Do'kon egasi, Usta; joriy panel roli birinchi), har biri
+`/demo-video/:role` ni ochadi — root navigatordagi to'liq ekran `video_player`
+(`screens/onboarding/demo_video_player_screen.dart`: play/pauza, surish, yopish, xato va
+qayta urinish). Videolar faqat prod media hajmida, shuning uchun manzil
+`https://andozaai.uz/media/demo-videos/` ga qotirilgan (`ApiConfig` dan emas): har doim
+`light/{role}-{uz|ru}-light.mp4`, en → ru. Kirish: Profil «Qo'llanma videolari» qatori
+(E8), sotuvchi va usta paneli sarlavhasidagi ▶ tugma (o'z roli videosi).
+
 ## Ekranlar va navigatsiya
 
-`lib/config/router.dart` da 67 ta yo'l. Ilova `/splash` dan ochiladi.
+`lib/config/router.dart` da 68 ta yo'l. Ilova `/splash` dan ochiladi.
 
 **Sovuq start** (`resolveColdStart`, `providers/auth_provider.dart`): saqlangan sessiya
 bo'lsa — bosh sahifa. Bo'lmasa: shu qurilmada avval ro'yxatdan o'tgan akkaunt bilan
@@ -157,7 +166,7 @@ xona yangi loyihaga tushadi. Har yo'l «Smetani ko'rish» bilan tugaydi.
 | Do'kon | `/shop/s1`…`/shop/s7`, `/shop/search` (S1 qidiruv maydoni shu sahifani ochadi; oxirgi qidiruvlar faqat qurilmada), `/shop/store/:storeId`, `/shop/furniture/:id` | Katalog (materiallar va do'konlar mebeli), mahsulot, narxlarni solishtirish, savat, rasmiylashtirish (ilovada to'lov yo'q: Payme/Click ulanmaguncha yagona usul «Naqd / kelishuv», `payment_method: "cash"`, tugma «Buyurtma berish», manzil bo'sh boshlanadi), buyurtma holati; do'konning ochiq sahifasi va mebel sahifasi ("Xonamga qo'yish" xonani Studio'da `?place=<mebel id>` bilan ochadi, mebel xonaga o'zi qo'yiladi) |
 | Buyurtmalar | `/profile/e6`, `/history` | Buyurtmalar tarixi |
 | Ustalar | `/masters/u1`, `/u3`, `/u4`, `/u5` | Xarita, qidiruv ro'yxati (ism, kasb 3 tilda, tuman; «Xaritada» natijalarni xaritaga qaytaradi), profil, ustaga smeta yuborish |
-| Profil | `/profile`, `/profile/settings`, `/onboarding/e7`, `/onboarding/e8` | Til, versiya, maxfiylik, hisobni o'chirish |
+| Profil | `/profile`, `/profile/settings`, `/onboarding/e7`, `/onboarding/e8`, `/demo-video/:role` | Til, versiya, maxfiylik, hisobni o'chirish |
 | Mebel ustaxonasi | `/mebel` | WebView, pastda batafsil |
 | Biznes (do'kon yoki usta egasi) | `/business` va `/business/*` | Murojaatlar, buyurtmalar, statistika, portfolio, mahsulotlar (Mebel / Oboylar / Kafel, parket, bo'yoq tablari; `/business/products/new` — mebel, 11 turli to'r; `/business/add-wallpaper` — oboy qo'shish va tahrirlash, `ShopWallpaper` `extra` bilan; `/business/add-tile`, `/business/add-board`, `/business/add-paint` — kafel, parket/laminat va bo'yoq, `SellerMaterial` `extra` bilan), ariza |
 

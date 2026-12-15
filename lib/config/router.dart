@@ -72,6 +72,8 @@ import '../screens/profile/e11_saved_designs_screen.dart';
 import '../screens/mebel/mebel_webview_screen.dart';
 import '../screens/onboarding/e7_onboarding_welcome_screen.dart';
 import '../screens/onboarding/e8_tutorial_tour_screen.dart';
+import '../screens/onboarding/demo_video_player_screen.dart';
+import '../features/demo_videos/demo_videos.dart';
 import '../screens/onboarding/e9_preferences_settings_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -496,6 +498,16 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/onboarding/e8',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => const E8TutorialTourScreen(),
+      ),
+      // One role's demo video, full screen (from E8's cards and the seller
+      // and usta panel headers). An unknown role falls back to the user one.
+      GoRoute(
+        path: '/demo-video/:role',
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => DemoVideoPlayerScreen(
+          role: DemoVideoRole.fromName(state.pathParameters['role']) ??
+              DemoVideoRole.user,
+        ),
       ),
       // WebView screens must be full-screen (outside the ShellRoute) so the
       // AppShell bottom nav/FAB don't paint over — and steal taps from — the

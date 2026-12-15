@@ -137,6 +137,10 @@ Future<ProviderContainer> _pumpApp(
             path: '/business/usta/edit',
             builder: (_, _) => const Text('USTA EDIT'),
           ),
+          GoRoute(
+            path: '/demo-video/:role',
+            builder: (_, s) => Text('VIDEO ${s.pathParameters['role']}'),
+          ),
         ],
       ),
     ],
@@ -240,6 +244,13 @@ void main() {
     );
     expect(find.text(l10n.ustaPanelProjects), findsOneWidget);
     expect(find.text('Mening uyim'), findsOneWidget);
+  });
+
+  testWidgets('the header play button opens the usta guide video', (t) async {
+    await _pumpApp(t);
+    await t.tap(find.byTooltip(l10n.demoVideoPanelTooltip));
+    await t.pumpAndSettle();
+    expect(find.text('VIDEO usta'), findsOneWidget);
   });
 
   testWidgets('shows at most 3 recent leads', (t) async {

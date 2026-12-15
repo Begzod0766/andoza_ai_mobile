@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/demo_videos/demo_videos.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../providers/apartment_provider.dart';
 import '../../providers/business_provider.dart';
+import '../onboarding/demo_video_player_screen.dart';
 import 'seller_home_block.dart' show SellerStatusChip;
 import 'usta_panel_sections.dart';
 
@@ -113,6 +115,7 @@ class _Header extends ConsumerWidget {
                 ],
               ),
             ),
+            const DemoVideoPanelButton(role: DemoVideoRole.usta),
           ],
         ),
         if (status == ModerationStatus.rejected) ...[

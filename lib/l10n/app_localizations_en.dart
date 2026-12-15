@@ -4689,4 +4689,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sellerTourStatusBody =>
       'Each product shows its status: In review, Approved or Rejected. «See all» filters them by status';
+
+  @override
+  String get demoVideoSectionTitle => 'Guide videos';
+
+  @override
+  String get demoVideoProfileHint =>
+      'For homeowners, shop owners and craftsmen';
+
+  @override
+  String get demoVideoRoleUser => 'Homeowner';
+
+  @override
+  String get demoVideoRoleSeller => 'Shop owner (seller)';
+
+  @override
+  String get demoVideoRoleUsta => 'Craftsman';
+
+  @override
+  String get demoVideoError =>
+      'Couldn\'t load the video. Check your connection and try again.';
+
+  @override
+  String get demoVideoPlay => 'Play';
+
+  @override
+  String get demoVideoPause => 'Pause';
+
+  @override
+  String get demoVideoPanelTooltip => 'Guide video';
 }
