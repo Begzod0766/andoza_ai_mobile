@@ -3935,6 +3935,26 @@
   "@finishThicknessInvalid": {
     "description": "Seller parquet form: error when the thickness is out of range."
   },
+  "finishFaceSize": "Rasmdagi pol o'lchami (ixtiyoriy)",
+  "@finishFaceSize": {
+    "description": "Seller parquet form: label of the optional floor size the board photo shows."
+  },
+  "finishFaceHint": "Rasm polning qancha joyini ko'rsatadi, mm. Studiya rasmni shu o'lchamda yotqizadi.",
+  "@finishFaceHint": {
+    "description": "Seller parquet form: helper under the face size fields."
+  },
+  "finishFaceW": "Eni, mm",
+  "@finishFaceW": {
+    "description": "Seller parquet form: face width field."
+  },
+  "finishFaceH": "Bo'yi, mm",
+  "@finishFaceH": {
+    "description": "Seller parquet form: face length field."
+  },
+  "finishFaceInvalid": "Eni va bo'yi birga, 50–5000 mm",
+  "@finishFaceInvalid": {
+    "description": "Seller parquet form: error when only one face side is given or it is out of 50–5000 mm."
+  },
   "finishSentForReview": "Tekshiruvga yuborildi",
   "@finishSentForReview": {
     "description": "Snackbar after a tile or parquet is added or sent back to review."

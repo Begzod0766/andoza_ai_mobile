@@ -3687,6 +3687,22 @@ class AppLocalizationsUz extends AppLocalizations {
   String get finishThicknessInvalid => '2 dan 30 mm gacha';
 
   @override
+  String get finishFaceSize => 'Rasmdagi pol o\'lchami (ixtiyoriy)';
+
+  @override
+  String get finishFaceHint =>
+      'Rasm polning qancha joyini ko\'rsatadi, mm. Studiya rasmni shu o\'lchamda yotqizadi.';
+
+  @override
+  String get finishFaceW => 'Eni, mm';
+
+  @override
+  String get finishFaceH => 'Bo\'yi, mm';
+
+  @override
+  String get finishFaceInvalid => 'Eni va bo\'yi birga, 50–5000 mm';
+
+  @override
   String get finishSentForReview => 'Tekshiruvga yuborildi';
 
   @override

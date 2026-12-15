@@ -6772,6 +6772,36 @@ abstract class AppLocalizations {
   /// **'2 dan 30 mm gacha'**
   String get finishThicknessInvalid;
 
+  /// Seller parquet form: label of the optional floor size the board photo shows.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmdagi pol o\'lchami (ixtiyoriy)'**
+  String get finishFaceSize;
+
+  /// Seller parquet form: helper under the face size fields.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm polning qancha joyini ko\'rsatadi, mm. Studiya rasmni shu o\'lchamda yotqizadi.'**
+  String get finishFaceHint;
+
+  /// Seller parquet form: face width field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni, mm'**
+  String get finishFaceW;
+
+  /// Seller parquet form: face length field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yi, mm'**
+  String get finishFaceH;
+
+  /// Seller parquet form: error when only one face side is given or it is out of 50–5000 mm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni va bo\'yi birga, 50–5000 mm'**
+  String get finishFaceInvalid;
+
   /// Snackbar after a tile or parquet is added or sent back to review.
   ///
   /// In uz, this message translates to:

@@ -43,10 +43,13 @@ class _FakeRepo implements SellerMaterialRepository {
     int? tileHMm,
     String? surface,
     double? thicknessMm,
+    int? faceWMm,
+    int? faceHMm,
   }) async {
     added.add({
       'category': category.name, 'name': name, 'price': priceUzs, 'finish': finish,
       'w': tileWMm, 'h': tileHMm, 'surface': surface, 'thickness': thicknessMm,
+      if (faceWMm != null || faceHMm != null) 'face': (faceWMm, faceHMm),
     });
     return _row(category.name);
   }
@@ -65,8 +68,13 @@ class _FakeRepo implements SellerMaterialRepository {
     int? tileHMm,
     String? surface,
     double? thicknessMm,
+    int? faceWMm,
+    int? faceHMm,
   }) async {
-    updated.add({'id': id, 'name': name, 'price': priceUzs, 'photo': bytes != null});
+    updated.add({
+      'id': id, 'name': name, 'price': priceUzs, 'photo': bytes != null,
+      if (faceWMm != null || faceHMm != null) 'face': (faceWMm, faceHMm),
+    });
     return _row('plitka');
   }
 
@@ -287,4 +295,73 @@ void fixTests() {
     await t.pump();
     expect(t.widget<TextField>(find.byKey(const ValueKey('finishThickness'))).controller!.text, '8.2');
   });
+
+  testWidgets('a board sends the floor size its photo shows, in mm', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, const AddFinishScreen(kind: FinishKind.board, pickImage: _pick));
+    await _tapText(t, 'Galereyadan');
+    await t.enterText(find.byKey(const ValueKey('finishName')), 'Parket Dub');
+    await _tapText(t, 'Parket');
+    await t.enterText(find.byKey(const ValueKey('finishPrice')), '189000');
+    await t.enterText(find.byKey(const ValueKey('finishFaceW')), '1200');
+    await t.enterText(find.byKey(const ValueKey('finishFaceH')), '800');
+    await t.ensureVisible(_save);
+    await t.tap(_save);
+    await t.pumpAndSettle();
+    expect(repo.added.single['face'], (1200, 800));
+  });
+
+  for (final (w, h) in [('1200', ''), ('', '800'), ('40', '800'), ('1200', '5001')]) {
+    testWidgets('face size $w×$h is refused (both, 50–5000 mm)', (t) async {
+      final repo = _FakeRepo();
+      await _pump(t, repo, const AddFinishScreen(kind: FinishKind.board, pickImage: _pick));
+      await _tapText(t, 'Galereyadan');
+      await t.enterText(find.byKey(const ValueKey('finishName')), 'Parket Dub');
+      await _tapText(t, 'Parket');
+      await t.enterText(find.byKey(const ValueKey('finishPrice')), '189000');
+      await t.enterText(find.byKey(const ValueKey('finishFaceW')), w);
+      await t.enterText(find.byKey(const ValueKey('finishFaceH')), h);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(find.text('Eni va bo\'yi birga, 50–5000 mm'), findsWidgets);
+      expect(repo.added, isEmpty);
+    });
+  }
+
+  testWidgets('a board without a face size still saves (it is optional)', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, const AddFinishScreen(kind: FinishKind.board, pickImage: _pick));
+    await _tapText(t, 'Galereyadan');
+    await t.enterText(find.byKey(const ValueKey('finishName')), 'Parket Dub');
+    await _tapText(t, 'Parket');
+    await t.enterText(find.byKey(const ValueKey('finishPrice')), '189000');
+    await t.ensureVisible(_save);
+    await t.tap(_save);
+    await t.pumpAndSettle();
+    expect(repo.added.single.containsKey('face'), isFalse);
+  });
+
+  testWidgets('a saved board shows its face size and sends only a change', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, AddFinishScreen(kind: FinishKind.board, material: _pendingBoardWithFace, pickImage: _pick));
+    expect(t.widget<TextField>(find.byKey(const ValueKey('finishFaceW'))).controller!.text, '1200');
+    await t.enterText(find.byKey(const ValueKey('finishFaceH')), '600');
+    await t.ensureVisible(_save);
+    await t.tap(_save);
+    await t.pumpAndSettle();
+    expect(repo.updated.single['face'], (1200, 600));
+  });
 }
+
+final _pendingBoardWithFace = SellerMaterial(
+  id: 'b2',
+  category: SellerMaterialCategory.parket,
+  name: 'Parket Dub',
+  priceUzs: 189000,
+  status: ModerationStatus.pending,
+  faceWMm: 1200,
+  faceHMm: 800,
+  imageUrl: 'https://x/p.webp',
+  createdAt: DateTime(2026, 12, 12),
+);

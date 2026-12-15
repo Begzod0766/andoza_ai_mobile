@@ -65,6 +65,29 @@ void main() {
     expect(m.status, ModerationStatus.approved);
   });
 
+  test('a board reads the floor size its photo shows', () {
+    final m = SellerMaterial.fromJson({
+      ..._tile, 'category': 'parket', 'finish': null, 'tile_w_mm': null, 'tile_h_mm': null,
+      'surface': null, 'face_w_mm': 1200, 'face_h_mm': 800, 'status': 'approved',
+    });
+    expect((m.faceWMm, m.faceHMm), (1200, 800));
+  });
+
+  test('add sends a board\'s face size as face_w_mm / face_h_mm', () async {
+    final adapter = _Adapter();
+    final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+    client.httpDioForTest.httpClientAdapter = adapter;
+    await SellerMaterialRepository(client).add(
+      bytes: [1], filename: 'p.jpg', contentType: 'image/jpeg',
+      category: SellerMaterialCategory.parket, name: 'Parket Dub', priceUzs: 189000,
+      thicknessMm: 14, faceWMm: 1200, faceHMm: 800,
+    );
+    final fields = Map.fromEntries((adapter.last!.data as FormData).fields);
+    expect(fields['face_w_mm'], '1200');
+    expect(fields['face_h_mm'], '800');
+    expect(fields['thickness_mm'], '14');
+  });
+
   test('add sends the tile fields as form fields', () async {
     final adapter = _Adapter();
     final client = ApiClient(baseUrl: 'http://test.local/api/v1');

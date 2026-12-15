@@ -3680,6 +3680,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finishThicknessInvalid => '2 to 30 mm';
 
   @override
+  String get finishFaceSize => 'Floor size in the photo (optional)';
+
+  @override
+  String get finishFaceHint =>
+      'How much floor the photo shows, mm. The Studio lays the photo at this size.';
+
+  @override
+  String get finishFaceW => 'Width, mm';
+
+  @override
+  String get finishFaceH => 'Length, mm';
+
+  @override
+  String get finishFaceInvalid => 'Width and length together, 50–5000 mm';
+
+  @override
   String get finishSentForReview => 'Sent for review';
 
   @override

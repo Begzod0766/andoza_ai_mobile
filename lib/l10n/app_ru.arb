@@ -2904,6 +2904,26 @@
   "@finishThicknessInvalid": {
     "description": "Seller parquet form: error when the thickness is out of range."
   },
+  "finishFaceSize": "Размер пола на фото (необязательно)",
+  "@finishFaceSize": {
+    "description": "Seller parquet form: label of the optional floor size the board photo shows."
+  },
+  "finishFaceHint": "Какую площадь пола показывает фото, мм. Студия уложит фото в этом размере.",
+  "@finishFaceHint": {
+    "description": "Seller parquet form: helper under the face size fields."
+  },
+  "finishFaceW": "Ширина, мм",
+  "@finishFaceW": {
+    "description": "Seller parquet form: face width field."
+  },
+  "finishFaceH": "Длина, мм",
+  "@finishFaceH": {
+    "description": "Seller parquet form: face length field."
+  },
+  "finishFaceInvalid": "Ширина и длина вместе, 50–5000 мм",
+  "@finishFaceInvalid": {
+    "description": "Seller parquet form: error when only one face side is given or it is out of 50–5000 mm."
+  },
   "finishSentForReview": "Отправлено на проверку",
   "@finishSentForReview": {
     "description": "Snackbar after a tile or parquet is added or sent back to review."

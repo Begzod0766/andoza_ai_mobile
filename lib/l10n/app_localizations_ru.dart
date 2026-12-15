@@ -3683,6 +3683,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get finishThicknessInvalid => 'От 2 до 30 мм';
 
   @override
+  String get finishFaceSize => 'Размер пола на фото (необязательно)';
+
+  @override
+  String get finishFaceHint =>
+      'Какую площадь пола показывает фото, мм. Студия уложит фото в этом размере.';
+
+  @override
+  String get finishFaceW => 'Ширина, мм';
+
+  @override
+  String get finishFaceH => 'Длина, мм';
+
+  @override
+  String get finishFaceInvalid => 'Ширина и длина вместе, 50–5000 мм';
+
+  @override
   String get finishSentForReview => 'Отправлено на проверку';
 
   @override
