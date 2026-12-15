@@ -110,7 +110,9 @@ class DemoVideoCard extends StatelessWidget {
                     color: DesignTokens.white,
                     size: DesignTokens.iconLg,
                   ),
-                  const Spacer(),
+                  // Fixed gap, not a Spacer: a title that wraps to three lines
+                  // must not move this card's play button out of line.
+                  const SizedBox(height: DesignTokens.spacingLg),
                   Container(
                     width: 48,
                     height: 48,
