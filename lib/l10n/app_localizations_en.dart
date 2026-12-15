@@ -995,7 +995,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDemoStep2 =>
-      'In the scanner pick «Simple» (size, doors, windows) or «Real» (real colours and items), then confirm the room type';
+      'In the scanner pick a mode: «Simple» (size, doors, windows) or «Real» (real colours and items); then confirm the room type';
 
   @override
   String get onboardingDemoStep3 =>

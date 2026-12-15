@@ -1247,7 +1247,7 @@
   "@onboardingDemoStep1": {
     "description": "E8 tutorial: step 1."
   },
-  "onboardingDemoStep2": "Skanerda «Oddiy» (o'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar) ni tanlang, oxirida xona turini tasdiqlang",
+  "onboardingDemoStep2": "Skanerda turini tanlang: «Oddiy» (o'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar); oxirida xona turini tasdiqlang",
   "@onboardingDemoStep2": {
     "description": "E8 tutorial: step 2."
   },

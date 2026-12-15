@@ -994,7 +994,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingDemoStep2 =>
-      'В сканере выберите «Простой» (размеры, двери, окна) или «Реальный» (настоящие цвета и предметы), в конце подтвердите тип комнаты';
+      'В сканере выберите режим: «Простой» (размеры, двери, окна) или «Реальный» (настоящие цвета и предметы); в конце подтвердите тип комнаты';
 
   @override
   String get onboardingDemoStep3 =>

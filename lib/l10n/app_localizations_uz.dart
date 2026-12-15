@@ -987,7 +987,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get onboardingDemoStep2 =>
-      'Skanerda «Oddiy» (o\'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar) ni tanlang, oxirida xona turini tasdiqlang';
+      'Skanerda turini tanlang: «Oddiy» (o\'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar); oxirida xona turini tasdiqlang';
 
   @override
   String get onboardingDemoStep3 =>

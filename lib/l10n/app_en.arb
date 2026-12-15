@@ -1050,7 +1050,7 @@
   "@onboardingDemoStep1": {
     "description": "E8 tutorial: step 1."
   },
-  "onboardingDemoStep2": "In the scanner pick «Simple» (size, doors, windows) or «Real» (real colours and items), then confirm the room type",
+  "onboardingDemoStep2": "In the scanner pick a mode: «Simple» (size, doors, windows) or «Real» (real colours and items); then confirm the room type",
   "@onboardingDemoStep2": {
     "description": "E8 tutorial: step 2."
   },

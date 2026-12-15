@@ -1867,7 +1867,7 @@ abstract class AppLocalizations {
   /// E8 tutorial: step 2.
   ///
   /// In uz, this message translates to:
-  /// **'Skanerda «Oddiy» (o\'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar) ni tanlang, oxirida xona turini tasdiqlang'**
+  /// **'Skanerda turini tanlang: «Oddiy» (o\'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar); oxirida xona turini tasdiqlang'**
   String get onboardingDemoStep2;
 
   /// E8 tutorial: step 3.
