@@ -20,6 +20,7 @@ Studio "Frame load interrupted" bilan ochilmaydi (handoff §9.1).
 - **Token yangilash:**
   - 401 kelsa (auth yo'llaridan boshqa joyda), klient `POST /auth/refresh` ni `Cookie: refresh_token=…` bilan chaqiradi.
   - Ikkala tokenni yangilab, so'rovni bir marta qaytaradi.
+  - Multipart (`FormData`) so'rov qaytarilganda `FormData.clone()` bilan yangidan quriladi: dio birinchi yuborishda uni yakunlaydi va qayta yuborib bo'lmaydi (2026-12-15 gacha bu «Internet aloqasi yo'q» bo'lib chiqardi).
   - Bir vaqtda kelgan bir nechta 401 bitta yangilashga birlashadi.
   - Yangilash muvaffaqiyatsiz bo'lsa, tokenlar o'chiriladi va foydalanuvchi login sahifasiga qaytariladi (mehmon esa jimgina yangi mehmon bo'ladi).
   - Yangilash paytida kirish (mehmon ro'yxatdan o'tdi yoki kirdi) tokenlarni almashtirgan bo'lsa, eski javob saqlanmaydi ham, o'chirilmaydi ham: so'rov yangi token bilan qaytariladi. Backend mehmon tokenlarini upgrade/merge'dan keyin 401 bilan rad etadi.
@@ -143,7 +144,7 @@ lyustra/qandil/люстра → `shift`, ko'zgu va osma javon → `devor`, qolga
 `GET` — o'z do'koni qatorlari, har qanday holatda (`SellerMaterial`). `POST` (multipart:
 `file`, `category`, `name` 1–120, `price_uzs` 1 000–20 000 000; kafel uchun `finish`
 `glossy`|`matte`, `tile_w_mm`+`tile_h_mm` 50–2000, `surface` `pol`|`devor`|`both`;
-parket/laminat uchun ixtiyoriy `thickness_mm` 2–30, bitta kasr xonasigacha yaxlitlanadi) qatorni `pending` va `is_active=false` qilib yaratadi (tasdiqlash yoqadi);
+parket/laminat uchun ixtiyoriy `thickness_mm` 2–30, bitta kasr xonasigacha yaxlitlanadi, va rasmdagi pol o'lchami `face_w_mm`+`face_h_mm` 50–5000, ikkalasi birga yoki hech biri) qatorni `pending` va `is_active=false` qilib yaratadi (tasdiqlash yoqadi);
 admin tasdiqlagach katalogda, Studio pol ro'yxatida va smetada ko'rinadi. `PATCH`
 (multipart) faqat yuborilganini o'zgartiradi: `approved` qatorda narx yoki xususiyat
 o'zgarsa `pending`ga qaytadi (ilova oldin so'raydi), faqat nom — qolmaydi; rasm
