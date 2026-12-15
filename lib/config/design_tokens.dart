@@ -358,8 +358,21 @@ class AndozaTheme {
         backgroundColor: DesignTokens.borderGray,
         disabledColor: DesignTokens.disabledGray,
         selectedColor: DesignTokens.primaryBlue,
+        // White on the blue (6.6:1) when selected, dark on grey otherwise: the
+        // default kept the grey body2 label on the blue (1.2:1, unreadable).
+        // A chip with its own labelStyle keeps it.
+        checkmarkColor: DesignTokens.white,
         padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacingSm),
-        labelStyle: DesignTokens.body2,
+        // RawChip resolves the label colour (not the whole style) by state.
+        labelStyle: DesignTokens.body2.copyWith(
+          color: WidgetStateColor.resolveWith(
+            (states) => states.contains(WidgetState.disabled)
+                ? DesignTokens.textMuted
+                : states.contains(WidgetState.selected)
+                    ? DesignTokens.white
+                    : DesignTokens.textDark,
+          ),
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(DesignTokens.radiusFull),
         ),
