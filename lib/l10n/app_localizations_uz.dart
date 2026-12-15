@@ -4696,5 +4696,5 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get sellerTourStatusBody =>
-      'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. Rad etilganini ochib, tuzatib qayta yuboring';
+      'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. «Hammasini ko\'rish»da holat bo\'yicha saralaysiz';
 }

@@ -4688,5 +4688,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerTourStatusBody =>
-      'Each product shows its status: In review, Approved or Rejected. Open a rejected one, fix it and send it again';
+      'Each product shows its status: In review, Approved or Rejected. «See all» filters them by status';
 }

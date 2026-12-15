@@ -3305,5 +3305,5 @@
   "sellerTourModerationTitle": "Review",
   "sellerTourModerationBody": "A new product is reviewed first. Once approved, buyers see it in the Shop and in the 3D Studio",
   "sellerTourStatusTitle": "Status",
-  "sellerTourStatusBody": "Each product shows its status: In review, Approved or Rejected. Open a rejected one, fix it and send it again"
+  "sellerTourStatusBody": "Each product shows its status: In review, Approved or Rejected. «See all» filters them by status"
 }

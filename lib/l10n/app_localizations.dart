@@ -8671,7 +8671,7 @@ abstract class AppLocalizations {
   /// Seller tour: body of the status step; names the three status chips (Tekshiruvda, Tasdiqlangan, Rad etilgan)
   ///
   /// In uz, this message translates to:
-  /// **'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. Rad etilganini ochib, tuzatib qayta yuboring'**
+  /// **'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. «Hammasini ko\'rish»da holat bo\'yicha saralaysiz'**
   String get sellerTourStatusBody;
 }
 
