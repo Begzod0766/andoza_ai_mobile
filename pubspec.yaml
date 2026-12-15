@@ -96,6 +96,10 @@ dependencies:
   tutorial_coach_mark: ^1.3.4
   cunning_document_scanner: ^3.1.0
   video_player: ^2.14.1
+  # Pinned: 2.12.2+ call AVAsset.load(_:isolation:), which only the Xcode 26
+  # SDK has; CI's macos-15 runner builds with Xcode 16.4. Lift the pin when CI
+  # moves to Xcode 26.
+  video_player_avfoundation: 2.12.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
