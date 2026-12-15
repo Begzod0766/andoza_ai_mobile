@@ -3687,6 +3687,25 @@ class AppLocalizationsUz extends AppLocalizations {
   String get finishThicknessInvalid => '2 dan 30 mm gacha';
 
   @override
+  String get photoPickFailed => 'Rasmni ochib bo\'lmadi. Yana bir bor bosing.';
+
+  @override
+  String get finishFaceSize => 'Rasmdagi pol o\'lchami (ixtiyoriy)';
+
+  @override
+  String get finishFaceHint =>
+      'Rasm polning qancha joyini ko\'rsatadi, mm. Studiya rasmni shu o\'lchamda yotqizadi.';
+
+  @override
+  String get finishFaceW => 'Eni, mm';
+
+  @override
+  String get finishFaceH => 'Bo\'yi, mm';
+
+  @override
+  String get finishFaceInvalid => 'Eni va bo\'yi birga, 50–5000 mm';
+
+  @override
   String get finishSentForReview => 'Tekshiruvga yuborildi';
 
   @override
@@ -3773,7 +3792,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get paintHexInvalid =>
-      'Kod #RRGGBB ko\'rinishida bo\'lsin, masalan #F5F0E8';
+      'Faqat 0–9 va A–F, #RRGGBB ko\'rinishida, masalan #F5F0E8';
+
+  @override
+  String get paintHexHint => '6 belgi: 0–9 va A–F';
 
   @override
   String get paintFinish => 'Yuzasi';
@@ -4593,8 +4615,12 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get bmConsumptionPlaster =>
-      '1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)';
+  String get bmConsumptionPlasterHint =>
+      '10 mm qatlam uchun. Qadoqda yoziladi. Bo\'sh qolsa, smeta o\'z me\'yorini oladi.';
+
+  @override
+  String get bmConsumptionLitreHint =>
+      'Qadoqda yoziladi. Litrli grunt uchun majburiy.';
 
   @override
   String get bmConsumptionLitre => '1 m² ga sarf, l';

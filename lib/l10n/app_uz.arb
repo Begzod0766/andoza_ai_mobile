@@ -3935,6 +3935,30 @@
   "@finishThicknessInvalid": {
     "description": "Seller parquet form: error when the thickness is out of range."
   },
+  "photoPickFailed": "Rasmni ochib bo'lmadi. Yana bir bor bosing.",
+  "@photoPickFailed": {
+    "description": "Seller forms: the photo picker could not open."
+  },
+  "finishFaceSize": "Rasmdagi pol o'lchami (ixtiyoriy)",
+  "@finishFaceSize": {
+    "description": "Seller parquet form: label of the optional floor size the board photo shows."
+  },
+  "finishFaceHint": "Rasm polning qancha joyini ko'rsatadi, mm. Studiya rasmni shu o'lchamda yotqizadi.",
+  "@finishFaceHint": {
+    "description": "Seller parquet form: helper under the face size fields."
+  },
+  "finishFaceW": "Eni, mm",
+  "@finishFaceW": {
+    "description": "Seller parquet form: face width field."
+  },
+  "finishFaceH": "Bo'yi, mm",
+  "@finishFaceH": {
+    "description": "Seller parquet form: face length field."
+  },
+  "finishFaceInvalid": "Eni va bo'yi birga, 50–5000 mm",
+  "@finishFaceInvalid": {
+    "description": "Seller parquet form: error when only one face side is given or it is out of 50–5000 mm."
+  },
   "finishSentForReview": "Tekshiruvga yuborildi",
   "@finishSentForReview": {
     "description": "Snackbar after a tile or parquet is added or sent back to review."
@@ -4052,9 +4076,13 @@
   "@paintNeedColor": {
     "description": "Paint form: no colour picked."
   },
-  "paintHexInvalid": "Kod #RRGGBB ko'rinishida bo'lsin, masalan #F5F0E8",
+  "paintHexInvalid": "Faqat 0–9 va A–F, #RRGGBB ko'rinishida, masalan #F5F0E8",
   "@paintHexInvalid": {
     "description": "Paint form: the hex code is malformed."
+  },
+  "paintHexHint": "6 belgi: 0–9 va A–F",
+  "@paintHexHint": {
+    "description": "Colour code field helper: which characters are allowed."
   },
   "paintFinish": "Yuzasi",
   "@paintFinish": {
@@ -4870,8 +4898,14 @@
   "@bmPackInvalid": {"description": "Building material form: pack size or consumption out of range.", "placeholders": {"min": {"type": "String"}, "max": {"type": "String"}, "unit": {"type": "String"}}},
   "bmConsumption": "1 m² ga sarf, {unit} (ixtiyoriy)",
   "@bmConsumption": {"description": "Building material form: consumption per m², optional.", "placeholders": {"unit": {"type": "String"}}},
-  "bmConsumptionPlaster": "1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)",
-  "@bmConsumptionPlaster": {"description": "Plaster form: consumption per m² for a 10 mm layer."},
+  "bmConsumptionPlasterHint": "10 mm qatlam uchun. Qadoqda yoziladi. Bo'sh qolsa, smeta o'z me'yorini oladi.",
+  "@bmConsumptionPlasterHint": {
+    "description": "Seller plaster form: hint under the consumption field (the norm is for a 10 mm layer)."
+  },
+  "bmConsumptionLitreHint": "Qadoqda yoziladi. Litrli grunt uchun majburiy.",
+  "@bmConsumptionLitreHint": {
+    "description": "Seller primer form, litre pack: hint under the consumption field, which is required then."
+  },
   "bmConsumptionLitre": "1 m² ga sarf, l",
   "@bmConsumptionLitre": {"description": "Primer form: litres per m², required for a litre can."},
   "bmConsumptionHint": "Qadoqda yoziladi. Bo'sh qolsa, smeta o'z me'yorini oladi.",

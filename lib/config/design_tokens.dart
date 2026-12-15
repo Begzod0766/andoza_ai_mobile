@@ -329,6 +329,10 @@ class AndozaTheme {
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
+        // A rule in an error or helper (e.g. «Faqat 0–9 va A–F, … masalan
+        // #F5F0E8») was cut with «…» on one line.
+        errorMaxLines: 2,
+        helperMaxLines: 2,
         filled: true,
         fillColor: DesignTokens.white,
         contentPadding: const EdgeInsets.symmetric(
@@ -358,8 +362,23 @@ class AndozaTheme {
         backgroundColor: DesignTokens.borderGray,
         disabledColor: DesignTokens.disabledGray,
         selectedColor: DesignTokens.primaryBlue,
+        // White on the blue (6.6:1) when selected, dark on grey otherwise: the
+        // default kept the grey body2 label on the blue (1.2:1, unreadable).
+        // A chip with its own labelStyle keeps it.
+        checkmarkColor: DesignTokens.white,
         padding: const EdgeInsets.symmetric(horizontal: DesignTokens.spacingSm),
-        labelStyle: DesignTokens.body2,
+        // RawChip resolves the label colour (not the whole style) by state.
+        labelStyle: DesignTokens.body2.copyWith(
+          color: WidgetStateColor.resolveWith(
+            // Selected wins over disabled: a picked chip stays white on
+            // the blue while the form is saving.
+            (states) => states.contains(WidgetState.selected)
+                ? DesignTokens.white
+                : states.contains(WidgetState.disabled)
+                    ? DesignTokens.textMuted
+                    : DesignTokens.textDark,
+          ),
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(DesignTokens.radiusFull),
         ),

@@ -14,6 +14,9 @@ import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'add_finish_screen.dart' show FinishImagePicker;
 import 'business_labels.dart';
+import '../../widgets/common/form_title.dart';
+import '../../widgets/common/note_snack_bar.dart';
+import 'photo_pick.dart';
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
@@ -228,7 +231,16 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
   }
 
   Future<void> _pick(ImageSource source) async {
-    final f = await widget.pickImage(source);
+    final XFile? f;
+    try {
+      f = await pickPhotoSafely(widget.pickImage, source, context: context);
+    } on PhotoPickFailed {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+      }
+      return;
+    }
     if (f == null) return;
     final bytes = await f.readAsBytes();
     if (mounted) {
@@ -298,7 +310,7 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
       }
       ref.invalidate(shopMaterialsProvider);
       final toReview = m == null || !_approved || reviewed || photo != null;
-      messenger.showSnackBar(SnackBar(content: Text(toReview ? l10n.finishSentForReview : l10n.finishUpdated)));
+      messenger.showSnackBar(noteSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
       _saved = true;
       router.pop();
     } catch (e) {
@@ -439,10 +451,9 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
           controller: _hex,
           enabled: !_busy,
           inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'[#0-9A-Fa-f]')),
             LengthLimitingTextInputFormatter(7),
           ],
-          decoration: InputDecoration(labelText: l.paintColorHex, errorText: _colorError(l)),
+          decoration: InputDecoration(labelText: l.paintColorHex, helperText: l.paintHexHint, errorText: _colorError(l)),
         ),
       ];
 
@@ -461,7 +472,7 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
           appBar: AppBar(
             backgroundColor: DesignTokens.backgroundLight,
             elevation: 0,
-            title: Text(title, style: DesignTokens.heading3),
+            title: FormTitle(title),
           ),
           body: ListView(
             padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),

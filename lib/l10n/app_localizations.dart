@@ -6772,6 +6772,42 @@ abstract class AppLocalizations {
   /// **'2 dan 30 mm gacha'**
   String get finishThicknessInvalid;
 
+  /// Seller forms: the photo picker could not open.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmni ochib bo\'lmadi. Yana bir bor bosing.'**
+  String get photoPickFailed;
+
+  /// Seller parquet form: label of the optional floor size the board photo shows.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmdagi pol o\'lchami (ixtiyoriy)'**
+  String get finishFaceSize;
+
+  /// Seller parquet form: helper under the face size fields.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm polning qancha joyini ko\'rsatadi, mm. Studiya rasmni shu o\'lchamda yotqizadi.'**
+  String get finishFaceHint;
+
+  /// Seller parquet form: face width field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni, mm'**
+  String get finishFaceW;
+
+  /// Seller parquet form: face length field.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bo\'yi, mm'**
+  String get finishFaceH;
+
+  /// Seller parquet form: error when only one face side is given or it is out of 50–5000 mm.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni va bo\'yi birga, 50–5000 mm'**
+  String get finishFaceInvalid;
+
   /// Snackbar after a tile or parquet is added or sent back to review.
   ///
   /// In uz, this message translates to:
@@ -6931,8 +6967,14 @@ abstract class AppLocalizations {
   /// Paint form: the hex code is malformed.
   ///
   /// In uz, this message translates to:
-  /// **'Kod #RRGGBB ko\'rinishida bo\'lsin, masalan #F5F0E8'**
+  /// **'Faqat 0–9 va A–F, #RRGGBB ko\'rinishida, masalan #F5F0E8'**
   String get paintHexInvalid;
+
+  /// Colour code field helper: which characters are allowed.
+  ///
+  /// In uz, this message translates to:
+  /// **'6 belgi: 0–9 va A–F'**
+  String get paintHexHint;
 
   /// Paint form: finish (sheen) label.
   ///
@@ -8488,11 +8530,17 @@ abstract class AppLocalizations {
   /// **'1 m² ga sarf, {unit} (ixtiyoriy)'**
   String bmConsumption(String unit);
 
-  /// Plaster form: consumption per m² for a 10 mm layer.
+  /// Seller plaster form: hint under the consumption field (the norm is for a 10 mm layer).
   ///
   /// In uz, this message translates to:
-  /// **'1 m² ga sarf, 10 mm qatlamda, kg (ixtiyoriy)'**
-  String get bmConsumptionPlaster;
+  /// **'10 mm qatlam uchun. Qadoqda yoziladi. Bo\'sh qolsa, smeta o\'z me\'yorini oladi.'**
+  String get bmConsumptionPlasterHint;
+
+  /// Seller primer form, litre pack: hint under the consumption field, which is required then.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qadoqda yoziladi. Litrli grunt uchun majburiy.'**
+  String get bmConsumptionLitreHint;
 
   /// Primer form: litres per m², required for a litre can.
   ///

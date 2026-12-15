@@ -14,6 +14,8 @@ import '../../widgets/common/unsaved_changes_guard.dart';
 import '../../utils/error_mapper.dart';
 import 'furniture_types.dart';
 import 'style_chips.dart';
+import '../../widgets/common/note_snack_bar.dart';
+import 'photo_pick.dart';
 
 const _placements = ['pol', 'devor', 'shift'];
 
@@ -67,8 +69,24 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     super.dispose();
   }
 
+  static Future<XFile?> _picker(ImageSource source) =>
+      ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
+
+  /// [pickPhotoSafely], with its failure shown instead of a silent no-op.
+  Future<XFile?> _safePick(ImageSource source) async {
+    try {
+      return await pickPhotoSafely(_picker, source, context: context);
+    } on PhotoPickFailed {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+      }
+      return null;
+    }
+  }
+
   Future<void> _pick(ImageSource source) async {
-    final f = await ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
+    final f = await _safePick(source);
     if (f != null && mounted) setState(() => _photo = f);
   }
 
@@ -92,7 +110,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       ),
     );
     if (source == null) return;
-    final f = await ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
+    final f = await _safePick(source);
     if (f != null && mounted) setState(() => _extras[view] = f);
   }
 
@@ -242,7 +260,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
         styles: _styles,
       );
       ref.invalidate(myProductsProvider);
-      messenger.showSnackBar(SnackBar(content: Text(l10n.addProductDone)));
+      messenger.showSnackBar(noteSnackBar(l10n.addProductDone));
       _saved = true;
       router.pop();
     } catch (e) {

@@ -14,6 +14,9 @@ import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'add_finish_screen.dart' show FinishImagePicker;
 import 'business_labels.dart';
+import '../../widgets/common/form_title.dart';
+import '../../widgets/common/note_snack_bar.dart';
+import 'photo_pick.dart';
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
@@ -248,7 +251,16 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
   }
 
   Future<void> _pick(ImageSource source) async {
-    final f = await widget.pickImage(source);
+    final XFile? f;
+    try {
+      f = await pickPhotoSafely(widget.pickImage, source, context: context);
+    } on PhotoPickFailed {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+      }
+      return;
+    }
     if (f == null) return;
     final bytes = await f.readAsBytes();
     if (mounted) {
@@ -318,7 +330,7 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
       }
       ref.invalidate(shopMaterialsProvider);
       final toReview = m == null || !_approved || reviewed || photo != null;
-      messenger.showSnackBar(SnackBar(content: Text(toReview ? l10n.finishSentForReview : l10n.finishUpdated)));
+      messenger.showSnackBar(noteSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
       _saved = true;
       router.pop();
     } catch (e) {
@@ -380,11 +392,17 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
         _ => l.bmPricePerPack,
       };
 
-  String _rateLabel(AppLocalizations l) => _kind == SellerMaterialCategory.suvoq
-      ? l.bmConsumptionPlaster
-      : _litre
-          ? l.bmConsumptionLitre
-          : l.bmConsumption(_unitText);
+  // Kept short: a longer label («…10 mm qatlamda…») was cut on a phone, so the
+  // layer goes in the hint.
+  String _rateLabel(AppLocalizations l) => _litre ? l.bmConsumptionLitre : l.bmConsumption(_unitText);
+
+  /// The hint agrees with the server's rule: a litre primer must say its
+  /// consumption (no honest kg→litre), anything else may leave it empty.
+  String _rateHint(AppLocalizations l) => _litre
+      ? l.bmConsumptionLitreHint
+      : _kind == SellerMaterialCategory.suvoq
+          ? l.bmConsumptionPlasterHint
+          : l.bmConsumptionHint;
 
   List<Widget> _packFields(AppLocalizations l) => [
         if (_isPrimer) ...[
@@ -426,7 +444,7 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
           inputFormatters: _decimal,
           decoration: InputDecoration(labelText: _rateLabel(l), errorText: _rateError(l)),
         ),
-        _hint(l.bmConsumptionHint),
+        _hint(_rateHint(l)),
       ];
 
   List<Widget> _colorFields(AppLocalizations l) => [
@@ -459,10 +477,9 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
           controller: _hex,
           enabled: !_busy,
           inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'[#0-9A-Fa-f]')),
             LengthLimitingTextInputFormatter(7),
           ],
-          decoration: InputDecoration(labelText: l.paintColorHex, errorText: _colorError(l)),
+          decoration: InputDecoration(labelText: l.paintColorHex, helperText: l.paintHexHint, errorText: _colorError(l)),
         ),
       ];
 
@@ -481,7 +498,7 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
           appBar: AppBar(
             backgroundColor: DesignTokens.backgroundLight,
             elevation: 0,
-            title: Text(title, style: DesignTokens.heading3),
+            title: FormTitle(title),
           ),
           body: ListView(
             padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),

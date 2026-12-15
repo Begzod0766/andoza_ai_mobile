@@ -13,6 +13,8 @@ import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
 import 'wallpaper_photo_source.dart';
+import '../../widgets/common/note_snack_bar.dart';
+import 'photo_pick.dart';
 
 /// Picks one image; a seam so tests need no platform channel.
 typedef WallpaperImagePicker = Future<XFile?> Function(ImageSource source);
@@ -99,7 +101,16 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   bool get _sendCleaned => _useCleaned && _cleaned != null;
 
   Future<void> _pick(ImageSource source) async {
-    final f = await widget.pickImage(source);
+    final XFile? f;
+    try {
+      f = await pickPhotoSafely(widget.pickImage, source, context: context);
+    } on PhotoPickFailed {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+      }
+      return;
+    }
     if (f == null) return;
     final bytes = await f.readAsBytes();
     if (!mounted) return;
@@ -177,8 +188,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
         );
       }
       ref.invalidate(shopWallpapersProvider);
-      messenger.showSnackBar(
-          SnackBar(content: Text(w == null ? l10n.wallpaperSavedPending : l10n.wallpaperUpdated)));
+      messenger.showSnackBar(noteSnackBar(w == null ? l10n.wallpaperSavedPending : l10n.wallpaperUpdated));
       _saved = true;
       router.pop();
     } catch (e) {

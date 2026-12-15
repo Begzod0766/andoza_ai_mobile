@@ -2904,6 +2904,30 @@
   "@finishThicknessInvalid": {
     "description": "Seller parquet form: error when the thickness is out of range."
   },
+  "photoPickFailed": "Could not open the photo. Tap again.",
+  "@photoPickFailed": {
+    "description": "Seller forms: the photo picker could not open."
+  },
+  "finishFaceSize": "Floor size in the photo (optional)",
+  "@finishFaceSize": {
+    "description": "Seller parquet form: label of the optional floor size the board photo shows."
+  },
+  "finishFaceHint": "How much floor the photo shows, mm. The Studio lays the photo at this size.",
+  "@finishFaceHint": {
+    "description": "Seller parquet form: helper under the face size fields."
+  },
+  "finishFaceW": "Width, mm",
+  "@finishFaceW": {
+    "description": "Seller parquet form: face width field."
+  },
+  "finishFaceH": "Length, mm",
+  "@finishFaceH": {
+    "description": "Seller parquet form: face length field."
+  },
+  "finishFaceInvalid": "Width and length together, 50–5000 mm",
+  "@finishFaceInvalid": {
+    "description": "Seller parquet form: error when only one face side is given or it is out of 50–5000 mm."
+  },
   "finishSentForReview": "Sent for review",
   "@finishSentForReview": {
     "description": "Snackbar after a tile or parquet is added or sent back to review."
@@ -2997,7 +3021,8 @@
   "paintColor": "Colour",
   "paintColorHex": "Colour code (#RRGGBB)",
   "paintNeedColor": "Pick the colour",
-  "paintHexInvalid": "Use #RRGGBB, e.g. #F5F0E8",
+  "paintHexInvalid": "Only 0–9 and A–F, as #RRGGBB, e.g. #F5F0E8",
+  "paintHexHint": "6 characters: 0–9 and A–F",
   "paintFinish": "Finish",
   "paintSatin": "Satin",
   "paintPack": "Can size",
@@ -3257,7 +3282,8 @@
   "bmNeedPack": "Enter the pack size",
   "bmPackInvalid": "Must be {min}–{max} {unit}",
   "bmConsumption": "Per m², {unit} (optional)",
-  "bmConsumptionPlaster": "Per m² for a 10 mm layer, kg (optional)",
+  "bmConsumptionPlasterHint": "For a 10 mm layer. It is on the pack. Left empty, the estimate uses its own norm.",
+  "bmConsumptionLitreHint": "It is on the pack. Required for a primer in litres.",
   "bmConsumptionLitre": "Per m², l",
   "bmConsumptionHint": "It is on the pack. Left empty, the estimate uses its own norm.",
   "bmNeedConsumptionLitre": "For a primer in litres, enter the litres per m²",

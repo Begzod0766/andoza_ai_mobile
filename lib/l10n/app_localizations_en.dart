@@ -3680,6 +3680,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finishThicknessInvalid => '2 to 30 mm';
 
   @override
+  String get photoPickFailed => 'Could not open the photo. Tap again.';
+
+  @override
+  String get finishFaceSize => 'Floor size in the photo (optional)';
+
+  @override
+  String get finishFaceHint =>
+      'How much floor the photo shows, mm. The Studio lays the photo at this size.';
+
+  @override
+  String get finishFaceW => 'Width, mm';
+
+  @override
+  String get finishFaceH => 'Length, mm';
+
+  @override
+  String get finishFaceInvalid => 'Width and length together, 50–5000 mm';
+
+  @override
   String get finishSentForReview => 'Sent for review';
 
   @override
@@ -3765,7 +3784,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paintNeedColor => 'Pick the colour';
 
   @override
-  String get paintHexInvalid => 'Use #RRGGBB, e.g. #F5F0E8';
+  String get paintHexInvalid => 'Only 0–9 and A–F, as #RRGGBB, e.g. #F5F0E8';
+
+  @override
+  String get paintHexHint => '6 characters: 0–9 and A–F';
 
   @override
   String get paintFinish => 'Finish';
@@ -4584,7 +4606,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bmConsumptionPlaster => 'Per m² for a 10 mm layer, kg (optional)';
+  String get bmConsumptionPlasterHint =>
+      'For a 10 mm layer. It is on the pack. Left empty, the estimate uses its own norm.';
+
+  @override
+  String get bmConsumptionLitreHint =>
+      'It is on the pack. Required for a primer in litres.';
 
   @override
   String get bmConsumptionLitre => 'Per m², l';

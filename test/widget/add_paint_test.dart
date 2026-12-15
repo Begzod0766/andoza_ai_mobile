@@ -176,11 +176,25 @@ void main() {
     await _fill(t);
     await t.enterText(find.byKey(const ValueKey('paintHex')), '#12ab3');
     await _tap(t, _save);
-    expect(find.text("Kod #RRGGBB ko'rinishida bo'lsin, masalan #F5F0E8"), findsOneWidget);
+    expect(find.text(_hexRule), findsOneWidget);
     expect(repo.added, isEmpty);
     await t.enterText(find.byKey(const ValueKey('paintHex')), '12ab34');
     await _tap(t, _save);
     expect(repo.added.single['color'], '#12AB34');
+  });
+
+  testWidgets('a non-hex character is kept and refused visibly, not dropped', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, const AddPaintScreen(pickImage: _pick));
+    await _fill(t);
+    // The rule is on screen before anything is typed.
+    expect(find.text('6 belgi: 0–9 va A–F'), findsOneWidget);
+    await t.enterText(find.byKey(const ValueKey('paintHex')), '#F5F0EG');
+    await t.pumpAndSettle();
+    expect(t.widget<TextField>(find.byKey(const ValueKey('paintHex'))).controller!.text, '#F5F0EG');
+    expect(find.text(_hexRule), findsOneWidget);
+    await _tap(t, _save);
+    expect(repo.added, isEmpty);
   });
 
   testWidgets('a kg can needs its coverage, then sends it', (t) async {
@@ -244,3 +258,5 @@ void main() {
     expect(repo.updated.single['brand'], '');
   });
 }
+
+const _hexRule = "Faqat 0–9 va A–F, #RRGGBB ko'rinishida, masalan #F5F0E8";

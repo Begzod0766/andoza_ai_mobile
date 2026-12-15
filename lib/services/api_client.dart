@@ -346,7 +346,8 @@ class ApiClient {
         try {
           requestOptions.extra['__retried'] = true;
           requestOptions.headers['Authorization'] = 'Bearer $newAccess';
-          final retried = await _refreshDio.fetch<dynamic>(requestOptions);
+          final retried =
+              await _refreshDio.fetch<dynamic>(_replayable(requestOptions));
           handler.resolve(retried);
         } catch (e) {
           // The refresh worked, so the new tokens are good: report the
@@ -356,6 +357,18 @@ class ApiClient {
         }
       },
     );
+  }
+
+  /// [options] made safe to send again. A [FormData] body is streamed (and
+  /// finalized) on the first send and throws if sent twice — which surfaced
+  /// as «no internet» on the first multipart save after the access token
+  /// expired — so a replay gets a fresh clone with the same boundary,
+  /// fields and files. Other bodies (JSON maps, strings) are re-encoded on
+  /// every send and are kept as they are.
+  static RequestOptions _replayable(RequestOptions options) {
+    final data = options.data;
+    if (data is FormData) return options.copyWith(data: data.clone());
+    return options;
   }
 
   /// The error to report for [original] when its refresh failed for a reason
@@ -400,7 +413,8 @@ class ApiClient {
     try {
       requestOptions.extra['__retried'] = true;
       requestOptions.headers['Authorization'] = 'Bearer $current';
-      handler.resolve(await _refreshDio.fetch<dynamic>(requestOptions));
+      handler.resolve(
+          await _refreshDio.fetch<dynamic>(_replayable(requestOptions)));
     } catch (e) {
       // The replay's own failure (a 500, a refusal), not the first 401.
       handler.next(e is DioException ? e : err);

@@ -29,6 +29,8 @@ class SellerMaterialRepository {
     int? tileHMm,
     String? surface,
     double? thicknessMm,
+    int? faceWMm,
+    int? faceHMm,
   }) =>
       _client.uploadFiles<SellerMaterial>(
         _path,
@@ -42,6 +44,8 @@ class SellerMaterialRepository {
           tileHMm: tileHMm,
           surface: surface,
           thicknessMm: thicknessMm,
+          faceWMm: faceWMm,
+          faceHMm: faceHMm,
         ),
         fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
       );
@@ -62,6 +66,8 @@ class SellerMaterialRepository {
     int? tileHMm,
     String? surface,
     double? thicknessMm,
+    int? faceWMm,
+    int? faceHMm,
   }) =>
       _client.uploadFiles<SellerMaterial>(
         '$_path/$id',
@@ -78,6 +84,8 @@ class SellerMaterialRepository {
           tileHMm: tileHMm,
           surface: surface,
           thicknessMm: thicknessMm,
+          faceWMm: faceWMm,
+          faceHMm: faceHMm,
         ),
         fromJson: (j) => SellerMaterial.fromJson(j as Map<String, dynamic>),
       );
@@ -349,6 +357,8 @@ class SellerMaterialRepository {
     int? tileHMm,
     String? surface,
     double? thicknessMm,
+    int? faceWMm,
+    int? faceHMm,
   }) =>
       {
         'category': ?category?.apiName,
@@ -359,6 +369,8 @@ class SellerMaterialRepository {
         'tile_h_mm': ?tileHMm?.toString(),
         'surface': ?surface,
         'thickness_mm': ?_num(thicknessMm),
+        'face_w_mm': ?faceWMm?.toString(),
+        'face_h_mm': ?faceHMm?.toString(),
       };
 
   static String? _num(double? v) =>

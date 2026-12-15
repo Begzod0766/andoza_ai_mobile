@@ -13,6 +13,9 @@ import '../../utils/error_mapper.dart';
 import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
+import '../../widgets/common/form_title.dart';
+import '../../widgets/common/note_snack_bar.dart';
+import 'photo_pick.dart';
 
 /// Which form: a tile, or a parquet/laminate board.
 enum FinishKind { tile, board }
@@ -50,6 +53,8 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
   late final TextEditingController _w;
   late final TextEditingController _h;
   late final TextEditingController _thickness;
+  late final TextEditingController _faceW;
+  late final TextEditingController _faceH;
   String? _finish;
   String? _surface;
   /// Index into [_tileSizes], or -1 for «Boshqa», null for none picked.
@@ -74,6 +79,8 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
     _name = TextEditingController(text: m?.name ?? '');
     _price = TextEditingController(text: m == null ? '' : m.priceUzs.toString());
     _thickness = TextEditingController(text: m?.thicknessMm == null ? '' : _fmt(m!.thicknessMm!));
+    _faceW = TextEditingController(text: m?.faceWMm?.toString() ?? '');
+    _faceH = TextEditingController(text: m?.faceHMm?.toString() ?? '');
     _finish = m?.finish;
     _surface = m?.surface;
     _boardType = m == null || m.isTile ? null : m.category;
@@ -91,7 +98,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
 
   @override
   void dispose() {
-    for (final c in [_name, _price, _w, _h, _thickness]) {
+    for (final c in [_name, _price, _w, _h, _thickness, _faceW, _faceH]) {
       c.dispose();
     }
     super.dispose();
@@ -132,6 +139,26 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
     return v == null || v < 2 || v > 30 ? l.finishThicknessInvalid : null;
   }
 
+  /// The floor size a board photo shows: optional, but both sides or neither,
+  /// 50–5000 mm each (the server's rule).
+  static bool _faceOk(String s) {
+    final v = int.tryParse(s.trim());
+    return v != null && v >= 50 && v <= 5000;
+  }
+
+  String? _faceError(AppLocalizations l) {
+    final w = _faceW.text.trim(), h = _faceH.text.trim();
+    if (w.isEmpty && h.isEmpty) return null;
+    if (w.isEmpty || h.isEmpty) return _submitted ? l.finishFaceInvalid : null;
+    return _faceOk(w) && _faceOk(h) ? null : l.finishFaceInvalid;
+  }
+
+  /// The face size in mm, or null when not given (or not valid).
+  (int, int)? get _faceMm {
+    if (!_faceOk(_faceW.text) || !_faceOk(_faceH.text)) return null;
+    return (int.parse(_faceW.text.trim()), int.parse(_faceH.text.trim()));
+  }
+
   /// The picked size in mm, or null.
   (int, int)? get _sizeMm {
     final s = _size;
@@ -153,7 +180,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
         _price.text.trim().isNotEmpty &&
         _priceError(l) == null;
     if (_tile) return common && _finish != null && _surface != null && _sizeMm != null;
-    return common && _boardType != null && _thicknessError(l) == null;
+    return common && _boardType != null && _thicknessError(l) == null && _faceError(l) == null;
   }
 
   SellerMaterialCategory get _category => _tile ? SellerMaterialCategory.plitka : _boardType!;
@@ -169,11 +196,27 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
     }
     // A cleared thickness is not sent (PATCH has no "clear"), so it is no change.
     final t = _thicknessValue;
-    return _category != m.category || (t != null && t != m.thicknessMm);
+    return _category != m.category || (t != null && t != m.thicknessMm) || _faceChanged;
+  }
+
+  /// A face size given that differs from the saved one (a cleared one is not
+  /// sent: PATCH has no "clear", as with the thickness).
+  bool get _faceChanged {
+    final f = _faceMm, m = _editing;
+    return f != null && (m == null || f.$1 != m.faceWMm || f.$2 != m.faceHMm);
   }
 
   Future<void> _pick(ImageSource source) async {
-    final f = await widget.pickImage(source);
+    final XFile? f;
+    try {
+      f = await pickPhotoSafely(widget.pickImage, source, context: context);
+    } on PhotoPickFailed {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+      }
+      return;
+    }
     if (f == null) return;
     final bytes = await f.readAsBytes();
     if (mounted) {
@@ -234,6 +277,8 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
           tileHMm: size?.$2,
           surface: _tile ? _surface : null,
           thicknessMm: _tile ? null : _thicknessValue,
+          faceWMm: _tile ? null : _faceMm?.$1,
+          faceHMm: _tile ? null : _faceMm?.$2,
         );
       } else {
         final sizeChanged = _tile && (size?.$1 != m.tileWMm || size?.$2 != m.tileHMm);
@@ -252,11 +297,13 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
           thicknessMm: !_tile && _thicknessValue != null && _thicknessValue != m.thicknessMm
               ? _thicknessValue
               : null,
+          faceWMm: !_tile && _faceChanged ? _faceMm!.$1 : null,
+          faceHMm: !_tile && _faceChanged ? _faceMm!.$2 : null,
         );
       }
       ref.invalidate(shopMaterialsProvider);
       final toReview = m == null || !_approved || reviewed || _photoBytes != null;
-      messenger.showSnackBar(SnackBar(content: Text(toReview ? l10n.finishSentForReview : l10n.finishUpdated)));
+      messenger.showSnackBar(noteSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
       _saved = true;
       router.pop();
     } catch (e) {
@@ -320,7 +367,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
       _surface != null ||
       _size != null ||
       _boardType != null ||
-      [_name, _price, _w, _h, _thickness].any((c) => c.text.trim().isNotEmpty);
+      [_name, _price, _w, _h, _thickness, _faceW, _faceH].any((c) => c.text.trim().isNotEmpty);
 
   @override
   Widget build(BuildContext context) {
@@ -332,7 +379,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
             ? l10n.finishAddTileTitle
             : l10n.finishAddBoardTitle;
     return ListenableBuilder(
-      listenable: Listenable.merge([_name, _price, _w, _h, _thickness]),
+      listenable: Listenable.merge([_name, _price, _w, _h, _thickness, _faceW, _faceH]),
       builder: (context, _) => UnsavedChangesGuard(
         hasChanges: !_saved && !editing && _hasInput,
         child: Scaffold(
@@ -340,7 +387,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
           appBar: AppBar(
             backgroundColor: DesignTokens.backgroundLight,
             elevation: 0,
-            title: Text(title, style: DesignTokens.heading3),
+            title: FormTitle(title),
           ),
           body: ListView(
             padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
@@ -468,6 +515,37 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
                   inputFormatters: _thicknessFormatters,
                   decoration: InputDecoration(labelText: l10n.finishThickness, errorText: _thicknessError(l10n)),
                 ),
+                _label(l10n.finishFaceSize),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('finishFaceW'),
+                      controller: _faceW,
+                      enabled: !_busy,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: _faceFormatters,
+                      decoration: InputDecoration(labelText: l10n.finishFaceW),
+                    ),
+                  ),
+                  const SizedBox(width: DesignTokens.spacingSm),
+                  Expanded(
+                    child: TextField(
+                      key: const ValueKey('finishFaceH'),
+                      controller: _faceH,
+                      enabled: !_busy,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: _faceFormatters,
+                      decoration: InputDecoration(labelText: l10n.finishFaceH),
+                    ),
+                  ),
+                ]),
+                _faceError(l10n) != null
+                    ? _errorLine(_faceError(l10n))
+                    : Padding(
+                        padding: const EdgeInsets.only(top: DesignTokens.spacingXs),
+                        child: Text(l10n.finishFaceHint,
+                            style: DesignTokens.caption.copyWith(color: DesignTokens.textGray)),
+                      ),
               ],
               const SizedBox(height: DesignTokens.spacingMd),
               if (_error != null)
@@ -495,6 +573,11 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
 /// saved as 8.3 and every later edit would read as a change and go back to review.
 final _thicknessFormatters = <TextInputFormatter>[
   FilteringTextInputFormatter.allow(RegExp(r'^\d{0,2}([.,]\d?)?')),
+];
+
+final _faceFormatters = <TextInputFormatter>[
+  FilteringTextInputFormatter.digitsOnly,
+  LengthLimitingTextInputFormatter(4),
 ];
 
 final _decimalFormatters = <TextInputFormatter>[

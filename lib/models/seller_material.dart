@@ -182,6 +182,8 @@ class SellerMaterial {
     this.tileHMm,
     this.surface,
     this.thicknessMm,
+    this.faceWMm,
+    this.faceHMm,
     this.colorHex,
     this.packQty,
     this.packUnit,
@@ -217,6 +219,11 @@ class SellerMaterial {
   final int? tileHMm;
   final String? surface;
   final double? thicknessMm;
+
+  /// A board's photo: the real floor area it shows, mm (both or neither), so
+  /// the Studio lays the photo at its size.
+  final int? faceWMm;
+  final int? faceHMm;
   final String? colorHex;
   final double? packQty;
   final String? packUnit;
@@ -261,6 +268,8 @@ class SellerMaterial {
         tileHMm: (json['tile_h_mm'] as num?)?.toInt(),
         surface: json['surface'] as String?,
         thicknessMm: (json['thickness_mm'] as num?)?.toDouble(),
+        faceWMm: (json['face_w_mm'] as num?)?.toInt(),
+        faceHMm: (json['face_h_mm'] as num?)?.toInt(),
         colorHex: json['color_hex'] as String?,
         packQty: (json['pack_qty'] as num?)?.toDouble(),
         packUnit: json['pack_unit'] as String?,

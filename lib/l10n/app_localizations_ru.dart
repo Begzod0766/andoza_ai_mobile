@@ -3683,6 +3683,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get finishThicknessInvalid => 'От 2 до 30 мм';
 
   @override
+  String get photoPickFailed => 'Не удалось открыть фото. Нажмите ещё раз.';
+
+  @override
+  String get finishFaceSize => 'Размер пола на фото (необязательно)';
+
+  @override
+  String get finishFaceHint =>
+      'Какую площадь пола показывает фото, мм. Студия уложит фото в этом размере.';
+
+  @override
+  String get finishFaceW => 'Ширина, мм';
+
+  @override
+  String get finishFaceH => 'Длина, мм';
+
+  @override
+  String get finishFaceInvalid => 'Ширина и длина вместе, 50–5000 мм';
+
+  @override
   String get finishSentForReview => 'Отправлено на проверку';
 
   @override
@@ -3768,7 +3787,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paintNeedColor => 'Выберите цвет';
 
   @override
-  String get paintHexInvalid => 'Код в виде #RRGGBB, например #F5F0E8';
+  String get paintHexInvalid =>
+      'Только 0–9 и A–F, в виде #RRGGBB, например #F5F0E8';
+
+  @override
+  String get paintHexHint => '6 знаков: 0–9 и A–F';
 
   @override
   String get paintFinish => 'Поверхность';
@@ -4589,8 +4612,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get bmConsumptionPlaster =>
-      'Расход на 1 м² при слое 10 мм, кг (необязательно)';
+  String get bmConsumptionPlasterHint =>
+      'Для слоя 10 мм. Указан на упаковке. Если пусто, смета берёт свою норму.';
+
+  @override
+  String get bmConsumptionLitreHint =>
+      'Указан на упаковке. Для грунта в литрах обязателен.';
 
   @override
   String get bmConsumptionLitre => 'Расход на 1 м², л';
