@@ -27,6 +27,32 @@ class _FakeAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+/// Like [_FakeAdapter] but drains the request body, as a real adapter does,
+/// and hands it to the handler as text.
+class _StreamingFakeAdapter implements HttpClientAdapter {
+  _StreamingFakeAdapter(this._handle);
+
+  final ResponseBody Function(RequestOptions options, String body) _handle;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    final bytes = <int>[];
+    if (requestStream != null) {
+      await for (final chunk in requestStream) {
+        bytes.addAll(chunk);
+      }
+    }
+    return _handle(options, latin1.decode(bytes));
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
 ResponseBody _json(Object? body, int status) => ResponseBody.fromString(
       jsonEncode(body),
       status,
@@ -415,5 +441,99 @@ void main() {
       expect(cleared, 1);
       expect(unauthorized, 1);
     });
+  });
+
+  group('ApiClient refresh-and-retry with multipart bodies', () {
+    // A FormData can be finalized (streamed) only once; the replay after a
+    // refresh must send a fresh copy, or dio throws and the UI reports
+    // "no internet" on the first save after the access token expired.
+    late List<String> bodiesSeen;
+    late int refreshCalls;
+
+    ApiClient buildClient() {
+      bodiesSeen = [];
+      refreshCalls = 0;
+      final client = ApiClient(baseUrl: 'http://test.local/api/v1');
+      client.setAuthToken('expired-access');
+      client.setRefreshToken('refresh-abc');
+      final adapter = _StreamingFakeAdapter((options, body) {
+        if (options.path.endsWith('/auth/refresh')) {
+          refreshCalls++;
+          return _json({
+            'access_token': 'fresh-access',
+            'refresh_token': 'refresh-def',
+          }, 200);
+        }
+        bodiesSeen.add(body);
+        if (options.headers['Authorization'] == 'Bearer fresh-access') {
+          return _json({'id': 'p1'}, 201);
+        }
+        return _json({'detail': 'Not authenticated'}, 401);
+      });
+      client.httpDioForTest.httpClientAdapter = adapter;
+      client.refreshDioForTest.httpClientAdapter = adapter;
+      return client;
+    }
+
+    test('uploadFile succeeds on the first call after a 401', () async {
+      final client = buildClient();
+      final result = await client.uploadFile<Map<String, dynamic>>(
+        '/seller/products',
+        bytes: utf8.encode('PHOTO-BYTES'),
+        filename: 'p.jpg',
+        contentType: 'image/jpeg',
+        fields: {'name': 'Parket'},
+        fromJson: (j) => j as Map<String, dynamic>,
+      );
+      expect(result['id'], 'p1');
+      expect(refreshCalls, 1);
+      expect(bodiesSeen, hasLength(2));
+      // The replay carries the same fields and the whole file.
+      expect(bodiesSeen.last, contains('PHOTO-BYTES'));
+      expect(bodiesSeen.last, contains('Parket'));
+    });
+
+    test('uploadFiles (PATCH, several files) succeeds after a 401', () async {
+      final client = buildClient();
+      final result = await client.uploadFiles<Map<String, dynamic>>(
+        '/seller/products/p1',
+        method: 'PATCH',
+        files: [
+          ('images', utf8.encode('IMG-ONE'), 'a.jpg', 'image/jpeg'),
+          ('images', utf8.encode('IMG-TWO'), 'b.jpg', 'image/jpeg'),
+        ],
+        fields: {'price': '1000'},
+        fromJson: (j) => j as Map<String, dynamic>,
+      );
+      expect(result['id'], 'p1');
+      expect(bodiesSeen.last, contains('IMG-ONE'));
+      expect(bodiesSeen.last, contains('IMG-TWO'));
+      expect(bodiesSeen.last, contains('1000'));
+    });
+
+    test(
+      'a queued multipart 401 replays with the already-fresh token',
+      () async {
+        final client = buildClient();
+        // Two uploads in flight: the second 401 finds the token already
+        // refreshed and takes the replay-with-current-token path.
+        final results = await Future.wait([
+          client.uploadFile<Map<String, dynamic>>(
+            '/seller/products',
+            bytes: utf8.encode('FIRST'),
+            filename: 'a.jpg',
+            fromJson: (j) => j as Map<String, dynamic>,
+          ),
+          client.uploadFile<Map<String, dynamic>>(
+            '/seller/products',
+            bytes: utf8.encode('SECOND'),
+            filename: 'b.jpg',
+            fromJson: (j) => j as Map<String, dynamic>,
+          ),
+        ]);
+        expect(results.every((r) => r['id'] == 'p1'), isTrue);
+        expect(refreshCalls, 1);
+      },
+    );
   });
 }
