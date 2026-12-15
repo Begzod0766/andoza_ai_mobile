@@ -3680,6 +3680,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get finishThicknessInvalid => '2 to 30 mm';
 
   @override
+  String get photoPickFailed => 'Could not open the photo. Tap again.';
+
+  @override
   String get finishFaceSize => 'Floor size in the photo (optional)';
 
   @override

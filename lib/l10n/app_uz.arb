@@ -3935,6 +3935,10 @@
   "@finishThicknessInvalid": {
     "description": "Seller parquet form: error when the thickness is out of range."
   },
+  "photoPickFailed": "Rasmni ochib bo'lmadi. Yana bir bor bosing.",
+  "@photoPickFailed": {
+    "description": "Seller forms: the photo picker could not open."
+  },
   "finishFaceSize": "Rasmdagi pol o'lchami (ixtiyoriy)",
   "@finishFaceSize": {
     "description": "Seller parquet form: label of the optional floor size the board photo shows."

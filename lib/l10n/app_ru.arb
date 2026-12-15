@@ -2904,6 +2904,10 @@
   "@finishThicknessInvalid": {
     "description": "Seller parquet form: error when the thickness is out of range."
   },
+  "photoPickFailed": "Не удалось открыть фото. Нажмите ещё раз.",
+  "@photoPickFailed": {
+    "description": "Seller forms: the photo picker could not open."
+  },
   "finishFaceSize": "Размер пола на фото (необязательно)",
   "@finishFaceSize": {
     "description": "Seller parquet form: label of the optional floor size the board photo shows."

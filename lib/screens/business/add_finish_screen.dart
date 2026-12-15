@@ -14,7 +14,8 @@ import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
 import '../../widgets/common/form_title.dart';
-import '../../widgets/common/saved_snack_bar.dart';
+import '../../widgets/common/note_snack_bar.dart';
+import 'photo_pick.dart';
 
 /// Which form: a tile, or a parquet/laminate board.
 enum FinishKind { tile, board }
@@ -206,7 +207,16 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
   }
 
   Future<void> _pick(ImageSource source) async {
-    final f = await widget.pickImage(source);
+    final XFile? f;
+    try {
+      f = await pickPhotoSafely(widget.pickImage, source);
+    } on PhotoPickFailed {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+      }
+      return;
+    }
     if (f == null) return;
     final bytes = await f.readAsBytes();
     if (mounted) {
@@ -293,7 +303,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
       }
       ref.invalidate(shopMaterialsProvider);
       final toReview = m == null || !_approved || reviewed || _photoBytes != null;
-      messenger.showSnackBar(savedSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
+      messenger.showSnackBar(noteSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
       _saved = true;
       router.pop();
     } catch (e) {

@@ -3683,6 +3683,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get finishThicknessInvalid => 'От 2 до 30 мм';
 
   @override
+  String get photoPickFailed => 'Не удалось открыть фото. Нажмите ещё раз.';
+
+  @override
   String get finishFaceSize => 'Размер пола на фото (необязательно)';
 
   @override

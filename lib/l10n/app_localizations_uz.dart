@@ -3687,6 +3687,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get finishThicknessInvalid => '2 dan 30 mm gacha';
 
   @override
+  String get photoPickFailed => 'Rasmni ochib bo\'lmadi. Yana bir bor bosing.';
+
+  @override
   String get finishFaceSize => 'Rasmdagi pol o\'lchami (ixtiyoriy)';
 
   @override

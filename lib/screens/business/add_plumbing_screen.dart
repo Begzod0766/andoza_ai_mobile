@@ -15,7 +15,8 @@ import '../../widgets/common/unsaved_changes_guard.dart';
 import 'add_finish_screen.dart' show FinishImagePicker;
 import 'business_labels.dart';
 import '../../widgets/common/form_title.dart';
-import '../../widgets/common/saved_snack_bar.dart';
+import '../../widgets/common/note_snack_bar.dart';
+import 'photo_pick.dart';
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
@@ -245,7 +246,16 @@ class _AddPlumbingScreenState extends ConsumerState<AddPlumbingScreen> {
   }
 
   Future<void> _pick(ImageSource source) async {
-    final f = await widget.pickImage(source);
+    final XFile? f;
+    try {
+      f = await pickPhotoSafely(widget.pickImage, source);
+    } on PhotoPickFailed {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+      }
+      return;
+    }
     if (f == null) return;
     final bytes = await f.readAsBytes();
     if (mounted) {
@@ -315,7 +325,7 @@ class _AddPlumbingScreenState extends ConsumerState<AddPlumbingScreen> {
       }
       ref.invalidate(shopMaterialsProvider);
       final toReview = m == null || !_approved || reviewed || photo != null;
-      messenger.showSnackBar(savedSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
+      messenger.showSnackBar(noteSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
       _saved = true;
       router.pop();
     } catch (e) {

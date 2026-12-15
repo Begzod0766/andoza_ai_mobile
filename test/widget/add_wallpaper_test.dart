@@ -280,6 +280,8 @@ void main() {
       await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
       await _fill(t);
       await t.tap(find.text('Galereyadan'));
+      // The keyboard from _fill is closed first; the picker opens 300 ms later.
+      await t.pump(const Duration(milliseconds: 300));
       await t.pump();
       await t.pump();
       expect(find.text('Rasm tozalanmoqda…'), findsOneWidget);

@@ -301,6 +301,17 @@ void fixTests() {
     expect(t.widget<TextField>(find.byKey(const ValueKey('finishThickness'))).controller!.text, '8.2');
   });
 
+  testWidgets('a photo picker that fails says so instead of doing nothing', (t) async {
+    final repo = _FakeRepo();
+    await _pump(
+        t,
+        repo,
+        AddFinishScreen(
+            kind: FinishKind.tile, pickImage: (_) => throw Exception('already_active')));
+    await _tapText(t, 'Galereyadan');
+    expect(find.text("Rasmni ochib bo'lmadi. Yana bir bor bosing."), findsOneWidget);
+  });
+
   testWidgets('a board sends the floor size its photo shows, in mm', (t) async {
     final repo = _FakeRepo();
     await _pump(t, repo, const AddFinishScreen(kind: FinishKind.board, pickImage: _pick));

@@ -6772,6 +6772,12 @@ abstract class AppLocalizations {
   /// **'2 dan 30 mm gacha'**
   String get finishThicknessInvalid;
 
+  /// Seller forms: the photo picker could not open.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmni ochib bo\'lmadi. Yana bir bor bosing.'**
+  String get photoPickFailed;
+
   /// Seller parquet form: label of the optional floor size the board photo shows.
   ///
   /// In uz, this message translates to:
