@@ -19,6 +19,7 @@ import 'eager_web_view.dart';
 import 'external_link.dart';
 import 'haptic_bridge.dart';
 import 'projects_refresh_on_leave.dart';
+import 'studio_overlay_back.dart';
 import 'studio_auth_gate.dart';
 import 'studio_back_button.dart';
 import 'studio_direct_load.dart';
@@ -290,6 +291,9 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
   bool _onStudioPage = true;
   // The web tour is open: its blur covers the page, so our Back hides too.
   bool _tourOpen = false;
+
+  /// A back press is asking the page whether an overlay is open.
+  bool _backBusy = false;
   // The colour of the strip under the page, matched to the page's bottom.
   Color _bottomColor = _studioFloorColor;
   // The room the page shows (`/studio/{id}`, `/smeta/{id}`): from the path
@@ -708,13 +712,28 @@ class _StudioWebViewScreenState extends ConsumerState<StudioWebViewScreen>
   /// this, only an in-studio (web) navigation away triggers a capture (via
   /// the web app's own unmount effect); a native back exit would otherwise
   /// skip it entirely.
-  void _onBackPressed() {
-    if (_exiting) return;
+  ///
+  /// Back with the estimate overlay open (`?smeta=1`) closes the overlay, both
+  /// for system back and for the ← over the page ([closeStudioOverlayOnBack]).
+  Future<void> _onBackPressed() async {
+    if (_exiting || _backBusy) return;
     // System Back while the tour is open ends the tour, like its Skip.
     if (_tourOpen) {
       _controller?.runJavaScript(studioTourSkipJs).catchError((_) {});
       setState(() => _tourOpen = false);
       return;
+    }
+    final controller = _controller;
+    if (controller != null) {
+      _backBusy = true;
+      try {
+        if (await closeStudioOverlayOnBack(WebViewStudioHistory(controller))) return;
+      } catch (_) {
+        // A WebView that cannot answer: leave as before.
+      } finally {
+        _backBusy = false;
+      }
+      if (!mounted || _exiting) return;
     }
     _exiting = true;
     _captureThumbnail();
