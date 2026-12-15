@@ -16,6 +16,7 @@ import 'add_finish_screen.dart' show FinishImagePicker;
 import 'add_paint_screen.dart' show paintPresets;
 import 'business_labels.dart';
 import '../../widgets/common/form_title.dart';
+import '../../widgets/common/saved_snack_bar.dart';
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
@@ -256,7 +257,7 @@ class _AddOpeningScreenState extends ConsumerState<AddOpeningScreen> {
       }
       ref.invalidate(shopMaterialsProvider);
       final toReview = m == null || !_approved || reviewed || _photoBytes != null;
-      messenger.showSnackBar(SnackBar(content: Text(toReview ? l10n.finishSentForReview : l10n.finishUpdated)));
+      messenger.showSnackBar(savedSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
       _saved = true;
       router.pop();
     } catch (e) {

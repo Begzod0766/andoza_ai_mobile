@@ -14,6 +14,7 @@ import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
 import '../../widgets/common/form_title.dart';
+import '../../widgets/common/saved_snack_bar.dart';
 
 /// Which form: a tile, or a parquet/laminate board.
 enum FinishKind { tile, board }
@@ -292,7 +293,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
       }
       ref.invalidate(shopMaterialsProvider);
       final toReview = m == null || !_approved || reviewed || _photoBytes != null;
-      messenger.showSnackBar(SnackBar(content: Text(toReview ? l10n.finishSentForReview : l10n.finishUpdated)));
+      messenger.showSnackBar(savedSnackBar(toReview ? l10n.finishSentForReview : l10n.finishUpdated));
       _saved = true;
       router.pop();
     } catch (e) {

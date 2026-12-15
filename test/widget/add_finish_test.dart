@@ -177,6 +177,11 @@ void main() {
     });
     expect(find.text('home'), findsOneWidget);
     expect(find.text('Tekshiruvga yuborildi'), findsOneWidget);
+    // Floating and short: the old full-width bar sat over the add sheet's
+    // bottom cards for 4 s and swallowed their taps.
+    final bar = t.widget<SnackBar>(find.byType(SnackBar));
+    expect(bar.behavior, SnackBarBehavior.floating);
+    expect(bar.duration, lessThanOrEqualTo(const Duration(seconds: 2)));
   });
 
   testWidgets('the board form asks type and thickness, not tile fields', (t) async {

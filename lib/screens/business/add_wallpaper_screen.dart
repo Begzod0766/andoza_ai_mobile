@@ -13,6 +13,7 @@ import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
 import 'wallpaper_photo_source.dart';
+import '../../widgets/common/saved_snack_bar.dart';
 
 /// Picks one image; a seam so tests need no platform channel.
 typedef WallpaperImagePicker = Future<XFile?> Function(ImageSource source);
@@ -177,8 +178,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
         );
       }
       ref.invalidate(shopWallpapersProvider);
-      messenger.showSnackBar(
-          SnackBar(content: Text(w == null ? l10n.wallpaperSavedPending : l10n.wallpaperUpdated)));
+      messenger.showSnackBar(savedSnackBar(w == null ? l10n.wallpaperSavedPending : l10n.wallpaperUpdated));
       _saved = true;
       router.pop();
     } catch (e) {

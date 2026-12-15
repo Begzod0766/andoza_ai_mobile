@@ -14,6 +14,7 @@ import '../../widgets/common/unsaved_changes_guard.dart';
 import '../../utils/error_mapper.dart';
 import 'furniture_types.dart';
 import 'style_chips.dart';
+import '../../widgets/common/saved_snack_bar.dart';
 
 const _placements = ['pol', 'devor', 'shift'];
 
@@ -242,7 +243,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
         styles: _styles,
       );
       ref.invalidate(myProductsProvider);
-      messenger.showSnackBar(SnackBar(content: Text(l10n.addProductDone)));
+      messenger.showSnackBar(savedSnackBar(l10n.addProductDone));
       _saved = true;
       router.pop();
     } catch (e) {
