@@ -329,6 +329,10 @@ class AndozaTheme {
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
+        // A rule in an error or helper (e.g. «Faqat 0–9 va A–F, … masalan
+        // #F5F0E8») was cut with «…» on one line.
+        errorMaxLines: 2,
+        helperMaxLines: 2,
         filled: true,
         fillColor: DesignTokens.white,
         contentPadding: const EdgeInsets.symmetric(

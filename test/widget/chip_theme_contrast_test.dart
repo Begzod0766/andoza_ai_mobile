@@ -51,4 +51,10 @@ void main() {
     final c = _labelColor(t, 'Parket');
     expect(_contrast(c, theme.chipTheme.selectedColor!), greaterThanOrEqualTo(4.5), reason: '$c');
   });
+
+  test('field errors and helpers may take two lines, not cut with «…»', () {
+    final d = AndozaTheme.lightTheme().inputDecorationTheme;
+    expect(d.errorMaxLines, 2);
+    expect(d.helperMaxLines, 2);
+  });
 }
