@@ -270,7 +270,7 @@ class _AddPlinthRadiatorScreenState extends ConsumerState<AddPlinthRadiatorScree
   Future<void> _pick(ImageSource source) async {
     final XFile? f;
     try {
-      f = await pickPhotoSafely(widget.pickImage, source);
+      f = await pickPhotoSafely(widget.pickImage, source, context: context);
     } on PhotoPickFailed {
       if (mounted) {
         ScaffoldMessenger.of(context)

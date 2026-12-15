@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 /// The picker could not open (a platform error such as `already_active`).
@@ -21,13 +21,25 @@ bool _open = false;
 ///   of failing with the plugin's `already_active`;
 /// - any other failure is thrown as [PhotoPickFailed] for the form to show,
 ///   and the next tap can try again.
+/// With a [context], a spinner over the form shows from the tap until the
+/// picker returns: iOS's Photos picker runs in its own process and its first
+/// open takes ~2 s (simulator, 2026-12-15), which read as «nothing happened».
 /// Null when the seller cancels.
 Future<XFile?> pickPhotoSafely(
   Future<XFile?> Function(ImageSource source) pick,
-  ImageSource source,
-) async {
+  ImageSource source, {
+  BuildContext? context,
+}) async {
   if (_open) return null;
   _open = true;
+  final overlay = context == null ? null : Overlay.maybeOf(context, rootOverlay: true);
+  final spinner = OverlayEntry(
+    builder: (_) => const Stack(children: [
+      ModalBarrier(dismissible: false, color: Color(0x33000000)),
+      Center(child: CircularProgressIndicator()),
+    ]),
+  );
+  overlay?.insert(spinner);
   try {
     final focus = FocusManager.instance.primaryFocus;
     final hadKeyboard = focus?.context?.findAncestorStateOfType<EditableTextState>() != null;
@@ -38,6 +50,8 @@ Future<XFile?> pickPhotoSafely(
   } catch (e) {
     throw PhotoPickFailed(e);
   } finally {
+    if (overlay != null) spinner.remove();
+    spinner.dispose();
     _open = false;
   }
 }

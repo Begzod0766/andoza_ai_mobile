@@ -55,4 +55,19 @@ void main() {
     }, ImageSource.gallery);
     expect(opened, isTrue);
   });
+
+  testWidgets('while the picker is starting, a spinner shows and blocks taps', (t) async {
+    await t.pumpWidget(MaterialApp(home: Builder(builder: (context) => const Scaffold(body: Text('form')))));
+    final context = t.element(find.text('form'));
+    final open = Completer<XFile?>();
+    final result = pickPhotoSafely((_) => open.future, ImageSource.gallery, context: context);
+    await t.pump();
+    await t.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(ModalBarrier), findsWidgets);
+    open.complete(null);
+    await t.pumpAndSettle();
+    await result;
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
 }

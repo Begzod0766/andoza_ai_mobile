@@ -366,10 +366,12 @@ class AndozaTheme {
         // RawChip resolves the label colour (not the whole style) by state.
         labelStyle: DesignTokens.body2.copyWith(
           color: WidgetStateColor.resolveWith(
-            (states) => states.contains(WidgetState.disabled)
-                ? DesignTokens.textMuted
-                : states.contains(WidgetState.selected)
-                    ? DesignTokens.white
+            // Selected wins over disabled: a picked chip stays white on
+            // the blue while the form is saving.
+            (states) => states.contains(WidgetState.selected)
+                ? DesignTokens.white
+                : states.contains(WidgetState.disabled)
+                    ? DesignTokens.textMuted
                     : DesignTokens.textDark,
           ),
         ),

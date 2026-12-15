@@ -41,4 +41,14 @@ void main() {
     expect(chips.checkmarkColor, isNotNull);
     expect(_contrast(chips.checkmarkColor!, chips.selectedColor!), greaterThanOrEqualTo(4.5));
   });
+
+  testWidgets('a selected chip stays readable while the form is busy (disabled)', (t) async {
+    final theme = AndozaTheme.lightTheme();
+    await t.pumpWidget(MaterialApp(
+      theme: theme,
+      home: const Scaffold(body: ChoiceChip(label: Text('Parket'), selected: true, onSelected: null)),
+    ));
+    final c = _labelColor(t, 'Parket');
+    expect(_contrast(c, theme.chipTheme.selectedColor!), greaterThanOrEqualTo(4.5), reason: '$c');
+  });
 }

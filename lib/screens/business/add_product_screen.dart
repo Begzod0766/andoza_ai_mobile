@@ -75,7 +75,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   /// [pickPhotoSafely], with its failure shown instead of a silent no-op.
   Future<XFile?> _safePick(ImageSource source) async {
     try {
-      return await pickPhotoSafely(_picker, source);
+      return await pickPhotoSafely(_picker, source, context: context);
     } on PhotoPickFailed {
       if (mounted) {
         ScaffoldMessenger.of(context)
