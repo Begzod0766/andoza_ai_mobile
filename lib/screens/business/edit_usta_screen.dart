@@ -143,10 +143,16 @@ class _EditUstaScreenState extends ConsumerState<EditUstaScreen> {
                 const SizedBox(height: DesignTokens.spacingSm),
                 DropdownButtonFormField<UstaTrade>(
                   initialValue: _trade,
+                  // Russian labels are long («Мастер по отоплению и кондиционерам»): fill
+                  // the field's width and cut the label instead of overflowing it.
+                  isExpanded: true,
                   decoration: InputDecoration(labelText: l10n.businessFieldTrade),
                   items: [
                     for (final t in UstaTrade.values)
-                      DropdownMenuItem(value: t, child: Text(tradeLabel(l10n, t))),
+                      DropdownMenuItem(
+                        value: t,
+                        child: Text(tradeLabel(l10n, t), maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                   ],
                   onChanged: (v) => setState(() => _trade = v ?? _trade),
                 ),

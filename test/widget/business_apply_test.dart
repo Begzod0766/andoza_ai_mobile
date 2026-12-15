@@ -48,7 +48,7 @@ class _FakeRepo implements BusinessRepository {
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError('${invocation.memberName}');
 }
 
-Widget _app(BusinessKind kind, _FakeRepo repo) {
+Widget _app(BusinessKind kind, _FakeRepo repo, {Locale locale = const Locale('uz')}) {
   final router = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (_, _) => BusinessApplyScreen(kind: kind)),
@@ -61,7 +61,7 @@ Widget _app(BusinessKind kind, _FakeRepo repo) {
       routerConfig: router,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('uz'),
+      locale: locale,
     ),
   );
 }
@@ -75,6 +75,25 @@ void _tall(WidgetTester tester) {
 }
 
 void main() {
+  // Demo QA 2026-12-15 #3: in Russian the trade dropdown sized itself to its
+  // longest label («Мастер по отоплению и кондиционерам») and overflowed a
+  // phone-wide form by 24 px.
+  testWidgets('the trade dropdown fits a phone-wide form in Russian', (tester) async {
+    tester.view.physicalSize = const Size(393, 1800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_app(BusinessKind.usta, _FakeRepo(), locale: const Locale('ru')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    // The longest label, chosen, still fits.
+    await tester.tap(find.byType(DropdownButtonFormField<UstaTrade>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Мастер по отоплению и кондиционерам').last);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('an usta application needs a name and a full phone before anything is sent', (tester) async {
     _tall(tester);
     final repo = _FakeRepo();
