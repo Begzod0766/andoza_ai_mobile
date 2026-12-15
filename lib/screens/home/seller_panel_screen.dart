@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/tour/seller_tour.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
@@ -42,6 +43,7 @@ class SellerPanelScreen extends ConsumerWidget {
       ref.invalidate(mySellerOrdersProvider);
     }
 
+    final tourKeys = ref.watch(sellerTourKeysProvider);
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
       body: SafeArea(
@@ -60,6 +62,7 @@ class SellerPanelScreen extends ConsumerWidget {
               _ShopHeader(roles: roles),
               const SizedBox(height: DesignTokens.spacingMd),
               SizedBox(
+                key: tourKeys.of(SellerTourTarget.addProduct),
                 height: 48,
                 child: FilledButton.icon(
                   onPressed: () async {
@@ -83,7 +86,10 @@ class SellerPanelScreen extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: DesignTokens.spacingLg),
-              const _StatsSection(),
+              KeyedSubtree(
+                key: tourKeys.of(SellerTourTarget.moderation),
+                child: const _StatsSection(),
+              ),
               const SizedBox(height: DesignTokens.spacingLg),
               const SellerHomeBlock(),
               _OrdersSection(title: l10n.shopOrdersTitle),
@@ -130,6 +136,7 @@ class _ShopHeader extends StatelessWidget {
             ],
           ),
         ),
+        const SellerTourHelpButton(),
       ],
     );
   }

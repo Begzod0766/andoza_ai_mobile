@@ -991,20 +991,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDemoStep1 =>
-      'Add a room — LiDAR, 360° or manual measurement';
+      'Add a room: scan it with LiDAR, type its size or draw its shape';
 
   @override
-  String get onboardingDemoStep2 => 'Choose the room\'s current condition';
+  String get onboardingDemoStep2 =>
+      'In the scanner pick a mode: «Simple» (size, doors, windows) or «Real» (real colours and items); then confirm the room type';
 
   @override
   String get onboardingDemoStep3 =>
-      'Decorate walls, floor and furniture with the rail';
+      'In the 3D Studio mark the room\'s current state: the estimate counts only what changes';
 
   @override
-  String get onboardingDemoStep4 => 'Plan electrical and plumbing at the end';
+  String get onboardingDemoStep4 =>
+      'Tap a wall or the floor to pick materials and furniture; sockets, lights and plumbing are in the Studio too';
 
   @override
-  String get onboardingDemoStep5 => 'View the estimate and buy materials';
+  String get onboardingDemoStep5 =>
+      'See the estimate and buy the materials in the shop';
 
   @override
   String get onboardingDemoWatchVideo => 'Watch the video';
@@ -2945,7 +2948,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeTourNewProjectBody =>
-      'Scan the room with LiDAR or enter its size yourself';
+      'Scan the room with LiDAR, type its size or draw its shape';
 
   @override
   String get homeTourResumeTitle => 'Continue';
@@ -4665,4 +4668,25 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paintEnamelNote =>
       'The name says «enamel» or «ПФ-115»: such enamel is for metal and wood, and the Studio leaves it out of the wall paint list.';
+
+  @override
+  String get sellerTourAddTitle => 'Add a product';
+
+  @override
+  String get sellerTourAddBody =>
+      'First pick its type: furniture, wallpaper, tile and flooring, paint, doors and windows, ceiling, electrical, plumbing, skirting, radiator or building material. Then add photos, price and size';
+
+  @override
+  String get sellerTourModerationTitle => 'Review';
+
+  @override
+  String get sellerTourModerationBody =>
+      'A new product is reviewed first. Once approved, buyers see it in the Shop and in the 3D Studio';
+
+  @override
+  String get sellerTourStatusTitle => 'Status';
+
+  @override
+  String get sellerTourStatusBody =>
+      'Each product shows its status: In review, Approved or Rejected. «See all» filters them by status';
 }

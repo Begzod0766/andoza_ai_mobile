@@ -40,7 +40,7 @@ Ilovada 3D paket yo'q: 3D ish to'liq veb-studiyada bajariladi. Shrift — Inter 
 | `repositories/` | Backend bilan ishlash (12 ta): har bir mavzu uchun bitta fayl. Qarang: [API.md](API.md). |
 | `services/` | `api_client.dart`, `secure_storage.dart`, `sse_client.dart`, `room_plan_handoff.dart`, `pdf_share_service.dart`, `lidar_service.dart` (eski, ishlatilmaydi). |
 | `features/room_scan/` | LiDAR skaner: native ko'prik, ma'lumotni o'girish, tugallanmagan skanerni saqlash. |
-| `features/tour/` | Uy ekrani turi (qarang: pastda). |
+| `features/tour/` | Uy ekrani va sotuvchi paneli turlari (qarang: pastda). |
 | `geometry/` | Xona ko'pburchagi geometriyasi (skaner natijasini tozalash, `RoomPlan` tekshiruvi). |
 | `models/` | Ma'lumot modellari (freezed/json). |
 | `l10n/` | Tarjima fayllari (`app_uz.arb`, `app_ru.arb`, `app_en.arb`) va generatsiya qilingan `AppLocalizations`. |
@@ -61,6 +61,20 @@ boshlanmaydi va keyingi ochilishda taklif qilinadi. Tur ishlayotganda push va sk
 dialoglari ko'rsatilmaydi (`homeTourRunningProvider`). Fayllar: `home_tour_store.dart`,
 `home_tour_steps.dart`, `home_tour_keys.dart`, `show_home_tour.dart`,
 `home_tour_launcher.dart`, `home_tour_help_button.dart`, `startup_dialogs.dart`.
+Umumiy qism: `coach_tour.dart` (karta, blur, "orqaga" = o'tkazib yuborish,
+`isFullyOnScreen`) va `coach_tour_launcher.dart` (avtomatik boshlash va "?" bilan qayta
+boshlash tekshiruvlari).
+
+**Sotuvchi paneli turi** (`seller_tour.dart`, 2026-12-15): «Sotuvchi rejimi»dagi Uy
+(`SellerPanelScreen`) birinchi ochilganda 4 qadam — «Mahsulot qo'shish» tugmasi (turlar
+ro'yxati), statistika plitkalari (tekshiruv), «Mahsulotlarim» qatori (holat belgilari) va
+do'kon nomi yonidagi "?" (turni qayta boshlaydi). Bayroq `tour.seller.v1.done`; tekshiruvlar
+uy turi bilan bir xil.
+
+**Onboarding «Demo qo'llanma»** (`screens/onboarding/e8_tutorial_tour_screen.dart`,
+`onboardingDemoStep1..5`): xona qo'shishning uch yo'li (LiDAR «Oddiy»/«Real», o'lcham
+formasi, chizish), xona turini tasdiqlash, Studio. 360° skaner va'da qilinmaydi
+(`test/unit/guide_copy_test.dart`).
 
 ## Ekranlar va navigatsiya
 

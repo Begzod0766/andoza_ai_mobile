@@ -983,21 +983,23 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get onboardingDemoStep1 =>
-      'Xona qo\'shish — LiDAR, 360° yoki qo\'lda o\'lchash';
+      'Xona qo\'shing: LiDAR bilan skanerlang, o\'lchamlarini yozing yoki shaklini chizing';
 
   @override
-  String get onboardingDemoStep2 => 'Xonaning hozirgi holatini tanlash';
+  String get onboardingDemoStep2 =>
+      'Skanerda turini tanlang: «Oddiy» (o\'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar); oxirida xona turini tasdiqlang';
 
   @override
-  String get onboardingDemoStep3 => 'Rail bilan devor, pol va mebelni bezash';
+  String get onboardingDemoStep3 =>
+      '3D Studio\'da xonaning hozirgi holatini belgilang: smetaga faqat o\'zgaradigan qismi kiradi';
 
   @override
   String get onboardingDemoStep4 =>
-      'Elektr va santexnikani oxirida rejalashtirish';
+      'Devor yoki polga bosib material va mebel tanlang; rozetka, chiroq va santexnika ham Studio\'da';
 
   @override
   String get onboardingDemoStep5 =>
-      'Smetani ko\'rish va materiallarni sotib olish';
+      'Smetani ko\'ring va materiallarni do\'kondan sotib oling';
 
   @override
   String get onboardingDemoWatchVideo => 'Videoni ko\'rish';
@@ -2945,7 +2947,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get homeTourNewProjectBody =>
-      'Xonani LiDAR bilan skanerlang yoki o\'lchamini o\'zingiz kiriting';
+      'Xonani LiDAR bilan skanerlang, o\'lchamlarini yozing yoki shaklini chizing';
 
   @override
   String get homeTourResumeTitle => 'Davom etish';
@@ -4674,4 +4676,25 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get paintEnamelNote =>
       'Nomida «emal» yoki «ПФ-115» bor: bunday emal metall va yog\'och uchun, Studio uni devor bo\'yoqlari ro\'yxatida ko\'rsatmaydi.';
+
+  @override
+  String get sellerTourAddTitle => 'Mahsulot qo\'shish';
+
+  @override
+  String get sellerTourAddBody =>
+      'Avval turini tanlang: mebel, oboy, kafel va pol, bo\'yoq, eshik-deraza, ship, elektr, santexnika, plintus, radiator yoki qurilish materiali. Keyin rasm, narx va o\'lchamni kiriting';
+
+  @override
+  String get sellerTourModerationTitle => 'Tekshiruv';
+
+  @override
+  String get sellerTourModerationBody =>
+      'Yangi mahsulot avval tekshiruvdan o\'tadi. Tasdiqlangach xaridorlar uni Do\'konda va 3D Studio\'da ko\'radi';
+
+  @override
+  String get sellerTourStatusTitle => 'Holati';
+
+  @override
+  String get sellerTourStatusBody =>
+      'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. «Hammasini ko\'rish»da holat bo\'yicha saralaysiz';
 }

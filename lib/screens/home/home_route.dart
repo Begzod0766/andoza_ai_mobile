@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../config/design_tokens.dart';
 import '../../features/app_mode/app_mode.dart';
 import '../../features/app_mode/mode_hint.dart';
+import '../../features/tour/seller_tour.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/business_provider.dart';
 import '../studio/studio_prewarm.dart';
@@ -31,7 +32,7 @@ class HomeRoute extends ConsumerWidget {
     }
     final mode = ref.watch(appModeProvider);
     final screen = switch (mode) {
-      AppMode.seller => const SellerPanelScreen(),
+      AppMode.seller => const SellerTourLauncher(child: SellerPanelScreen()),
       AppMode.usta => const UstaPanelScreen(),
       AppMode.buyer => const HomeWithProjectsScreen(),
     };
