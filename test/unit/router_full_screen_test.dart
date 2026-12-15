@@ -33,6 +33,9 @@ void main() {
     '/setup/template-estimate',
     // Sign-up over whatever a guest was doing (the Studio included).
     '/signup',
+    // Demo videos: the guide list and the full-screen player.
+    '/onboarding/e8',
+    '/demo-video/:role',
   ];
 
   test('checkout, booking and room setup open on the root navigator', () {

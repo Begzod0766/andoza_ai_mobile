@@ -80,6 +80,10 @@ Future<void> _pump(
       GoRoute(path: '/business/orders', builder: (_, _) => const Text('ORDERS')),
       GoRoute(path: '/business/products/new', builder: (_, _) => const Text('FURNITURE FORM')),
       GoRoute(path: '/business/add-wallpaper', builder: (_, _) => const Text('WALLPAPER FORM')),
+      GoRoute(
+        path: '/demo-video/:role',
+        builder: (_, s) => Text('VIDEO ${s.pathParameters['role']}'),
+      ),
     ],
   );
   await t.pumpWidget(
@@ -117,6 +121,13 @@ void main() {
       reason: 'the products block has no second shop title',
     );
     expect(find.text(l10n.businessStatusApproved), findsOneWidget);
+  });
+
+  testWidgets('the header play button opens the seller guide video', (t) async {
+    await _pump(t);
+    await t.tap(find.byTooltip(l10n.demoVideoPanelTooltip));
+    await t.pumpAndSettle();
+    expect(find.text('VIDEO seller'), findsOneWidget);
   });
 
   testWidgets('each number is shown once: no counts line under the stats', (t) async {

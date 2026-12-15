@@ -4697,4 +4697,33 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get sellerTourStatusBody =>
       'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. «Hammasini ko\'rish»da holat bo\'yicha saralaysiz';
+
+  @override
+  String get demoVideoSectionTitle => 'Qo\'llanma videolari';
+
+  @override
+  String get demoVideoProfileHint =>
+      'Foydalanuvchi, do\'kon egasi va usta uchun';
+
+  @override
+  String get demoVideoRoleUser => 'Foydalanuvchi';
+
+  @override
+  String get demoVideoRoleSeller => 'Do\'kon egasi (sotuvchi)';
+
+  @override
+  String get demoVideoRoleUsta => 'Usta';
+
+  @override
+  String get demoVideoError =>
+      'Videoni yuklab bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.';
+
+  @override
+  String get demoVideoPlay => 'Ijro etish';
+
+  @override
+  String get demoVideoPause => 'Pauza';
+
+  @override
+  String get demoVideoPanelTooltip => 'Qo\'llanma videosi';
 }

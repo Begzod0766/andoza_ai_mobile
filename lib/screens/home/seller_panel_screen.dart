@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/demo_videos/demo_videos.dart';
 import '../../features/tour/seller_tour.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
@@ -10,6 +11,7 @@ import '../../providers/business_provider.dart';
 import '../../utils/currency.dart';
 import '../business/add_product_type_sheet.dart';
 import '../business/business_labels.dart';
+import '../onboarding/demo_video_player_screen.dart';
 import 'seller_home_block.dart';
 
 /// Home in «Sotuvchi rejimi» (tester item 11, variant A): the shop owner's
@@ -136,6 +138,7 @@ class _ShopHeader extends StatelessWidget {
             ],
           ),
         ),
+        const DemoVideoPanelButton(role: DemoVideoRole.seller),
         const SellerTourHelpButton(),
       ],
     );

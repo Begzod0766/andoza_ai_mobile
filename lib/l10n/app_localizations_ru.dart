@@ -4694,4 +4694,33 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get sellerTourStatusBody =>
       'У каждого товара указан статус: На проверке, Подтверждено или Отклонено. В «Смотреть все» можно отфильтровать по статусу';
+
+  @override
+  String get demoVideoSectionTitle => 'Видеоинструкции';
+
+  @override
+  String get demoVideoProfileHint =>
+      'Для пользователя, владельца магазина и мастера';
+
+  @override
+  String get demoVideoRoleUser => 'Пользователь';
+
+  @override
+  String get demoVideoRoleSeller => 'Владелец магазина (продавец)';
+
+  @override
+  String get demoVideoRoleUsta => 'Мастер';
+
+  @override
+  String get demoVideoError =>
+      'Не удалось загрузить видео. Проверьте интернет и попробуйте снова.';
+
+  @override
+  String get demoVideoPlay => 'Воспроизвести';
+
+  @override
+  String get demoVideoPause => 'Пауза';
+
+  @override
+  String get demoVideoPanelTooltip => 'Видеоинструкция';
 }

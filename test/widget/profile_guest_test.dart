@@ -57,6 +57,10 @@ Future<_Repo> _pumpProfile(WidgetTester t, AuthState auth) async {
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const E4ProfileSettingsScreen()),
     GoRoute(
+      path: '/onboarding/e8',
+      builder: (_, _) => const Scaffold(body: Text('demo page')),
+    ),
+    GoRoute(
       path: '/signup',
       builder: (_, _) => const Scaffold(body: Text('signup page')),
     ),
@@ -102,6 +106,13 @@ void main() {
     await t.tap(find.text("Ro'yxatdan o'tish yoki kirish"));
     await t.pumpAndSettle();
     expect(find.text('signup page'), findsOneWidget);
+  });
+
+  testWidgets('«Qo\'llanma videolari» opens the demo video screen', (t) async {
+    await _pumpProfile(t, _registered);
+    await t.tap(find.text(l10n.demoVideoSectionTitle));
+    await t.pumpAndSettle();
+    expect(find.text('demo page'), findsOneWidget);
   });
 
   testWidgets('registered profile unchanged', (t) async {

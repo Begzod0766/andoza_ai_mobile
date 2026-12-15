@@ -208,6 +208,13 @@ class E4ProfileSettingsScreen extends ConsumerWidget {
             label: l10n.profileMenuSettings,
             onTap: () => context.push('/profile/settings'),
           ),
+          // Role demo videos (user, shop owner, usta), in every mode.
+          _MenuTile(
+            icon: Icons.play_circle_outline,
+            label: l10n.demoVideoSectionTitle,
+            subtitle: l10n.demoVideoProfileHint,
+            onTap: () => context.push('/onboarding/e8'),
+          ),
           // The Home tour only exists on the buyer Home (its launcher lives in
           // HomeWithProjectsScreen); seller and usta modes have other Homes.
           if (mode == AppMode.buyer)

@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../config/design_tokens.dart';
+import '../../features/app_mode/app_mode.dart';
+import '../../features/demo_videos/demo_videos.dart';
 import '../../l10n/app_localizations.dart';
 import '../room_setup/new_project_sheet.dart';
 
-/// E8: Demo qo'llanma — video/animation placeholder, a 5-step numbered
+/// E8: Demo qo'llanma — three role video cards (user, shop owner, usta;
+/// each opens `/demo-video/:role`), a 5-step numbered
 /// list of how the app works end-to-end, and "O'zim sinab ko'raman"
 /// which opens A3 (the new-project entry sheet) directly.
-class E8TutorialTourScreen extends StatelessWidget {
+class E8TutorialTourScreen extends ConsumerWidget {
   const E8TutorialTourScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    final mode = ref.watch(appModeProvider);
     final steps = [
       l10n.onboardingDemoStep1,
       l10n.onboardingDemoStep2,
@@ -29,41 +36,18 @@ class E8TutorialTourScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
         children: [
-          AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Container(
-              decoration: BoxDecoration(
-                color: DesignTokens.darkBg,
-                borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 64,
-                      height: 64,
-                      decoration: BoxDecoration(
-                        color: DesignTokens.white.withValues(alpha: 0.15),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.play_arrow,
-                        color: DesignTokens.white,
-                        size: 36,
-                      ),
-                    ),
-                    const SizedBox(height: DesignTokens.spacingSm),
-                    Text(
-                      l10n.onboardingDemoWatchVideo,
-                      style: DesignTokens.body2.copyWith(
-                        color: DesignTokens.white,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+          Text(l10n.demoVideoSectionTitle, style: DesignTokens.subtitle1),
+          const SizedBox(height: DesignTokens.spacingSm),
+          // Vertical videos: one portrait card per role, the role whose
+          // panel the user is in first.
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, role) in demoVideoOrder(mode).indexed) ...[
+                if (i > 0) const SizedBox(width: DesignTokens.spacingSm),
+                Expanded(child: DemoVideoCard(role: role)),
+              ],
+            ],
           ),
           const SizedBox(height: DesignTokens.spacingXl),
           for (var i = 0; i < steps.length; i++) ...[
@@ -84,6 +68,89 @@ class E8TutorialTourScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A portrait card for one role's demo video.
+class DemoVideoCard extends StatelessWidget {
+  DemoVideoCard({required this.role})
+    : super(key: ValueKey('demo-video-${role.name}'));
+
+  final DemoVideoRole role;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final (icon, title) = switch (role) {
+      DemoVideoRole.user => (Icons.home_outlined, l10n.demoVideoRoleUser),
+      DemoVideoRole.seller => (Icons.storefront, l10n.demoVideoRoleSeller),
+      DemoVideoRole.usta => (Icons.handyman_outlined, l10n.demoVideoRoleUsta),
+    };
+    return Semantics(
+      button: true,
+      label: '$title. ${l10n.onboardingDemoWatchVideo}',
+      excludeSemantics: true,
+      child: Material(
+        color: DesignTokens.darkBg,
+        borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => context.push('/demo-video/${role.name}'),
+          child: AspectRatio(
+            aspectRatio: 9 / 16,
+            child: Padding(
+              padding: const EdgeInsets.all(DesignTokens.spacingSm),
+              child: Column(
+                children: [
+                  const SizedBox(height: DesignTokens.spacingSm),
+                  Icon(
+                    icon,
+                    color: DesignTokens.white,
+                    size: DesignTokens.iconLg,
+                  ),
+                  const Spacer(),
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: DesignTokens.white.withValues(alpha: 0.15),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.play_arrow,
+                      color: DesignTokens.white,
+                      size: 30,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: DesignTokens.caption.copyWith(
+                      color: DesignTokens.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l10n.onboardingDemoWatchVideo,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: DesignTokens.caption.copyWith(
+                      color: DesignTokens.white.withValues(alpha: 0.7),
+                      fontSize: 11,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
