@@ -250,18 +250,6 @@
   "@homeGreeting": {
     "description": "Home header: greeting fallback when the user's name is unknown."
   },
-  "homeStoryHowItWorks": "How it works?",
-  "@homeStoryHowItWorks": {
-    "description": "Home: onboarding story-circle label opening the 'how it works' guide."
-  },
-  "homeStoryDemoGuide": "Demo guide",
-  "@homeStoryDemoGuide": {
-    "description": "Home: onboarding story-circle label opening the demo guide."
-  },
-  "homeStoryDemo": "Demo",
-  "@homeStoryDemo": {
-    "description": "Home: onboarding story-circle label opening the demo."
-  },
   "homeEmptyTitle": "Add your first room",
   "@homeEmptyTitle": {
     "description": "Home empty state: title prompting the user to add their first room."
@@ -1001,58 +989,6 @@
   "profileSavedDesignsEmptyMessage": "Save designs you like here",
   "@profileSavedDesignsEmptyMessage": {
     "description": "E11 saved designs: empty state message ('Save designs you like here')."
-  },
-  "onboardingSkip": "Skip",
-  "@onboardingSkip": {
-    "description": "E7 onboarding: skip button ('Skip')."
-  },
-  "onboardingStart": "Get started",
-  "@onboardingStart": {
-    "description": "E7 onboarding: final-slide start button ('Get started')."
-  },
-  "onboardingMeasureTitle": "Measure your room",
-  "@onboardingMeasureTitle": {
-    "description": "E7 onboarding slide 1 title ('Measure your room')."
-  },
-  "onboardingMeasureBody": "Get accurate room measurements using your phone's camera or LiDAR.",
-  "@onboardingMeasureBody": {
-    "description": "E7 onboarding slide 1 body."
-  },
-  "onboardingDeltaTitle": "We start from the current state",
-  "@onboardingDeltaTitle": {
-    "description": "E7 onboarding slide 2 title ('We start from the current state')."
-  },
-  "onboardingDeltaBody": "You don't pay for what's already in your room — we only calculate what's needed.",
-  "@onboardingDeltaBody": {
-    "description": "E7 onboarding slide 2 body."
-  },
-  "onboardingDeltaCurrent": "Current",
-  "@onboardingDeltaCurrent": {
-    "description": "E7 onboarding slide 2: 'Current' state swatch label."
-  },
-  "onboardingDeltaPill": "only the DIFFERENCE is counted",
-  "@onboardingDeltaPill": {
-    "description": "E7 onboarding slide 2: pill emphasizing only the difference is charged."
-  },
-  "onboardingDecorateTitle": "Decorate in 3D",
-  "@onboardingDecorateTitle": {
-    "description": "E7 onboarding slide 3 title ('Decorate in 3D')."
-  },
-  "onboardingDecorateBody": "Drag materials directly onto the room's 3D view and see the result instantly.",
-  "@onboardingDecorateBody": {
-    "description": "E7 onboarding slide 3 body."
-  },
-  "onboardingPriceTitle": "See the price, get the materials",
-  "@onboardingPriceTitle": {
-    "description": "E7 onboarding slide 4 title ('See the price, get the materials')."
-  },
-  "onboardingPriceBody": "Get an approximate estimate and buy the materials you need right from the app.",
-  "@onboardingPriceBody": {
-    "description": "E7 onboarding slide 4 body."
-  },
-  "onboardingPriceSaved": "You saved 4.2M",
-  "@onboardingPriceSaved": {
-    "description": "E7 onboarding slide 4: example savings figure."
   },
   "onboardingDemoTitle": "Demo guide",
   "@onboardingDemoTitle": {

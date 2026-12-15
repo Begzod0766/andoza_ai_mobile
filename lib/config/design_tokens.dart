@@ -209,8 +209,6 @@ class DesignTokens {
   static const Duration animationNormal = Duration(milliseconds: 300);
   static const Duration animationSlow = Duration(milliseconds: 500);
 
-  /// Story-circle conic ring rotation (2.5s per spec).
-  static const Duration animationStoryRing = Duration(milliseconds: 2500);
 
   /// Green wireframe LiDAR scan sweep loop (~2.6s per spec).
   static const Duration animationScanSweep = Duration(milliseconds: 2600);

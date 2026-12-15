@@ -250,18 +250,6 @@
   "@homeGreeting": {
     "description": "Home header: greeting fallback when the user's name is unknown."
   },
-  "homeStoryHowItWorks": "Как это работает?",
-  "@homeStoryHowItWorks": {
-    "description": "Home: onboarding story-circle label opening the 'how it works' guide."
-  },
-  "homeStoryDemoGuide": "Демо-гид",
-  "@homeStoryDemoGuide": {
-    "description": "Home: onboarding story-circle label opening the demo guide."
-  },
-  "homeStoryDemo": "Демо",
-  "@homeStoryDemo": {
-    "description": "Home: onboarding story-circle label opening the demo."
-  },
   "homeEmptyTitle": "Добавьте свою первую комнату",
   "@homeEmptyTitle": {
     "description": "Home empty state: title prompting the user to add their first room."
@@ -1001,58 +989,6 @@
   "profileSavedDesignsEmptyMessage": "Сохраняйте понравившиеся дизайны здесь",
   "@profileSavedDesignsEmptyMessage": {
     "description": "E11 saved designs: empty state message ('Save designs you like here')."
-  },
-  "onboardingSkip": "Пропустить",
-  "@onboardingSkip": {
-    "description": "E7 onboarding: skip button ('Skip')."
-  },
-  "onboardingStart": "Начать",
-  "@onboardingStart": {
-    "description": "E7 onboarding: final-slide start button ('Get started')."
-  },
-  "onboardingMeasureTitle": "Измерьте вашу комнату",
-  "@onboardingMeasureTitle": {
-    "description": "E7 onboarding slide 1 title ('Measure your room')."
-  },
-  "onboardingMeasureBody": "Получите точные размеры комнаты с помощью камеры телефона или LiDAR.",
-  "@onboardingMeasureBody": {
-    "description": "E7 onboarding slide 1 body."
-  },
-  "onboardingDeltaTitle": "Начинаем с текущего состояния",
-  "@onboardingDeltaTitle": {
-    "description": "E7 onboarding slide 2 title ('We start from the current state')."
-  },
-  "onboardingDeltaBody": "Вы не платите за то, что уже есть в комнате — учитываем только необходимое.",
-  "@onboardingDeltaBody": {
-    "description": "E7 onboarding slide 2 body."
-  },
-  "onboardingDeltaCurrent": "Текущее",
-  "@onboardingDeltaCurrent": {
-    "description": "E7 onboarding slide 2: 'Current' state swatch label."
-  },
-  "onboardingDeltaPill": "учитывается только РАЗНИЦА",
-  "@onboardingDeltaPill": {
-    "description": "E7 onboarding slide 2: pill emphasizing only the difference is charged."
-  },
-  "onboardingDecorateTitle": "Оформите в 3D",
-  "@onboardingDecorateTitle": {
-    "description": "E7 onboarding slide 3 title ('Decorate in 3D')."
-  },
-  "onboardingDecorateBody": "Перетаскивайте материалы прямо в 3D-вид комнаты и сразу видьте результат.",
-  "@onboardingDecorateBody": {
-    "description": "E7 onboarding slide 3 body."
-  },
-  "onboardingPriceTitle": "Узнайте цену, получите материалы",
-  "@onboardingPriceTitle": {
-    "description": "E7 onboarding slide 4 title ('See the price, get the materials')."
-  },
-  "onboardingPriceBody": "Получите ориентировочную смету и купите нужные материалы прямо в приложении.",
-  "@onboardingPriceBody": {
-    "description": "E7 onboarding slide 4 body."
-  },
-  "onboardingPriceSaved": "Вы сэкономили 4.2 млн",
-  "@onboardingPriceSaved": {
-    "description": "E7 onboarding slide 4: example savings figure."
   },
   "onboardingDemoTitle": "Демо-гид",
   "@onboardingDemoTitle": {
