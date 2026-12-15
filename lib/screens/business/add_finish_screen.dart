@@ -13,6 +13,7 @@ import '../../utils/error_mapper.dart';
 import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
+import '../../widgets/common/form_title.dart';
 
 /// Which form: a tile, or a parquet/laminate board.
 enum FinishKind { tile, board }
@@ -375,7 +376,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
           appBar: AppBar(
             backgroundColor: DesignTokens.backgroundLight,
             elevation: 0,
-            title: Text(title, style: DesignTokens.heading3),
+            title: FormTitle(title),
           ),
           body: ListView(
             padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),

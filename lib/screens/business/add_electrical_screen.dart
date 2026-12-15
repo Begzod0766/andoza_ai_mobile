@@ -14,6 +14,7 @@ import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'add_finish_screen.dart' show FinishImagePicker;
 import 'business_labels.dart';
+import '../../widgets/common/form_title.dart';
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
@@ -461,7 +462,7 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
           appBar: AppBar(
             backgroundColor: DesignTokens.backgroundLight,
             elevation: 0,
-            title: Text(title, style: DesignTokens.heading3),
+            title: FormTitle(title),
           ),
           body: ListView(
             padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),

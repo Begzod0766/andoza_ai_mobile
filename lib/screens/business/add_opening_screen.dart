@@ -15,6 +15,7 @@ import '../../widgets/common/unsaved_changes_guard.dart';
 import 'add_finish_screen.dart' show FinishImagePicker;
 import 'add_paint_screen.dart' show paintPresets;
 import 'business_labels.dart';
+import '../../widgets/common/form_title.dart';
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
@@ -410,7 +411,7 @@ class _AddOpeningScreenState extends ConsumerState<AddOpeningScreen> {
           appBar: AppBar(
             backgroundColor: DesignTokens.backgroundLight,
             elevation: 0,
-            title: Text(title, style: DesignTokens.heading3),
+            title: FormTitle(title),
           ),
           body: ListView(
             padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
