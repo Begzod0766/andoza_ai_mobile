@@ -7,7 +7,9 @@ import 'mode_nav.dart';
 /// The count shown on a bottom-menu slot. Each badge reads only its own
 /// source, and a slot only asks for its badge in the current mode, so a buyer
 /// never triggers a business request. Loading or failed = no badge.
-final navBadgeCountProvider = Provider.family<int, NavBadge>((ref, badge) {
+/// autoDispose: a badge that left the screen (logout, another mode) must not
+/// keep its source alive, or the next account is asked for it at sign-in.
+final navBadgeCountProvider = Provider.autoDispose.family<int, NavBadge>((ref, badge) {
   switch (badge) {
     case NavBadge.none:
       return 0;

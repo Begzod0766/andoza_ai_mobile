@@ -41,19 +41,39 @@ DateTime Function() businessCacheClock = DateTime.now;
 
 /// Keeps an autoDispose provider's data after its last listener goes, and
 /// fetches again when a listener comes back more than [businessCacheTime]
-/// later. Rebuilt when the signed-in user changes, so one person's shop never
-/// shows for the next. (No timer: a pending timer would outlive widget tests.)
-void _cacheAcrossModeSwitches(Ref<Object?> ref) {
-  ref.watch(authStateProvider.select((s) => s is AuthAuthenticated ? s.user.id : null));
-  ref.keepAlive();
+/// later, or at once if the last fetch failed (an error is not data to keep).
+///
+/// When the signed-in user changes, a provider still on screen fetches for the
+/// new account; one nobody shows any more (or a sign-out) drops it instead, so a sign-in
+/// never asks a buyer's or a new usta's account for another mode's panel
+/// (demo QA 2026-12-15: 404s cached as «Ma'lumotni yuklab bo'lmadi»).
+/// (No timer: a pending timer would outlive widget tests.)
+Future<T> _cacheAcrossModeSwitches<T>(Ref<Object?> ref, Future<T> Function() fetch) {
+  final link = ref.keepAlive();
   DateTime? leftAt;
+  // Fetch again when shown next: the last fetch failed, or it was for
+  // another account.
+  var stale = false;
+  ref.listen(authStateProvider.select((s) => s is AuthAuthenticated ? s.user.id : null), (_, userId) {
+    // Signed out, or nobody shows it: fetch only when it is shown again.
+    if (userId == null || leftAt != null) {
+      stale = true;
+      link.close();
+    } else {
+      ref.invalidateSelf();
+    }
+  });
   ref.onCancel(() => leftAt = businessCacheClock());
   ref.onResume(() {
     final left = leftAt;
     leftAt = null;
-    if (left != null && businessCacheClock().difference(left) > businessCacheTime) {
+    if (stale || (left != null && businessCacheClock().difference(left) > businessCacheTime)) {
       ref.invalidateSelf();
     }
+  });
+  return fetch().catchError((Object e, StackTrace st) {
+    stale = true;
+    Error.throwWithStackTrace(e, st);
   });
 }
 
@@ -63,13 +83,13 @@ final myShopProvider = FutureProvider.autoDispose<ShopProfile?>((ref) {
 });
 
 final myProductsProvider = FutureProvider.autoDispose<List<ShopProduct>>((ref) {
-  _cacheAcrossModeSwitches(ref);
-  return ref.watch(businessRepositoryProvider).fetchProducts();
+  final repo = ref.watch(businessRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () => repo.fetchProducts());
 });
 
 final shopWallpapersProvider = FutureProvider.autoDispose<List<ShopWallpaper>>((ref) {
-  _cacheAcrossModeSwitches(ref);
-  return ref.watch(businessRepositoryProvider).fetchWallpapers();
+  final repo = ref.watch(businessRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () => repo.fetchWallpapers());
 });
 
 final sellerMaterialRepositoryProvider = Provider<SellerMaterialRepository>((ref) {
@@ -78,24 +98,26 @@ final sellerMaterialRepositoryProvider = Provider<SellerMaterialRepository>((ref
 
 /// The shop's own tile and parquet/laminate. A backend without the endpoint yet (404)
 /// gives an empty list, so the seller home counts never break on it.
-final shopMaterialsProvider = FutureProvider.autoDispose<List<SellerMaterial>>((ref) async {
-  _cacheAcrossModeSwitches(ref);
-  try {
-    return await ref.watch(sellerMaterialRepositoryProvider).list();
-  } on ApiException catch (e) {
-    if (e.statusCode == 404) return const [];
-    rethrow;
-  }
+final shopMaterialsProvider = FutureProvider.autoDispose<List<SellerMaterial>>((ref) {
+  final repo = ref.watch(sellerMaterialRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () async {
+    try {
+      return await repo.list();
+    } on ApiException catch (e) {
+      if (e.statusCode == 404) return const <SellerMaterial>[];
+      rethrow;
+    }
+  });
 });
 
 final myLeadsProvider = FutureProvider.autoDispose<List<UstaLead>>((ref) {
-  _cacheAcrossModeSwitches(ref);
-  return ref.watch(businessRepositoryProvider).fetchLeads();
+  final repo = ref.watch(businessRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () => repo.fetchLeads());
 });
 
 final myPortfolioProvider = FutureProvider.autoDispose<List<PortfolioItem>>((ref) {
-  _cacheAcrossModeSwitches(ref);
-  return ref.watch(businessRepositoryProvider).fetchPortfolio();
+  final repo = ref.watch(businessRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () => repo.fetchPortfolio());
 });
 
 /// A usta's public portfolio, for the customer-facing profile.
@@ -108,13 +130,13 @@ final myInquiriesProvider = FutureProvider.autoDispose<List<ShopInquiry>>((ref) 
 });
 
 final myStatsProvider = FutureProvider.autoDispose<SellerStats>((ref) {
-  _cacheAcrossModeSwitches(ref);
-  return ref.watch(businessRepositoryProvider).fetchStats();
+  final repo = ref.watch(businessRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () => repo.fetchStats());
 });
 
 final myUstaProvider = FutureProvider.autoDispose<UstaProfile?>((ref) {
-  _cacheAcrossModeSwitches(ref);
-  return ref.watch(businessRepositoryProvider).fetchUsta();
+  final repo = ref.watch(businessRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () => repo.fetchUsta());
 });
 
 /// Which business application a person asked for while registering. Read once
@@ -124,6 +146,6 @@ final pendingBusinessSetupProvider = StateProvider<BusinessKind?>((ref) => null)
 enum BusinessKind { shop, usta }
 
 final mySellerOrdersProvider = FutureProvider.autoDispose<List<SellerOrder>>((ref) {
-  _cacheAcrossModeSwitches(ref);
-  return ref.watch(businessRepositoryProvider).fetchSellerOrders();
+  final repo = ref.watch(businessRepositoryProvider);
+  return _cacheAcrossModeSwitches(ref, () => repo.fetchSellerOrders());
 });
