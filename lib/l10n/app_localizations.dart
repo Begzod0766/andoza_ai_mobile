@@ -466,24 +466,6 @@ abstract class AppLocalizations {
   /// **'Salom! 👋'**
   String get homeGreeting;
 
-  /// Home: onboarding story-circle label opening the 'how it works' guide.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qanday ishlaydi?'**
-  String get homeStoryHowItWorks;
-
-  /// Home: onboarding story-circle label opening the demo guide.
-  ///
-  /// In uz, this message translates to:
-  /// **'Demo qo\'llanma'**
-  String get homeStoryDemoGuide;
-
-  /// Home: onboarding story-circle label opening the demo.
-  ///
-  /// In uz, this message translates to:
-  /// **'Demo'**
-  String get homeStoryDemo;
-
   /// Home empty state: title prompting the user to add their first room.
   ///
   /// In uz, this message translates to:
@@ -1773,84 +1755,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Yoqqan dizaynlaringizni shu yerda saqlab qo\'ying'**
   String get profileSavedDesignsEmptyMessage;
-
-  /// E7 onboarding: skip button ('Skip').
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'tkazib yuborish'**
-  String get onboardingSkip;
-
-  /// E7 onboarding: final-slide start button ('Get started').
-  ///
-  /// In uz, this message translates to:
-  /// **'Boshlash'**
-  String get onboardingStart;
-
-  /// E7 onboarding slide 1 title ('Measure your room').
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonangizni o\'lchang'**
-  String get onboardingMeasureTitle;
-
-  /// E7 onboarding slide 1 body.
-  ///
-  /// In uz, this message translates to:
-  /// **'Telefon kamerasi yoki LiDAR yordamida xonangiz o\'lchamlarini aniq oling.'**
-  String get onboardingMeasureBody;
-
-  /// E7 onboarding slide 2 title ('We start from the current state').
-  ///
-  /// In uz, this message translates to:
-  /// **'Hozirgi holatdan boshlaymiz'**
-  String get onboardingDeltaTitle;
-
-  /// E7 onboarding slide 2 body.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonangizda allaqachon bor narsalar uchun to\'lamaysiz — faqat kerakli qismini hisoblaymiz.'**
-  String get onboardingDeltaBody;
-
-  /// E7 onboarding slide 2: 'Current' state swatch label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Hozirgi'**
-  String get onboardingDeltaCurrent;
-
-  /// E7 onboarding slide 2: pill emphasizing only the difference is charged.
-  ///
-  /// In uz, this message translates to:
-  /// **'faqat FARQ hisoblanadi'**
-  String get onboardingDeltaPill;
-
-  /// E7 onboarding slide 3 title ('Decorate in 3D').
-  ///
-  /// In uz, this message translates to:
-  /// **'3D\'da bezang'**
-  String get onboardingDecorateTitle;
-
-  /// E7 onboarding slide 3 body.
-  ///
-  /// In uz, this message translates to:
-  /// **'Materiallarni to\'g\'ridan-to\'g\'ri xonaning 3D ko\'rinishiga sudrab, natijani darhol ko\'ring.'**
-  String get onboardingDecorateBody;
-
-  /// E7 onboarding slide 4 title ('See the price, get the materials').
-  ///
-  /// In uz, this message translates to:
-  /// **'Narxni ko\'ring, materialni oling'**
-  String get onboardingPriceTitle;
-
-  /// E7 onboarding slide 4 body.
-  ///
-  /// In uz, this message translates to:
-  /// **'Taxminiy smeta oling va kerakli materiallarni to\'g\'ridan-to\'g\'ri ilovadan xarid qiling.'**
-  String get onboardingPriceBody;
-
-  /// E7 onboarding slide 4: example savings figure.
-  ///
-  /// In uz, this message translates to:
-  /// **'Tejaldingiz 4.2 mln'**
-  String get onboardingPriceSaved;
 
   /// E8 tutorial: app bar title ('Demo guide').
   ///

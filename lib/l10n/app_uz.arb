@@ -263,18 +263,6 @@
   "@homeGreeting": {
     "description": "Home header: greeting fallback when the user's name is unknown."
   },
-  "homeStoryHowItWorks": "Qanday ishlaydi?",
-  "@homeStoryHowItWorks": {
-    "description": "Home: onboarding story-circle label opening the 'how it works' guide."
-  },
-  "homeStoryDemoGuide": "Demo qo'llanma",
-  "@homeStoryDemoGuide": {
-    "description": "Home: onboarding story-circle label opening the demo guide."
-  },
-  "homeStoryDemo": "Demo",
-  "@homeStoryDemo": {
-    "description": "Home: onboarding story-circle label opening the demo."
-  },
   "homeEmptyTitle": "Birinchi xonangizni qo'shing",
   "@homeEmptyTitle": {
     "description": "Home empty state: title prompting the user to add their first room."
@@ -1186,58 +1174,6 @@
   "profileSavedDesignsEmptyMessage": "Yoqqan dizaynlaringizni shu yerda saqlab qo'ying",
   "@profileSavedDesignsEmptyMessage": {
     "description": "E11 saved designs: empty state message ('Save designs you like here')."
-  },
-  "onboardingSkip": "O'tkazib yuborish",
-  "@onboardingSkip": {
-    "description": "E7 onboarding: skip button ('Skip')."
-  },
-  "onboardingStart": "Boshlash",
-  "@onboardingStart": {
-    "description": "E7 onboarding: final-slide start button ('Get started')."
-  },
-  "onboardingMeasureTitle": "Xonangizni o'lchang",
-  "@onboardingMeasureTitle": {
-    "description": "E7 onboarding slide 1 title ('Measure your room')."
-  },
-  "onboardingMeasureBody": "Telefon kamerasi yoki LiDAR yordamida xonangiz o'lchamlarini aniq oling.",
-  "@onboardingMeasureBody": {
-    "description": "E7 onboarding slide 1 body."
-  },
-  "onboardingDeltaTitle": "Hozirgi holatdan boshlaymiz",
-  "@onboardingDeltaTitle": {
-    "description": "E7 onboarding slide 2 title ('We start from the current state')."
-  },
-  "onboardingDeltaBody": "Xonangizda allaqachon bor narsalar uchun to'lamaysiz — faqat kerakli qismini hisoblaymiz.",
-  "@onboardingDeltaBody": {
-    "description": "E7 onboarding slide 2 body."
-  },
-  "onboardingDeltaCurrent": "Hozirgi",
-  "@onboardingDeltaCurrent": {
-    "description": "E7 onboarding slide 2: 'Current' state swatch label."
-  },
-  "onboardingDeltaPill": "faqat FARQ hisoblanadi",
-  "@onboardingDeltaPill": {
-    "description": "E7 onboarding slide 2: pill emphasizing only the difference is charged."
-  },
-  "onboardingDecorateTitle": "3D'da bezang",
-  "@onboardingDecorateTitle": {
-    "description": "E7 onboarding slide 3 title ('Decorate in 3D')."
-  },
-  "onboardingDecorateBody": "Materiallarni to'g'ridan-to'g'ri xonaning 3D ko'rinishiga sudrab, natijani darhol ko'ring.",
-  "@onboardingDecorateBody": {
-    "description": "E7 onboarding slide 3 body."
-  },
-  "onboardingPriceTitle": "Narxni ko'ring, materialni oling",
-  "@onboardingPriceTitle": {
-    "description": "E7 onboarding slide 4 title ('See the price, get the materials')."
-  },
-  "onboardingPriceBody": "Taxminiy smeta oling va kerakli materiallarni to'g'ridan-to'g'ri ilovadan xarid qiling.",
-  "@onboardingPriceBody": {
-    "description": "E7 onboarding slide 4 body."
-  },
-  "onboardingPriceSaved": "Tejaldingiz 4.2 mln",
-  "@onboardingPriceSaved": {
-    "description": "E7 onboarding slide 4: example savings figure."
   },
   "onboardingDemoTitle": "Demo qo'llanma",
   "@onboardingDemoTitle": {

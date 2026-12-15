@@ -207,15 +207,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeGreeting => 'Привет! 👋';
 
   @override
-  String get homeStoryHowItWorks => 'Как это работает?';
-
-  @override
-  String get homeStoryDemoGuide => 'Демо-гид';
-
-  @override
-  String get homeStoryDemo => 'Демо';
-
-  @override
   String get homeEmptyTitle => 'Добавьте свою первую комнату';
 
   @override
@@ -941,49 +932,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get profileSavedDesignsEmptyMessage =>
       'Сохраняйте понравившиеся дизайны здесь';
-
-  @override
-  String get onboardingSkip => 'Пропустить';
-
-  @override
-  String get onboardingStart => 'Начать';
-
-  @override
-  String get onboardingMeasureTitle => 'Измерьте вашу комнату';
-
-  @override
-  String get onboardingMeasureBody =>
-      'Получите точные размеры комнаты с помощью камеры телефона или LiDAR.';
-
-  @override
-  String get onboardingDeltaTitle => 'Начинаем с текущего состояния';
-
-  @override
-  String get onboardingDeltaBody =>
-      'Вы не платите за то, что уже есть в комнате — учитываем только необходимое.';
-
-  @override
-  String get onboardingDeltaCurrent => 'Текущее';
-
-  @override
-  String get onboardingDeltaPill => 'учитывается только РАЗНИЦА';
-
-  @override
-  String get onboardingDecorateTitle => 'Оформите в 3D';
-
-  @override
-  String get onboardingDecorateBody =>
-      'Перетаскивайте материалы прямо в 3D-вид комнаты и сразу видьте результат.';
-
-  @override
-  String get onboardingPriceTitle => 'Узнайте цену, получите материалы';
-
-  @override
-  String get onboardingPriceBody =>
-      'Получите ориентировочную смету и купите нужные материалы прямо в приложении.';
-
-  @override
-  String get onboardingPriceSaved => 'Вы сэкономили 4.2 млн';
 
   @override
   String get onboardingDemoTitle => 'Демо-гид';
