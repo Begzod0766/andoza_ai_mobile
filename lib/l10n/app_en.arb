@@ -1046,23 +1046,23 @@
   "@onboardingDemoTitle": {
     "description": "E8 tutorial: app bar title ('Demo guide')."
   },
-  "onboardingDemoStep1": "Add a room — LiDAR, 360° or manual measurement",
+  "onboardingDemoStep1": "Add a room: scan it with LiDAR, type its size or draw its shape",
   "@onboardingDemoStep1": {
     "description": "E8 tutorial: step 1."
   },
-  "onboardingDemoStep2": "Choose the room's current condition",
+  "onboardingDemoStep2": "In the scanner pick «Simple» (size, doors, windows) or «Real» (real colours and items), then confirm the room type",
   "@onboardingDemoStep2": {
     "description": "E8 tutorial: step 2."
   },
-  "onboardingDemoStep3": "Decorate walls, floor and furniture with the rail",
+  "onboardingDemoStep3": "In the 3D Studio mark the room's current state: the estimate counts only what changes",
   "@onboardingDemoStep3": {
     "description": "E8 tutorial: step 3."
   },
-  "onboardingDemoStep4": "Plan electrical and plumbing at the end",
+  "onboardingDemoStep4": "Tap a wall or the floor to pick materials and furniture; sockets, lights and plumbing are in the Studio too",
   "@onboardingDemoStep4": {
     "description": "E8 tutorial: step 4."
   },
-  "onboardingDemoStep5": "View the estimate and buy materials",
+  "onboardingDemoStep5": "See the estimate and buy the materials in the shop",
   "@onboardingDemoStep5": {
     "description": "E8 tutorial: step 5."
   },
@@ -2457,7 +2457,7 @@
   "@homeTourNewProjectTitle": {
     "description": "Home tour: title of the NewProject step card"
   },
-  "homeTourNewProjectBody": "Scan the room with LiDAR or enter its size yourself",
+  "homeTourNewProjectBody": "Scan the room with LiDAR, type its size or draw its shape",
   "@homeTourNewProjectBody": {
     "description": "Home tour: body of the NewProject step card"
   },
@@ -3299,5 +3299,11 @@
   "bmColorBeige": "Beige",
   "bmColorBlack": "Black",
   "bmConsumptionN": "{n} {unit}/m²",
-  "paintEnamelNote": "The name says «enamel» or «ПФ-115»: such enamel is for metal and wood, and the Studio leaves it out of the wall paint list."
+  "paintEnamelNote": "The name says «enamel» or «ПФ-115»: such enamel is for metal and wood, and the Studio leaves it out of the wall paint list.",
+  "sellerTourAddTitle": "Add a product",
+  "sellerTourAddBody": "First pick its type: furniture, wallpaper, tile and flooring, paint, doors and windows, ceiling, electrical, plumbing, skirting, radiator or building material. Then add photos, price and size",
+  "sellerTourModerationTitle": "Review",
+  "sellerTourModerationBody": "A new product is reviewed first. Once approved, buyers see it in the Shop and in the 3D Studio",
+  "sellerTourStatusTitle": "Status",
+  "sellerTourStatusBody": "Each product shows its status: In review, Approved or Rejected. Open a rejected one, fix it and send it again"
 }

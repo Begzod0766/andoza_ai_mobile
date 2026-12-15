@@ -1861,31 +1861,31 @@ abstract class AppLocalizations {
   /// E8 tutorial: step 1.
   ///
   /// In uz, this message translates to:
-  /// **'Xona qo\'shish — LiDAR, 360° yoki qo\'lda o\'lchash'**
+  /// **'Xona qo\'shing: LiDAR bilan skanerlang, o\'lchamlarini yozing yoki shaklini chizing'**
   String get onboardingDemoStep1;
 
   /// E8 tutorial: step 2.
   ///
   /// In uz, this message translates to:
-  /// **'Xonaning hozirgi holatini tanlash'**
+  /// **'Skanerda «Oddiy» (o\'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar) ni tanlang, oxirida xona turini tasdiqlang'**
   String get onboardingDemoStep2;
 
   /// E8 tutorial: step 3.
   ///
   /// In uz, this message translates to:
-  /// **'Rail bilan devor, pol va mebelni bezash'**
+  /// **'3D Studio\'da xonaning hozirgi holatini belgilang: smetaga faqat o\'zgaradigan qismi kiradi'**
   String get onboardingDemoStep3;
 
   /// E8 tutorial: step 4.
   ///
   /// In uz, this message translates to:
-  /// **'Elektr va santexnikani oxirida rejalashtirish'**
+  /// **'Devor yoki polga bosib material va mebel tanlang; rozetka, chiroq va santexnika ham Studio\'da'**
   String get onboardingDemoStep4;
 
   /// E8 tutorial: step 5.
   ///
   /// In uz, this message translates to:
-  /// **'Smetani ko\'rish va materiallarni sotib olish'**
+  /// **'Smetani ko\'ring va materiallarni do\'kondan sotib oling'**
   String get onboardingDemoStep5;
 
   /// E8 tutorial: video placeholder caption ('Watch the video').
@@ -5413,7 +5413,7 @@ abstract class AppLocalizations {
   /// Home tour: body of the NewProject step card
   ///
   /// In uz, this message translates to:
-  /// **'Xonani LiDAR bilan skanerlang yoki o\'lchamini o\'zingiz kiriting'**
+  /// **'Xonani LiDAR bilan skanerlang, o\'lchamlarini yozing yoki shaklini chizing'**
   String get homeTourNewProjectBody;
 
   /// Home tour: title of the Resume step card
@@ -8637,6 +8637,42 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Nomida «emal» yoki «ПФ-115» bor: bunday emal metall va yog\'och uchun, Studio uni devor bo\'yoqlari ro\'yxatida ko\'rsatmaydi.'**
   String get paintEnamelNote;
+
+  /// Seller tour (seller panel, first open or the ? button): title of the step on the «Mahsulot qo'shish» button
+  ///
+  /// In uz, this message translates to:
+  /// **'Mahsulot qo\'shish'**
+  String get sellerTourAddTitle;
+
+  /// Seller tour: body of the add-product step; lists the kinds in the add-product sheet
+  ///
+  /// In uz, this message translates to:
+  /// **'Avval turini tanlang: mebel, oboy, kafel va pol, bo\'yoq, eshik-deraza, ship, elektr, santexnika, plintus, radiator yoki qurilish materiali. Keyin rasm, narx va o\'lchamni kiriting'**
+  String get sellerTourAddBody;
+
+  /// Seller tour: title of the step on the stat tiles (moderation)
+  ///
+  /// In uz, this message translates to:
+  /// **'Tekshiruv'**
+  String get sellerTourModerationTitle;
+
+  /// Seller tour: body of the moderation step; new products wait for review before buyers see them
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi mahsulot avval tekshiruvdan o\'tadi. Tasdiqlangach xaridorlar uni Do\'konda va 3D Studio\'da ko\'radi'**
+  String get sellerTourModerationBody;
+
+  /// Seller tour: title of the step on the «Mahsulotlarim» row (moderation status)
+  ///
+  /// In uz, this message translates to:
+  /// **'Holati'**
+  String get sellerTourStatusTitle;
+
+  /// Seller tour: body of the status step; names the three status chips (Tekshiruvda, Tasdiqlangan, Rad etilgan)
+  ///
+  /// In uz, this message translates to:
+  /// **'Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. Rad etilganini ochib, tuzatib qayta yuboring'**
+  String get sellerTourStatusBody;
 }
 
 class _AppLocalizationsDelegate

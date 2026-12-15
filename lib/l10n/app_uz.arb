@@ -1243,23 +1243,23 @@
   "@onboardingDemoTitle": {
     "description": "E8 tutorial: app bar title ('Demo guide')."
   },
-  "onboardingDemoStep1": "Xona qo'shish — LiDAR, 360° yoki qo'lda o'lchash",
+  "onboardingDemoStep1": "Xona qo'shing: LiDAR bilan skanerlang, o'lchamlarini yozing yoki shaklini chizing",
   "@onboardingDemoStep1": {
     "description": "E8 tutorial: step 1."
   },
-  "onboardingDemoStep2": "Xonaning hozirgi holatini tanlash",
+  "onboardingDemoStep2": "Skanerda «Oddiy» (o'lcham, eshik, deraza) yoki «Real» (haqiqiy rang va jihozlar) ni tanlang, oxirida xona turini tasdiqlang",
   "@onboardingDemoStep2": {
     "description": "E8 tutorial: step 2."
   },
-  "onboardingDemoStep3": "Rail bilan devor, pol va mebelni bezash",
+  "onboardingDemoStep3": "3D Studio'da xonaning hozirgi holatini belgilang: smetaga faqat o'zgaradigan qismi kiradi",
   "@onboardingDemoStep3": {
     "description": "E8 tutorial: step 3."
   },
-  "onboardingDemoStep4": "Elektr va santexnikani oxirida rejalashtirish",
+  "onboardingDemoStep4": "Devor yoki polga bosib material va mebel tanlang; rozetka, chiroq va santexnika ham Studio'da",
   "@onboardingDemoStep4": {
     "description": "E8 tutorial: step 4."
   },
-  "onboardingDemoStep5": "Smetani ko'rish va materiallarni sotib olish",
+  "onboardingDemoStep5": "Smetani ko'ring va materiallarni do'kondan sotib oling",
   "@onboardingDemoStep5": {
     "description": "E8 tutorial: step 5."
   },
@@ -3080,7 +3080,7 @@
   "@homeTourNewProjectTitle": {
     "description": "Home tour: title of the NewProject step card"
   },
-  "homeTourNewProjectBody": "Xonani LiDAR bilan skanerlang yoki o'lchamini o'zingiz kiriting",
+  "homeTourNewProjectBody": "Xonani LiDAR bilan skanerlang, o'lchamlarini yozing yoki shaklini chizing",
   "@homeTourNewProjectBody": {
     "description": "Home tour: body of the NewProject step card"
   },
@@ -4937,5 +4937,17 @@
   "bmConsumptionN": "{n} {unit}/m²",
   "@bmConsumptionN": {"description": "Shop list: a building material's consumption per m².", "placeholders": {"n": {"type": "String"}, "unit": {"type": "String"}}},
   "paintEnamelNote": "Nomida «emal» yoki «ПФ-115» bor: bunday emal metall va yog'och uchun, Studio uni devor bo'yoqlari ro'yxatida ko'rsatmaydi.",
-  "@paintEnamelNote": {"description": "Paint form: shown when the name looks like an enamel, which the Studio hides from wall paints."}
+  "@paintEnamelNote": {"description": "Paint form: shown when the name looks like an enamel, which the Studio hides from wall paints."},
+  "sellerTourAddTitle": "Mahsulot qo'shish",
+  "@sellerTourAddTitle": {"description": "Seller tour (seller panel, first open or the ? button): title of the step on the \u00abMahsulot qo'shish\u00bb button"},
+  "sellerTourAddBody": "Avval turini tanlang: mebel, oboy, kafel va pol, bo'yoq, eshik-deraza, ship, elektr, santexnika, plintus, radiator yoki qurilish materiali. Keyin rasm, narx va o'lchamni kiriting",
+  "@sellerTourAddBody": {"description": "Seller tour: body of the add-product step; lists the kinds in the add-product sheet"},
+  "sellerTourModerationTitle": "Tekshiruv",
+  "@sellerTourModerationTitle": {"description": "Seller tour: title of the step on the stat tiles (moderation)"},
+  "sellerTourModerationBody": "Yangi mahsulot avval tekshiruvdan o'tadi. Tasdiqlangach xaridorlar uni Do'konda va 3D Studio'da ko'radi",
+  "@sellerTourModerationBody": {"description": "Seller tour: body of the moderation step; new products wait for review before buyers see them"},
+  "sellerTourStatusTitle": "Holati",
+  "@sellerTourStatusTitle": {"description": "Seller tour: title of the step on the \u00abMahsulotlarim\u00bb row (moderation status)"},
+  "sellerTourStatusBody": "Har bir mahsulotda holati yozilgan: Tekshiruvda, Tasdiqlangan yoki Rad etilgan. Rad etilganini ochib, tuzatib qayta yuboring",
+  "@sellerTourStatusBody": {"description": "Seller tour: body of the status step; names the three status chips (Tekshiruvda, Tasdiqlangan, Rad etilgan)"}
 }

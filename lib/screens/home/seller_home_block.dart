@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../config/design_tokens.dart';
+import '../../features/tour/seller_tour.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../models/seller_material.dart';
@@ -86,6 +87,7 @@ class _ProductsRow extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
+          key: ref.watch(sellerTourKeysProvider).of(SellerTourTarget.status),
           children: [
             Expanded(child: Text(l10n.shopProductsTitle, style: DesignTokens.subtitle1)),
             TextButton(

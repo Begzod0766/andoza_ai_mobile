@@ -990,21 +990,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingDemoStep1 =>
-      'Добавление комнаты — LiDAR, 360° или ручной замер';
+      'Добавьте комнату: отсканируйте LiDAR, введите размеры или нарисуйте её форму';
 
   @override
-  String get onboardingDemoStep2 => 'Выбор текущего состояния комнаты';
+  String get onboardingDemoStep2 =>
+      'В сканере выберите «Простой» (размеры, двери, окна) или «Реальный» (настоящие цвета и предметы), в конце подтвердите тип комнаты';
 
   @override
   String get onboardingDemoStep3 =>
-      'Оформление стен, пола и мебели через панель';
+      'В 3D Студии отметьте текущее состояние комнаты: в смету войдёт только то, что меняется';
 
   @override
   String get onboardingDemoStep4 =>
-      'Планирование электрики и сантехники в конце';
+      'Нажмите на стену или пол и выберите материал и мебель; розетки, свет и сантехника тоже в Студии';
 
   @override
-  String get onboardingDemoStep5 => 'Просмотр сметы и покупка материалов';
+  String get onboardingDemoStep5 =>
+      'Посмотрите смету и купите материалы в магазине';
 
   @override
   String get onboardingDemoWatchVideo => 'Смотреть видео';
@@ -2947,7 +2949,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get homeTourNewProjectBody =>
-      'Отсканируйте комнату с помощью LiDAR или введите размеры вручную';
+      'Отсканируйте комнату LiDAR, введите размеры или нарисуйте её форму';
 
   @override
   String get homeTourResumeTitle => 'Продолжить';
@@ -4671,4 +4673,25 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paintEnamelNote =>
       'В названии есть «эмаль» или «ПФ-115»: такая эмаль для металла и дерева, Студия не покажет её в списке красок для стен.';
+
+  @override
+  String get sellerTourAddTitle => 'Добавить товар';
+
+  @override
+  String get sellerTourAddBody =>
+      'Сначала выберите тип: мебель, обои, плитка и пол, краска, двери и окна, потолок, электрика, сантехника, плинтус, радиатор или стройматериал. Затем добавьте фото, цену и размеры';
+
+  @override
+  String get sellerTourModerationTitle => 'Проверка';
+
+  @override
+  String get sellerTourModerationBody =>
+      'Новый товар сначала проходит проверку. После подтверждения покупатели видят его в Магазине и в 3D Студии';
+
+  @override
+  String get sellerTourStatusTitle => 'Статус';
+
+  @override
+  String get sellerTourStatusBody =>
+      'У каждого товара указан статус: На проверке, Подтверждено или Отклонено. Откройте отклонённый, исправьте и отправьте снова';
 }

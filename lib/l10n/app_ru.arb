@@ -1046,23 +1046,23 @@
   "@onboardingDemoTitle": {
     "description": "E8 tutorial: app bar title ('Demo guide')."
   },
-  "onboardingDemoStep1": "Добавление комнаты — LiDAR, 360° или ручной замер",
+  "onboardingDemoStep1": "Добавьте комнату: отсканируйте LiDAR, введите размеры или нарисуйте её форму",
   "@onboardingDemoStep1": {
     "description": "E8 tutorial: step 1."
   },
-  "onboardingDemoStep2": "Выбор текущего состояния комнаты",
+  "onboardingDemoStep2": "В сканере выберите «Простой» (размеры, двери, окна) или «Реальный» (настоящие цвета и предметы), в конце подтвердите тип комнаты",
   "@onboardingDemoStep2": {
     "description": "E8 tutorial: step 2."
   },
-  "onboardingDemoStep3": "Оформление стен, пола и мебели через панель",
+  "onboardingDemoStep3": "В 3D Студии отметьте текущее состояние комнаты: в смету войдёт только то, что меняется",
   "@onboardingDemoStep3": {
     "description": "E8 tutorial: step 3."
   },
-  "onboardingDemoStep4": "Планирование электрики и сантехники в конце",
+  "onboardingDemoStep4": "Нажмите на стену или пол и выберите материал и мебель; розетки, свет и сантехника тоже в Студии",
   "@onboardingDemoStep4": {
     "description": "E8 tutorial: step 4."
   },
-  "onboardingDemoStep5": "Просмотр сметы и покупка материалов",
+  "onboardingDemoStep5": "Посмотрите смету и купите материалы в магазине",
   "@onboardingDemoStep5": {
     "description": "E8 tutorial: step 5."
   },
@@ -2457,7 +2457,7 @@
   "@homeTourNewProjectTitle": {
     "description": "Home tour: title of the NewProject step card"
   },
-  "homeTourNewProjectBody": "Отсканируйте комнату с помощью LiDAR или введите размеры вручную",
+  "homeTourNewProjectBody": "Отсканируйте комнату LiDAR, введите размеры или нарисуйте её форму",
   "@homeTourNewProjectBody": {
     "description": "Home tour: body of the NewProject step card"
   },
@@ -3299,5 +3299,11 @@
   "bmColorBeige": "Бежевый",
   "bmColorBlack": "Чёрный",
   "bmConsumptionN": "{n} {unit}/м²",
-  "paintEnamelNote": "В названии есть «эмаль» или «ПФ-115»: такая эмаль для металла и дерева, Студия не покажет её в списке красок для стен."
+  "paintEnamelNote": "В названии есть «эмаль» или «ПФ-115»: такая эмаль для металла и дерева, Студия не покажет её в списке красок для стен.",
+  "sellerTourAddTitle": "Добавить товар",
+  "sellerTourAddBody": "Сначала выберите тип: мебель, обои, плитка и пол, краска, двери и окна, потолок, электрика, сантехника, плинтус, радиатор или стройматериал. Затем добавьте фото, цену и размеры",
+  "sellerTourModerationTitle": "Проверка",
+  "sellerTourModerationBody": "Новый товар сначала проходит проверку. После подтверждения покупатели видят его в Магазине и в 3D Студии",
+  "sellerTourStatusTitle": "Статус",
+  "sellerTourStatusBody": "У каждого товара указан статус: На проверке, Подтверждено или Отклонено. Откройте отклонённый, исправьте и отправьте снова"
 }
