@@ -514,10 +514,9 @@ class _AddOpeningScreenState extends ConsumerState<AddOpeningScreen> {
                 controller: _hex,
                 enabled: !_busy,
                 inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp(r'[#0-9A-Fa-f]')),
                   LengthLimitingTextInputFormatter(7),
                 ],
-                decoration: InputDecoration(labelText: l10n.paintColorHex, errorText: _colorError(l10n)),
+                decoration: InputDecoration(labelText: l10n.paintColorHex, helperText: l10n.paintHexHint, errorText: _colorError(l10n)),
               ),
               const SizedBox(height: DesignTokens.spacingMd),
               TextField(

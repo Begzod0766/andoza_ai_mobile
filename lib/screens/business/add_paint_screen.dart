@@ -435,11 +435,11 @@ class _AddPaintScreenState extends ConsumerState<AddPaintScreen> {
                 controller: _hex,
                 enabled: !_busy,
                 inputFormatters: [
-                  FilteringTextInputFormatter.allow(RegExp(r'[#0-9A-Fa-f]')),
                   LengthLimitingTextInputFormatter(7),
                 ],
                 decoration: InputDecoration(
                   labelText: l10n.paintColorHex,
+                  helperText: l10n.paintHexHint,
                   errorText: _colorError(l10n),
                   prefixIcon: Padding(
                     padding: const EdgeInsets.all(10),

@@ -451,10 +451,9 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
           controller: _hex,
           enabled: !_busy,
           inputFormatters: [
-            FilteringTextInputFormatter.allow(RegExp(r'[#0-9A-Fa-f]')),
             LengthLimitingTextInputFormatter(7),
           ],
-          decoration: InputDecoration(labelText: l.paintColorHex, errorText: _colorError(l)),
+          decoration: InputDecoration(labelText: l.paintColorHex, helperText: l.paintHexHint, errorText: _colorError(l)),
         ),
       ];
 

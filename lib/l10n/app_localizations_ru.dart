@@ -3787,7 +3787,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paintNeedColor => 'Выберите цвет';
 
   @override
-  String get paintHexInvalid => 'Код в виде #RRGGBB, например #F5F0E8';
+  String get paintHexInvalid =>
+      'Только 0–9 и A–F, в виде #RRGGBB, например #F5F0E8';
+
+  @override
+  String get paintHexHint => '6 знаков: 0–9 и A–F';
 
   @override
   String get paintFinish => 'Поверхность';

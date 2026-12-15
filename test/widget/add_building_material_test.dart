@@ -181,6 +181,17 @@ void main() {
     expect(tape.added.single['pack_unit'], 'm');
   });
 
+  testWidgets('a skinali colour code with a non-hex letter is refused visibly', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, _screen(SellerMaterialCategory.skinali));
+    await _fill(t, name: 'Skinali 6 mm', price: '450000');
+    await t.enterText(find.byKey(const ValueKey('bmHex')), 'OOOOOO');
+    await t.pumpAndSettle();
+    expect(find.text("Faqat 0–9 va A–F, #RRGGBB ko'rinishida, masalan #F5F0E8"), findsOneWidget);
+    await _tap(t, _save);
+    expect(repo.added, isEmpty);
+  });
+
   testWidgets('skinali is priced per m² and silicone per tube, with no pack', (t) async {
     final repo = _FakeRepo();
     await _pump(t, repo, _screen(SellerMaterialCategory.skinali));

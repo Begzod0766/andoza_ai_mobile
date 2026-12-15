@@ -6967,8 +6967,14 @@ abstract class AppLocalizations {
   /// Paint form: the hex code is malformed.
   ///
   /// In uz, this message translates to:
-  /// **'Kod #RRGGBB ko\'rinishida bo\'lsin, masalan #F5F0E8'**
+  /// **'Faqat 0–9 va A–F, #RRGGBB ko\'rinishida, masalan #F5F0E8'**
   String get paintHexInvalid;
+
+  /// Colour code field helper: which characters are allowed.
+  ///
+  /// In uz, this message translates to:
+  /// **'6 belgi: 0–9 va A–F'**
+  String get paintHexHint;
 
   /// Paint form: finish (sheen) label.
   ///

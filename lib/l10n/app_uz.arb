@@ -4076,9 +4076,13 @@
   "@paintNeedColor": {
     "description": "Paint form: no colour picked."
   },
-  "paintHexInvalid": "Kod #RRGGBB ko'rinishida bo'lsin, masalan #F5F0E8",
+  "paintHexInvalid": "Faqat 0–9 va A–F, #RRGGBB ko'rinishida, masalan #F5F0E8",
   "@paintHexInvalid": {
     "description": "Paint form: the hex code is malformed."
+  },
+  "paintHexHint": "6 belgi: 0–9 va A–F",
+  "@paintHexHint": {
+    "description": "Colour code field helper: which characters are allowed."
   },
   "paintFinish": "Yuzasi",
   "@paintFinish": {

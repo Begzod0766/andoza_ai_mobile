@@ -3792,7 +3792,10 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get paintHexInvalid =>
-      'Kod #RRGGBB ko\'rinishida bo\'lsin, masalan #F5F0E8';
+      'Faqat 0–9 va A–F, #RRGGBB ko\'rinishida, masalan #F5F0E8';
+
+  @override
+  String get paintHexHint => '6 belgi: 0–9 va A–F';
 
   @override
   String get paintFinish => 'Yuzasi';

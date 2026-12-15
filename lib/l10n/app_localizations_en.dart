@@ -3784,7 +3784,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paintNeedColor => 'Pick the colour';
 
   @override
-  String get paintHexInvalid => 'Use #RRGGBB, e.g. #F5F0E8';
+  String get paintHexInvalid => 'Only 0–9 and A–F, as #RRGGBB, e.g. #F5F0E8';
+
+  @override
+  String get paintHexHint => '6 characters: 0–9 and A–F';
 
   @override
   String get paintFinish => 'Finish';
