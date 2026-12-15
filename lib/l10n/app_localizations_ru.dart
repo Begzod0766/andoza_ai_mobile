@@ -494,6 +494,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopDelivery => 'Доставка';
 
   @override
+  String get shopDeliveryByAgreement => 'По договорённости с магазином';
+
+  @override
   String get shopGrandTotal => 'Итоговая сумма';
 
   @override
@@ -802,7 +805,14 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get mastersProjectSummaryTitle => 'Ремонт гостиной';
+  String get mastersProjectPickTitle => 'По какому проекту?';
+
+  @override
+  String get mastersNoProjects =>
+      'У вас пока нет проектов. Заявка уйдёт без проекта: мастер договорится с вами по телефону.';
+
+  @override
+  String get mastersProjectsLoadFailed => 'Не удалось загрузить проекты';
 
   @override
   String mastersProjectSummaryValue(String area, String price) {

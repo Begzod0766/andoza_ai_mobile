@@ -156,10 +156,16 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
               const SizedBox(height: DesignTokens.spacingMd),
               DropdownButtonFormField<UstaTrade>(
                 initialValue: _trade,
+                // Russian labels are long («Мастер по отоплению и кондиционерам»): fill
+                // the field's width and cut the label instead of overflowing it.
+                isExpanded: true,
                 decoration: _decoration(l10n.businessFieldTrade),
                 items: [
                   for (final t in UstaTrade.values)
-                    DropdownMenuItem(value: t, child: Text(tradeLabel(l10n, t))),
+                    DropdownMenuItem(
+                      value: t,
+                      child: Text(tradeLabel(l10n, t), maxLines: 1, overflow: TextOverflow.ellipsis),
+                    ),
                 ],
                 onChanged: _busy ? null : (t) => setState(() => _trade = t ?? _trade),
               ),

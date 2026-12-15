@@ -496,6 +496,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopDelivery => 'Yetkazish';
 
   @override
+  String get shopDeliveryByAgreement => 'Do\'kon bilan kelishiladi';
+
+  @override
   String get shopGrandTotal => 'Umumiy summa';
 
   @override
@@ -803,7 +806,14 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get mastersProjectSummaryTitle => 'Mehmonxona ta\'miri';
+  String get mastersProjectPickTitle => 'Qaysi loyiha bo\'yicha?';
+
+  @override
+  String get mastersNoProjects =>
+      'Sizda hali loyiha yo\'q. So\'rov loyihasiz yuboriladi: usta siz bilan telefonda kelishadi.';
+
+  @override
+  String get mastersProjectsLoadFailed => 'Loyihalarni yuklab bo\'lmadi';
 
   @override
   String mastersProjectSummaryValue(String area, String price) {

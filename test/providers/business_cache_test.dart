@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tamir_uy_mobile_flutter/features/app_mode/mode_nav.dart';
+import 'package:tamir_uy_mobile_flutter/features/app_mode/nav_badges.dart';
 import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
 import 'package:tamir_uy_mobile_flutter/models/user_model.dart';
 import 'package:tamir_uy_mobile_flutter/providers/auth_provider.dart';
@@ -19,14 +21,20 @@ class _Auth extends AuthNotifier {
 
   void signIn(String id) =>
       state = AuthAuthenticated(user: User(id: id, username: id), token: 't');
+
+  void signOutNow() => state = const AuthInitial();
 }
 
 /// Counts the requests each panel provider makes.
 class _CountingRepo implements BusinessRepository {
   final calls = <String, int>{};
 
+  /// Requests that fail (by name) until removed from here.
+  final failing = <String>{};
+
   Future<T> _hit<T>(String name, T value) async {
     calls[name] = (calls[name] ?? 0) + 1;
+    if (failing.contains(name)) throw Exception('404');
     return value;
   }
 
@@ -153,5 +161,64 @@ void main() {
     await _tick();
     sub.close();
     expect(repo.calls['products'], 2);
+  });
+
+  // Demo QA 2026-12-15 #7: a failed request is not data to keep: the usta
+  // panel showed a stale 404 («Ma'lumotni yuklab bo'lmadi») for minutes.
+  test('a failed fetch is asked again when the panel comes back', () async {
+    final repo = _CountingRepo()..failing.add('leads');
+    final c = _container(repo);
+    addTearDown(c.dispose);
+
+    var sub = c.listen(myLeadsProvider, (_, _) {});
+    await _tick();
+    expect(c.read(myLeadsProvider).hasError, isTrue);
+    sub.close();
+
+    repo.failing.clear();
+    _now = _now.add(const Duration(seconds: 30));
+    sub = c.listen(myLeadsProvider, (_, _) {});
+    await _tick();
+    expect(c.read(myLeadsProvider).hasError, isFalse);
+    expect(c.read(myLeadsProvider).hasValue, isTrue);
+    expect(repo.calls['leads'], 2);
+    sub.close();
+  });
+
+  // Demo QA 2026-12-15 #7: once a badge had been shown, its provider never
+  // went away, so every later account (a buyer, a new usta) had /seller/orders,
+  // /seller/stats and /usta/leads asked for it at sign-in: 404s, cached, then
+  // shown as «Ma'lumotni yuklab bo'lmadi».
+  test('a badge no longer on screen asks nothing for the next account', () async {
+    final repo = _CountingRepo();
+    final c = _container(repo);
+    addTearDown(c.dispose);
+
+    for (final b in [NavBadge.sellerOrders, NavBadge.sellerInquiries, NavBadge.ustaLeads]) {
+      final sub = c.listen(navBadgeCountProvider(b), (_, _) {});
+      await _tick();
+      sub.close(); // signed out / switched to buyer: the badge is gone
+    }
+    await _tick();
+    _auth.signIn('u2');
+    await _tick();
+    await _tick();
+    expect(repo.calls, {'orders': 1, 'stats': 1, 'leads': 1});
+  });
+
+  // Demo QA 2026-12-15 #7: signing out while the usta panel was on screen
+  // asked /usta/leads once more with no token (401).
+  test('signing out asks nothing more for the panel on screen', () async {
+    final repo = _CountingRepo();
+    final c = _container(repo);
+    addTearDown(c.dispose);
+
+    final sub = c.listen(myLeadsProvider, (_, _) {});
+    await _tick();
+    _auth.signOutNow();
+    await _tick();
+    await _tick();
+    sub.close();
+    expect(repo.calls['leads'], 1);
   });
 }

@@ -29,6 +29,9 @@ class U4ReviewRatingScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final m = master;
     if (m == null) return const MasterNotFoundScreen();
+    final lat = m.master.latitude;
+    final lng = m.master.longitude;
+    final point = lat != null && lng != null ? LatLng(lat, lng) : null;
 
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -188,46 +191,45 @@ class U4ReviewRatingScreen extends ConsumerWidget {
                   color: DesignTokens.textGray,
                 ),
               ),
-              const SizedBox(height: DesignTokens.spacingSm),
-              SizedBox(
-                height: 140,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
-                  child: FlutterMap(
-                    options: MapOptions(
-                      initialCenter: LatLng(
-                        m.master.latitude ?? 41.2995,
-                        m.master.longitude ?? 69.2401,
+              // Only a known point (the usta's own, or near their district's
+              // centre): a fixed fallback put every usta in one spot (demo QA
+              // 2026-12-15 #2).
+              if (point != null) ...[
+                const SizedBox(height: DesignTokens.spacingSm),
+                SizedBox(
+                  height: 140,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(DesignTokens.radiusLg),
+                    child: FlutterMap(
+                      options: MapOptions(
+                        initialCenter: point,
+                        initialZoom: 12,
+                        interactionOptions: const InteractionOptions(
+                          flags: InteractiveFlag.none,
+                        ),
                       ),
-                      initialZoom: 12,
-                      interactionOptions: const InteractionOptions(
-                        flags: InteractiveFlag.none,
-                      ),
-                    ),
-                    children: [
-                      osmTileLayer(),
-                      CircleLayer(
-                        circles: [
-                          CircleMarker(
-                            point: LatLng(
-                              m.master.latitude ?? 41.2995,
-                              m.master.longitude ?? 69.2401,
+                      children: [
+                        osmTileLayer(),
+                        CircleLayer(
+                          circles: [
+                            CircleMarker(
+                              point: point,
+                              radius: 800,
+                              useRadiusInMeter: true,
+                              color: Color(
+                                m.trade.colorValue,
+                              ).withValues(alpha: 0.2),
+                              borderColor: Color(m.trade.colorValue),
+                              borderStrokeWidth: 2,
                             ),
-                            radius: 800,
-                            useRadiusInMeter: true,
-                            color: Color(
-                              m.trade.colorValue,
-                            ).withValues(alpha: 0.2),
-                            borderColor: Color(m.trade.colorValue),
-                            borderStrokeWidth: 2,
-                          ),
-                        ],
-                      ),
-                      const OsmAttribution(),
-                    ],
+                          ],
+                        ),
+                        const OsmAttribution(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
+              ],
               const SizedBox(height: DesignTokens.spacingXl),
               SizedBox(
                 width: double.infinity,

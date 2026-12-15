@@ -577,6 +577,10 @@
   "@shopDelivery": {
     "description": "Shop: summary/row label for the delivery fee (S5 dealer block, S5 and S6 summaries)."
   },
+  "shopDeliveryByAgreement": "По договорённости с магазином",
+  "@shopDeliveryByAgreement": {
+    "description": "Cart and checkout: delivery has no price in the app; the buyer agrees it with the shop."
+  },
   "shopGrandTotal": "Итоговая сумма",
   "@shopGrandTotal": {
     "description": "S5 cart: grand-total label in the footer ('Total')."
@@ -811,9 +815,17 @@
       }
     }
   },
-  "mastersProjectSummaryTitle": "Ремонт гостиной",
-  "@mastersProjectSummaryTitle": {
-    "description": "U5 send-smeta sheet: project summary card title."
+  "mastersProjectPickTitle": "По какому проекту?",
+  "@mastersProjectPickTitle": {
+    "description": "U5 send-smeta sheet: heading over the list of the customer's rooms to send."
+  },
+  "mastersNoProjects": "У вас пока нет проектов. Заявка уйдёт без проекта: мастер договорится с вами по телефону.",
+  "@mastersNoProjects": {
+    "description": "U5 send-smeta sheet: the customer has no projects; the request is sent without a room."
+  },
+  "mastersProjectsLoadFailed": "Не удалось загрузить проекты",
+  "@mastersProjectsLoadFailed": {
+    "description": "U5 send-smeta sheet: the customer's projects could not be loaded."
   },
   "mastersProjectSummaryValue": "{area} м² · {price}",
   "@mastersProjectSummaryValue": {

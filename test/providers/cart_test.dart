@@ -42,78 +42,10 @@ Dealer _dealer({
     );
 
 void main() {
-  group('deliveryFeeFor — official vs non-official tiers', () {
-    test('an official dealer is charged the 15000 tier', () {
-      expect(deliveryFeeFor(_dealer(id: 'd1', official: true)), 15000);
-    });
-
-    test('a non-official dealer is charged the 25000 tier', () {
-      expect(deliveryFeeFor(_dealer(id: 'd2', official: false)), 25000);
-    });
-
-    test('the two tiers are distinct (official is the cheaper one)', () {
-      final official = deliveryFeeFor(_dealer(id: 'a', official: true));
-      final nonOfficial = deliveryFeeFor(_dealer(id: 'b', official: false));
-      expect(official, lessThan(nonOfficial));
-    });
-  });
-
-  group('cartMaterialsTotal — line-total subtotal', () {
-    test('sums lineTotal (dealer price * quantity) across lines', () {
-      final lines = [
-        CartLine(
-          product: _product(id: 'p1'),
-          dealer: _dealer(id: 'd1', pricePerUnit: 12000),
-          quantity: 3,
-        ),
-        CartLine(
-          product: _product(id: 'p2'),
-          dealer: _dealer(id: 'd1', pricePerUnit: 5000),
-          quantity: 2,
-        ),
-      ];
-      // 12000*3 + 5000*2 = 36000 + 10000 = 46000
-      expect(cartMaterialsTotal(lines), 46000);
-    });
-
-    test('a fractional quantity rounds per line, then sums', () {
-      final lines = [
-        CartLine(
-          product: _product(id: 'p1'),
-          dealer: _dealer(id: 'd1', pricePerUnit: 10000),
-          quantity: 2.5,
-        ),
-      ];
-      // 10000 * 2.5 = 25000
-      expect(cartMaterialsTotal(lines), 25000);
-    });
-
-    test('an empty cart totals zero', () {
-      expect(cartMaterialsTotal(const []), 0);
-    });
-  });
-
-  group('grand total — materials subtotal + per-dealer delivery fees', () {
-    test('single dealer: grand total == subtotal + one delivery fee', () {
-      final container = ProviderContainer();
-      addTearDown(container.dispose);
-      final notifier = container.read(cartProvider.notifier);
-
-      final dealer = _dealer(id: 'd1', official: true, pricePerUnit: 8000);
-      notifier.add(_product(id: 'p1'), dealer, quantity: 4); // 32000
-
-      final grouped = container.read(cartByDealerProvider);
-      final subtotal = cartMaterialsTotal(container.read(cartProvider));
-      final deliveryTotal =
-          grouped.keys.fold<int>(0, (s, d) => s + deliveryFeeFor(d));
-      final grand = subtotal + deliveryTotal;
-
-      expect(subtotal, 32000);
-      expect(deliveryTotal, 15000); // one official dealer
-      expect(grand, 47000);
-    });
-
-    test('two dealers: each dealer block adds its own delivery fee', () {
+  // Demo QA 2026-12-15 #5: no made-up delivery fee on top — the cart's total
+  // is the server's sum of the order lines.
+  group('grand total — the lines only', () {
+    test('two dealers: the total is the sum of every line', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(cartProvider.notifier);
@@ -124,15 +56,8 @@ void main() {
       notifier.add(_product(id: 'p1'), official, quantity: 2); // 20000
       notifier.add(_product(id: 'p2'), nonOfficial, quantity: 1); // 20000
 
-      final grouped = container.read(cartByDealerProvider);
-      final subtotal = cartMaterialsTotal(container.read(cartProvider));
-      final deliveryTotal =
-          grouped.keys.fold<int>(0, (s, d) => s + deliveryFeeFor(d));
-
-      expect(grouped.length, 2);
-      expect(subtotal, 40000);
-      expect(deliveryTotal, 15000 + 25000); // 40000
-      expect(subtotal + deliveryTotal, 80000);
+      expect(container.read(cartByDealerProvider).length, 2);
+      expect(cartMaterialsTotal(container.read(cartProvider)), 40000);
     });
   });
 

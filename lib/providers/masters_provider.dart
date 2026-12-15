@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../features/masters/district_point.dart';
 import '../features/moderation/blocked_ustalar.dart';
 import '../l10n/app_localizations.dart';
 import '../models/api/usta.dart';
@@ -134,7 +135,7 @@ final mockMastersProvider = Provider<List<MockMaster>>((ref) {
       .maybeWhen(
         data: (list) => list
             .where((u) => !blocked.contains(u.id))
-            .map(_toMockMaster)
+            .map(ustaToMaster)
             .toList(),
         orElse: () => const <MockMaster>[],
       );
@@ -167,9 +168,11 @@ final ProviderOrFamily mastersSource = ustalarProvider(_allUstalarFilter);
 
 /// Maps a backend [Usta] onto the UI's [MockMaster] shape. Fields the server
 /// doesn't provide ([MockMaster.experienceYears], [MockMaster.isOnline]) are
-/// derived or defaulted; a null `lat`/`lng` flows through to [Master] and is
-/// guarded by the map consumer.
-MockMaster _toMockMaster(Usta usta) {
+/// derived or defaulted. An usta without a map point is placed near their
+/// district's centre ([ustaMapPoint]); with an unknown district the point
+/// stays null and the map leaves them out.
+MockMaster ustaToMaster(Usta usta) {
+  final point = ustaMapPoint(id: usta.id, district: usta.district, lat: usta.lat, lng: usta.lng);
   return MockMaster(
     master: Master(
       id: usta.id,
@@ -180,8 +183,8 @@ MockMaster _toMockMaster(Usta usta) {
       // The directory sends no reviews count (only jobs_count): never show
       // the jobs number as reviews (QA 2026-12-08 #5).
       reviewCount: 0,
-      latitude: usta.lat,
-      longitude: usta.lng,
+      latitude: point?.latitude,
+      longitude: point?.longitude,
       distanceKm: null,
     ),
     trade: _tradeFromCategory(usta.category),

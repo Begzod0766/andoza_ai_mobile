@@ -52,25 +52,8 @@ Future<bool> _addPortfolioWork(BuildContext context, ProviderContainer container
   final picked = await ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
   if (picked == null || !context.mounted) return false;
 
-  final caption = TextEditingController();
-  final go = await showDialog<bool>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: Text(l10n.ustaPortfolioAdd),
-      content: TextField(
-        controller: caption,
-        maxLength: 200,
-        decoration: InputDecoration(labelText: l10n.ustaPortfolioCaption),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.shopProductCancel)),
-        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.ustaPortfolioUpload)),
-      ],
-    ),
-  );
-  final text = caption.text;
-  caption.dispose();
-  if (go != true || !context.mounted) return false;
+  final text = await askPortfolioCaption(context);
+  if (text == null || !context.mounted) return false;
 
   messenger
     ..hideCurrentSnackBar()
@@ -93,6 +76,53 @@ Future<bool> _addPortfolioWork(BuildContext context, ProviderContainer container
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(mapErrorWithServerDetail(e))));
     return false;
+  }
+}
+
+/// The caption step: the typed caption ('' when none), or null when the
+/// usta cancelled.
+///
+/// The dialog owns its text controller: the dialog's future completes when it
+/// starts closing, but its TextField keeps building through the closing
+/// animation, so disposing the controller there was a red error screen (demo
+/// QA 2026-12-15 #4).
+Future<String?> askPortfolioCaption(BuildContext context) =>
+    showDialog<String>(context: context, builder: (_) => const _CaptionDialog());
+
+class _CaptionDialog extends StatefulWidget {
+  const _CaptionDialog();
+
+  @override
+  State<_CaptionDialog> createState() => _CaptionDialogState();
+}
+
+class _CaptionDialogState extends State<_CaptionDialog> {
+  final _caption = TextEditingController();
+
+  @override
+  void dispose() {
+    _caption.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return AlertDialog(
+      title: Text(l10n.ustaPortfolioAdd),
+      content: TextField(
+        controller: _caption,
+        maxLength: 200,
+        decoration: InputDecoration(labelText: l10n.ustaPortfolioCaption),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.shopProductCancel)),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _caption.text),
+          child: Text(l10n.ustaPortfolioUpload),
+        ),
+      ],
+    );
   }
 }
 
