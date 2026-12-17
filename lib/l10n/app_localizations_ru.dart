@@ -4681,4 +4681,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get demoVideoPanelTooltip => 'Видеоинструкция';
+
+  @override
+  String get updateForcedTitle => 'Установите новую версию';
+
+  @override
+  String get updateForcedBody =>
+      'Эта версия приложения больше не работает. Обновите его, чтобы продолжить.';
+
+  @override
+  String get updateButton => 'Обновить';
+
+  @override
+  String get updateAvailableTitle => 'Доступна новая версия';
+
+  @override
+  String updateAvailableBody(String version) {
+    return 'Вышла Andoza AI $version: исправления и новые возможности. Обновите приложение.';
+  }
+
+  @override
+  String get updateLater => 'Позже';
+
+  @override
+  String get updateDownloaded => 'Обновление загружено';
+
+  @override
+  String get updateRestart => 'Перезапустить';
 }

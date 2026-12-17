@@ -5,7 +5,7 @@ This app uses Flutter's official localization stack: `flutter_localizations`
 `AppLocalizations` class.
 
 Three locales ship: **Uzbek (`uz`, default and template), Russian (`ru`) and
-English (`en`)**, each with the same 834 keys. Users switch language in-app
+English (`en`)**, each with the same 1433 keys. Users switch language in-app
 (Profil → Sozlamalar → Til, or the button at the top of the login screen;
 `lib/screens/settings/language_picker_sheet.dart`); the choice is kept by
 `lib/providers/locale_provider.dart` under the `SharedPreferences` key

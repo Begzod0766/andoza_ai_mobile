@@ -4684,4 +4684,31 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get demoVideoPanelTooltip => 'Qo\'llanma videosi';
+
+  @override
+  String get updateForcedTitle => 'Yangi versiyani o\'rnating';
+
+  @override
+  String get updateForcedBody =>
+      'Ilovaning bu versiyasi endi ishlamaydi. Davom etish uchun yangilang.';
+
+  @override
+  String get updateButton => 'Yangilash';
+
+  @override
+  String get updateAvailableTitle => 'Yangi versiya bor';
+
+  @override
+  String updateAvailableBody(String version) {
+    return 'Andoza AI $version chiqdi: tuzatishlar va yangi imkoniyatlar. Yangilab oling.';
+  }
+
+  @override
+  String get updateLater => 'Keyinroq';
+
+  @override
+  String get updateDownloaded => 'Yangilanish yuklandi';
+
+  @override
+  String get updateRestart => 'Qayta ishga tushirish';
 }

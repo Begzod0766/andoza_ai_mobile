@@ -26,6 +26,7 @@ Tegishli hujjatlar:
 | 3D studiya | `webview_flutter` | Veb-studiyani ilova ichida ochish |
 | Xarita | `flutter_map`, `flutter_map_marker_cluster`, `latlong2` | Ustalar xaritasi |
 | Boshqalar | `image_picker`, `share_plus`, `path_provider`, `url_launcher`, `cached_network_image`, `package_info_plus`, `intl` | Rasmlar, smeta PDF ulashish, havolalar, versiya |
+| Yangilanish | `in_app_update` | Google Play in-app update (faqat Android) |
 
 Ilovada 3D paket yo'q: 3D ish to'liq veb-studiyada bajariladi. Shrift — Inter (`assets/fonts`).
 
@@ -86,6 +87,19 @@ qayta urinish). Videolar faqat prod media hajmida, shuning uchun manzil
 `https://andozaai.uz/media/demo-videos/` ga qotirilgan (`ApiConfig` dan emas): har doim
 `light/{role}-{uz|ru}-light.mp4`, en → ru. Kirish: Profil «Qo'llanma videolari» qatori
 (E8), sotuvchi va usta paneli sarlavhasidagi ▶ tugma (o'z roli videosi).
+
+**Yangilanish xabari** (`features/app_update/`, dizayn
+`docs/superpowers/specs/2026-12-17-app-update-prompt-design.md`): sovuq startda
+`GET /app/version` so'raladi. O'rnatilgan versiya `min_version` dan eski bo'lsa,
+`MaterialApp.builder` dagi `ForcedUpdateGate` butun ilovani «Yangi versiyani
+o'rnating» ekrani bilan yopadi (faqat «Yangilash»; Android'da avval Play'ning
+immediate update'i). Uy ochilganda `SoftUpdatePrompt` (ishga tushishda bir marta):
+iPhone'da App Store versiyasi (yoki server `latest_version`) yangiroq bo'lsa
+«Yangi versiya bor» dialogi; Android'da Play flexible update, yuklangach SnackBar
+«Qayta ishga tushirish». Taklif bir versiyaga bir marta (`app_update.prompted_version`,
+`app_update.prompted_code`, `shared_preferences`). Uy turi yoki boshqa startup
+dialogi bo'lsa keyingi ochilishga qoladi. Har qanday xato (oflayn, Play'dan
+o'rnatilmagan build) — jim.
 
 ## Ekranlar va navigatsiya
 

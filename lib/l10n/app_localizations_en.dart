@@ -4676,4 +4676,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get demoVideoPanelTooltip => 'Guide video';
+
+  @override
+  String get updateForcedTitle => 'Install the new version';
+
+  @override
+  String get updateForcedBody =>
+      'This version of the app no longer works. Update it to continue.';
+
+  @override
+  String get updateButton => 'Update';
+
+  @override
+  String get updateAvailableTitle => 'New version available';
+
+  @override
+  String updateAvailableBody(String version) {
+    return 'Andoza AI $version is out, with fixes and new features. Update now.';
+  }
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get updateDownloaded => 'Update downloaded';
+
+  @override
+  String get updateRestart => 'Restart';
 }

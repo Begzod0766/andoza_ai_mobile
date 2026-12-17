@@ -100,6 +100,7 @@ dependencies:
   # SDK has; CI's macos-15 runner builds with Xcode 16.4. Lift the pin when CI
   # moves to Xcode 26.
   video_player_avfoundation: 2.12.1
+  in_app_update: ^5.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

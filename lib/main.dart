@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'config/design_tokens.dart';
 import 'config/router.dart';
+import 'features/app_update/app_update_widgets.dart';
 import 'l10n/app_localizations.dart';
 import 'providers/account_language_provider.dart';
 import 'providers/locale_provider.dart';
@@ -53,7 +55,9 @@ class MyApp extends ConsumerWidget {
         // (the 360° scan) declares light icons over this; without a default
         // here its light icons stuck after leaving it, white on white.
         value: SystemUiOverlayStyle.dark,
-        child: DismissKeyboardOnTap(child: child!),
+        // Below the server's minimum version everything is covered by the
+        // "update" screen (features/app_update).
+        child: ForcedUpdateGate(child: DismissKeyboardOnTap(child: child!)),
       ),
     );
   }
