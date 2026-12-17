@@ -161,6 +161,32 @@ void main() {
     expect(find.text('page /business/add-building/grunt'), findsOneWidget);
   });
 
+  // 2026-12-17: a seller who opened the wrong group had no way back to «Nima qo'shasiz?» but to close
+  // the sheet and start again. Each second sheet now has a back arrow beside its title.
+  for (final (card, title) in [
+    ('Shift', 'Qaysi shift materiali?'),
+    ('Elektr', 'Qaysi elektr mahsuloti?'),
+    ('Santexnika', 'Qaysi santexnika qismi?'),
+    ('Qurilish materiallari', 'Qaysi material?'),
+  ]) {
+    testWidgets('the back arrow on «$title» returns to «Nima qo\'shasiz?»', (t) async {
+      final router = await _pump(t);
+      await t.ensureVisible(find.text(card));
+      await t.tap(find.text(card));
+      await t.pumpAndSettle();
+      expect(find.text(title), findsOneWidget);
+      await t.tap(find.byTooltip('Orqaga'));
+      await t.pumpAndSettle();
+      expect(find.text(title), findsNothing);
+      expect(find.text('Mebel'), findsOneWidget);
+      expect(router.routerDelegate.currentConfiguration.uri.path, '/');
+      // The first sheet still works after coming back.
+      await t.tap(find.text('Kafel'));
+      await t.pumpAndSettle();
+      expect(find.text('page /business/add-tile'), findsOneWidget);
+    });
+  }
+
   testWidgets('closing the ceiling sheet opens nothing', (t) async {
     final router = await _pump(t);
     await t.ensureVisible(find.text('Shift'));

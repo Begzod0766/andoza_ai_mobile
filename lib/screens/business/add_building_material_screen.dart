@@ -17,6 +17,7 @@ import 'business_labels.dart';
 import '../../widgets/common/form_title.dart';
 import '../../widgets/common/note_snack_bar.dart';
 import 'photo_pick.dart';
+import '../../widgets/shop/photo_remove_button.dart';
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
@@ -511,7 +512,15 @@ class _AddBuildingMaterialScreenState extends ConsumerState<AddBuildingMaterialS
                 aspectRatio: 16 / 9,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                  child: _preview(),
+                  child: PhotoWithRemove(
+                    onRemove: _photoBytes == null || _busy
+                        ? null
+                        : () => setState(() {
+                              _photo = null;
+                              _photoBytes = null;
+                            }),
+                    child: _preview(),
+                  ),
                 ),
               ),
               if (!_approved) ...[
