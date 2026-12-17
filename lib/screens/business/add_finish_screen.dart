@@ -16,6 +16,7 @@ import 'business_labels.dart';
 import '../../widgets/common/form_title.dart';
 import '../../widgets/common/note_snack_bar.dart';
 import 'photo_pick.dart';
+import '../../widgets/shop/photo_remove_button.dart';
 
 /// Which form: a tile, or a parquet/laminate board.
 enum FinishKind { tile, board }
@@ -404,7 +405,15 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
                 aspectRatio: 4 / 3,
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-                  child: ColoredBox(color: DesignTokens.white, child: _preview()),
+                  child: PhotoWithRemove(
+                    onRemove: _photoBytes == null || _busy
+                        ? null
+                        : () => setState(() {
+                              _photo = null;
+                              _photoBytes = null;
+                            }),
+                    child: ColoredBox(color: DesignTokens.white, child: _preview()),
+                  ),
                 ),
               ),
               if (_canPickPhoto) ...[

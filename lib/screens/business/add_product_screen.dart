@@ -16,6 +16,7 @@ import 'furniture_types.dart';
 import 'style_chips.dart';
 import '../../widgets/common/note_snack_bar.dart';
 import 'photo_pick.dart';
+import '../../widgets/shop/photo_remove_button.dart';
 
 const _placements = ['pol', 'devor', 'shift'];
 
@@ -154,7 +155,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                                 child: CircleAvatar(
                                   radius: 11,
                                   backgroundColor: Colors.black54,
-                                  child: Icon(Icons.close, size: 14, color: Colors.white),
+                                  child: Icon(Icons.delete_outline, size: 14, color: Colors.white),
                                 ),
                               ),
                             ),
@@ -316,7 +317,10 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                 color: DesignTokens.white,
                 child: _photo == null
                     ? const Icon(Icons.chair_alt_outlined, size: 56, color: DesignTokens.textMuted)
-                    : Image.file(File(_photo!.path), fit: BoxFit.cover),
+                    : PhotoWithRemove(
+                        onRemove: busy ? null : () => setState(() => _photo = null),
+                        child: Image.file(File(_photo!.path), fit: BoxFit.cover),
+                      ),
               ),
             ),
           ),

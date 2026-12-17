@@ -173,6 +173,20 @@ void main() {
     });
   });
 
+  testWidgets('the trash badge takes a photo picked by mistake away (2026-12-17)', (t) async {
+    final repo = _FakeRepo();
+    await _pump(t, repo, _screen(SellerMaterialCategory.profil));
+    expect(find.byTooltip("O'chirish"), findsNothing);
+    await _tap(t, find.text('Galereyadan'));
+    expect(find.byTooltip("O'chirish"), findsOneWidget);
+    await _tap(t, find.byTooltip("O'chirish"));
+    expect(find.byTooltip("O'chirish"), findsNothing);
+    await _fill(t, name: 'CD 60', price: '31000');
+    await t.enterText(find.byKey(const ValueKey('ceilingLength')), '3');
+    await _tap(t, _save);
+    expect(repo.added.single['photo'], false);
+  });
+
   testWidgets('a cornice may have a colour', (t) async {
     final repo = _FakeRepo();
     await _pump(t, repo, _screen(SellerMaterialCategory.galtel));

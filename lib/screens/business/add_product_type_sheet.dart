@@ -37,48 +37,25 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
     builder: (ctx) => const _AddProductTypeSheet(),
   );
   if (type == null || !context.mounted) return type;
-  if (type == AddProductType.ceiling) {
-    final kind = await showModalBottomSheet<SellerMaterialCategory>(
+  final second = switch (type) {
+    AddProductType.ceiling => (const _CeilingTypeSheet(), '/business/add-ceiling'),
+    AddProductType.electrical => (const _ElectricalTypeSheet(), '/business/add-electrical'),
+    AddProductType.plumbing => (const _PlumbingTypeSheet(), '/business/add-plumbing'),
+    AddProductType.building => (const _BuildingTypeSheet(), '/business/add-building'),
+    _ => null,
+  };
+  if (second != null) {
+    final (sheet, route) = second;
+    final picked = await showModalBottomSheet<Object>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
-      builder: (ctx) => const _CeilingTypeSheet(),
+      builder: (ctx) => sheet,
     );
-    if (kind == null || !context.mounted) return null;
-    await context.push('/business/add-ceiling/${kind.apiName}');
-    return type;
-  }
-  if (type == AddProductType.electrical) {
-    final kind = await showModalBottomSheet<SellerMaterialCategory>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (ctx) => const _ElectricalTypeSheet(),
-    );
-    if (kind == null || !context.mounted) return null;
-    await context.push('/business/add-electrical/${kind.apiName}');
-    return type;
-  }
-  if (type == AddProductType.plumbing) {
-    final kind = await showModalBottomSheet<SellerMaterialCategory>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (ctx) => const _PlumbingTypeSheet(),
-    );
-    if (kind == null || !context.mounted) return null;
-    await context.push('/business/add-plumbing/${kind.apiName}');
-    return type;
-  }
-  if (type == AddProductType.building) {
-    final kind = await showModalBottomSheet<SellerMaterialCategory>(
-      context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (ctx) => const _BuildingTypeSheet(),
-    );
-    if (kind == null || !context.mounted) return null;
-    await context.push('/business/add-building/${kind.apiName}');
+    if (picked == null || !context.mounted) return null;
+    // The back arrow (2026-12-17): open «Nima qo'shasiz?» again instead of making the seller start over.
+    if (identical(picked, _back)) return showAddProductTypeSheet(context);
+    await context.push('$route/${(picked as SellerMaterialCategory).apiName}');
     return type;
   }
   await context.push(switch (type) {
@@ -95,6 +72,33 @@ Future<AddProductType?> showAddProductTypeSheet(BuildContext context) async {
       throw StateError('opened above'),
   });
   return type;
+}
+
+/// Popped by a second sheet's back arrow.
+const Object _back = #back;
+
+/// A second sheet's title with a back arrow before it (2026-12-17: a seller who opened the wrong group
+/// had to close the sheet and start again).
+class _SecondSheetTitle extends StatelessWidget {
+  const _SecondSheetTitle(this.title);
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        IconButton(
+          icon: const Icon(Icons.arrow_back),
+          tooltip: AppLocalizations.of(context)!.actionBack,
+          visualDensity: VisualDensity.compact,
+          onPressed: () => Navigator.of(context).pop(_back),
+        ),
+        const SizedBox(width: DesignTokens.spacingXs),
+        Expanded(child: Text(title, style: DesignTokens.heading3)),
+      ],
+    );
+  }
 }
 
 class _AddProductTypeSheet extends StatelessWidget {
@@ -247,7 +251,7 @@ class _CeilingTypeSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.ceilingTypeTitle, style: DesignTokens.heading3),
+            _SecondSheetTitle(l10n.ceilingTypeTitle),
             const SizedBox(height: DesignTokens.spacingMd),
             for (var i = 0; i < cards.length; i += 2) ...[
               if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
@@ -290,7 +294,7 @@ class _ElectricalTypeSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.elecTypeTitle, style: DesignTokens.heading3),
+            _SecondSheetTitle(l10n.elecTypeTitle),
             const SizedBox(height: DesignTokens.spacingMd),
             for (var i = 0; i < cards.length; i += 2) ...[
               if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
@@ -334,7 +338,7 @@ class _PlumbingTypeSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.plumbTypeTitle, style: DesignTokens.heading3),
+            _SecondSheetTitle(l10n.plumbTypeTitle),
             const SizedBox(height: DesignTokens.spacingMd),
             for (var i = 0; i < cards.length; i += 2) ...[
               if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
@@ -373,7 +377,7 @@ class _BuildingTypeSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.bmTypeTitle, style: DesignTokens.heading3),
+            _SecondSheetTitle(l10n.bmTypeTitle),
             const SizedBox(height: DesignTokens.spacingMd),
             for (var i = 0; i < cards.length; i += 2) ...[
               if (i > 0) const SizedBox(height: DesignTokens.spacingSm),
