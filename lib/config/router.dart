@@ -1,3 +1,4 @@
+import '../features/app_update/app_update_widgets.dart';
 import '../widgets/push_permission_prompt.dart';
 
 import 'package:flutter/material.dart';
@@ -165,7 +166,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             pageBuilder: (context, state) => NoTransitionPage(
               name: state.path,
               child: const PushPermissionPrompt(
-                child: HomeRoute(),
+                // "New version" dialog (iPhone) / Play update (Android).
+                child: SoftUpdatePrompt(child: HomeRoute()),
               ),
             ),
           ),
@@ -306,7 +308,8 @@ final routerProvider = Provider<GoRouter>((ref) {
             path: '/business/products',
             builder: (context, state) => ShopProductsScreen(
               status: ShopProductsScreen.statusFromQuery(
-                  state.uri.queryParameters['status']),
+                state.uri.queryParameters['status'],
+              ),
             ),
           ),
         ],
@@ -327,9 +330,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/masters/u3',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => U3MastersSearchScreen(
-          initial: state.extra as MastersSearchResult?,
-        ),
+        builder: (context, state) =>
+            U3MastersSearchScreen(initial: state.extra as MastersSearchResult?),
       ),
       // Root navigator, like U3 it is pushed from: inside the shell it landed
       // under U3 and a tap on a list card did nothing.
@@ -399,42 +401,54 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/business/add-wallpaper',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => AddWallpaperScreen(wallpaper: state.extra as ShopWallpaper?),
+        builder: (context, state) =>
+            AddWallpaperScreen(wallpaper: state.extra as ShopWallpaper?),
       ),
       GoRoute(
         path: '/business/add-tile',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) =>
-            AddFinishScreen(kind: FinishKind.tile, material: state.extra as SellerMaterial?),
+        builder: (context, state) => AddFinishScreen(
+          kind: FinishKind.tile,
+          material: state.extra as SellerMaterial?,
+        ),
       ),
       GoRoute(
         path: '/business/add-board',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) =>
-            AddFinishScreen(kind: FinishKind.board, material: state.extra as SellerMaterial?),
+        builder: (context, state) => AddFinishScreen(
+          kind: FinishKind.board,
+          material: state.extra as SellerMaterial?,
+        ),
       ),
       GoRoute(
         path: '/business/add-paint',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => AddPaintScreen(material: state.extra as SellerMaterial?),
+        builder: (context, state) =>
+            AddPaintScreen(material: state.extra as SellerMaterial?),
       ),
       GoRoute(
         path: '/business/add-door',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) =>
-            AddOpeningScreen(kind: SellerMaterialCategory.eshik, material: state.extra as SellerMaterial?),
+        builder: (context, state) => AddOpeningScreen(
+          kind: SellerMaterialCategory.eshik,
+          material: state.extra as SellerMaterial?,
+        ),
       ),
       GoRoute(
         path: '/business/add-window',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) =>
-            AddOpeningScreen(kind: SellerMaterialCategory.deraza, material: state.extra as SellerMaterial?),
+        builder: (context, state) => AddOpeningScreen(
+          kind: SellerMaterialCategory.deraza,
+          material: state.extra as SellerMaterial?,
+        ),
       ),
       GoRoute(
         path: '/business/add-ceiling/:kind',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddCeilingScreen(
-          kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.natyajnoy,
+          kind:
+              SellerMaterialCategory.parse(state.pathParameters['kind']) ??
+              SellerMaterialCategory.natyajnoy,
           material: state.extra as SellerMaterial?,
         ),
       ),
@@ -442,7 +456,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/business/add-electrical/:kind',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddElectricalScreen(
-          kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.rozetka,
+          kind:
+              SellerMaterialCategory.parse(state.pathParameters['kind']) ??
+              SellerMaterialCategory.rozetka,
           material: state.extra as SellerMaterial?,
         ),
       ),
@@ -450,7 +466,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/business/add-plumbing/:kind',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddPlumbingScreen(
-          kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.smesitel,
+          kind:
+              SellerMaterialCategory.parse(state.pathParameters['kind']) ??
+              SellerMaterialCategory.smesitel,
           material: state.extra as SellerMaterial?,
         ),
       ),
@@ -458,7 +476,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/business/add-plinth-radiator/:kind',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddPlinthRadiatorScreen(
-          kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.plintus,
+          kind:
+              SellerMaterialCategory.parse(state.pathParameters['kind']) ??
+              SellerMaterialCategory.plintus,
           material: state.extra as SellerMaterial?,
         ),
       ),
@@ -466,7 +486,9 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/business/add-building/:kind',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => AddBuildingMaterialScreen(
-          kind: SellerMaterialCategory.parse(state.pathParameters['kind']) ?? SellerMaterialCategory.suvoq,
+          kind:
+              SellerMaterialCategory.parse(state.pathParameters['kind']) ??
+              SellerMaterialCategory.suvoq,
           material: state.extra as SellerMaterial?,
         ),
       ),
@@ -499,7 +521,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/demo-video/:role',
         parentNavigatorKey: _rootNavigatorKey,
         builder: (context, state) => DemoVideoPlayerScreen(
-          role: DemoVideoRole.fromName(state.pathParameters['role']) ??
+          role:
+              DemoVideoRole.fromName(state.pathParameters['role']) ??
               DemoVideoRole.user,
         ),
       ),
@@ -526,9 +549,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/share/pin',
         parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => SharePinScreen(
-          text: state.uri.queryParameters['text'] ?? '',
-        ),
+        builder: (context, state) =>
+            SharePinScreen(text: state.uri.queryParameters['text'] ?? ''),
       ),
       // Native room-capture wizard (full-screen, outside the ShellRoute so the
       // bottom nav doesn't overlap its buttons). Replaced the WebView wizard.

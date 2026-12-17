@@ -3271,5 +3271,21 @@
   "demoVideoPause": "Пауза",
   "@demoVideoPause": {"description": "Demo video player: pause button tooltip."},
   "demoVideoPanelTooltip": "Видеоинструкция",
-  "@demoVideoPanelTooltip": {"description": "Seller/usta panel header: tooltip of the button that plays that role's guide video."}
+  "@demoVideoPanelTooltip": {"description": "Seller/usta panel header: tooltip of the button that plays that role's guide video."},
+  "updateForcedTitle": "Установите новую версию",
+  "@updateForcedTitle": {"description": "Forced-update screen (blocks the whole app): title. Shown when the installed version is below the server's minimum."},
+  "updateForcedBody": "Эта версия приложения больше не работает. Обновите его, чтобы продолжить.",
+  "@updateForcedBody": {"description": "Forced-update screen: body text under the title."},
+  "updateButton": "Обновить",
+  "@updateButton": {"description": "Update prompts (forced screen and the iPhone dialog): button that opens the App Store / Google Play update."},
+  "updateAvailableTitle": "Доступна новая версия",
+  "@updateAvailableTitle": {"description": "iPhone 'new version' dialog: title."},
+  "updateAvailableBody": "Вышла Andoza AI {version}: исправления и новые возможности. Обновите приложение.",
+  "@updateAvailableBody": {"description": "iPhone 'new version' dialog: body. {version} is the App Store version, e.g. 1.0.10.", "placeholders": {"version": {"type": "String", "example": "1.0.10"}}},
+  "updateLater": "Позже",
+  "@updateLater": {"description": "iPhone 'new version' dialog: dismiss button (the dialog then waits for the next version)."},
+  "updateDownloaded": "Обновление загружено",
+  "@updateDownloaded": {"description": "Android snackbar after Google Play downloaded the update in the background."},
+  "updateRestart": "Перезапустить",
+  "@updateRestart": {"description": "Android snackbar action: installs the downloaded update and restarts the app."}
 }

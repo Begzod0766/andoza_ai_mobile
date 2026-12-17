@@ -8649,6 +8649,54 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qo\'llanma videosi'**
   String get demoVideoPanelTooltip;
+
+  /// Forced-update screen (blocks the whole app): title. Shown when the installed version is below the server's minimum.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi versiyani o\'rnating'**
+  String get updateForcedTitle;
+
+  /// Forced-update screen: body text under the title.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ilovaning bu versiyasi endi ishlamaydi. Davom etish uchun yangilang.'**
+  String get updateForcedBody;
+
+  /// Update prompts (forced screen and the iPhone dialog): button that opens the App Store / Google Play update.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangilash'**
+  String get updateButton;
+
+  /// iPhone 'new version' dialog: title.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi versiya bor'**
+  String get updateAvailableTitle;
+
+  /// iPhone 'new version' dialog: body. {version} is the App Store version, e.g. 1.0.10.
+  ///
+  /// In uz, this message translates to:
+  /// **'Andoza AI {version} chiqdi: tuzatishlar va yangi imkoniyatlar. Yangilab oling.'**
+  String updateAvailableBody(String version);
+
+  /// iPhone 'new version' dialog: dismiss button (the dialog then waits for the next version).
+  ///
+  /// In uz, this message translates to:
+  /// **'Keyinroq'**
+  String get updateLater;
+
+  /// Android snackbar after Google Play downloaded the update in the background.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangilanish yuklandi'**
+  String get updateDownloaded;
+
+  /// Android snackbar action: installs the downloaded update and restarts the app.
+  ///
+  /// In uz, this message translates to:
+  /// **'Qayta ishga tushirish'**
+  String get updateRestart;
 }
 
 class _AppLocalizationsDelegate
