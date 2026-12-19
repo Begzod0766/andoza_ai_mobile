@@ -2,6 +2,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../models/business_profile.dart';
 import '../services/api_client.dart';
+import '../utils/wallpaper_brightness.dart';
 
 /// The signed-in account's businesses: which roles it has, and its own shop and
 /// usta profile. Every call acts on the caller — the server finds the shop and
@@ -215,6 +216,7 @@ class BusinessRepository {
     required double totalLengthM,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
+    double? brightness,
   }) =>
       _client.uploadFiles<ShopWallpaper>(
         '/seller/wallpapers',
@@ -227,6 +229,7 @@ class BusinessRepository {
           'price_uzs': priceUzs.toString(),
           'width_cm': widthCm.toString(),
           'total_length_m': totalLengthM.toString(),
+          if (brightness != null) 'brightness': brightnessField(brightness),
         },
         fromJson: (j) => ShopWallpaper.fromJson(j as Map<String, dynamic>),
       );
@@ -244,6 +247,7 @@ class BusinessRepository {
     double? totalLengthM,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
+    double? brightness,
   }) =>
       _client.uploadFiles<ShopWallpaper>(
         '/seller/wallpapers/$id',
@@ -257,6 +261,7 @@ class BusinessRepository {
           'price_uzs': ?priceUzs?.toString(),
           'width_cm': ?widthCm?.toString(),
           'total_length_m': ?totalLengthM?.toString(),
+          if (brightness != null) 'brightness': brightnessField(brightness),
         },
         fromJson: (j) => ShopWallpaper.fromJson(j as Map<String, dynamic>),
       );

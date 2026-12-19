@@ -1941,6 +1941,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Light evened out, glare reduced, edges meet on the wall. The pattern is unchanged.';
 
   @override
+  String get wallpaperBrightness => 'Brightness';
+
+  @override
+  String get wallpaperBrightnessHint =>
+      'Slide until the photo matches the colour of the roll in your hands. An approved wallpaper is not sent back to review.';
+
+  @override
+  String get wallpaperBrightnessReset => 'Reset';
+
+  @override
   String get wallpaperCleanFailed =>
       'Couldn\'t clean it up — the original will be used';
 

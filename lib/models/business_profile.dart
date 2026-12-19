@@ -238,6 +238,8 @@ class ShopWallpaper {
     this.widthCm,
     this.totalLengthM,
     this.moderationNote,
+    this.brightness = 1.0,
+    this.brightnessBaseUrl,
   });
 
   /// The note the backend sets when the shop removes an approved wallpaper:
@@ -256,6 +258,13 @@ class ShopWallpaper {
   final String? moderationNote;
   final DateTime createdAt;
 
+  /// The seller's «Yorqinlik» (1.0 = the photo as taken, 0.6–1.8).
+  final double brightness;
+
+  /// The picture before [brightness] was applied (null at 1.0): the base of
+  /// the slider's live preview.
+  final String? brightnessBaseUrl;
+
   bool get isRemovedByShop => status == 'rejected' && moderationNote == removedByShopNote;
 
   factory ShopWallpaper.fromJson(Map<String, dynamic> json) => ShopWallpaper(
@@ -268,6 +277,8 @@ class ShopWallpaper {
         status: json['status'] as String,
         moderationNote: json['moderation_note'] as String?,
         createdAt: DateTime.parse(json['created_at'] as String),
+        brightness: (json['brightness'] as num?)?.toDouble() ?? 1.0,
+        brightnessBaseUrl: json['brightness_base_url'] as String?,
       );
 }
 

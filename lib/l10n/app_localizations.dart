@@ -3562,6 +3562,24 @@ abstract class AppLocalizations {
   /// **'Yorug\'lik tekislandi, yaltirash kamaydi, chetlari devorda ulanadi. Naqsh o\'zgarmaydi.'**
   String get wallpaperCleanedHint;
 
+  /// Label of the slider that makes a shop wallpaper photo lighter or darker
+  ///
+  /// In uz, this message translates to:
+  /// **'Yorqinlik'**
+  String get wallpaperBrightness;
+
+  /// Under the brightness slider: match the real roll; an approved wallpaper is not sent back to review
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasm qo\'lingizdagi oboy rangiga o\'xshaguncha suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.'**
+  String get wallpaperBrightnessHint;
+
+  /// Button that puts the brightness slider back to 100%
+  ///
+  /// In uz, this message translates to:
+  /// **'Qaytarish'**
+  String get wallpaperBrightnessReset;
+
   /// Shown when the photo cleanup failed; saving still works with the original
   ///
   /// In uz, this message translates to:

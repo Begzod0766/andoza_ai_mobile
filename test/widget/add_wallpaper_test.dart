@@ -23,6 +23,8 @@ class _FakeRepo implements BusinessRepository {
   Completer<List<int>>? cleanGate;
   List<int>? sentBytes;
   List<int>? sentOriginal;
+  double? sentBrightness;
+  final updates = <Map<String, Object?>>[];
   final cleanCalls = <List<int>>[];
 
   @override
@@ -44,13 +46,40 @@ class _FakeRepo implements BusinessRepository {
     required double totalLengthM,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
+    double? brightness,
   }) async {
     if (failWith != null) throw failWith!;
     sentBytes = bytes;
     sentOriginal = originalBytes;
+    sentBrightness = brightness;
     calls.add('add $name $priceUzs $widthCm $totalLengthM $filename');
     return ShopWallpaper(
         id: 'n', name: name, url: 'u', status: 'pending', createdAt: DateTime(2026));
+  }
+
+  @override
+  Future<ShopWallpaper> updateWallpaper(
+    String id, {
+    List<int>? bytes,
+    String? filename,
+    String? contentType,
+    String? name,
+    int? priceUzs,
+    double? widthCm,
+    double? totalLengthM,
+    List<int>? originalBytes,
+    String originalContentType = 'image/jpeg',
+    double? brightness,
+  }) async {
+    updates.add({
+      'bytes': bytes,
+      'name': name,
+      'price': priceUzs,
+      'width': widthCm,
+      'length': totalLengthM,
+      'brightness': brightness,
+    });
+    return ShopWallpaper(id: id, name: 'x', url: 'u', status: 'approved', createdAt: DateTime(2026));
   }
 
   @override
@@ -204,6 +233,99 @@ void main() {
         createdAt: DateTime(2026));
     await t.pumpWidget(_app(_FakeRepo(), AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
     expect(find.text('Galereyadan'), findsOneWidget);
+  });
+
+  group('brightness slider', () {
+    Finder slider() => find.byKey(const ValueKey('wallpaperBrightnessSlider'));
+    Future<void> slide(WidgetTester t, double v) async {
+      await t.ensureVisible(slider());
+      t.widget<Slider>(slider()).onChanged!(v);
+      await t.pump();
+    }
+
+    testWidgets('a new wallpaper sends the chosen brightness', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
+      await t.tap(find.text('Galereyadan'));
+      await t.pumpAndSettle();
+      await _fill(t);
+      expect(find.text('100%'), findsOneWidget);
+      await slide(t, 1.62);
+      expect(find.text('160%'), findsOneWidget);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.sentBrightness, 1.6);
+    });
+
+    testWidgets('untouched, a new wallpaper sends no brightness', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
+      await t.tap(find.text('Galereyadan'));
+      await t.pumpAndSettle();
+      await _fill(t);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.sentBrightness, isNull);
+    });
+
+    testWidgets('an approved wallpaper can change only its brightness', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      final w = ShopWallpaper(
+          id: 'a', name: 'Gul', url: '', status: 'approved', priceUzs: 1000, widthCm: 106, totalLengthM: 10,
+          createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
+      expect(find.text('Galereyadan'), findsNothing);
+      expect(slider(), findsOneWidget);
+      await slide(t, 1.3);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.updates.single, {
+        'bytes': null,
+        'name': null,
+        'price': null,
+        'width': null,
+        'length': null,
+        'brightness': 1.3,
+      });
+    });
+
+    testWidgets('editing without moving the slider sends no brightness', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      final w = ShopWallpaper(
+          id: 'a', name: 'Gul', url: '', status: 'approved', priceUzs: 1000, widthCm: 106, totalLengthM: 10,
+          brightness: 1.4, createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
+      expect(find.text('140%'), findsOneWidget);
+      await t.enterText(find.byType(TextField).at(1), '2000');
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.updates.single['brightness'], isNull);
+      expect(repo.updates.single['price'], 2000);
+    });
+
+    testWidgets('«Asl» puts the slider back to 100%', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
+      await t.tap(find.text('Galereyadan'));
+      await t.pumpAndSettle();
+      await slide(t, 1.5);
+      expect(find.text('150%'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('wallpaperBrightnessReset')));
+      await t.pump();
+      expect(find.text('100%'), findsOneWidget);
+    });
   });
 
   testWidgets('the title is translated in Russian', (t) async {

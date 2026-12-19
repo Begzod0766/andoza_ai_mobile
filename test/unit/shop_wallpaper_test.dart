@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/business_repository.dart';
+import 'package:tamir_uy_mobile_flutter/utils/wallpaper_brightness.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
 
 const _row = {
@@ -68,6 +69,42 @@ void main() {
     expect(w.isRemovedByShop, isFalse);
   });
 
+  test('fromJson reads brightness and the untoned base picture', () {
+    final plain = ShopWallpaper.fromJson(Map<String, dynamic>.from(_row));
+    expect(plain.brightness, 1.0);
+    expect(plain.brightnessBaseUrl, isNull);
+    final toned = ShopWallpaper.fromJson({
+      ..._row,
+      'brightness': 1.6,
+      'brightness_base_url': 'https://x/pre-tone/w1.jpg?v=2',
+    });
+    expect(toned.brightness, 1.6);
+    expect(toned.brightnessBaseUrl, 'https://x/pre-tone/w1.jpg?v=2');
+  });
+
+  group('brightness helpers', () {
+    test('values snap to the 0.05 step inside 0.6–1.8', () {
+      expect(snapBrightness(1.62), 1.6);
+      expect(snapBrightness(0.1), 0.6);
+      expect(snapBrightness(3), 1.8);
+      expect(brightnessField(1.6), '1.60');
+      expect(brightnessField(1.0), '1.00');
+    });
+
+    test('the preview matrix scales the colour channels and keeps alpha', () {
+      final m = brightnessPreviewMatrix(1.6);
+      expect(m.length, 20);
+      expect([m[0], m[6], m[12], m[18]], [1.6, 1.6, 1.6, 1.0]);
+      expect(brightnessPreviewMatrix(0.6)[0], 0.6);
+    });
+
+    test('the percent label', () {
+      expect(brightnessPercent(1.0), '100%');
+      expect(brightnessPercent(1.6), '160%');
+      expect(brightnessPercent(0.65), '65%');
+    });
+  });
+
   group('repository', () {
     late _Adapter adapter;
     late BusinessRepository repo;
@@ -126,6 +163,31 @@ void main() {
       await repo.updateWallpaper('w1', bytes: [1], filename: 'b.png', contentType: 'image/png');
       final form = adapter.last!.data as FormData;
       expect(form.files.map((f) => f.key), ['file']);
+    });
+
+    test('addWallpaper sends brightness only when given', () async {
+      adapter.body = _json(_row);
+      adapter.code = 201;
+      await repo.addWallpaper(
+        bytes: [1],
+        filename: 'a.jpg',
+        contentType: 'image/jpeg',
+        name: 'Gul',
+        priceUzs: 120000,
+        widthCm: 106.5,
+        totalLengthM: 10,
+        brightness: 1.6,
+      );
+      final form = adapter.last!.data as FormData;
+      expect(Map.fromEntries(form.fields)['brightness'], '1.60');
+    });
+
+    test('updateWallpaper can change only the brightness', () async {
+      adapter.body = _json(_row);
+      await repo.updateWallpaper('w1', brightness: 1.3);
+      final form = adapter.last!.data as FormData;
+      expect(form.files, isEmpty);
+      expect(Map.fromEntries(form.fields), {'brightness': '1.30'});
     });
 
     test('deleteWallpaper DELETEs', () async {

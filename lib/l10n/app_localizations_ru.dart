@@ -1947,6 +1947,16 @@ class AppLocalizationsRu extends AppLocalizations {
       'Свет выровнен, блики убраны, края стыкуются на стене. Узор не меняется.';
 
   @override
+  String get wallpaperBrightness => 'Яркость';
+
+  @override
+  String get wallpaperBrightnessHint =>
+      'Двигайте, пока фото не совпадёт по цвету с обоями в руках. Одобренные обои не уходят на повторную проверку.';
+
+  @override
+  String get wallpaperBrightnessReset => 'Сбросить';
+
+  @override
   String get wallpaperCleanFailed =>
       'Не удалось улучшить — будет исходное фото';
 
