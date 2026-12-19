@@ -1940,6 +1940,16 @@ class AppLocalizationsUz extends AppLocalizations {
       'Yorug\'lik tekislandi, yaltirash kamaydi, chetlari devorda ulanadi. Naqsh o\'zgarmaydi.';
 
   @override
+  String get wallpaperBrightness => 'Yorqinlik';
+
+  @override
+  String get wallpaperBrightnessHint =>
+      'Rasm qo\'lingizdagi oboy rangiga o\'xshaguncha suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.';
+
+  @override
+  String get wallpaperBrightnessReset => 'Qaytarish';
+
+  @override
   String get wallpaperCleanFailed => 'Tozalab bo\'lmadi — asl rasm ishlatiladi';
 
   @override

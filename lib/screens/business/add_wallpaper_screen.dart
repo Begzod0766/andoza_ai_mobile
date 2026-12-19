@@ -9,6 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
+import '../../utils/wallpaper_brightness.dart';
 import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
@@ -50,6 +51,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   bool _cleanFailed = false;
   bool _useCleaned = true;
   int _cleanRun = 0; // a newer photo makes an older answer stale
+  late double _brightness; // the seller's «Yorqinlik», 1.0 = as photographed
   bool _busy = false;
   bool _saved = false;
   String? _error;
@@ -67,6 +69,15 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     _price = TextEditingController(text: w?.priceUzs?.toString() ?? '');
     _width = TextEditingController(text: w?.widthCm == null ? '' : _fmt(w!.widthCm!));
     _length = TextEditingController(text: w?.totalLengthM == null ? '' : _fmt(w!.totalLengthM!));
+    _brightness = snapBrightness(w?.brightness ?? 1.0);
+  }
+
+  /// What to send as `brightness`: every send rewrites the picture on the
+  /// server, so only a change. A new photo resets it to 1.0 there unless sent.
+  double? _brightnessToSend({required bool newPhoto}) {
+    final w = _editing;
+    if (w == null || newPhoto) return sameBrightness(_brightness, 1.0) ? null : _brightness;
+    return sameBrightness(_brightness, w.brightness) ? null : _brightness;
   }
 
   @override
@@ -161,6 +172,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       final type = cleaned ? 'image/jpeg' : photoType;
       final fileName = type == 'image/png' ? 'wallpaper.png' : 'wallpaper.jpg';
       final w = _editing;
+      final brightness = _brightnessToSend(newPhoto: bytes != null);
       if (w == null) {
         await repo.addWallpaper(
           bytes: bytes!,
@@ -172,6 +184,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           priceUzs: price,
           widthCm: width,
           totalLengthM: length,
+          brightness: brightness,
         );
       } else {
         await repo.updateWallpaper(
@@ -185,6 +198,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           priceUzs: price == w.priceUzs ? null : price,
           widthCm: width == w.widthCm ? null : width,
           totalLengthM: length == w.totalLengthM ? null : length,
+          brightness: brightness,
         );
       }
       ref.invalidate(shopWallpapersProvider);
@@ -202,12 +216,21 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     }
   }
 
+  /// The picture with the slider's brightness on it (an approximation of the
+  /// server's curve, see [brightnessPreviewMatrix]).
   Widget _preview() {
+    final base = _previewBase();
+    if (sameBrightness(_brightness, 1.0)) return base;
+    return ColorFiltered(colorFilter: ColorFilter.matrix(brightnessPreviewMatrix(_brightness)), child: base);
+  }
+
+  Widget _previewBase() {
     final shown = _sendCleaned ? _cleaned : _photoBytes;
     if (shown != null) {
       return Image.memory(Uint8List.fromList(shown), fit: BoxFit.contain, gaplessPlayback: true);
     }
-    final url = _editing?.url;
+    // The saved picture before its brightness, so the slider is not applied twice.
+    final url = _editing?.brightnessBaseUrl ?? _editing?.url;
     if (url != null) {
       return AppImage(
         url: url,
@@ -256,6 +279,33 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     ];
   }
 
+  bool get _hasPicture => _photo != null || _editing != null;
+
+  List<Widget> _brightnessControls(AppLocalizations l10n) => [
+        const SizedBox(height: DesignTokens.spacingMd),
+        Row(children: [
+          Text(l10n.wallpaperBrightness, style: DesignTokens.body1),
+          const Spacer(),
+          Text(brightnessPercent(_brightness), style: DesignTokens.body1),
+          const SizedBox(width: DesignTokens.spacingSm),
+          TextButton(
+            key: const ValueKey('wallpaperBrightnessReset'),
+            onPressed: _busy || sameBrightness(_brightness, 1.0) ? null : () => setState(() => _brightness = 1.0),
+            child: Text(l10n.wallpaperBrightnessReset),
+          ),
+        ]),
+        Slider(
+          key: const ValueKey('wallpaperBrightnessSlider'),
+          value: _brightness,
+          min: kBrightnessMin,
+          max: kBrightnessMax,
+          divisions: ((kBrightnessMax - kBrightnessMin) / kBrightnessStep).round(),
+          label: brightnessPercent(_brightness),
+          onChanged: _busy ? null : (v) => setState(() => _brightness = snapBrightness(v)),
+        ),
+        Text(l10n.wallpaperBrightnessHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+      ];
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -266,6 +316,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
         hasChanges: !_saved &&
             !editing &&
             (_photo != null ||
+                !sameBrightness(_brightness, 1.0) ||
                 _name.text.trim().isNotEmpty ||
                 _price.text.trim().isNotEmpty ||
                 _width.text.trim().isNotEmpty ||
@@ -324,6 +375,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
                   ),
                 ]),
               ],
+              if (_hasPicture) ..._brightnessControls(l10n),
               const SizedBox(height: DesignTokens.spacingMd),
               TextField(
                 controller: _name,
