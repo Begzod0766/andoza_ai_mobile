@@ -1951,10 +1951,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get wallpaperBrightnessHint =>
-      'Двигайте, пока фото не совпадёт по цвету с обоями в руках. Одобренные обои не уходят на повторную проверку.';
+      'Яркость подбирает сервер по фото. Если цвет не совпадает с обоями в руках, подвиньте. Одобренные обои не уходят на повторную проверку.';
 
   @override
   String get wallpaperBrightnessReset => 'Сбросить';
+
+  @override
+  String get wallpaperBrightnessAuto => 'Авто';
 
   @override
   String get wallpaperCleanFailed =>

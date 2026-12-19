@@ -53,6 +53,13 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   bool _useCleaned = true;
   int _cleanRun = 0; // a newer photo makes an older answer stale
   late double _brightness; // the seller's «Yorqinlik», 1.0 = as photographed
+  // «Avto»: the server picks the brightness (only ever lighter). The value is
+  // asked for the exact picture the upload will send, cleaned or original.
+  late bool _isAuto;
+  double? _autoValue;
+  bool _autoLoading = false;
+  final Map<bool, double> _autoByCleaned = {};
+  int _autoRun = 0;
   bool _busy = false;
   bool _saved = false;
   String? _error;
@@ -71,14 +78,64 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     _width = TextEditingController(text: w?.widthCm == null ? '' : _fmt(w!.widthCm!));
     _length = TextEditingController(text: w?.totalLengthM == null ? '' : _fmt(w!.totalLengthM!));
     _brightness = snapBrightness(w?.brightness ?? 1.0);
+    _isAuto = w == null || w.brightnessIsAuto;
+    _autoValue = w?.brightnessAuto;
   }
 
-  /// What to send as `brightness`: every send rewrites the picture on the
-  /// server, so only a change. A new photo resets it to 1.0 there unless sent.
+  /// What to send as `brightness`. With a new photo, leaving it out lets the
+  /// server apply its own suggestion, so the seller's value always goes (even
+  /// 100%). Without one, every send rewrites the picture: only a change.
   double? _brightnessToSend({required bool newPhoto}) {
+    if (_isAuto) return null;
     final w = _editing;
-    if (w == null || newPhoto) return sameBrightness(_brightness, 1.0) ? null : _brightness;
-    return sameBrightness(_brightness, w.brightness) ? null : _brightness;
+    if (w == null || newPhoto) return _brightness;
+    return !w.brightnessIsAuto && sameBrightness(_brightness, w.brightness) ? null : _brightness;
+  }
+
+  /// A saved wallpaper put back on the server's suggestion.
+  bool _backToAuto({required bool newPhoto}) {
+    final w = _editing;
+    return w != null && !newPhoto && _isAuto && !w.brightnessIsAuto;
+  }
+
+  /// Asks the server's suggestion for the picture that would be sent now and,
+  /// in «Avto», moves the slider to it. Failing never blocks saving: the
+  /// server still applies its suggestion to a new photo left on «Avto».
+  Future<void> _refreshAuto() async {
+    final bytes = _sendCleaned ? _cleaned : _photoBytes;
+    if (bytes == null) return;
+    final key = _sendCleaned;
+    final known = _autoByCleaned[key];
+    if (known != null) {
+      setState(() => _useAuto(known));
+      return;
+    }
+    final run = ++_autoRun;
+    setState(() => _autoLoading = true);
+    double? value;
+    try {
+      final png = !key && (_photo?.name ?? _photo?.path ?? '').toLowerCase().endsWith('.png');
+      value = await ref
+          .read(businessRepositoryProvider)
+          .autoWallpaperBrightness(bytes, contentType: png ? 'image/png' : 'image/jpeg');
+    } catch (_) {
+      value = null;
+    }
+    if (!mounted || run != _autoRun) return;
+    setState(() {
+      _autoLoading = false;
+      if (value == null) {
+        _autoValue = null;
+        return;
+      }
+      _autoByCleaned[key] = value;
+      _useAuto(value);
+    });
+  }
+
+  void _useAuto(double value) {
+    _autoValue = snapBrightness(value);
+    if (_isAuto) _brightness = _autoValue!;
   }
 
   @override
@@ -133,6 +190,13 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       _cleaned = null;
       _cleaning = true;
       _cleanFailed = false;
+      // A new picture: back to «Avto», its value comes after the cleanup.
+      _autoByCleaned.clear();
+      _autoRun++;
+      _autoValue = null;
+      _autoLoading = false;
+      _isAuto = true;
+      _brightness = 1.0;
       _useCleaned = true;
     });
     List<int>? cleaned;
@@ -148,6 +212,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       _cleaning = false;
       _cleanFailed = cleaned == null;
     });
+    _refreshAuto();
   }
 
   Future<void> _submit() async {
@@ -200,6 +265,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           widthCm: width == w.widthCm ? null : width,
           totalLengthM: length == w.totalLengthM ? null : length,
           brightness: brightness,
+          autoBrightness: _backToAuto(newPhoto: bytes != null),
         );
       }
       ref.invalidate(shopWallpapersProvider);
@@ -271,7 +337,12 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           ButtonSegment(value: false, label: Text(l10n.wallpaperOriginal), icon: const Icon(Icons.photo_outlined)),
         ],
         selected: {_useCleaned},
-        onSelectionChanged: _busy ? null : (v) => setState(() => _useCleaned = v.first),
+        onSelectionChanged: _busy
+            ? null
+            : (v) {
+                setState(() => _useCleaned = v.first);
+                _refreshAuto();
+              },
       ),
       if (_useCleaned) ...[
         const SizedBox(height: 4),
@@ -282,18 +353,47 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
 
   bool get _hasPicture => _photo != null || _editing != null;
 
+  /// «Avto» is shown while the server's suggestion is (or will be) used: a
+  /// new photo, or a saved wallpaper the server set.
+  bool get _showAutoBadge => _isAuto && (_photo != null || _autoValue != null);
+
   List<Widget> _brightnessControls(AppLocalizations l10n) => [
         const SizedBox(height: DesignTokens.spacingMd),
         Row(children: [
           Text(l10n.wallpaperBrightness, style: DesignTokens.body1),
           const Spacer(),
+          if (_autoLoading)
+            const Padding(
+              padding: EdgeInsets.only(right: DesignTokens.spacingSm),
+              child: SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+            )
+          else if (_showAutoBadge)
+            Padding(
+              key: const ValueKey('wallpaperBrightnessAutoBadge'),
+              padding: const EdgeInsets.only(right: DesignTokens.spacingSm),
+              child: Text(l10n.wallpaperBrightnessAuto,
+                  style: DesignTokens.body2.copyWith(color: DesignTokens.primaryBlue, fontWeight: FontWeight.w600)),
+            ),
           Text(brightnessPercent(_brightness), style: DesignTokens.body1),
           const SizedBox(width: DesignTokens.spacingSm),
-          TextButton(
-            key: const ValueKey('wallpaperBrightnessReset'),
-            onPressed: _busy || sameBrightness(_brightness, 1.0) ? null : () => setState(() => _brightness = 1.0),
-            child: Text(l10n.wallpaperBrightnessReset),
-          ),
+          // Back to the server's suggestion when it is known, else to 100%.
+          if (_autoValue != null)
+            TextButton(
+              key: const ValueKey('wallpaperBrightnessToAuto'),
+              onPressed: _busy || _isAuto
+                  ? null
+                  : () => setState(() {
+                        _isAuto = true;
+                        _brightness = _autoValue!;
+                      }),
+              child: Text(l10n.wallpaperBrightnessAuto),
+            )
+          else
+            TextButton(
+              key: const ValueKey('wallpaperBrightnessReset'),
+              onPressed: _busy || sameBrightness(_brightness, 1.0) ? null : () => setState(() => _brightness = 1.0),
+              child: Text(l10n.wallpaperBrightnessReset),
+            ),
         ]),
         Slider(
           key: const ValueKey('wallpaperBrightnessSlider'),
@@ -302,7 +402,12 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           max: kBrightnessMax,
           divisions: ((kBrightnessMax - kBrightnessMin) / kBrightnessStep).round(),
           label: brightnessPercent(_brightness),
-          onChanged: _busy ? null : (v) => setState(() => _brightness = snapBrightness(v)),
+          onChanged: _busy
+              ? null
+              : (v) => setState(() {
+                    _brightness = snapBrightness(v);
+                    _isAuto = false;
+                  }),
         ),
         Text(l10n.wallpaperBrightnessHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
       ];

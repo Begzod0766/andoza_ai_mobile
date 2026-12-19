@@ -59,7 +59,7 @@ Hammasi `/api/v1` ga nisbatan. Har bir mavzu uchun bitta repository fayli (`lib/
 | Buyurtmalar | `GET/POST /orders` | `orders_repository.dart` |
 | Oboylar | `GET /wallpapers`; `POST /wallpapers` (multipart) | `wallpaper_repository.dart` |
 | Biznes: rollar | `GET /account/roles` | `business_repository.dart` |
-| Biznes: do'kon | `GET/POST/PATCH /seller/store`, `POST /seller/store/resubmit`; `GET/POST /seller/furniture`, `PATCH/DELETE /seller/furniture/{id}`; `GET/POST /seller/wallpapers`, `PATCH/DELETE /seller/wallpapers/{id}`; `GET/POST /seller/materials`, `PATCH/DELETE /seller/materials/{id}` (`seller_material_repository.dart`); `GET /seller/inquiries`, `PATCH /seller/inquiries/{id}`; `GET /seller/orders`, `PATCH /seller/orders/{id}/status`; `GET /seller/stats` | `business_repository.dart` |
+| Biznes: do'kon | `GET/POST/PATCH /seller/store`, `POST /seller/store/resubmit`; `GET/POST /seller/furniture`, `PATCH/DELETE /seller/furniture/{id}`; `GET/POST /seller/wallpapers`, `PATCH/DELETE /seller/wallpapers/{id}`, `POST /seller/wallpapers/clean`, `POST /seller/wallpapers/auto-brightness`; `GET/POST /seller/materials`, `PATCH/DELETE /seller/materials/{id}` (`seller_material_repository.dart`); `GET /seller/inquiries`, `PATCH /seller/inquiries/{id}`; `GET /seller/orders`, `PATCH /seller/orders/{id}/status`; `GET /seller/stats` | `business_repository.dart` |
 | Biznes: rasmdan model | `POST /models/from-photo`; `GET /jobs/{id}`; `GET /models/from-photo/glb` | `business_repository.dart` |
 | Biznes: usta | `GET/POST/PATCH /usta/profile`, `POST /usta/profile/resubmit`; `GET/POST /usta/portfolio`, `DELETE /usta/portfolio/{id}`; `GET /ustalar/{id}/portfolio`; `GET /usta/leads`, `PATCH /usta/leads/{id}`; `POST /leads` | `business_repository.dart` |
 | Yangilanish | `GET /app/version` (ochiq) → `{ios|android: {min_version, latest_version}}`, qiymatlar server env'idan, bo'sh = `null`. Ilovadan tashqari: `https://itunes.apple.com/lookup?bundleId=uz.andozaai.app&country=uz` (iPhone'dagi App Store versiyasi). Xato yoki 6 s dan oshsa — hech narsa ko'rsatilmaydi | `features/app_update/app_update.dart` |
@@ -124,6 +124,12 @@ oboyda almashadi (`approved`da 409). `rejected` oboy tahrirlansa `pending` bo'la
 yaltirash, ulanadigan chetlar; serverda numpy+Pillow, AI yo'q) va JPEG baytlarini
 qaytaradi, hech narsa saqlamaydi. Sotuvchi tozalanganini tanlasa, `POST`/`PATCH` ga
 asl rasm ham `original` bo'lib boradi (`original_url` sifatida qaytadi).
+«Yorqinlik»: `brightness` (0.6–1.8) sotuvchining qiymati. Yangi rasm bilan `POST`/`PATCH` da
+u yuborilmasa, server o'zi avto qiymat qo'yadi (`brightness_is_auto=true`, `brightness_auto`
+1.0–1.8, faqat yoritadi). Fotosiz `PATCH` da `auto_brightness=true` avtoga qaytaradi (`brightness`
+bilan birga 422). `POST /seller/wallpapers/auto-brightness` (multipart `image`, yuklanadigan rasmning
+o'zi) → `{"brightness": float}`: forma slayderni saqlashdan oldin avto qiymatga qo'yadi, hech narsa
+saqlanmaydi.
 `DELETE`: `pending`/`rejected` haqiqatan o'chadi; `approved` esa qoladi va
 `rejected` + `moderation_note="Do'kon olib tashladi"` bo'ladi (`ShopWallpaper.isRemovedByShop`);
 ilova uni "Qaytarish" bilan `PATCH` (o'sha nom) orqali `approved`ga qaytaradi.

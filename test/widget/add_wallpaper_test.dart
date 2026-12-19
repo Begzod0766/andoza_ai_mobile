@@ -27,6 +27,18 @@ class _FakeRepo implements BusinessRepository {
   final updates = <Map<String, Object?>>[];
   final cleanCalls = <List<int>>[];
 
+  /// The server's suggestion per picture; null means the fake has none (throws).
+  double? Function(List<int> bytes)? auto;
+  final autoCalls = <List<int>>[];
+
+  @override
+  Future<double> autoWallpaperBrightness(List<int> bytes, {String contentType = 'image/jpeg'}) async {
+    autoCalls.add(bytes);
+    final v = auto?.call(bytes);
+    if (v == null) throw Exception('no auto');
+    return v;
+  }
+
   @override
   Future<List<int>> cleanWallpaperPhoto(List<int> bytes) async {
     cleanCalls.add(bytes);
@@ -70,8 +82,10 @@ class _FakeRepo implements BusinessRepository {
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
+    bool autoBrightness = false,
   }) async {
     updates.add({
+      if (autoBrightness) 'auto': true,
       'bytes': bytes,
       'name': name,
       'price': priceUzs,
@@ -412,6 +426,128 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('Rasm tozalanmoqda…'), findsNothing);
       expect(_saveEnabled(t), isTrue);
+    });
+  });
+
+  group('auto brightness', () {
+    Finder slider() => find.byKey(const ValueKey('wallpaperBrightnessSlider'));
+    Finder toAuto() => find.byKey(const ValueKey('wallpaperBrightnessToAuto'));
+    Future<void> slide(WidgetTester t, double v) async {
+      await t.ensureVisible(slider());
+      t.widget<Slider>(slider()).onChanged!(v);
+      await t.pump();
+    }
+
+    Future<_FakeRepo> newPhoto(WidgetTester t, {double? Function(List<int>)? auto, List<int>? cleaned}) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo()
+        ..auto = auto
+        ..cleaned = cleaned;
+      await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
+      await t.tap(find.text('Galereyadan'));
+      await t.pumpAndSettle();
+      return repo;
+    }
+
+    testWidgets('a new photo starts at the server suggestion and saves on «Avto»', (t) async {
+      final repo = await newPhoto(t, auto: (_) => 1.55);
+      expect(find.text('155%'), findsOneWidget);
+      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsOneWidget);
+      await _fill(t);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      // Left out: the server applies its own suggestion.
+      expect(repo.sentBrightness, isNull);
+    });
+
+    testWidgets('moving the slider leaves «Avto»; the button goes back', (t) async {
+      final repo = await newPhoto(t, auto: (_) => 1.55);
+      await slide(t, 1.0);
+      expect(find.text('100%'), findsOneWidget);
+      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsNothing);
+      await _fill(t);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      // The seller's own 100% is sent, or the server would brighten it.
+      expect(repo.sentBrightness, 1.0);
+    });
+
+    testWidgets('«Avto» button puts the suggestion back', (t) async {
+      final repo = await newPhoto(t, auto: (_) => 1.4);
+      await slide(t, 0.8);
+      await t.ensureVisible(toAuto());
+      await t.tap(toAuto());
+      await t.pump();
+      expect(find.text('140%'), findsOneWidget);
+      await _fill(t);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.sentBrightness, isNull);
+    });
+
+    testWidgets('the suggestion follows the picture that will be sent', (t) async {
+      final cleaned = List<int>.of(_png);
+      final repo = await newPhoto(t, cleaned: cleaned, auto: (b) => identical(b, cleaned) ? 1.55 : 1.3);
+      expect(find.text('155%'), findsOneWidget); // cleaned is the default
+      await t.tap(find.text('Asl'));
+      await t.pumpAndSettle();
+      expect(find.text('130%'), findsOneWidget);
+      await t.tap(find.text('Tozalangan'));
+      await t.pumpAndSettle();
+      expect(find.text('155%'), findsOneWidget);
+      expect(repo.autoCalls, hasLength(2)); // each picture asked once
+    });
+
+    testWidgets('no suggestion: still «Avto», nothing sent, the server decides', (t) async {
+      final repo = await newPhoto(t);
+      expect(find.text('100%'), findsOneWidget);
+      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsOneWidget);
+      await _fill(t);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.sentBrightness, isNull);
+    });
+
+    testWidgets('a saved wallpaper goes back to the suggestion with auto_brightness', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      final w = ShopWallpaper(
+          id: 'a', name: 'Gul', url: '', status: 'approved', priceUzs: 1000, widthCm: 106, totalLengthM: 10,
+          brightness: 0.85, brightnessAuto: 1.0, createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
+      expect(find.text('85%'), findsOneWidget);
+      await t.ensureVisible(toAuto());
+      await t.tap(toAuto());
+      await t.pump();
+      expect(find.text('100%'), findsOneWidget);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.updates.single['auto'], isTrue);
+      expect(repo.updates.single['brightness'], isNull);
+    });
+
+    testWidgets('a saved wallpaper already on «Avto» sends nothing for brightness', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      final w = ShopWallpaper(
+          id: 'a', name: 'Gul', url: '', status: 'approved', priceUzs: 1000, widthCm: 106, totalLengthM: 10,
+          brightness: 1.55, brightnessAuto: 1.55, brightnessIsAuto: true, createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
+      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsOneWidget);
+      await t.enterText(find.byType(TextField).at(1), '2000');
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.updates.single.containsKey('auto'), isFalse);
+      expect(repo.updates.single['brightness'], isNull);
     });
   });
 }

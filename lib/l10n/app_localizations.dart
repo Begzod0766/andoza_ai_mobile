@@ -3571,7 +3571,7 @@ abstract class AppLocalizations {
   /// Under the brightness slider: match the real roll; an approved wallpaper is not sent back to review
   ///
   /// In uz, this message translates to:
-  /// **'Rasm qo\'lingizdagi oboy rangiga o\'xshaguncha suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.'**
+  /// **'Server rasmga qarab yorqinlikni o\'zi tanlaydi. Rang qo\'lingizdagi oboyga o\'xshamasa, suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.'**
   String get wallpaperBrightnessHint;
 
   /// Button that puts the brightness slider back to 100%
@@ -3579,6 +3579,12 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qaytarish'**
   String get wallpaperBrightnessReset;
+
+  /// Oboy formasidagi yorqinlik: server tanlagan qiymat belgisi va unga qaytarish tugmasi
+  ///
+  /// In uz, this message translates to:
+  /// **'Avto'**
+  String get wallpaperBrightnessAuto;
 
   /// Shown when the photo cleanup failed; saving still works with the original
   ///

@@ -82,6 +82,15 @@ void main() {
     expect(toned.brightnessBaseUrl, 'https://x/pre-tone/w1.jpg?v=2');
   });
 
+  test('fromJson reads the server suggestion and whether it is in use', () {
+    final old = ShopWallpaper.fromJson(_row);
+    expect(old.brightnessAuto, isNull);
+    expect(old.brightnessIsAuto, isFalse);
+    final auto = ShopWallpaper.fromJson({..._row, 'brightness': 1.55, 'brightness_auto': 1.55, 'brightness_is_auto': true});
+    expect(auto.brightnessAuto, 1.55);
+    expect(auto.brightnessIsAuto, isTrue);
+  });
+
   group('brightness helpers', () {
     test('values snap to the 0.05 step inside 0.6–1.8', () {
       expect(snapBrightness(1.62), 1.6);
@@ -188,6 +197,24 @@ void main() {
       final form = adapter.last!.data as FormData;
       expect(form.files, isEmpty);
       expect(Map.fromEntries(form.fields), {'brightness': '1.30'});
+    });
+
+    test('autoWallpaperBrightness POSTs the picture and reads the value', () async {
+      adapter.body = '{"brightness": 1.55}';
+      final v = await repo.autoWallpaperBrightness([1, 2, 3]);
+      expect(v, 1.55);
+      expect(adapter.last!.method, 'POST');
+      expect(adapter.last!.path, endsWith('/seller/wallpapers/auto-brightness'));
+      final form = adapter.last!.data as FormData;
+      expect(form.files.map((f) => f.key), ['image']);
+      expect(form.fields, isEmpty);
+    });
+
+    test('updateWallpaper can go back to the server suggestion', () async {
+      adapter.body = _json(_row);
+      await repo.updateWallpaper('w1', autoBrightness: true);
+      final form = adapter.last!.data as FormData;
+      expect(Map.fromEntries(form.fields), {'auto_brightness': 'true'});
     });
 
     test('deleteWallpaper DELETEs', () async {
