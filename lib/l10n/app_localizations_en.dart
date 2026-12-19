@@ -1945,10 +1945,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wallpaperBrightnessHint =>
-      'Slide until the photo matches the colour of the roll in your hands. An approved wallpaper is not sent back to review.';
+      'The server picks the brightness from the photo. If the colour does not match the roll in your hands, slide. An approved wallpaper is not sent back to review.';
 
   @override
   String get wallpaperBrightnessReset => 'Reset';
+
+  @override
+  String get wallpaperBrightnessAuto => 'Auto';
 
   @override
   String get wallpaperCleanFailed =>

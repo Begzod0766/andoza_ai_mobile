@@ -204,6 +204,18 @@ class BusinessRepository {
         contentType: 'image/jpeg',
       );
 
+  /// The server's suggested «Yorqinlik» for [bytes], the picture exactly as
+  /// the upload will send it (1.0–1.8, never darker). Nothing is stored.
+  Future<double> autoWallpaperBrightness(List<int> bytes, {String contentType = 'image/jpeg'}) async {
+    final j = await _client.uploadFiles<Map<String, dynamic>>(
+      '/seller/wallpapers/auto-brightness',
+      files: [('image', bytes, contentType == 'image/png' ? 'wallpaper.png' : 'wallpaper.jpg', contentType)],
+      fields: const {},
+      fromJson: (j) => j as Map<String, dynamic>,
+    );
+    return (j['brightness'] as num).toDouble();
+  }
+
   /// [originalBytes] is the photo a cleaned [bytes] was made from; the server
   /// keeps it beside the wallpaper.
   Future<ShopWallpaper> addWallpaper({
@@ -248,6 +260,7 @@ class BusinessRepository {
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
+    bool autoBrightness = false,
   }) =>
       _client.uploadFiles<ShopWallpaper>(
         '/seller/wallpapers/$id',
@@ -262,6 +275,8 @@ class BusinessRepository {
           'width_cm': ?widthCm?.toString(),
           'total_length_m': ?totalLengthM?.toString(),
           if (brightness != null) 'brightness': brightnessField(brightness),
+          // Back to the server's suggestion (never together with brightness).
+          if (autoBrightness && brightness == null) 'auto_brightness': 'true',
         },
         fromJson: (j) => ShopWallpaper.fromJson(j as Map<String, dynamic>),
       );

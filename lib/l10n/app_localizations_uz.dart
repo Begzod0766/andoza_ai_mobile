@@ -1944,10 +1944,13 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get wallpaperBrightnessHint =>
-      'Rasm qo\'lingizdagi oboy rangiga o\'xshaguncha suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.';
+      'Server rasmga qarab yorqinlikni o\'zi tanlaydi. Rang qo\'lingizdagi oboyga o\'xshamasa, suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.';
 
   @override
   String get wallpaperBrightnessReset => 'Qaytarish';
+
+  @override
+  String get wallpaperBrightnessAuto => 'Avto';
 
   @override
   String get wallpaperCleanFailed => 'Tozalab bo\'lmadi — asl rasm ishlatiladi';
