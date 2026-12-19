@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../utils/currency.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -66,7 +67,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     super.initState();
     final w = _editing;
     _name = TextEditingController(text: w?.name ?? '');
-    _price = TextEditingController(text: w?.priceUzs?.toString() ?? '');
+    _price = TextEditingController(text: w?.priceUzs == null ? '' : formatAmount(w!.priceUzs!));
     _width = TextEditingController(text: w?.widthCm == null ? '' : _fmt(w!.widthCm!));
     _length = TextEditingController(text: w?.totalLengthM == null ? '' : _fmt(w!.totalLengthM!));
     _brightness = snapBrightness(w?.brightness ?? 1.0);
@@ -93,7 +94,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
 
   static double? _num(String s) => double.tryParse(s.trim().replaceAll(',', '.'));
 
-  int? get _priceValue => int.tryParse(_price.text.trim());
+  int? get _priceValue => parseAmount(_price.text);
   bool get _nameOk => _name.text.trim().isNotEmpty && _name.text.trim().length <= 120;
   bool get _priceOk => (_priceValue ?? 0) > 0;
   bool get _widthOk {

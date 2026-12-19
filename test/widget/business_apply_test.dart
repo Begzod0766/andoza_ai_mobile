@@ -293,6 +293,6 @@ void main() {
     final max = find.widgetWithText(TextField, 'Gacha');
     await tester.enterText(max, '1' * 20);
     await tester.pump();
-    expect(tester.widget<TextField>(max).controller!.text, '1' * 12);
+    expect(tester.widget<TextField>(max).controller!.text, '111 111 111 111');
   });
 }

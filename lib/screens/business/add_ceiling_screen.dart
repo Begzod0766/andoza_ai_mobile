@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../utils/currency.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -104,7 +105,7 @@ class _AddCeilingScreenState extends ConsumerState<AddCeilingScreen> {
     super.initState();
     final m = _editing;
     _name = TextEditingController(text: m?.name ?? '');
-    _price = TextEditingController(text: m == null ? '' : m.priceUzs.toString());
+    _price = TextEditingController(text: m == null ? '' : formatAmount(m.priceUzs));
     _brand = TextEditingController(text: m?.brand ?? '');
     _hex = TextEditingController(text: m?.colorHex ?? '');
     _width = TextEditingController(text: m?.widthMm?.toString() ?? '');
@@ -126,7 +127,7 @@ class _AddCeilingScreenState extends ConsumerState<AddCeilingScreen> {
 
   // ---- values and their errors (null: fine) ----
 
-  int? get _priceValue => int.tryParse(_price.text.trim());
+  int? get _priceValue => parseAmount(_price.text);
   int? get _widthValue => int.tryParse(_width.text.trim());
   int? get _heightValue => int.tryParse(_height.text.trim());
   double? _decimal(TextEditingController c) => double.tryParse(c.text.trim().replaceAll(',', '.'));

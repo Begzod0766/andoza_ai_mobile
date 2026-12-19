@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:io';
+import '../../utils/currency.dart';
+import 'business_labels.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -257,7 +259,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
         placement: _placement,
         // The form asks no room (2026-12-12): it follows from the type.
         roomType: roomTypeFor(_category!),
-        priceUzs: int.tryParse(_price.text.trim()),
+        priceUzs: parseAmount(_price.text),
         styles: _styles,
       );
       ref.invalidate(myProductsProvider);
@@ -365,6 +367,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
             controller: _price,
             enabled: !busy,
             keyboardType: TextInputType.number,
+            inputFormatters: priceInputFormatters,
             decoration: InputDecoration(labelText: l10n.shopProductPrice),
           ),
           const SizedBox(height: DesignTokens.spacingSm),

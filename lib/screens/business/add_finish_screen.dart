@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../utils/currency.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -78,7 +79,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
     super.initState();
     final m = _editing;
     _name = TextEditingController(text: m?.name ?? '');
-    _price = TextEditingController(text: m == null ? '' : m.priceUzs.toString());
+    _price = TextEditingController(text: m == null ? '' : formatAmount(m.priceUzs));
     _thickness = TextEditingController(text: m?.thicknessMm == null ? '' : _fmt(m!.thicknessMm!));
     _faceW = TextEditingController(text: m?.faceWMm?.toString() ?? '');
     _faceH = TextEditingController(text: m?.faceHMm?.toString() ?? '');
@@ -110,7 +111,7 @@ class _AddFinishScreenState extends ConsumerState<AddFinishScreen> {
 
   // ---- values and their errors (null: fine) ----
 
-  int? get _priceValue => int.tryParse(_price.text.trim());
+  int? get _priceValue => parseAmount(_price.text);
 
   String? _nameError(AppLocalizations l) {
     final n = _name.text.trim();
