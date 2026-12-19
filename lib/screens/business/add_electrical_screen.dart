@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../utils/currency.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -141,7 +142,7 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
     super.initState();
     final m = _editing;
     _name = TextEditingController(text: m?.name ?? '');
-    _price = TextEditingController(text: m == null ? '' : m.priceUzs.toString());
+    _price = TextEditingController(text: m == null ? '' : formatAmount(m.priceUzs));
     _brand = TextEditingController(text: m?.brand ?? '');
     _hex = TextEditingController(text: m?.colorHex ?? '');
     _modulesField = TextEditingController(text: m?.panelModules?.toString() ?? '');
@@ -161,7 +162,7 @@ class _AddElectricalScreenState extends ConsumerState<AddElectricalScreen> {
 
   // ---- values and their errors (null: fine) ----
 
-  int? get _priceValue => int.tryParse(_price.text.trim());
+  int? get _priceValue => parseAmount(_price.text);
   int? get _modulesValue => int.tryParse(_modulesField.text.trim());
   String get _brandValue => _brand.text.trim();
 

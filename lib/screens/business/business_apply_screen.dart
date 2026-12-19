@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import '../../utils/currency.dart';
 
 import '../../widgets/common/phone_field.dart';
 import '../../config/design_tokens.dart';
@@ -74,8 +75,8 @@ class _BusinessApplyScreenState extends ConsumerState<BusinessApplyScreen> {
     if (phone == null && (_isUsta || !isPhoneBlank(_phone.text))) {
       return setState(() => _error = l10n.phoneErrorInvalid);
     }
-    final min = int.tryParse(_priceMin.text.trim());
-    final max = int.tryParse(_priceMax.text.trim());
+    final min = parseAmount(_priceMin.text);
+    final max = parseAmount(_priceMax.text);
     if (min != null && max != null && max < min) {
       return setState(() => _error = l10n.businessErrorPrice);
     }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import '../../utils/currency.dart';
 
 import '../../widgets/common/location_picker.dart';
 import '../../widgets/common/phone_field.dart';
@@ -64,8 +65,8 @@ class _EditUstaScreenState extends ConsumerState<EditUstaScreen> {
     _district.text = u.district ?? '';
     _phone.text = displayPhone(u.phone ?? '');
     _telegram.text = u.telegram ?? '';
-    _priceMin.text = u.priceMin?.toString() ?? '';
-    _priceMax.text = u.priceMax?.toString() ?? '';
+    _priceMin.text = u.priceMin == null ? '' : formatAmount(u.priceMin!);
+    _priceMax.text = u.priceMax == null ? '' : formatAmount(u.priceMax!);
     _trade = u.trade ?? _trade;
     _point = (u.lat != null && u.lng != null) ? LatLng(u.lat!, u.lng!) : null;
   }
@@ -88,8 +89,8 @@ class _EditUstaScreenState extends ConsumerState<EditUstaScreen> {
       _saving = true;
       _error = null;
     });
-    final min = int.tryParse(_priceMin.text.trim());
-    final max = int.tryParse(_priceMax.text.trim());
+    final min = parseAmount(_priceMin.text);
+    final max = parseAmount(_priceMax.text);
     if (min != null && max != null && max < min) {
       setState(() {
         _saving = false;

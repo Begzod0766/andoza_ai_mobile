@@ -867,7 +867,7 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
   final l10n = AppLocalizations.of(context)!;
   final repo = ref.read(businessRepositoryProvider);
   final name = TextEditingController(text: product.name);
-  final price = TextEditingController(text: product.priceUzs?.toString() ?? '');
+  final price = TextEditingController(text: product.priceUzs == null ? '' : formatAmount(product.priceUzs!));
   var styles = product.styles;
   final action = await showModalBottomSheet<String>(
     context: context,
@@ -891,6 +891,7 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
           TextField(
             controller: price,
             keyboardType: TextInputType.number,
+            inputFormatters: priceInputFormatters,
             decoration: InputDecoration(labelText: l10n.shopProductPrice),
           ),
           const SizedBox(height: DesignTokens.spacingMd),
@@ -916,7 +917,7 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
   if (!context.mounted || action == null) return;
   if (action == 'save') {
     final newName = name.text.trim();
-    final newPrice = int.tryParse(price.text.trim());
+    final newPrice = parseAmount(price.text);
     await _runProductAction(
       context,
       ref,

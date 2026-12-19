@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../models/business_profile.dart';
+import '../../utils/currency.dart';
 
 String tradeLabel(AppLocalizations l10n, UstaTrade t) => switch (t) {
       UstaTrade.elektrik => l10n.tradeElektrik,
@@ -34,10 +35,8 @@ String sellerOrderStageLabel(AppLocalizations l, SellerOrderStage s) => switch (
   SellerOrderStage.unknown => '',
 };
 
-/// Digits only, at most 12 of them (under a trillion so'm). Without the cap a
-/// longer number did not fit an int, `int.tryParse` gave null and the price
-/// was saved as "not given" without a word.
-final priceInputFormatters = <TextInputFormatter>[
-  FilteringTextInputFormatter.digitsOnly,
-  LengthLimitingTextInputFormatter(12),
-];
+/// A price as the seller types it: digits only, grouped by thousands
+/// ("1 250 000"), at most 12 digits (under a trillion so'm). Without the cap a
+/// longer number did not fit an int and the price was saved as "not given"
+/// without a word. Read the value back with `parseAmount`.
+final priceInputFormatters = <TextInputFormatter>[ThousandsInputFormatter()];

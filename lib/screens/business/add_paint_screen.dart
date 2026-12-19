@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import '../../utils/currency.dart';
 
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -80,7 +81,7 @@ class _AddPaintScreenState extends ConsumerState<AddPaintScreen> {
     super.initState();
     final m = _editing;
     _name = TextEditingController(text: m?.name ?? '');
-    _price = TextEditingController(text: m == null ? '' : m.priceUzs.toString());
+    _price = TextEditingController(text: m == null ? '' : formatAmount(m.priceUzs));
     _hex = TextEditingController(text: m?.colorHex ?? '');
     _pack = TextEditingController(text: m?.packQty == null ? '' : _fmt(m!.packQty!));
     _coverage = TextEditingController(text: m?.coverageM2 == null ? '' : _fmt(m!.coverageM2!));
@@ -111,7 +112,7 @@ class _AddPaintScreenState extends ConsumerState<AddPaintScreen> {
     return '#${raw.replaceFirst('#', '').toUpperCase()}';
   }
 
-  int? get _priceValue => int.tryParse(_price.text.trim());
+  int? get _priceValue => parseAmount(_price.text);
   double? get _packValue => _num(_pack.text);
   double? get _coverageValue => _coverage.text.trim().isEmpty ? null : _num(_coverage.text);
   String get _brandValue => _brand.text.trim();
