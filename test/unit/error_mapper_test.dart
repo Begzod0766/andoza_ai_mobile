@@ -339,6 +339,37 @@ void main() {
     });
   });
 
+  // Review #06: a 409 detail is now an object {code, message, ...}; the
+  // localised message is what the user should read.
+  group('mapErrorWithServerDetail — an object detail', () {
+    test("a 409 object detail shows its message", () {
+      expect(
+        mapErrorWithServerDetail(ApiException(
+          message: 'Conflict',
+          statusCode: 409,
+          code: 'out_of_stock',
+          response: {
+            'detail': {
+              'code': 'out_of_stock',
+              'message': "Bu mahsulotlar hozir do'konda yo'q: Laminat.",
+              'items': <dynamic>[],
+            },
+          },
+        )),
+        "Bu mahsulotlar hozir do'konda yo'q: Laminat.",
+      );
+    });
+
+    test('an object detail without a message keeps the generic text', () {
+      final error = ApiException(
+        message: 'Conflict',
+        statusCode: 409,
+        response: {'detail': {'code': 'x'}},
+      );
+      expect(mapErrorWithServerDetail(error), mapErrorToMessage(error));
+    });
+  });
+
   group('mapErrorWithServerDetail — the two shapes of a 422', () {
     test('a sentence from the server is shown as written', () {
       expect(

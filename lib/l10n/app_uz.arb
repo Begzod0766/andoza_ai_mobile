@@ -662,11 +662,11 @@
   "@shopPaymentMethod": {
     "description": "S6 checkout: section title above the payment-method card."
   },
-  "shopPaymentCashTitle": "Naqd / kelishuv",
+  "shopPaymentCashTitle": "Naqd (yetkazganda)",
   "@shopPaymentCashTitle": {
     "description": "S6 checkout: the only payment method until Payme/Click are integrated — cash or an agreement with the seller."
   },
-  "shopPaymentCashHint": "Ilovada pul yechilmaydi. Sotuvchi siz bilan bog'lanib, to'lovni kelishadi: yetkazishda naqd yoki o'zaro kelishuv bo'yicha.",
+  "shopPaymentCashHint": "Ilovada pul yechilmaydi. Buyurtma yetkazilganda kuryerga to'laysiz.",
   "@shopPaymentCashHint": {
     "description": "S6 checkout: line under the cash payment method — the app charges nothing; the seller calls to agree on payment."
   },
@@ -2473,6 +2473,36 @@
   "mastersSendFailed": "Yuborib bo'lmadi. Qayta urinib ko'ring.",
   "shopCheckoutUnlinkedLines": "Savatdagi ba'zi mahsulotlar do'kon katalogiga bog'lanmagan, shuning uchun buyurtma berib bo'lmaydi: {names}. Ularni savatdan olib tashlang.",
   "@shopCheckoutUnlinkedLines": {"placeholders": {"names": {"type": "String"}}},
+  "shopPriceChangedTitle": "Narx o'zgardi",
+  "@shopPriceChangedTitle": {
+    "description": "S6 checkout: title of the dialog shown when the server refused the order because some catalog prices changed since the items went into the cart (409 price_changed)."
+  },
+  "shopPriceChangedLine": "{name}: {oldPrice} → {newPrice}",
+  "@shopPriceChangedLine": {
+    "description": "S6 price-changed dialog: one product with its old and new unit price (both already formatted with the currency).",
+    "placeholders": {
+      "name": {"type": "String"},
+      "oldPrice": {"type": "String"},
+      "newPrice": {"type": "String"}
+    }
+  },
+  "shopPriceChangedNewTotal": "Yangi jami: {total}",
+  "@shopPriceChangedNewTotal": {
+    "description": "S6 price-changed dialog: the cart total at the new prices (formatted with the currency).",
+    "placeholders": {"total": {"type": "String"}}
+  },
+  "shopPriceChangedConfirm": "Yangi narxda buyurtma berish",
+  "@shopPriceChangedConfirm": {
+    "description": "S6 price-changed dialog: button that accepts the new prices and sends the order again."
+  },
+  "shopOrderOutOfStock": "{dealer}: hozir do'konda yo'q — {items}. Ular savatda qoldi.",
+  "@shopOrderOutOfStock": {
+    "description": "S6 checkout: the shop has no stock of these products (409 out_of_stock); their lines stay in the cart.",
+    "placeholders": {
+      "dealer": {"type": "String"},
+      "items": {"type": "String"}
+    }
+  },
   "shopOrderPartial": "{dealer} buyurtmasi qabul qilinmadi: {error} Qolgan buyurtmalar yuborildi.",
   "@shopOrderPartial": {"placeholders": {"dealer": {"type": "String"}, "error": {"type": "String"}}},
   "shopOrdersTitle": "Buyurtmalar",
@@ -2485,8 +2515,8 @@
   "@shopOrderAddressLine": {"placeholders": {"value": {"type": "String"}}},
   "shopOrderPaymentLine": "To'lov: {value}",
   "@shopOrderPaymentLine": {"placeholders": {"value": {"type": "String"}}},
-  "shopOrderPayCash": "Naqd",
-  "shopOrderPayCard": "Karta",
+  "shopOrderPayCash": "Naqd (yetkazganda)",
+  "shopOrderPayCard": "Karta (yetkazganda kuryerga)",
   "tradePlitkachi": "Plitkachi",
   "tradeShtukatur": "Shtukatur",
   "tradeGipsokartonchi": "Gipsokartonchi",

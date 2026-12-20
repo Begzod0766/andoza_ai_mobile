@@ -182,6 +182,11 @@ String mapErrorWithServerDetail(Object? error) {
     final body = error.response;
     final detail = body is Map ? body['detail'] : null;
     if (detail is String && detail.trim().isNotEmpty) return detail.trim();
+    // A structured detail {code, message, ...} (409 price_changed,
+    // out_of_stock, idempotency_conflict): the message is already in the
+    // app language (Accept-Language).
+    final message = detail is Map ? detail['message'] : null;
+    if (message is String && message.trim().isNotEmpty) return message.trim();
   }
   return mapErrorToMessage(error);
 }

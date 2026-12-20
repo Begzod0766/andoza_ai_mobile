@@ -518,11 +518,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopPaymentMethod => 'Способ оплаты';
 
   @override
-  String get shopPaymentCashTitle => 'Наличные / по договорённости';
+  String get shopPaymentCashTitle => 'Наличными (при доставке)';
 
   @override
   String get shopPaymentCashHint =>
-      'В приложении деньги не списываются. Продавец свяжется с вами и договорится об оплате: наличными при доставке или по договорённости.';
+      'В приложении деньги не списываются. Вы оплачиваете курьеру при доставке.';
 
   @override
   String get shopPlaceOrder => 'Оформить заказ';
@@ -2332,6 +2332,27 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get shopPriceChangedTitle => 'Цена изменилась';
+
+  @override
+  String shopPriceChangedLine(String name, String oldPrice, String newPrice) {
+    return '$name: $oldPrice → $newPrice';
+  }
+
+  @override
+  String shopPriceChangedNewTotal(String total) {
+    return 'Новая сумма: $total';
+  }
+
+  @override
+  String get shopPriceChangedConfirm => 'Заказать по новой цене';
+
+  @override
+  String shopOrderOutOfStock(String dealer, String items) {
+    return '$dealer: сейчас нет в наличии — $items. Они остались в корзине.';
+  }
+
+  @override
   String shopOrderPartial(String dealer, String error) {
     return 'Заказ $dealer не принят: $error Остальные заказы отправлены.';
   }
@@ -2366,10 +2387,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get shopOrderPayCash => 'Наличными';
+  String get shopOrderPayCash => 'Наличными (при доставке)';
 
   @override
-  String get shopOrderPayCard => 'Картой';
+  String get shopOrderPayCard => 'Картой (курьеру при доставке)';
 
   @override
   String get tradePlitkachi => 'Плиточник';

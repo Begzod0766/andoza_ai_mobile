@@ -9,6 +9,7 @@ import '../../utils/error_mapper.dart';
 import '../../models/shop_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/cart_provider.dart';
+import '../../providers/checkout_provider.dart';
 import '../../providers/orders_provider.dart';
 import '../../services/analytics_service.dart';
 import '../../utils/currency.dart';
@@ -22,10 +23,9 @@ final _uuidRe = RegExp(
   r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
 );
 
-/// The only payment method until Payme/Click are integrated (UX audit
-/// 2026-12-10, F2/D2): the buyer settles with the shop — cash on delivery or
-/// as agreed. The server's `cash` value; `card` must not be sent while no card
-/// payment exists.
+/// The payment method sent: cash to the courier on delivery (UX audit
+/// 2026-12-10, F2/D2). The server also knows `card` (card to the courier on
+/// delivery); there is no online payment.
 const _paymentMethodWire = 'cash';
 
 /// S6: placing an order — delivery address, phone, how payment works (cash /
@@ -112,64 +112,71 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
     }
 
     setState(() => _isPlacing = true);
-    final repo = ref.read(ordersRepositoryProvider);
     final address = _addressController.text.trim();
-
-    final byDealer = <String, List<CartLine>>{};
-    for (final line in lines) {
-      byDealer.putIfAbsent(line.dealer.id, () => []).add(line);
-    }
+    // One order per dealer, each with a key kept across retries (a lost
+    // answer then returns the order already made) and the price the buyer
+    // saw, which the server checks against the catalog (review #06).
+    final result = await placeDealerOrders(
+      repo: ref.read(ordersRepositoryProvider),
+      keys: ref.read(orderKeysProvider),
+      lines: lines,
+      address: address.isEmpty ? null : address,
+      phone: phone,
+      paymentMethod: _paymentMethodWire,
+    );
 
     final analytics = ref.read(analyticsProvider);
-    final created = <ServerOrder>[];
-    String? failedDealer;
-    Object? failure;
-    for (final dealerLines in byDealer.values) {
-      final dealer = dealerLines.first.dealer;
-      try {
-        final order = await repo.createOrder(
-          dealerName: dealer.name,
-          deliveryAddress: address.isEmpty ? null : address,
-          phone: phone,
-          paymentMethod: _paymentMethodWire,
-          lines: [
-            for (final line in dealerLines)
-              OrderLineCreate(
-                materialId: line.product.id,
-                productName: line.product.name,
-                unit: line.product.unit,
-                unitPriceUzs: line.dealer.pricePerUnit,
-                quantity: line.quantity,
-              ),
-          ],
-        );
-        created.add(order);
-        // One order per dealer: log each one the server accepted.
-        analytics.orderPlaced(dealerLines.length);
-        final cart = ref.read(cartProvider.notifier);
-        for (final line in dealerLines) {
-          cart.remove(line.product.id, line.dealer.id);
-        }
-      } catch (e) {
-        failedDealer ??= dealer.name;
-        failure ??= e;
+    final cart = ref.read(cartProvider.notifier);
+    final created = <ServerOrder>[...?_placedEarlier];
+    for (final placed in result.created) {
+      created.add(placed.order);
+      // One order per dealer: log each one the server accepted.
+      analytics.orderPlaced(placed.lines.length);
+      for (final line in placed.lines) {
+        cart.remove(line.product.id, line.dealer.id);
       }
     }
 
-    if (created.isNotEmpty) ref.invalidate(serverOrdersProvider);
+    if (result.created.isNotEmpty) ref.invalidate(serverOrdersProvider);
     if (!mounted) return;
     setState(() => _isPlacing = false);
 
-    if (failure != null) {
-      if (await handleRegistrationRequired(context, failure)) return;
+    if (result.priceChanges.isNotEmpty) {
+      // Prices moved since the items went into the cart: show the new ones
+      // and the new total, and send again only once the buyer agrees.
+      final confirmed = await _confirmNewPrices(result.priceChanges);
       if (!mounted) return;
-      final message = mapErrorWithServerDetail(failure);
+      if (confirmed) {
+        cart.applyPriceChanges(result.priceChanges);
+        _placedEarlier = created;
+        try {
+          await _placeOrder(ref.read(cartProvider));
+        } finally {
+          _placedEarlier = null;
+        }
+        return;
+      }
+    }
+
+    final failures = result.failures;
+    if (failures.isNotEmpty) {
+      final first = failures.first;
+      if (await handleRegistrationRequired(context, first.error)) return;
+      if (!mounted) return;
+      final message = first.outOfStock.isNotEmpty
+          ? l10n.shopOrderOutOfStock(
+              first.dealerName,
+              first.outOfStock.join(', '),
+            )
+          : mapErrorWithServerDetail(first.error);
       messenger.showSnackBar(
         SnackBar(
           content: Text(
-            created.isEmpty
+            first.outOfStock.isNotEmpty
+                ? message
+                : created.isEmpty
                 ? l10n.shopOrderSaveError(message)
-                : l10n.shopOrderPartial(failedDealer!, message),
+                : l10n.shopOrderPartial(first.dealerName, message),
           ),
         ),
       );
@@ -177,9 +184,72 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
     }
     if (created.length == 1) {
       context.push('/shop/s7', extra: serverOrderToShopOrder(created.first));
-    } else {
+    } else if (created.isNotEmpty) {
       context.go('/history');
     }
+  }
+
+  /// Orders placed before a price-change confirmation resent the rest, so
+  /// the confirmation step after the resend counts them too.
+  List<ServerOrder>? _placedEarlier;
+
+  Future<bool> _confirmNewPrices(List<PriceChange> changes) async {
+    final l10n = AppLocalizations.of(context)!;
+    final current = ref.read(cartProvider);
+    final newTotal = cartMaterialsTotal([
+      for (final line in current)
+        switch (changes
+            .where((c) =>
+                c.productId == line.product.id && c.dealerId == line.dealer.id)
+            .firstOrNull) {
+          final c? => CartLine(
+              product: line.product,
+              dealer: line.dealer.withPrice(c.newPrice),
+              quantity: line.quantity,
+            ),
+          null => line,
+        },
+    ]);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.shopPriceChangedTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final c in changes)
+              Padding(
+                padding: const EdgeInsets.only(bottom: DesignTokens.spacingXs),
+                child: Text(
+                  l10n.shopPriceChangedLine(
+                    c.productName,
+                    formatSom(c.oldPrice, l10n),
+                    formatSom(c.newPrice, l10n),
+                  ),
+                  style: DesignTokens.body2,
+                ),
+              ),
+            const SizedBox(height: DesignTokens.spacingSm),
+            Text(
+              l10n.shopPriceChangedNewTotal(formatSom(newTotal, l10n)),
+              style: DesignTokens.subtitle2,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.actionCancel),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.shopPriceChangedConfirm),
+          ),
+        ],
+      ),
+    );
+    return ok ?? false;
   }
 
   @override

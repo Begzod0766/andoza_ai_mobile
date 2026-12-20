@@ -57,6 +57,25 @@ class CartNotifier extends StateNotifier<List<CartLine>> {
   }
 
   void clear() => state = const [];
+
+  /// The buyer accepted new catalog prices (409 `price_changed`): the lines
+  /// take them, so the totals shown and the price sent next are the new ones.
+  void applyPriceChanges(List<PriceChange> changes) {
+    state = [
+      for (final line in state)
+        switch (changes
+            .where((c) =>
+                c.productId == line.product.id && c.dealerId == line.dealer.id)
+            .firstOrNull) {
+          final c? => CartLine(
+              product: line.product,
+              dealer: line.dealer.withPrice(c.newPrice),
+              quantity: line.quantity,
+            ),
+          null => line,
+        },
+    ];
+  }
 }
 
 final cartProvider = StateNotifierProvider<CartNotifier, List<CartLine>>(

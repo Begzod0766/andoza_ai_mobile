@@ -8,14 +8,18 @@ class OrdersRepository {
 
   final ApiClient _client;
 
-  /// Creates an order for the current user. The server computes the total
-  /// from [lines] and returns the persisted [ServerOrder] (201).
+  /// Creates an order for the current user. The server prices [lines] from
+  /// the catalog and returns the persisted [ServerOrder] (201). With
+  /// [idempotencyKey] a retry of the same order returns that order (200)
+  /// instead of making a second one; the same key for a different order is a
+  /// 409 `idempotency_conflict`.
   Future<ServerOrder> createOrder({
     required String dealerName,
     required List<OrderLineCreate> lines,
     String? deliveryAddress,
     String? phone,
     String? paymentMethod,
+    String? idempotencyKey,
   }) {
     return _client.post<ServerOrder>(
       '/orders',
@@ -25,6 +29,7 @@ class OrdersRepository {
         'delivery_address': ?deliveryAddress,
         'phone': ?phone,
         'payment_method': ?paymentMethod,
+        'idempotency_key': ?idempotencyKey,
       },
       fromJson: (json) => ServerOrder.fromJson(json as Map<String, dynamic>),
     );

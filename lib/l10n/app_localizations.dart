@@ -1039,13 +1039,13 @@ abstract class AppLocalizations {
   /// S6 checkout: the only payment method until Payme/Click are integrated — cash or an agreement with the seller.
   ///
   /// In uz, this message translates to:
-  /// **'Naqd / kelishuv'**
+  /// **'Naqd (yetkazganda)'**
   String get shopPaymentCashTitle;
 
   /// S6 checkout: line under the cash payment method — the app charges nothing; the seller calls to agree on payment.
   ///
   /// In uz, this message translates to:
-  /// **'Ilovada pul yechilmaydi. Sotuvchi siz bilan bog\'lanib, to\'lovni kelishadi: yetkazishda naqd yoki o\'zaro kelishuv bo\'yicha.'**
+  /// **'Ilovada pul yechilmaydi. Buyurtma yetkazilganda kuryerga to\'laysiz.'**
   String get shopPaymentCashHint;
 
   /// S6 checkout: primary button that sends the order to the seller ('Place order'). Not 'Pay': no payment happens in the app.
@@ -4276,6 +4276,36 @@ abstract class AppLocalizations {
   /// **'Savatdagi ba\'zi mahsulotlar do\'kon katalogiga bog\'lanmagan, shuning uchun buyurtma berib bo\'lmaydi: {names}. Ularni savatdan olib tashlang.'**
   String shopCheckoutUnlinkedLines(String names);
 
+  /// S6 checkout: title of the dialog shown when the server refused the order because some catalog prices changed since the items went into the cart (409 price_changed).
+  ///
+  /// In uz, this message translates to:
+  /// **'Narx o\'zgardi'**
+  String get shopPriceChangedTitle;
+
+  /// S6 price-changed dialog: one product with its old and new unit price (both already formatted with the currency).
+  ///
+  /// In uz, this message translates to:
+  /// **'{name}: {oldPrice} → {newPrice}'**
+  String shopPriceChangedLine(String name, String oldPrice, String newPrice);
+
+  /// S6 price-changed dialog: the cart total at the new prices (formatted with the currency).
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi jami: {total}'**
+  String shopPriceChangedNewTotal(String total);
+
+  /// S6 price-changed dialog: button that accepts the new prices and sends the order again.
+  ///
+  /// In uz, this message translates to:
+  /// **'Yangi narxda buyurtma berish'**
+  String get shopPriceChangedConfirm;
+
+  /// S6 checkout: the shop has no stock of these products (409 out_of_stock); their lines stay in the cart.
+  ///
+  /// In uz, this message translates to:
+  /// **'{dealer}: hozir do\'konda yo\'q — {items}. Ular savatda qoldi.'**
+  String shopOrderOutOfStock(String dealer, String items);
+
   /// No description provided for @shopOrderPartial.
   ///
   /// In uz, this message translates to:
@@ -4333,13 +4363,13 @@ abstract class AppLocalizations {
   /// No description provided for @shopOrderPayCash.
   ///
   /// In uz, this message translates to:
-  /// **'Naqd'**
+  /// **'Naqd (yetkazganda)'**
   String get shopOrderPayCash;
 
   /// No description provided for @shopOrderPayCard.
   ///
   /// In uz, this message translates to:
-  /// **'Karta'**
+  /// **'Karta (yetkazganda kuryerga)'**
   String get shopOrderPayCard;
 
   /// No description provided for @tradePlitkachi.

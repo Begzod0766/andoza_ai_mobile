@@ -37,6 +37,10 @@ abstract class OrderLineCreate with _$OrderLineCreate {
     @JsonKey(name: 'product_name') required String productName,
     required String unit,
     @JsonKey(name: 'unit_price_uzs') required int unitPriceUzs,
+    /// The unit price the buyer saw in the cart. When the catalog's differs
+    /// the server refuses the order with 409 `price_changed`.
+    @JsonKey(name: 'expected_unit_price_uzs', includeIfNull: false)
+    int? expectedUnitPriceUzs,
     required num quantity,
   }) = _OrderLineCreate;
 
@@ -79,6 +83,9 @@ abstract class ServerOrder with _$ServerOrder {
     @JsonKey(name: 'cancelled_by') String? cancelledBy,
     /// Why it was cancelled, written by whoever cancelled it.
     @JsonKey(name: 'cancel_reason') String? cancelReason,
+    /// `unpaid` or `paid_on_delivery` (cash or card to the courier; there
+    /// is no online payment).
+    @JsonKey(name: 'payment_status') String? paymentStatus,
   }) = _ServerOrder;
 
   factory ServerOrder.fromJson(Map<String, dynamic> json) =>
