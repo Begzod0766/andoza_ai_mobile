@@ -124,10 +124,12 @@ class _E1EstimationIntroScreenState
     final backendDelta = roomId == null
         ? null
         : ref.watch(roomDeltaProvider(roomId)).valueOrNull;
-    final backendSavings = backendDelta?.deltaSavingsUzs;
-    final useBackend = backendSavings != null && backendSavings > 0;
-    final savings = useBackend ? backendSavings.toDouble() : localSavings;
-    final savingsLabel = useBackend
+    final picked = pickSavings(
+      localSavings: localSavings,
+      backendSavingsUzs: backendDelta?.deltaSavingsUzs,
+    );
+    final savings = picked.amount;
+    final savingsLabel = picked.fromBackend
         ? _backendSavingsLabel(backendDelta!, l10n)
         : (stageLabel(savingsStage.name) ?? l10n.estimateStageFallback);
 
