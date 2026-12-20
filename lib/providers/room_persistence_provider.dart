@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../models/api/api.dart';
 import '../models/design_selection_model.dart';
+import '../models/room_model.dart';
 import '../services/analytics_service.dart';
 import '../utils/project_name.dart';
 import '../utils/room_geometry_mapper.dart';
@@ -47,12 +48,24 @@ class RoomPersistenceNotifier
   String? _newProjectId;
   // The name the user typed for that project; blank = the default name.
   String? _newProjectName;
+  // Bumped whenever the "new project" wish changes, so a save that started
+  // under an older wish does not clear or fill in a newer one.
+  int _projectGeneration = 0;
+
+  // One save per client room at a time: a second call while one is running
+  // waits for it instead of creating a second room (review #02).
+  final Map<String, Future<void>> _inFlight = {};
+  // A room the server created whose save did not finish (the state call
+  // failed). A retry for the same client room finishes it instead of
+  // creating another room.
+  PersistedRoom? _unfinished;
 
   /// Called from the "Yangi loyiha" sheet before the wizard / drawing opens.
   void startNewProject() {
     _newProjectPending = true;
     _newProjectId = null;
     _newProjectName = null;
+    _projectGeneration++;
   }
 
   /// Whether the next saved room starts a project of its own (the size form
@@ -70,6 +83,7 @@ class RoomPersistenceNotifier
   void continueCurrentProject() {
     _newProjectPending = false;
     _newProjectId = null;
+    _projectGeneration++;
   }
 
   /// Persists the active room. When [override] is provided it is sent to the
@@ -77,54 +91,90 @@ class RoomPersistenceNotifier
   /// used by the sketch handoff to persist a real polygon's true vertices + N
   /// walls while the local display providers keep the bounding room for Home /
   /// Studio-open. Idempotency is still keyed on the active client room id.
-  Future<void> ensurePersisted({RoomCreate? override}) async {
+  ///
+  /// A call while a save of the same client room is running joins that save
+  /// (and its [override]). A retry after a failed state call reuses the room
+  /// already created and only sets its state.
+  Future<void> ensurePersisted({RoomCreate? override}) {
     final clientRoom = _ref.read(activeRoomProvider);
     if (clientRoom == null) {
       state = const AsyncValue.data(null);
-      return;
+      return Future.value();
     }
 
     // Already persisted this exact captured room — nothing to do.
     final current = state.valueOrNull;
-    if (current != null && current.clientRoomId == clientRoom.id) return;
+    if (current != null && current.clientRoomId == clientRoom.id) {
+      return Future.value();
+    }
+
+    final running = _inFlight[clientRoom.id];
+    if (running != null) return running;
+    final save = _persist(clientRoom, override);
+    _inFlight[clientRoom.id] = save;
+    return save.whenComplete(() => _inFlight.remove(clientRoom.id));
+  }
+
+  Future<void> _persist(Room clientRoom, RoomCreate? override) async {
+    // Everything this room is saved with is read now, before the first
+    // await: by the time the server answers the user may be on another room
+    // (review #03).
+    final plan = _ref.read(activeRoomPlanProvider);
+    final condition = _ref.read(activeDesignProvider)?.roomCondition?.wall;
+    final newProject = _newProjectPending;
+    final projectName = _newProjectName;
+    final generation = _projectGeneration;
+    // The legacy client room carries no type; the plan it was made from does.
+    var body = override ?? roomToRoomCreate(clientRoom);
+    if (body.roomType == null && plan?.roomType != null) {
+      body = body.copyWith(roomType: plan!.roomType);
+    }
 
     state = const AsyncValue.loading();
     try {
       final aptRepo = _ref.read(apartmentRepositoryProvider);
       final stateRepo = _ref.read(roomStateRepositoryProvider);
 
-      // A room started from "Yangi loyiha" gets a new project; otherwise it
-      // joins the newest one (or a default one when the user has none).
-      final String apartmentId;
-      if (_newProjectPending) {
-        apartmentId = _newProjectId ??= (await _createProject(
-          await aptRepo.listApartments(),
-        )).id;
-      } else {
-        final apartments = await aptRepo.listApartments();
-        apartmentId = apartments.isNotEmpty
-            ? apartments.first.id
-            : (await _createProject(apartments)).id;
-      }
+      var room = _unfinished?.clientRoomId == clientRoom.id
+          ? _unfinished!.room
+          : null;
+      if (room == null) {
+        // A room started from "Yangi loyiha" gets a new project; otherwise it
+        // joins the newest one (or a default one when the user has none).
+        final String apartmentId;
+        if (newProject) {
+          var id = generation == _projectGeneration ? _newProjectId : null;
+          id ??= (await _createProject(
+            await aptRepo.listApartments(),
+            projectName,
+          )).id;
+          if (generation == _projectGeneration) _newProjectId = id;
+          apartmentId = id;
+        } else {
+          final apartments = await aptRepo.listApartments();
+          apartmentId = apartments.isNotEmpty
+              ? apartments.first.id
+              : (await _createProject(apartments, null)).id;
+        }
 
-      // The legacy client room carries no type; the plan it was made from does.
-      var body = override ?? roomToRoomCreate(clientRoom);
-      final roomType = _ref.read(activeRoomPlanProvider)?.roomType;
-      if (body.roomType == null && roomType != null) {
-        body = body.copyWith(roomType: roomType);
+        room = await aptRepo.createRoom(apartmentId, body);
+        // Remembered at once, so a failure below is retried without a
+        // second room; and the "new project" wish is spent on this room.
+        _unfinished = PersistedRoom(clientRoomId: clientRoom.id, room: room);
+        if (newProject && generation == _projectGeneration) {
+          _newProjectPending = false;
+          _newProjectId = null;
+        }
       }
-      final room = await aptRepo.createRoom(apartmentId, body);
 
       // Record the captured starting condition so the delta excludes stages
       // the room already has (the "tejaldingiz" mechanic).
-      final condition = _ref.read(activeDesignProvider)?.roomCondition?.wall;
       final stateValue = _conditionToState(condition);
       if (stateValue != null && stateValue != RoomStateValue.xom) {
         await stateRepo.setState(room.id, currentState: stateValue);
       }
 
-      _newProjectPending = false;
-      _newProjectId = null;
+      _unfinished = null;
       state = AsyncValue.data(
         PersistedRoom(clientRoomId: clientRoom.id, room: room),
       );
@@ -136,7 +186,7 @@ class RoomPersistenceNotifier
       // Every flow that saves a room (wizard, drawing, LiDAR/ARCore scan
       // handoff, photo, …) lands here exactly once per room, so this is the
       // single place room_created is logged — only after the save succeeded.
-      final source = _ref.read(activeRoomPlanProvider)?.source;
+      final source = plan?.source;
       if (source != null) {
         _ref.read(analyticsProvider).roomCreated(source);
       }
@@ -147,8 +197,8 @@ class RoomPersistenceNotifier
 
   /// Creates a project named in the app language, numbered when the user
   /// already has one by that name («Mening uyim 2»), so cards stay apart.
-  Future<Apartment> _createProject(List<Apartment> existing) {
-    final typed = _newProjectPending ? _newProjectName : null;
+  /// [typed] is the name the user gave a "Yangi loyiha"; blank = default.
+  Future<Apartment> _createProject(List<Apartment> existing, String? typed) {
     final base = typed != null && typed.isNotEmpty
         ? typed
         : lookupAppLocalizations(_ref.read(localeProvider)).projectDefaultName;
