@@ -311,3 +311,14 @@ double estimateLaborTotal(Estimate estimate) => estimate.stages
 double estimateSavingsTotal(Estimate estimate) => estimate.stages
     .where((s) => s.isExcluded)
     .fold<double>(0, (sum, s) => sum + s.counterfactualSubtotal);
+
+/// Which "tejaldingiz" figure to show: the server's delta whenever it has
+/// one — 0 included, which means the room saves nothing — and the local
+/// estimate only when there is no server value (room not saved yet, delta
+/// loading or failed). Review #05: a server 0 used to fall back to local.
+({double amount, bool fromBackend}) pickSavings({
+  required double localSavings,
+  required int? backendSavingsUzs,
+}) => backendSavingsUzs != null
+    ? (amount: backendSavingsUzs.toDouble(), fromBackend: true)
+    : (amount: localSavings, fromBackend: false);
