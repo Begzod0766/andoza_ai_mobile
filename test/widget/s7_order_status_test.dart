@@ -39,14 +39,15 @@ final _order = ShopOrder(
   createdAt: DateTime(2026, 10, 24),
 );
 
-Future<void> _pump(WidgetTester tester) async {
+Future<void> _pump(WidgetTester tester, [ShopOrder? order]) async {
+  final shown = order ?? _order;
   final router = GoRouter(
     initialLocation: '/',
     routes: [
       GoRoute(
         path: '/',
         builder: (context, _) => TextButton(
-          onPressed: () => context.push('/shop/s7', extra: _order),
+          onPressed: () => context.push('/shop/s7', extra: shown),
           child: const Text('ORDERS LIST'),
         ),
       ),
@@ -58,7 +59,7 @@ Future<void> _pump(WidgetTester tester) async {
     ],
   );
   await tester.pumpWidget(ProviderScope(
-    overrides: [serverOrdersProvider.overrideWith((ref) async => [_order])],
+    overrides: [serverOrdersProvider.overrideWith((ref) async => [shown])],
     child: MaterialApp.router(
       routerConfig: router,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -91,5 +92,42 @@ void main() {
     expect(find.textContaining('m2'), findsNothing);
     expect(find.textContaining("so'm"), findsNothing);
     expect(find.text('1 980 000 сум'), findsWidgets);
+  });
+
+  // Review #10 (2026-12-20): a cancelled order showed «Qabul qilindi».
+  testWidgets('a cancelled order shows cancelled with its reason, no stepper',
+      (tester) async {
+    await _pump(
+      tester,
+      ShopOrder(
+        id: _order.id,
+        lines: _order.lines,
+        total: _order.total,
+        currentStep: OrderStep.cancelled,
+        dealerName: _order.dealerName,
+        createdAt: _order.createdAt,
+        cancelReason: 'Нет в наличии',
+      ),
+    );
+    expect(find.text('Отменён'), findsOneWidget);
+    expect(find.text('Причина: Нет в наличии'), findsOneWidget);
+    expect(find.text('Принят'), findsNothing);
+  });
+
+  testWidgets('an unknown status says so instead of showing accepted',
+      (tester) async {
+    await _pump(
+      tester,
+      ShopOrder(
+        id: _order.id,
+        lines: _order.lines,
+        total: _order.total,
+        currentStep: OrderStep.unknown,
+        dealerName: _order.dealerName,
+        createdAt: _order.createdAt,
+      ),
+    );
+    expect(find.text('Статус не определён'), findsOneWidget);
+    expect(find.text('Принят'), findsNothing);
   });
 }

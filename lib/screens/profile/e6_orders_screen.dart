@@ -69,6 +69,7 @@ class _E6OrdersScreenState extends ConsumerState<E6OrdersScreen> {
                     OrderStep.gathering,
                     OrderStep.onTheWay,
                     OrderStep.delivered,
+                    OrderStep.cancelled,
                   ])
                     Padding(
                       padding: const EdgeInsets.only(
@@ -173,6 +174,8 @@ class _OrderCard extends StatelessWidget {
     OrderStep.gathering => DesignTokens.accentOrange,
     OrderStep.onTheWay => DesignTokens.primaryBlue,
     OrderStep.delivered => DesignTokens.successGreen,
+    OrderStep.cancelled => DesignTokens.errorText,
+    OrderStep.unknown => DesignTokens.textGray,
   };
 
   @override

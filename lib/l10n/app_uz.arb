@@ -1179,6 +1179,31 @@
   "@orderStepDelivered": {
     "description": "Order status: order delivered."
   },
+  "orderStepCancelled": "Bekor qilindi",
+  "@orderStepCancelled": {
+    "description": "Order status: order cancelled (by the buyer, the shop or an administrator)."
+  },
+  "orderStepUnknown": "Holat aniqlanmadi",
+  "@orderStepUnknown": {
+    "description": "Order status the app does not recognise (newer server status); shown instead of guessing a stage."
+  },
+  "orderCancelReason": "Sabab: {reason}",
+  "@orderCancelReason": {
+    "description": "S7 order status: the reason the order was cancelled, as written by whoever cancelled it.",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderCancelledMessage": "Bu buyurtma bekor qilingan.",
+  "@orderCancelledMessage": {
+    "description": "S7 order status: shown instead of the delivery stepper when the order was cancelled."
+  },
+  "orderUnknownStatusMessage": "Buyurtma holatini ko'rsatib bo'lmadi. Ilovani yangilang.",
+  "@orderUnknownStatusMessage": {
+    "description": "S7 order status: shown instead of the stepper when the server sent a status this app version does not know."
+  },
   "profileSavedDesignsEmptyTitle": "Saqlangan dizayn yo'q",
   "@profileSavedDesignsEmptyTitle": {
     "description": "E11 saved designs: empty state title ('No saved designs')."

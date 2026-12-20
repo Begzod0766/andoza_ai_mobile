@@ -937,6 +937,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String get orderStepDelivered => 'Доставлен';
 
   @override
+  String get orderStepCancelled => 'Отменён';
+
+  @override
+  String get orderStepUnknown => 'Статус не определён';
+
+  @override
+  String orderCancelReason(String reason) {
+    return 'Причина: $reason';
+  }
+
+  @override
+  String get orderCancelledMessage => 'Этот заказ отменён.';
+
+  @override
+  String get orderUnknownStatusMessage =>
+      'Не удалось показать статус заказа. Обновите приложение.';
+
+  @override
   String get profileSavedDesignsEmptyTitle => 'Сохранённых дизайнов нет';
 
   @override

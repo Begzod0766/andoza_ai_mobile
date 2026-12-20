@@ -24,8 +24,12 @@ ServerOrder _serverOrder({
   int total = 100000,
   String dealerName = 'Qurilish Bozori',
   List<ServerOrderLine> lines = const [],
+  String? cancelReason,
+  String? cancelledBy,
 }) =>
     ServerOrder(
+      cancelReason: cancelReason,
+      cancelledBy: cancelledBy,
       id: id,
       userId: 'user-1',
       dealerName: dealerName,
@@ -106,6 +110,54 @@ void main() {
       expect(byId['g'], OrderStep.gathering);
       expect(byId['w'], OrderStep.onTheWay);
       expect(byId['d'], OrderStep.delivered);
+    });
+
+    test('a cancelled order is shown as cancelled, never as accepted',
+        () async {
+      final container = await _container([
+        _serverOrder(
+          id: 'c',
+          status: OrderStatus.cancelled,
+          cancelReason: 'Mahsulot tugadi',
+          cancelledBy: 'seller',
+        ),
+      ]);
+      final o = (await container.read(serverOrdersProvider.future)).single;
+      expect(o.currentStep, OrderStep.cancelled);
+      expect(o.cancelReason, 'Mahsulot tugadi');
+    });
+
+    test('an unknown status is its own state, not accepted', () async {
+      final container = await _container([
+        _serverOrder(id: 'u', status: OrderStatus.unknown),
+      ]);
+      final o = (await container.read(serverOrdersProvider.future)).single;
+      expect(o.currentStep, OrderStep.unknown);
+    });
+  });
+
+  group('ServerOrder JSON', () {
+    Map<String, dynamic> json(String status) => {
+          'id': 'o1',
+          'user_id': 'u1',
+          'dealer_name': 'D',
+          'total_uzs': 1,
+          'status': status,
+          'created_at': '2026-12-20T10:00:00Z',
+          'lines': <dynamic>[],
+          'cancelled_by': 'buyer',
+          'cancel_reason': 'Kerak emas',
+        };
+
+    test('"cancelled" parses to OrderStatus.cancelled with its reason', () {
+      final o = ServerOrder.fromJson(json('cancelled'));
+      expect(o.status, OrderStatus.cancelled);
+      expect(o.cancelledBy, 'buyer');
+      expect(o.cancelReason, 'Kerak emas');
+    });
+
+    test('a status this build does not know parses to unknown', () {
+      expect(ServerOrder.fromJson(json('returned')).status, OrderStatus.unknown);
     });
   });
 

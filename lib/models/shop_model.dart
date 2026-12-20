@@ -157,7 +157,22 @@ class StageMaterialItem {
   final String unit;
 }
 
-enum OrderStep { accepted, gathering, onTheWay, delivered }
+/// Where an order is. The first four are the delivery progress, in order
+/// ([progress]); [cancelled] is final and [unknown] is a status the backend
+/// sent that this build predates. Neither of the last two is a step on the way.
+enum OrderStep {
+  accepted,
+  gathering,
+  onTheWay,
+  delivered,
+  cancelled,
+  unknown;
+
+  /// The delivery stages shown as a stepper, in order.
+  static const progress = [accepted, gathering, onTheWay, delivered];
+
+  bool get isProgress => progress.contains(this);
+}
 
 extension OrderStepInfo on OrderStep {
   String label(AppLocalizations l10n) => switch (this) {
@@ -165,6 +180,8 @@ extension OrderStepInfo on OrderStep {
     OrderStep.gathering => l10n.orderStepGathering,
     OrderStep.onTheWay => l10n.orderStepOnTheWay,
     OrderStep.delivered => l10n.orderStepDelivered,
+    OrderStep.cancelled => l10n.orderStepCancelled,
+    OrderStep.unknown => l10n.orderStepUnknown,
   };
 }
 
@@ -176,6 +193,7 @@ class ShopOrder {
     required this.currentStep,
     required this.dealerName,
     required this.createdAt,
+    this.cancelReason,
   });
 
   final String id;
@@ -184,4 +202,8 @@ class ShopOrder {
   final OrderStep currentStep;
   final String dealerName;
   final DateTime createdAt;
+
+  /// Why the order was cancelled; set only when [currentStep] is
+  /// [OrderStep.cancelled] and the server gave a reason.
+  final String? cancelReason;
 }

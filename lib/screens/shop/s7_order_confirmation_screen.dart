@@ -68,20 +68,24 @@ class S7OrderConfirmationScreen extends ConsumerWidget {
               borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
               border: Border.all(color: DesignTokens.borderGray),
             ),
-            child: Column(
-              children: [
-                for (final step in OrderStep.values)
-                  _StepRow(
-                    step: step,
-                    isLast: step == OrderStep.values.last,
-                    state: step.index < o.currentStep.index
-                        ? _StepState.done
-                        : step.index == o.currentStep.index
-                        ? _StepState.active
-                        : _StepState.upcoming,
-                  ),
-              ],
-            ),
+            // Cancelled and unknown are not stages on the way: no stepper
+            // (it would light «Qabul qilindi» as if the order were live).
+            child: o.currentStep.isProgress
+                ? Column(
+                    children: [
+                      for (final step in OrderStep.progress)
+                        _StepRow(
+                          step: step,
+                          isLast: step == OrderStep.progress.last,
+                          state: step.index < o.currentStep.index
+                              ? _StepState.done
+                              : step.index == o.currentStep.index
+                              ? _StepState.active
+                              : _StepState.upcoming,
+                        ),
+                    ],
+                  )
+                : _NotInProgress(order: o),
           ),
           const SizedBox(height: DesignTokens.spacingLg),
           Container(
@@ -160,6 +164,59 @@ class S7OrderConfirmationScreen extends ConsumerWidget {
         ],
       ),
     ));
+  }
+}
+
+/// A cancelled order (with its reason) or one in a status this build does
+/// not know, in place of the delivery stepper.
+class _NotInProgress extends StatelessWidget {
+  const _NotInProgress({required this.order});
+
+  final ShopOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final cancelled = order.currentStep == OrderStep.cancelled;
+    final color = cancelled ? DesignTokens.errorText : DesignTokens.textGray;
+    final reason = order.cancelReason?.trim();
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          cancelled ? Icons.cancel_outlined : Icons.help_outline,
+          color: color,
+        ),
+        const SizedBox(width: DesignTokens.spacingSm),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                order.currentStep.label(l10n),
+                style: DesignTokens.subtitle2.copyWith(color: color),
+              ),
+              const SizedBox(height: DesignTokens.spacingXs),
+              Text(
+                cancelled
+                    ? l10n.orderCancelledMessage
+                    : l10n.orderUnknownStatusMessage,
+                style: DesignTokens.body2,
+              ),
+              if (cancelled && reason != null && reason.isNotEmpty) ...[
+                const SizedBox(height: DesignTokens.spacingXs),
+                Text(
+                  l10n.orderCancelReason(reason),
+                  style: DesignTokens.body2.copyWith(
+                    color: DesignTokens.textGray,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }
 

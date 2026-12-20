@@ -1762,6 +1762,36 @@ abstract class AppLocalizations {
   /// **'Yetkazildi'**
   String get orderStepDelivered;
 
+  /// Order status: order cancelled (by the buyer, the shop or an administrator).
+  ///
+  /// In uz, this message translates to:
+  /// **'Bekor qilindi'**
+  String get orderStepCancelled;
+
+  /// Order status the app does not recognise (newer server status); shown instead of guessing a stage.
+  ///
+  /// In uz, this message translates to:
+  /// **'Holat aniqlanmadi'**
+  String get orderStepUnknown;
+
+  /// S7 order status: the reason the order was cancelled, as written by whoever cancelled it.
+  ///
+  /// In uz, this message translates to:
+  /// **'Sabab: {reason}'**
+  String orderCancelReason(String reason);
+
+  /// S7 order status: shown instead of the delivery stepper when the order was cancelled.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bu buyurtma bekor qilingan.'**
+  String get orderCancelledMessage;
+
+  /// S7 order status: shown instead of the stepper when the server sent a status this app version does not know.
+  ///
+  /// In uz, this message translates to:
+  /// **'Buyurtma holatini ko\'rsatib bo\'lmadi. Ilovani yangilang.'**
+  String get orderUnknownStatusMessage;
+
   /// E11 saved designs: empty state title ('No saved designs').
   ///
   /// In uz, this message translates to:

@@ -939,6 +939,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderStepDelivered => 'Delivered';
 
   @override
+  String get orderStepCancelled => 'Cancelled';
+
+  @override
+  String get orderStepUnknown => 'Status unknown';
+
+  @override
+  String orderCancelReason(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get orderCancelledMessage => 'This order was cancelled.';
+
+  @override
+  String get orderUnknownStatusMessage =>
+      'We couldn\'t show this order\'s status. Please update the app.';
+
+  @override
   String get profileSavedDesignsEmptyTitle => 'No saved designs';
 
   @override
