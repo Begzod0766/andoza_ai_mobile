@@ -70,8 +70,13 @@ class _FakeBusiness implements BusinessRepository {
 }
 
 class _FakeOrders implements OrdersRepository {
-  _FakeOrders({this.fail = false});
+  _FakeOrders({this.fail = false, List<Object>? script})
+    : script = script ?? [];
   final bool fail;
+  /// Errors thrown by the next calls, in order, before [fail] applies.
+  final List<Object> script;
+  final keys = <String?>[];
+  final sentLines = <List<OrderLineCreate>>[];
   int calls = 0;
   List<OrderLineCreate> lastLines = const [];
   String? lastPhone;
@@ -85,12 +90,16 @@ class _FakeOrders implements OrdersRepository {
     String? deliveryAddress,
     String? phone,
     String? paymentMethod,
+    String? idempotencyKey,
   }) async {
     calls++;
+    keys.add(idempotencyKey);
+    sentLines.add(lines);
     lastLines = lines;
     lastPhone = phone;
     lastPaymentMethod = paymentMethod;
     lastAddress = deliveryAddress;
+    if (script.isNotEmpty) throw script.removeAt(0);
     if (fail) {
       throw ApiException(
         message: 'Bad request: x',
@@ -320,6 +329,140 @@ void main() {
     expect(find.textContaining("Telefon raqami noto'g'ri"), findsOneWidget);
   });
 
+  // Review #06 (andoza_ai#612): the server checks the price the cart showed.
+  ApiException conflict(String code, Map<String, dynamic> extra) => ApiException(
+    message: 'Conflict',
+    statusCode: 409,
+    code: code,
+    response: {
+      'detail': {'code': code, 'message': 'server $code', ...extra},
+    },
+  );
+
+  testWidgets('checkout: a price change is confirmed, then resent at the new price', (
+    tester,
+  ) async {
+    final orders = _FakeOrders(
+      fail: true,
+      script: [
+        conflict('price_changed', {
+          'lines': [
+            {
+              'material_id': _uuid,
+              'furniture_id': null,
+              'product_name': 'Boyoq',
+              'expected_unit_price_uzs': 90,
+              'unit_price_uzs': 120,
+            },
+          ],
+        }),
+      ],
+    );
+    await tester.pumpWidget(
+      _app([
+        ordersRepositoryProvider.overrideWithValue(orders),
+        cartProvider.overrideWith((ref) => _cart(_uuid, dealerPrice: 90)),
+      ], const S6CheckoutScreen()),
+    );
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(S6CheckoutScreen)),
+    );
+    await _enterPhone(tester);
+    await tester.tap(find.text('Buyurtma berish'));
+    await tester.pumpAndSettle();
+
+    expect(orders.calls, 1);
+    expect(orders.sentLines.single.single.expectedUnitPriceUzs, 90);
+    expect(find.text("Narx o'zgardi"), findsOneWidget);
+    // 2 × 120, not the 2 × 90 the cart had.
+    expect(find.textContaining('Yangi jami: 240'), findsOneWidget);
+
+    await tester.tap(find.text('Yangi narxda buyurtma berish'));
+    await tester.pumpAndSettle();
+
+    expect(orders.calls, 2);
+    expect(orders.sentLines.last.single.expectedUnitPriceUzs, 120);
+    expect(orders.keys[1], orders.keys[0]);
+    expect(container.read(cartProvider).single.dealer.pricePerUnit, 120);
+  });
+
+  testWidgets('checkout: a refused price change sends nothing more', (tester) async {
+    final orders = _FakeOrders(
+      script: [
+        conflict('price_changed', {
+          'lines': [
+            {'material_id': _uuid, 'product_name': 'Boyoq',
+              'expected_unit_price_uzs': 100, 'unit_price_uzs': 120},
+          ],
+        }),
+      ],
+    );
+    await tester.pumpWidget(
+      _app([
+        ordersRepositoryProvider.overrideWithValue(orders),
+        cartProvider.overrideWith((ref) => _cart(_uuid)),
+      ], const S6CheckoutScreen()),
+    );
+    await _enterPhone(tester);
+    await tester.tap(find.text('Buyurtma berish'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bekor qilish'));
+    await tester.pumpAndSettle();
+    expect(orders.calls, 1);
+  });
+
+  testWidgets('checkout: out of stock names the product and keeps it in the cart', (
+    tester,
+  ) async {
+    final orders = _FakeOrders(
+      script: [
+        conflict('out_of_stock', {
+          'items': [
+            {'material_id': _uuid, 'furniture_id': null, 'product_name': 'Boyoq'},
+          ],
+        }),
+      ],
+    );
+    await tester.pumpWidget(
+      _app([
+        ordersRepositoryProvider.overrideWithValue(orders),
+        cartProvider.overrideWith((ref) => _cart(_uuid)),
+      ], const S6CheckoutScreen()),
+    );
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(S6CheckoutScreen)),
+    );
+    await _enterPhone(tester);
+    await tester.tap(find.text('Buyurtma berish'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text("Dealer: hozir do'konda yo'q — Boyoq. Ular savatda qoldi."),
+      findsOneWidget,
+    );
+    expect(container.read(cartProvider), hasLength(1));
+  });
+
+  testWidgets('checkout: a retry after a lost answer sends the same key', (tester) async {
+    final orders = _FakeOrders(fail: true, script: [ApiException(message: 'Receive timeout')]);
+    await tester.pumpWidget(
+      _app([
+        ordersRepositoryProvider.overrideWithValue(orders),
+        cartProvider.overrideWith((ref) => _cart(_uuid)),
+      ], const S6CheckoutScreen()),
+    );
+    await _enterPhone(tester);
+    await tester.tap(find.text('Buyurtma berish'));
+    await tester.pumpAndSettle();
+    // Let the error snackbar (over the button) go away, then retry.
+    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Buyurtma berish'));
+    await tester.pumpAndSettle();
+    expect(orders.calls, 2);
+    expect(orders.keys[0], isNotNull);
+    expect(orders.keys[1], orders.keys[0]);
+  });
+
   // UX audit 2026-12-10, F2/D2 + F3: no fake payment and no prefilled address.
   group('checkout without payments', () {
     Future<_FakeOrders> pumpCheckout(WidgetTester tester) async {
@@ -336,7 +479,7 @@ void main() {
 
     testWidgets('only cash / agreement is offered', (tester) async {
       await pumpCheckout(tester);
-      expect(find.text('Naqd / kelishuv'), findsOneWidget);
+      expect(find.text('Naqd (yetkazganda)'), findsOneWidget);
       expect(find.textContaining('Ilovada pul yechilmaydi'), findsOneWidget);
       for (final gone in ['Payme', 'Click', 'Uzum Bank', 'Naqd (yetkazishda)']) {
         expect(find.text(gone), findsNothing, reason: gone);

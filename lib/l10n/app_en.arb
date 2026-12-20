@@ -610,8 +610,8 @@
   "@shopPaymentMethod": {
     "description": "S6 checkout: section title above the payment-method tiles."
   },
-  "shopPaymentCashTitle": "Cash / by agreement",
-  "shopPaymentCashHint": "Nothing is charged in the app. The seller will contact you to agree on payment: cash on delivery or as agreed.",
+  "shopPaymentCashTitle": "Cash (on delivery)",
+  "shopPaymentCashHint": "Nothing is charged in the app. You pay the courier on delivery.",
   "shopPlaceOrder": "Place order",
   "shopOrderSummary": "Order summary",
   "@shopOrderSummary": {
@@ -2175,6 +2175,11 @@
   "mastersSendFailed": "Could not send. Try again.",
   "shopCheckoutUnlinkedLines": "Some cart items are not linked to a shop catalog item, so the order cannot be placed: {names}. Remove them from the cart.",
   "@shopCheckoutUnlinkedLines": {"placeholders": {"names": {"type": "String"}}},
+  "shopPriceChangedTitle": "Prices changed",
+  "shopPriceChangedLine": "{name}: {oldPrice} → {newPrice}",
+  "shopPriceChangedNewTotal": "New total: {total}",
+  "shopPriceChangedConfirm": "Order at the new price",
+  "shopOrderOutOfStock": "{dealer}: out of stock now — {items}. They stay in your cart.",
   "shopOrderPartial": "The order from {dealer} was not accepted: {error} The other orders were sent.",
   "@shopOrderPartial": {"placeholders": {"dealer": {"type": "String"}, "error": {"type": "String"}}},
   "shopOrdersTitle": "Orders",
@@ -2187,8 +2192,8 @@
   "@shopOrderAddressLine": {"placeholders": {"value": {"type": "String"}}},
   "shopOrderPaymentLine": "Payment: {value}",
   "@shopOrderPaymentLine": {"placeholders": {"value": {"type": "String"}}},
-  "shopOrderPayCash": "Cash",
-  "shopOrderPayCard": "Card",
+  "shopOrderPayCash": "Cash (on delivery)",
+  "shopOrderPayCard": "Card (to the courier on delivery)",
   "tradePlitkachi": "Tiler",
   "tradeShtukatur": "Plasterer",
   "tradeGipsokartonchi": "Drywall installer",

@@ -610,8 +610,8 @@
   "@shopPaymentMethod": {
     "description": "S6 checkout: section title above the payment-method tiles."
   },
-  "shopPaymentCashTitle": "Наличные / по договорённости",
-  "shopPaymentCashHint": "В приложении деньги не списываются. Продавец свяжется с вами и договорится об оплате: наличными при доставке или по договорённости.",
+  "shopPaymentCashTitle": "Наличными (при доставке)",
+  "shopPaymentCashHint": "В приложении деньги не списываются. Вы оплачиваете курьеру при доставке.",
   "shopPlaceOrder": "Оформить заказ",
   "shopOrderSummary": "Сводка заказа",
   "@shopOrderSummary": {
@@ -2175,6 +2175,11 @@
   "mastersSendFailed": "Не удалось отправить. Попробуйте ещё раз.",
   "shopCheckoutUnlinkedLines": "Некоторые товары в корзине не связаны с каталогом магазина, поэтому заказ оформить нельзя: {names}. Удалите их из корзины.",
   "@shopCheckoutUnlinkedLines": {"placeholders": {"names": {"type": "String"}}},
+  "shopPriceChangedTitle": "Цена изменилась",
+  "shopPriceChangedLine": "{name}: {oldPrice} → {newPrice}",
+  "shopPriceChangedNewTotal": "Новая сумма: {total}",
+  "shopPriceChangedConfirm": "Заказать по новой цене",
+  "shopOrderOutOfStock": "{dealer}: сейчас нет в наличии — {items}. Они остались в корзине.",
   "shopOrderPartial": "Заказ {dealer} не принят: {error} Остальные заказы отправлены.",
   "@shopOrderPartial": {"placeholders": {"dealer": {"type": "String"}, "error": {"type": "String"}}},
   "shopOrdersTitle": "Заказы",
@@ -2187,8 +2192,8 @@
   "@shopOrderAddressLine": {"placeholders": {"value": {"type": "String"}}},
   "shopOrderPaymentLine": "Оплата: {value}",
   "@shopOrderPaymentLine": {"placeholders": {"value": {"type": "String"}}},
-  "shopOrderPayCash": "Наличными",
-  "shopOrderPayCard": "Картой",
+  "shopOrderPayCash": "Наличными (при доставке)",
+  "shopOrderPayCard": "Картой (курьеру при доставке)",
   "tradePlitkachi": "Плиточник",
   "tradeShtukatur": "Штукатур",
   "tradeGipsokartonchi": "Гипсокартонщик",

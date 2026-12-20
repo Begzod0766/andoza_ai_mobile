@@ -12,6 +12,7 @@ _OrderLineCreate _$OrderLineCreateFromJson(Map<String, dynamic> json) =>
       productName: json['product_name'] as String,
       unit: json['unit'] as String,
       unitPriceUzs: (json['unit_price_uzs'] as num).toInt(),
+      expectedUnitPriceUzs: (json['expected_unit_price_uzs'] as num?)?.toInt(),
       quantity: json['quantity'] as num,
     );
 
@@ -21,6 +22,7 @@ Map<String, dynamic> _$OrderLineCreateToJson(_OrderLineCreate instance) =>
       'product_name': instance.productName,
       'unit': instance.unit,
       'unit_price_uzs': instance.unitPriceUzs,
+      'expected_unit_price_uzs': ?instance.expectedUnitPriceUzs,
       'quantity': instance.quantity,
     };
 
@@ -65,6 +67,7 @@ _ServerOrder _$ServerOrderFromJson(Map<String, dynamic> json) => _ServerOrder(
   paymentMethod: json['payment_method'] as String?,
   cancelledBy: json['cancelled_by'] as String?,
   cancelReason: json['cancel_reason'] as String?,
+  paymentStatus: json['payment_status'] as String?,
 );
 
 Map<String, dynamic> _$ServerOrderToJson(_ServerOrder instance) =>
@@ -81,6 +84,7 @@ Map<String, dynamic> _$ServerOrderToJson(_ServerOrder instance) =>
       'payment_method': instance.paymentMethod,
       'cancelled_by': instance.cancelledBy,
       'cancel_reason': instance.cancelReason,
+      'payment_status': instance.paymentStatus,
     };
 
 const _$OrderStatusEnumMap = {

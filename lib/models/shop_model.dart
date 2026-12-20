@@ -107,6 +107,16 @@ class Dealer {
 
   @override
   int get hashCode => id.hashCode;
+
+  /// This offer at another unit price (the catalog's, after a price change).
+  Dealer withPrice(int price) => Dealer(
+    id: id,
+    name: name,
+    isOfficial: isOfficial,
+    district: district,
+    deliveryDays: deliveryDays,
+    pricePerUnit: price,
+  );
 }
 
 class CartLine {
@@ -206,4 +216,23 @@ class ShopOrder {
   /// Why the order was cancelled; set only when [currentStep] is
   /// [OrderStep.cancelled] and the server gave a reason.
   final String? cancelReason;
+}
+
+/// A cart line whose catalog price changed since it went into the cart, as a
+/// 409 `price_changed` reports it. [productId] is the material (or furniture)
+/// id, [dealerId] the cart line's dealer.
+class PriceChange {
+  const PriceChange({
+    required this.productId,
+    required this.dealerId,
+    required this.productName,
+    required this.oldPrice,
+    required this.newPrice,
+  });
+
+  final String productId;
+  final String dealerId;
+  final String productName;
+  final int oldPrice;
+  final int newPrice;
 }

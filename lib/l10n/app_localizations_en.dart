@@ -529,11 +529,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopPaymentMethod => 'Payment method';
 
   @override
-  String get shopPaymentCashTitle => 'Cash / by agreement';
+  String get shopPaymentCashTitle => 'Cash (on delivery)';
 
   @override
   String get shopPaymentCashHint =>
-      'Nothing is charged in the app. The seller will contact you to agree on payment: cash on delivery or as agreed.';
+      'Nothing is charged in the app. You pay the courier on delivery.';
 
   @override
   String get shopPlaceOrder => 'Place order';
@@ -2332,6 +2332,27 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shopPriceChangedTitle => 'Prices changed';
+
+  @override
+  String shopPriceChangedLine(String name, String oldPrice, String newPrice) {
+    return '$name: $oldPrice → $newPrice';
+  }
+
+  @override
+  String shopPriceChangedNewTotal(String total) {
+    return 'New total: $total';
+  }
+
+  @override
+  String get shopPriceChangedConfirm => 'Order at the new price';
+
+  @override
+  String shopOrderOutOfStock(String dealer, String items) {
+    return '$dealer: out of stock now — $items. They stay in your cart.';
+  }
+
+  @override
   String shopOrderPartial(String dealer, String error) {
     return 'The order from $dealer was not accepted: $error The other orders were sent.';
   }
@@ -2366,10 +2387,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get shopOrderPayCash => 'Cash';
+  String get shopOrderPayCash => 'Cash (on delivery)';
 
   @override
-  String get shopOrderPayCard => 'Card';
+  String get shopOrderPayCard => 'Card (to the courier on delivery)';
 
   @override
   String get tradePlitkachi => 'Tiler';

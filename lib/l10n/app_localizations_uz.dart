@@ -524,11 +524,11 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopPaymentMethod => 'To\'lov usuli';
 
   @override
-  String get shopPaymentCashTitle => 'Naqd / kelishuv';
+  String get shopPaymentCashTitle => 'Naqd (yetkazganda)';
 
   @override
   String get shopPaymentCashHint =>
-      'Ilovada pul yechilmaydi. Sotuvchi siz bilan bog\'lanib, to\'lovni kelishadi: yetkazishda naqd yoki o\'zaro kelishuv bo\'yicha.';
+      'Ilovada pul yechilmaydi. Buyurtma yetkazilganda kuryerga to\'laysiz.';
 
   @override
   String get shopPlaceOrder => 'Buyurtma berish';
@@ -2329,6 +2329,27 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get shopPriceChangedTitle => 'Narx o\'zgardi';
+
+  @override
+  String shopPriceChangedLine(String name, String oldPrice, String newPrice) {
+    return '$name: $oldPrice → $newPrice';
+  }
+
+  @override
+  String shopPriceChangedNewTotal(String total) {
+    return 'Yangi jami: $total';
+  }
+
+  @override
+  String get shopPriceChangedConfirm => 'Yangi narxda buyurtma berish';
+
+  @override
+  String shopOrderOutOfStock(String dealer, String items) {
+    return '$dealer: hozir do\'konda yo\'q — $items. Ular savatda qoldi.';
+  }
+
+  @override
   String shopOrderPartial(String dealer, String error) {
     return '$dealer buyurtmasi qabul qilinmadi: $error Qolgan buyurtmalar yuborildi.';
   }
@@ -2363,10 +2384,10 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get shopOrderPayCash => 'Naqd';
+  String get shopOrderPayCash => 'Naqd (yetkazganda)';
 
   @override
-  String get shopOrderPayCard => 'Karta';
+  String get shopOrderPayCard => 'Karta (yetkazganda kuryerga)';
 
   @override
   String get tradePlitkachi => 'Plitkachi';
