@@ -112,7 +112,7 @@ har reliz uchun oshadi). Commit odati: `chore: 1.0.0+N (<qisqa izoh>)`.
 
 | Workflow | Qachon | Nima qiladi |
 |---|---|---|
-| `ci.yml` | `main` ga push, har bir PR | `analyze-and-test` (`flutter analyze`, `flutter test`) va `build-android` (debug kalit bilan release APK; Gradle kesh) — parallel |
+| `ci.yml` | `main` ga push, har bir PR | `analyze-and-test` (`flutter analyze --no-fatal-infos`: xato va ogohlantirish CI ni yiqitadi; `flutter test`) va `build-android` (debug kalit bilan release APK; Gradle kesh) — parallel |
 | `ios-check.yml` | Har bir PR; `main` ga push (iOS fayllari o'zgarsa, faqat keshni to'ldirish uchun) | `build-ios-nosign`: imzosiz simulator build. PR'da `lib/`, `ios/`, `pubspec.*`, workflow fayllari o'zgarmasa job **skipped** bo'ladi (bu muvaffaqiyat hisoblanadi). CocoaPods, DerivedData + Swift paketlari keshlanadi; kesh `main`dan barcha PR'larga o'tadi |
 | `ios.yml` | `main` ga push (`lib/`, `ios/`, `pubspec.*` o'zgarsa), qo'lda | Imzolangan IPA va TestFlight'ga yuklash. Server manzillari `API_URL_PROD`, `API_BASE_URL_PROD`, `STUDIO_BASE_URL_PROD` secret'laridan |
 | `release.yml` | `v*` tag, qo'lda | Imzolangan Android AAB (production manzillari bilan). Play'ga avtomatik yuklash hozircha o'chiq |

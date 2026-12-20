@@ -371,6 +371,10 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get shopSelectedRoomNotLoaded =>
+      'Tanlangan xona o\'lchamlari hali yuklanmadi';
+
+  @override
   String get shopAddAllToCart => 'Tanlanganlarni savatga';
 
   @override

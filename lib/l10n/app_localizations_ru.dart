@@ -369,6 +369,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get shopSelectedRoomNotLoaded =>
+      'Размеры выбранной комнаты ещё не загружены';
+
+  @override
   String get shopAddAllToCart => 'Выбранное в корзину';
 
   @override

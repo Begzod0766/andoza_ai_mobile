@@ -443,6 +443,7 @@
       }
     }
   },
+  "shopSelectedRoomNotLoaded": "The selected room's sizes haven't loaded yet",
   "shopAddAllToCart": "Add selected to cart",
   "@shopAddAllToCart": {
     "description": "S2 project materials: sticky button that adds every checked material to the cart."

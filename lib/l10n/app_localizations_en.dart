@@ -376,6 +376,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get shopSelectedRoomNotLoaded =>
+      'The selected room\'s sizes haven\'t loaded yet';
+
+  @override
   String get shopAddAllToCart => 'Add selected to cart';
 
   @override

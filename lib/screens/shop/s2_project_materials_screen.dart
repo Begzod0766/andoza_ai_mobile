@@ -122,11 +122,15 @@ class _S2ProjectMaterialsScreenState
                       ),
                       const SizedBox(width: DesignTokens.spacingSm),
                       Expanded(
+                        // No area while the picked room is still loading:
+                        // nothing is computed for another room meanwhile.
                         child: Text(
-                          l10n.shopMaterialsAutoCalc(
-                            area.toStringAsFixed(1),
-                            stageCount,
-                          ),
+                          area == null
+                              ? l10n.shopSelectedRoomNotLoaded
+                              : l10n.shopMaterialsAutoCalc(
+                                  area.toStringAsFixed(1),
+                                  stageCount,
+                                ),
                           style: DesignTokens.body2.copyWith(
                             color: DesignTokens.textDark,
                           ),

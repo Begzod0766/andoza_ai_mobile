@@ -41,10 +41,10 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # Only errors should fail CI — the codebase carries pre-existing
-      # info/warning lints that are not part of this gate.
+      # Errors and warnings fail CI (main had 0 warnings on 2026-12-20, so a
+      # new one is a regression); info lints are not part of this gate.
       - name: Analyze
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: flutter analyze --no-fatal-infos
 
       - name: Test
         run: flutter test
