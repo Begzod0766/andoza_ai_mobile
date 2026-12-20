@@ -39,23 +39,39 @@ final selectableRoomsProvider = Provider<List<SelectableRoom>>((ref) {
 /// The room id the user explicitly picked in S2's room picker. Null means
 /// "no explicit pick yet" — [_computeAreas] then falls back to whichever
 /// room is globally active, matching the screen's behavior before the
-/// picker existed.
-final selectedShopRoomIdProvider = StateProvider<String?>((ref) => null);
-
-ProjectAreas _computeAreas(Ref ref) {
-  final selectedId = ref.watch(selectedShopRoomIdProvider);
-  if (selectedId != null) {
-    final rooms = ref.watch(selectableRoomsProvider);
-    final selected =
-        rooms.where((r) => r.room.id == selectedId).firstOrNull;
-    if (selected != null) {
-      return computeProjectAreasFromRoomOut(selected.room);
+/// picker existed. A pick whose room is no longer in the user's loaded room
+/// list (deleted elsewhere) is cleared.
+final selectedShopRoomIdProvider = StateProvider<String?>((ref) {
+  ref.listen<AsyncValue<List<Apartment>>>(apartmentsProvider, (_, next) {
+    final id = ref.controller.state;
+    // Only a settled, successful list can say the room is gone.
+    if (id == null || next.isLoading || next.hasError || !next.hasValue) {
+      return;
     }
+    final exists = next.requireValue.any((a) => a.rooms.any((r) => r.id == id));
+    if (!exists) ref.controller.state = null;
+  });
+  return null;
+});
+
+/// The areas Do'kon's quantities are for. Null while a picked room is not
+/// known yet (the room list is loading or failed): quantities then stay
+/// empty rather than being computed for another room (review #08).
+ProjectAreas? _computeAreas(Ref ref) {
+  final selectedId = ref.watch(selectedShopRoomIdProvider);
+  if (selectedId == null) {
+    return computeProjectAreas(
+      ref.watch(activeRoomProvider),
+      plan: ref.watch(activeRoomPlanProvider),
+    );
   }
-  return computeProjectAreas(
-    ref.watch(activeRoomProvider),
-    plan: ref.watch(activeRoomPlanProvider),
-  );
+  final selected = ref
+      .watch(selectableRoomsProvider)
+      .where((r) => r.room.id == selectedId)
+      .firstOrNull;
+  return selected == null
+      ? null
+      : computeProjectAreasFromRoomOut(selected.room);
 }
 
 /// Whether the room's starting condition already excludes [stage] from
@@ -220,7 +236,7 @@ List<Product> _mapToProducts(
       isOfficialDealer: isOfficial,
       imageUrl: catalogImageUrl(m.imageUrl),
       storeId: m.storeId,
-      projectQuantity: !hasRoom ? null : _projectQuantityFor(
+      projectQuantity: !hasRoom || areas == null ? null : _projectQuantityFor(
         category,
         m.unit,
         areas,
@@ -330,13 +346,14 @@ final projectMaterialsProvider = Provider<List<StageMaterialGroup>>((ref) {
 });
 
 /// Total floor area covered by the active project's materials, shown in
-/// S2's green banner ("34.6 m², 4 bosqich").
-final projectMaterialsSummaryProvider = Provider<(double area, int stages)>((
+/// S2's green banner ("34.6 m², 4 bosqich"). The area is null while a picked
+/// room is still loading.
+final projectMaterialsSummaryProvider = Provider<(double? area, int stages)>((
   ref,
 ) {
   final areas = _computeAreas(ref);
   final groups = ref.watch(projectMaterialsProvider);
-  return (areas.floorArea, groups.length);
+  return (areas?.floorArea, groups.length);
 });
 
 /// The one offer we know is real without asking the server: the store that

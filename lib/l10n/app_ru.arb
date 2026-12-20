@@ -443,6 +443,7 @@
       }
     }
   },
+  "shopSelectedRoomNotLoaded": "Размеры выбранной комнаты ещё не загружены",
   "shopAddAllToCart": "Выбранное в корзину",
   "@shopAddAllToCart": {
     "description": "S2 project materials: sticky button that adds every checked material to the cart."

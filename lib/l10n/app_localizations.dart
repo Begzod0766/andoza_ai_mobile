@@ -766,6 +766,12 @@ abstract class AppLocalizations {
   /// **'App loyihangiz asosida avtomatik hisobladi — {area} m², {count} bosqich'**
   String shopMaterialsAutoCalc(String area, int count);
 
+  /// S2 project materials: shown in the green banner instead of the area while the picked room's data is still loading (or failed); no quantities are computed until then.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tanlangan xona o\'lchamlari hali yuklanmadi'**
+  String get shopSelectedRoomNotLoaded;
+
   /// S2 project materials: sticky button that adds every checked material to the cart.
   ///
   /// In uz, this message translates to:
