@@ -8,7 +8,7 @@ O'zbekistonda uy ta'miri uchun andoza.ai platformasining Android va iOS ilovasi
 
 Do'kon va usta egalari uchun alohida biznes bo'limi ham bor.
 
-Backend va veb-studiya: [`andoza_ai`](https://github.com/Begzod10/andoza_ai) reposi.
+Backend va veb-studiya: [`andoza_ai`](https://github.com/Begzod0766/andoza_ai) reposi.
 
 ## Tez boshlash
 

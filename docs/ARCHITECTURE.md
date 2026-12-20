@@ -1,7 +1,7 @@
 # andoza.ai mobil ilovasi: arxitektura
 
 andoza.ai'ning Android va iOS ilovasi (Flutter). Backend va veb-studiya alohida
-repoda: [`andoza_ai`](https://github.com/Begzod10/andoza_ai) (FastAPI + React).
+repoda: [`andoza_ai`](https://github.com/Begzod0766/andoza_ai) (FastAPI + React).
 Bu ilova o'sha backend'ning mobil klienti. 3D studiya esa ilova ichida
 WebView orqali veb-studiyadan ochiladi.
 
