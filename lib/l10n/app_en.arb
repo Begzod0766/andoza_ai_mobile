@@ -983,6 +983,11 @@
   "@orderStepDelivered": {
     "description": "Order status: order delivered."
   },
+  "orderStepCancelled": "Cancelled",
+  "orderStepUnknown": "Status unknown",
+  "orderCancelReason": "Reason: {reason}",
+  "orderCancelledMessage": "This order was cancelled.",
+  "orderUnknownStatusMessage": "We couldn't show this order's status. Please update the app.",
   "profileSavedDesignsEmptyTitle": "No saved designs",
   "@profileSavedDesignsEmptyTitle": {
     "description": "E11 saved designs: empty state title ('No saved designs')."

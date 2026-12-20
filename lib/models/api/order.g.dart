@@ -63,6 +63,8 @@ _ServerOrder _$ServerOrderFromJson(Map<String, dynamic> json) => _ServerOrder(
   deliveryAddress: json['delivery_address'] as String?,
   phone: json['phone'] as String?,
   paymentMethod: json['payment_method'] as String?,
+  cancelledBy: json['cancelled_by'] as String?,
+  cancelReason: json['cancel_reason'] as String?,
 );
 
 Map<String, dynamic> _$ServerOrderToJson(_ServerOrder instance) =>
@@ -77,6 +79,8 @@ Map<String, dynamic> _$ServerOrderToJson(_ServerOrder instance) =>
       'delivery_address': instance.deliveryAddress,
       'phone': instance.phone,
       'payment_method': instance.paymentMethod,
+      'cancelled_by': instance.cancelledBy,
+      'cancel_reason': instance.cancelReason,
     };
 
 const _$OrderStatusEnumMap = {
@@ -84,5 +88,6 @@ const _$OrderStatusEnumMap = {
   OrderStatus.gathering: 'gathering',
   OrderStatus.onTheWay: 'on_the_way',
   OrderStatus.delivered: 'delivered',
+  OrderStatus.cancelled: 'cancelled',
   OrderStatus.unknown: 'unknown',
 };

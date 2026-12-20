@@ -59,6 +59,7 @@ ShopOrder serverOrderToShopOrder(ServerOrder o) => ShopOrder(
   currentStep: _statusToStep(o.status),
   dealerName: o.dealerName,
   createdAt: o.createdAt,
+  cancelReason: o.status == OrderStatus.cancelled ? o.cancelReason : null,
 );
 
 CartLine _serverLineToCartLine(ServerOrderLine l, String dealerName) {
@@ -91,5 +92,7 @@ OrderStep _statusToStep(OrderStatus status) => switch (status) {
   OrderStatus.gathering => OrderStep.gathering,
   OrderStatus.onTheWay => OrderStep.onTheWay,
   OrderStatus.delivered => OrderStep.delivered,
-  OrderStatus.unknown => OrderStep.accepted,
+  OrderStatus.cancelled => OrderStep.cancelled,
+  // A status this build predates: say so rather than pretend it was accepted.
+  OrderStatus.unknown => OrderStep.unknown,
 };

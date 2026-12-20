@@ -934,6 +934,24 @@ class AppLocalizationsUz extends AppLocalizations {
   String get orderStepDelivered => 'Yetkazildi';
 
   @override
+  String get orderStepCancelled => 'Bekor qilindi';
+
+  @override
+  String get orderStepUnknown => 'Holat aniqlanmadi';
+
+  @override
+  String orderCancelReason(String reason) {
+    return 'Sabab: $reason';
+  }
+
+  @override
+  String get orderCancelledMessage => 'Bu buyurtma bekor qilingan.';
+
+  @override
+  String get orderUnknownStatusMessage =>
+      'Buyurtma holatini ko\'rsatib bo\'lmadi. Ilovani yangilang.';
+
+  @override
   String get profileSavedDesignsEmptyTitle => 'Saqlangan dizayn yo\'q';
 
   @override

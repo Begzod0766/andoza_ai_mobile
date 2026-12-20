@@ -17,6 +17,11 @@ enum OrderStatus {
   @JsonValue('delivered')
   delivered,
 
+  /// Cancelled by the buyer, the shop or an administrator (final). The order
+  /// then carries `cancelled_by` and `cancel_reason`.
+  @JsonValue('cancelled')
+  cancelled,
+
   /// Fallback for any status the backend adds that this client build predates.
   /// Deserialization maps unknown strings here instead of throwing.
   unknown,
@@ -70,6 +75,10 @@ abstract class ServerOrder with _$ServerOrder {
     @JsonKey(name: 'delivery_address') String? deliveryAddress,
     String? phone,
     @JsonKey(name: 'payment_method') String? paymentMethod,
+    /// Who cancelled it: `buyer`, `seller` or `admin`; null unless cancelled.
+    @JsonKey(name: 'cancelled_by') String? cancelledBy,
+    /// Why it was cancelled, written by whoever cancelled it.
+    @JsonKey(name: 'cancel_reason') String? cancelReason,
   }) = _ServerOrder;
 
   factory ServerOrder.fromJson(Map<String, dynamic> json) =>

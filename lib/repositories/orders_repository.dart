@@ -30,13 +30,33 @@ class OrdersRepository {
     );
   }
 
-  /// The current user's orders, newest first.
-  Future<List<ServerOrder>> listOrders() {
-    return _client.get<List<ServerOrder>>(
-      '/orders',
-      fromJson: (json) => (json as List<dynamic>)
-          .map((e) => ServerOrder.fromJson(e as Map<String, dynamic>))
-          .toList(),
-    );
+  /// Orders asked for per page: the backend's maximum (`per_page` ≤ 100).
+  static const pageSize = 100;
+
+  /// Pages read at most (2 000 orders), so a server that never returns a
+  /// short page cannot keep the app fetching forever.
+  static const maxPages = 20;
+
+  /// The current user's orders, newest first. `GET /orders` is paged (`page`
+  /// from 1, a plain list each time); this reads pages until one comes back
+  /// shorter than [pageSize] or [maxPages] is reached. An order that shows up
+  /// on two pages (a new order shifted the list between reads) is kept once.
+  Future<List<ServerOrder>> listOrders() async {
+    final orders = <ServerOrder>[];
+    final seen = <String>{};
+    for (var page = 1; page <= maxPages; page++) {
+      final batch = await _client.get<List<ServerOrder>>(
+        '/orders',
+        queryParameters: {'page': page, 'per_page': pageSize},
+        fromJson: (json) => (json as List<dynamic>)
+            .map((e) => ServerOrder.fromJson(e as Map<String, dynamic>))
+            .toList(),
+      );
+      for (final o in batch) {
+        if (seen.add(o.id)) orders.add(o);
+      }
+      if (batch.length < pageSize) break;
+    }
+    return orders;
   }
 }
