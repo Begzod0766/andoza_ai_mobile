@@ -6,6 +6,7 @@ import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
 import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/business_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/shop_products_screen.dart';
+import 'package:tamir_uy_mobile_flutter/utils/wallpaper_brightness.dart';
 
 class _FakeRepo implements BusinessRepository {
   final calls = <String>[];
@@ -65,7 +66,7 @@ class _FakeRepo implements BusinessRepository {
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
-    bool autoBrightness = false,
+    WallpaperBrightnessMode? brightnessMode,
   }) async {
     calls.add('update-wp $id name=$name');
     return wallpapers.first;

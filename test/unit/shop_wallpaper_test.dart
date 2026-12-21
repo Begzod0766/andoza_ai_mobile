@@ -100,11 +100,23 @@ void main() {
       expect(brightnessField(1.0), '1.00');
     });
 
-    test('the preview matrix scales the colour channels and keeps alpha', () {
-      final m = brightnessPreviewMatrix(1.6);
-      expect(m.length, 20);
-      expect([m[0], m[6], m[12], m[18]], [1.6, 1.6, 1.6, 1.0]);
-      expect(brightnessPreviewMatrix(0.6)[0], 0.6);
+    test('the preview curve matches the server (andoza_ai#604 values)', () {
+      expect(brightnessLut(1.6)[147], 227);
+      expect(brightnessLut(1.6)[190], 248);
+      expect(brightnessLut(1.6)[255], 254);
+      expect(brightnessLut(1.8)[255], 255);
+      expect(brightnessLut(1.3)[220], 245);
+      expect(brightnessLut(0.6)[200], 120);
+      // The case the review measured: a plain multiply gave 253.
+      expect(brightnessLut(1.55)[163], 235);
+      expect(brightnessLut(1.0)[163], 163);
+      expect(brightnessLut(1.0).length, 256);
+    });
+
+    test('the curve is applied to R, G and B and keeps alpha', () {
+      final lut = brightnessLut(1.55);
+      final out = applyBrightnessLut(Uint8List.fromList([163, 100, 0, 77]), lut);
+      expect(out, [235, 155, 0, 77]);
     });
 
     test('the percent label', () {
@@ -212,9 +224,42 @@ void main() {
 
     test('updateWallpaper can go back to the server suggestion', () async {
       adapter.body = _json(_row);
-      await repo.updateWallpaper('w1', autoBrightness: true);
+      await repo.updateWallpaper('w1', brightnessMode: WallpaperBrightnessMode.auto);
       final form = adapter.last!.data as FormData;
-      expect(Map.fromEntries(form.fields), {'auto_brightness': 'true'});
+      expect(Map.fromEntries(form.fields), {'brightness_mode': 'auto'});
+    });
+
+    test('updateWallpaper can mark the current value manual without a value', () async {
+      adapter.body = _json(_row);
+      await repo.updateWallpaper('w1', brightnessMode: WallpaperBrightnessMode.manual);
+      final form = adapter.last!.data as FormData;
+      expect(Map.fromEntries(form.fields), {'brightness_mode': 'manual'});
+    });
+
+    test('addWallpaper sends brightness_mode with a manual value', () async {
+      adapter.body = _json(_row);
+      adapter.code = 201;
+      await repo.addWallpaper(
+        bytes: [1],
+        filename: 'a.jpg',
+        contentType: 'image/jpeg',
+        name: 'Gul',
+        priceUzs: 120000,
+        widthCm: 106.5,
+        totalLengthM: 10,
+        brightness: 1.0,
+        brightnessMode: WallpaperBrightnessMode.manual,
+      );
+      final fields = Map.fromEntries((adapter.last!.data as FormData).fields);
+      expect(fields['brightness'], '1.00');
+      expect(fields['brightness_mode'], 'manual');
+    });
+
+    test('autoWallpaperBrightness sends the wallpaper id when editing', () async {
+      adapter.body = '{"brightness": 1.2}';
+      await repo.autoWallpaperBrightness([1], wallpaperId: 'w1');
+      final form = adapter.last!.data as FormData;
+      expect(Map.fromEntries(form.fields), {'wallpaper_id': 'w1'});
     });
 
     test('deleteWallpaper DELETEs', () async {
