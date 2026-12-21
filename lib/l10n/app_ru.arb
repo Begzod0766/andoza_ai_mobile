@@ -2606,7 +2606,6 @@
   "quickRoomOpenings": "Добавить двери и окна",
   "quickRoomOpeningsHint": "Необязательно: уточнит смету по каждой стене",
   "quickRoomDrawShape": "Комната не прямоугольная? Нарисуйте форму",
-  "quickRoomViewSmeta": "Посмотреть смету",
   "quickRoomStartDesign": "Начать дизайн (3D)",
   "templatesTitle": "Готовый шаблон",
   "templatesFlatHeader": "Вся квартира (коробка)",

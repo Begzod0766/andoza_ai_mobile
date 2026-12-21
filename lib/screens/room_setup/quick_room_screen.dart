@@ -174,11 +174,6 @@ class _QuickRoomScreenState extends ConsumerState<QuickRoomScreen> {
     });
   }
 
-  void _viewSmeta() {
-    setUpRectRoom(ref, _plan, name: _roomName);
-    context.go('/estimation/e1');
-  }
-
   Future<void> _startDesign() async {
     setUpRectRoom(ref, _plan, name: _roomName);
     setState(() => _saving = true);
@@ -395,33 +390,22 @@ class _QuickRoomScreenState extends ConsumerState<QuickRoomScreen> {
                 DesignTokens.screenPaddingHorizontal,
                 DesignTokens.spacingMd,
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: DesignTokens.buttonHeightLarge,
-                    child: ElevatedButton(
-                      onPressed: _valid && !_saving ? _viewSmeta : null,
-                      child: Text(l10n.quickRoomViewSmeta),
-                    ),
-                  ),
-                  const SizedBox(height: DesignTokens.spacingSm),
-                  SizedBox(
-                    width: double.infinity,
-                    child: OutlinedButton.icon(
-                      onPressed: _valid && !_saving ? _startDesign : null,
-                      icon: _saving
-                          ? const SizedBox(
-                              width: 16,
-                              height: 16,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.view_in_ar_outlined),
-                      label: Text(l10n.quickRoomStartDesign),
-                    ),
-                  ),
-                ],
+              // The Studio is the one next step: the estimate is built there
+              // (the «Smetani ko'rish» shortcut was removed, 2026-12-21).
+              child: SizedBox(
+                width: double.infinity,
+                height: DesignTokens.buttonHeightLarge,
+                child: ElevatedButton.icon(
+                  onPressed: _valid && !_saving ? _startDesign : null,
+                  icon: _saving
+                      ? const SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.view_in_ar_outlined),
+                  label: Text(l10n.quickRoomStartDesign),
+                ),
               ),
             ),
           ),

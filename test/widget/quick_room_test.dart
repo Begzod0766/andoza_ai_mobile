@@ -128,15 +128,18 @@ void main() {
     expect(find.text('14.4 m²'), findsOneWidget);
   });
 
-  testWidgets('a size out of range says why and the estimate waits', (
+  testWidgets('a size out of range says why and the Studio waits', (
     tester,
   ) async {
     await _pump(tester);
     await tester.enterText(find.byKey(QuickRoomScreen.widthKey), '25');
     await tester.pumpAndSettle();
     expect(find.text(l10n.quickRoomOutOfRange('1', '10')), findsOneWidget);
-    final button = tester.widget<ElevatedButton>(
-      find.widgetWithText(ElevatedButton, l10n.quickRoomViewSmeta),
+    final button = tester.widget<ButtonStyleButton>(
+      find.ancestor(
+        of: find.text(l10n.quickRoomStartDesign),
+        matching: find.bySubtype<ButtonStyleButton>(),
+      ),
     );
     expect(button.onPressed, isNull);
   });
@@ -164,29 +167,28 @@ void main() {
     expect(_field(tester, QuickRoomScreen.heightKey), '3.0');
   });
 
-  testWidgets('"Smetani ko\'rish" sets up the room and opens the estimate', (
+  testWidgets('the form has no «Smetani ko\'rish» button, only the Studio', (
     tester,
   ) async {
-    final container = await _pump(tester);
-    await tester.enterText(find.byKey(QuickRoomScreen.widthKey), '3.2');
-    await tester.pumpAndSettle();
-    await _tapText(tester, l10n.quickRoomViewSmeta);
-    expect(find.text('E1'), findsOneWidget);
-    final plan = container.read(activeRoomPlanProvider)!;
-    expect(plan.isAxisAlignedRect, isTrue);
-    expect(plan.boundingSize.width, closeTo(3.2, 1e-9));
-    expect(plan.boundingSize.length, closeTo(4.0, 1e-9));
-    expect(plan.ceilingHeightM, closeTo(2.7, 1e-9));
-    expect(plan.roomType, 'yotoqxona');
-    expect(container.read(activeRoomProvider), isNotNull);
+    await _pump(tester);
+    expect(find.text("Smetani ko'rish"), findsNothing);
+    expect(find.text(l10n.quickRoomStartDesign), findsOneWidget);
   });
 
   testWidgets('"Bezashni boshlash" saves the room and opens the Studio', (
     tester,
   ) async {
     final container = await _pump(tester);
+    await tester.enterText(find.byKey(QuickRoomScreen.widthKey), '3.2');
+    await tester.pumpAndSettle();
     await _tapText(tester, l10n.quickRoomStartDesign);
     expect(find.textContaining('STUDIO r42'), findsOneWidget);
+    final plan = container.read(activeRoomPlanProvider)!;
+    expect(plan.isAxisAlignedRect, isTrue);
+    expect(plan.boundingSize.width, closeTo(3.2, 1e-9));
+    expect(plan.boundingSize.length, closeTo(4.0, 1e-9));
+    expect(plan.ceilingHeightM, closeTo(2.7, 1e-9));
+    expect(plan.roomType, 'yotoqxona');
     final fake =
         container.read(roomPersistenceProvider.notifier) as _FakePersistence;
     expect(fake.saves, 1);

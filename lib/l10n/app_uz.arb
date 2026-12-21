@@ -3556,10 +3556,6 @@
   "@quickRoomDrawShape": {
     "description": "Link to the drawing screen for non-rectangular rooms"
   },
-  "quickRoomViewSmeta": "Smetani ko'rish",
-  "@quickRoomViewSmeta": {
-    "description": "Primary button: see the estimate"
-  },
   "quickRoomStartDesign": "Bezashni boshlash (3D)",
   "@quickRoomStartDesign": {
     "description": "Secondary button: open the 3D Studio"

@@ -6076,12 +6076,6 @@ abstract class AppLocalizations {
   /// **'Xona to\'rtburchak emasmi? Shaklini chizing'**
   String get quickRoomDrawShape;
 
-  /// Primary button: see the estimate
-  ///
-  /// In uz, this message translates to:
-  /// **'Smetani ko\'rish'**
-  String get quickRoomViewSmeta;
-
   /// Secondary button: open the 3D Studio
   ///
   /// In uz, this message translates to:

@@ -3321,9 +3321,6 @@ class AppLocalizationsUz extends AppLocalizations {
       'Xona to\'rtburchak emasmi? Shaklini chizing';
 
   @override
-  String get quickRoomViewSmeta => 'Smetani ko\'rish';
-
-  @override
   String get quickRoomStartDesign => 'Bezashni boshlash (3D)';
 
   @override

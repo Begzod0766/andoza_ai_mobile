@@ -2606,7 +2606,6 @@
   "quickRoomOpenings": "Add doors and windows",
   "quickRoomOpeningsHint": "Optional: refines the estimate wall by wall",
   "quickRoomDrawShape": "Not a rectangle? Draw its shape",
-  "quickRoomViewSmeta": "See the estimate",
   "quickRoomStartDesign": "Start designing (3D)",
   "templatesTitle": "Ready-made template",
   "templatesFlatHeader": "Whole flat (bare shell)",
