@@ -460,6 +460,25 @@ void main() {
       expect(prefs.getString(appModePrefKey), 'usta');
     });
 
+    testWidgets('the chip shows the picked mode at once, with a spinner, until it lands', (t) async {
+      // Simulator QA 2026-12-21: the switch waits for the sheet to slide away
+      // and Home to rebuild, and the chip kept the old mode meanwhile, so the
+      // tap looked lost.
+      final c = await _pumpApp(t, roles: both, prefs: {modeHintShownKey: true});
+      await t.tap(chip);
+      await t.pumpAndSettle();
+      await t.tap(find.descendant(of: find.byType(ModeSwitcherSheet), matching: find.text(l10n.appModeUsta)));
+      await t.pump(); // the pop has started; the sheet is still sliding away
+      await t.pump(const Duration(milliseconds: 50));
+      expect(c.read(appModeProvider), AppMode.seller, reason: 'not switched yet');
+      expect(find.descendant(of: chip, matching: find.text(l10n.appModeUsta)), findsOneWidget);
+      expect(find.descendant(of: chip, matching: find.byType(CircularProgressIndicator)), findsOneWidget);
+      await t.pumpAndSettle();
+      expect(c.read(appModeProvider), AppMode.usta);
+      expect(find.descendant(of: chip, matching: find.text(l10n.appModeUsta)), findsOneWidget);
+      expect(find.descendant(of: chip, matching: find.byType(CircularProgressIndicator)), findsNothing);
+    });
+
     testWidgets('shop owner picks buyer: buyer Home keeps the switcher', (t) async {
       await _pumpApp(t, roles: _shopOwner, prefs: {modeHintShownKey: true});
       await t.tap(chip);

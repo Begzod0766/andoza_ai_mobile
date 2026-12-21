@@ -6,7 +6,8 @@ import '../common/app_image.dart';
 /// Project card thumbnail: shows a real screenshot of the room's 3D Studio
 /// scene ([imageUrl]) when one has been captured, otherwise falls back to a
 /// stylized isometric room placeholder — small trapezoid floor + angled wall
-/// + a window cutout, with a "SCAN" badge on the large variant. Also falls
+/// + a window cutout. The large variant shows a "SKAN" badge when [scanned]
+/// (a LiDAR room; a drawn room has none, simulator QA 2026-12-21). Also falls
 /// back on a failed/loading image. Falls back to a flat gradient square when
 /// [detailed] is false (too small at list-row thumbnail size for the
 /// isometric detail to read).
@@ -17,12 +18,14 @@ class RoomThumbnail extends StatelessWidget {
     this.borderRadius = DesignTokens.radiusLg,
     this.detailed = true,
     this.imageUrl,
+    this.scanned = false,
   });
 
   final double height;
   final double borderRadius;
   final bool detailed;
   final String? imageUrl;
+  final bool scanned;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +51,7 @@ class RoomThumbnail extends StatelessWidget {
                     placeholder: _placeholder(),
                     errorWidget: _placeholder(),
                   ),
-                  if (detailed) _scanBadge(),
+                  if (detailed && scanned) _scanBadge(),
                 ],
               )
             : _placeholder(),
@@ -106,7 +109,7 @@ class RoomThumbnail extends StatelessWidget {
             child: Container(color: const Color(0xFF7FA3BE)),
           ),
         ),
-        _scanBadge(),
+        if (scanned) _scanBadge(),
       ],
     );
   }

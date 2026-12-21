@@ -33,15 +33,27 @@ Future<void> switchAppMode(BuildContext context, WidgetRef ref, AppMode m) {
 
 /// «Sotuvchi ▾»: the current mode at the top of Home, for accounts with more
 /// than one mode. Opens [ModeSwitcherSheet].
-class ModeSwitcherChip extends ConsumerWidget {
+class ModeSwitcherChip extends ConsumerStatefulWidget {
   const ModeSwitcherChip({super.key, required this.modes});
 
   final List<AppMode> modes;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ModeSwitcherChip> createState() => _ModeSwitcherChipState();
+}
+
+class _ModeSwitcherChipState extends ConsumerState<ModeSwitcherChip> {
+  /// The mode just picked, shown at once while the sheet slides away and Home
+  /// is rebuilt (simulator QA 2026-12-21: the old mode stayed on the chip for
+  /// a second or more, so the tap looked lost).
+  AppMode? _pending;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final mode = ref.watch(appModeProvider);
+    final current = ref.watch(appModeProvider);
+    final pending = _pending == current ? null : _pending;
+    final mode = pending ?? current;
     return Semantics(
       button: true,
       label: '${l10n.appModeSwitcherTooltip}: ${modeName(l10n, mode)}',
@@ -51,7 +63,7 @@ class ModeSwitcherChip extends ConsumerWidget {
         shape: const StadiumBorder(),
         child: InkWell(
           customBorder: const StadiumBorder(),
-          onTap: () => _open(context, ref),
+          onTap: pending != null ? null : _open,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 40),
             child: Padding(
@@ -68,7 +80,19 @@ class ModeSwitcherChip extends ConsumerWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const Icon(Icons.expand_more, size: 20, color: DesignTokens.primaryBlue),
+                  if (pending != null)
+                    const Padding(
+                      padding: EdgeInsets.all(3),
+                      child: SizedBox.square(
+                        dimension: 14,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: DesignTokens.primaryBlue,
+                        ),
+                      ),
+                    )
+                  else
+                    const Icon(Icons.expand_more, size: 20, color: DesignTokens.primaryBlue),
                 ],
               ),
             ),
@@ -78,13 +102,13 @@ class ModeSwitcherChip extends ConsumerWidget {
     );
   }
 
-  Future<void> _open(BuildContext context, WidgetRef ref) async {
+  Future<void> _open() async {
     // Above the shell's bottom bar, so it cannot swallow the sheet's taps.
     final navigator = Navigator.of(context, rootNavigator: true);
     // showModalBottomSheet, but keeping the route: its `completed` future is
     // what tells when the sheet has finished sliding away.
     final route = ModalBottomSheetRoute<AppMode>(
-      builder: (_) => ModeSwitcherSheet(modes: modes, current: ref.read(appModeProvider)),
+      builder: (_) => ModeSwitcherSheet(modes: widget.modes, current: ref.read(appModeProvider)),
       capturedThemes: InheritedTheme.capture(from: context, to: navigator.context),
       barrierLabel: MaterialLocalizations.of(context).scrimLabel,
       showDragHandle: true,
@@ -92,12 +116,17 @@ class ModeSwitcherChip extends ConsumerWidget {
     );
     final picked = await navigator.push(route);
     if (picked == null || picked == ref.read(appModeProvider)) return;
+    if (mounted) setState(() => _pending = picked);
     // The pop only starts the sheet's exit animation. Swapping the whole Home
     // and bottom menu during it took the frames of that animation, so the
     // sheet froze half-way (mode-switch jank, 2026-12-09): switch after it.
-    await route.completed;
-    if (!context.mounted) return;
-    await switchAppMode(context, ref, picked);
+    try {
+      await route.completed;
+      if (!mounted) return;
+      await switchAppMode(context, ref, picked);
+    } finally {
+      if (mounted) setState(() => _pending = null);
+    }
   }
 }
 

@@ -21,6 +21,7 @@ _RoomOut _$RoomOutFromJson(Map<String, dynamic> json) => _RoomOut(
   perimeter: (json['perimeter'] as num?)?.toDouble(),
   openingsCount: (json['openings_count'] as num?)?.toInt() ?? 0,
   thumbnailUrl: json['thumbnail_url'] as String?,
+  scanned: _hasRoomScan(json, 'room_scan') as bool? ?? false,
   updatedAt: DateTime.parse(json['updated_at'] as String),
 );
 

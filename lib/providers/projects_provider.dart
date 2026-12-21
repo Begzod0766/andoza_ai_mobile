@@ -56,6 +56,7 @@ ProjectItem _apartmentToProject(Apartment a) {
     )],
     studioRoomId: rooms.isNotEmpty ? rooms.first.id : null,
     thumbnailUrl: rooms.isNotEmpty ? rooms.first.thumbnailUrl : null,
+    scanned: rooms.isNotEmpty && rooms.first.scanned,
     floorArea: measured.isEmpty ? null : measured.fold<double>(0, (s, v) => s + v),
     // A saved room with no layout yet has 0 models — known, not unknown.
     furnitureCount: rooms.isEmpty
