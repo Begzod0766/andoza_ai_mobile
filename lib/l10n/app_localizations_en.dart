@@ -1966,8 +1966,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wallpaperBrightness => 'Brightness';
 
   @override
+  String get wallpaperRapport => 'Pattern repeat (cm)';
+
+  @override
+  String get wallpaperRapportHint =>
+      'Enter the vertical distance between repeats. Leave blank if unknown.';
+
+  @override
+  String get wallpaperRapportInvalid => 'Enter a value from 1 to 200 cm.';
+
+  @override
+  String get wallpaperWidthHint =>
+      'Enter the actual roll width. It sets the width of the pattern on the wall.';
+
+  @override
+  String get wallpaperPreserveTone => 'Photo brightness (100%)';
+
+  @override
+  String get wallpaperHighGain =>
+      'Auto can wash out grey and silver tones. Choose 100% if the pattern fades.';
+
+  @override
   String get wallpaperBrightnessHint =>
-      'The server picks the brightness from the photo. If the colour does not match the roll in your hands, slide. An approved wallpaper is not sent back to review.';
+      'Match the actual wallpaper. At 100%, the photo keeps its brightness.';
 
   @override
   String get wallpaperBrightnessReset => 'Reset';

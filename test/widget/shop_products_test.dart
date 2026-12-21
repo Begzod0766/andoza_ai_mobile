@@ -63,6 +63,7 @@ class _FakeRepo implements BusinessRepository {
     int? priceUzs,
     double? widthCm,
     double? totalLengthM,
+    double? rapportCm,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,

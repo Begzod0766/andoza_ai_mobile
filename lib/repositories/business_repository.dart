@@ -228,6 +228,7 @@ class BusinessRepository {
     required int priceUzs,
     required double widthCm,
     required double totalLengthM,
+    double? rapportCm,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
@@ -244,6 +245,7 @@ class BusinessRepository {
           'price_uzs': priceUzs.toString(),
           'width_cm': widthCm.toString(),
           'total_length_m': totalLengthM.toString(),
+          'rapport_cm': ?rapportCm?.toString(),
           if (brightness != null) 'brightness': brightnessField(brightness),
           'brightness_mode': ?brightnessMode?.wire,
         },
@@ -261,6 +263,7 @@ class BusinessRepository {
     int? priceUzs,
     double? widthCm,
     double? totalLengthM,
+    double? rapportCm,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
@@ -278,6 +281,7 @@ class BusinessRepository {
           'price_uzs': ?priceUzs?.toString(),
           'width_cm': ?widthCm?.toString(),
           'total_length_m': ?totalLengthM?.toString(),
+          'rapport_cm': ?rapportCm?.toString(),
           // «auto» goes back to the server's suggestion (never with brightness);
           // «manual» alone marks the current value manual without a rewrite.
           if (brightness != null && brightnessMode != WallpaperBrightnessMode.auto)

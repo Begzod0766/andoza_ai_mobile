@@ -45,6 +45,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   late final TextEditingController _price;
   late final TextEditingController _width;
   late final TextEditingController _length;
+  late final TextEditingController _rapport;
   XFile? _photo;
   List<int>? _photoBytes;
 
@@ -57,6 +58,9 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   late double _brightness; // the seller's «Yorqinlik», 1.0 = as photographed
   // «Avto»: the server picks the brightness (only ever lighter). The value is
   // asked for the exact picture the upload will send, cleaned or original.
+  // At 150% the highlight curve already compresses neutral midtones.
+  static const _strongGain = 1.5;
+  bool _brightnessChosen = false;
   late bool _isAuto;
   double? _autoValue;
   bool _autoLoading = false;
@@ -79,8 +83,9 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     _price = TextEditingController(text: w?.priceUzs == null ? '' : formatAmount(w!.priceUzs!));
     _width = TextEditingController(text: w?.widthCm == null ? '' : _fmt(w!.widthCm!));
     _length = TextEditingController(text: w?.totalLengthM == null ? '' : _fmt(w!.totalLengthM!));
+    _rapport = TextEditingController(text: w?.rapportCm == null ? '' : _fmt(w!.rapportCm!));
     _brightness = snapBrightness(w?.brightness ?? 1.0);
-    _isAuto = w == null || w.brightnessIsAuto;
+    _isAuto = w?.brightnessIsAuto ?? false;
     _autoValue = w?.brightnessAuto;
   }
 
@@ -107,19 +112,25 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   }
 
   /// Asks the server's suggestion for the picture that would be sent now and,
-  /// in «Avto», moves the slider to it. Failing never blocks saving: the
-  /// server still applies its suggestion to a new photo left on «Avto».
+  /// in «Avto», moves the slider to it. Until a suggestion arrives, keep
+  /// the visible brightness so saving never opts into an unseen correction.
   Future<void> _refreshAuto() async {
     final bytes = _sendCleaned ? _cleaned : _photoBytes;
     if (bytes == null) return;
     final key = _sendCleaned;
+    // A cached selection also supersedes an in-flight request for the other image.
+    final run = ++_autoRun;
     final known = _autoByCleaned[key];
     if (known != null) {
       setState(() => _useAuto(known));
       return;
     }
-    final run = ++_autoRun;
-    setState(() => _autoLoading = true);
+    setState(() {
+      _autoLoading = true;
+      _autoValue = null;
+      if (_isAuto) _brightness = 1.0;
+      _isAuto = false;
+    });
     double? value;
     try {
       final png = !key && (_photo?.name ?? _photo?.path ?? '').toLowerCase().endsWith('.png');
@@ -143,7 +154,12 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
   }
 
   void _useAuto(double value) {
+    _autoLoading = false;
     _autoValue = snapBrightness(value);
+    if (!_brightnessChosen) {
+      _isAuto = _autoValue! < _strongGain;
+      _brightness = 1.0;
+    }
     if (_isAuto) _brightness = _autoValue!;
   }
 
@@ -153,6 +169,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     _price.dispose();
     _width.dispose();
     _length.dispose();
+    _rapport.dispose();
     super.dispose();
   }
 
@@ -173,8 +190,14 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     return v != null && v >= 1 && v <= 50;
   }
 
+  bool get _rapportOk {
+    if (_rapport.text.trim().isEmpty) return true;
+    final v = _num(_rapport.text);
+    return v != null && v >= 1 && v <= 200;
+  }
+
   bool get _valid =>
-      !_cleaning && _nameOk && _priceOk && _widthOk && _lengthOk && (_editing != null || _photo != null);
+      !_cleaning && _nameOk && _priceOk && _widthOk && _lengthOk && _rapportOk && (_editing != null || _photo != null);
 
   bool get _sendCleaned => _useCleaned && _cleaned != null;
 
@@ -199,12 +222,12 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       _cleaned = null;
       _cleaning = true;
       _cleanFailed = false;
-      // A new picture: back to «Avto», its value comes after the cleanup.
+      _brightnessChosen = false;
       _autoByCleaned.clear();
       _autoRun++;
       _autoValue = null;
       _autoLoading = false;
-      _isAuto = true;
+      _isAuto = false;
       _brightness = 1.0;
       _useCleaned = true;
     });
@@ -238,6 +261,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       final price = _priceValue!;
       final width = _num(_width.text)!;
       final length = _num(_length.text)!;
+      final rapport = _num(_rapport.text);
       final png = (_photo?.name ?? _photo?.path ?? '').toLowerCase().endsWith('.png');
       final photoType = png ? 'image/png' : 'image/jpeg';
       // The cleaned picture is always a JPEG; the photo it came from goes along.
@@ -258,6 +282,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           name: name,
           priceUzs: price,
           widthCm: width,
+          rapportCm: rapport,
           totalLengthM: length,
           brightness: send.brightness,
           brightnessMode: send.mode,
@@ -273,6 +298,8 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           name: name == w.name ? null : name,
           priceUzs: price == w.priceUzs ? null : price,
           widthCm: width == w.widthCm ? null : width,
+          // PATCH distinguishes omitted (unchanged) from zero (clear).
+          rapportCm: rapport == w.rapportCm ? null : (rapport ?? 0.0),
           totalLengthM: length == w.totalLengthM ? null : length,
           brightness: send.brightness,
           brightnessMode: send.mode,
@@ -373,7 +400,10 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
         onSelectionChanged: _busy
             ? null
             : (v) {
-                setState(() => _useCleaned = v.first);
+                setState(() {
+                  _useCleaned = v.first;
+                  if (_isAuto) _brightnessChosen = false;
+                });
                 _refreshAuto();
               },
       ),
@@ -392,42 +422,19 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
 
   List<Widget> _brightnessControls(AppLocalizations l10n) => [
         const SizedBox(height: DesignTokens.spacingMd),
-        Row(children: [
-          Text(l10n.wallpaperBrightness, style: DesignTokens.body1),
-          const Spacer(),
-          if (_autoLoading)
-            const Padding(
-              padding: EdgeInsets.only(right: DesignTokens.spacingSm),
-              child: SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
-            )
-          else if (_showAutoBadge)
-            Padding(
-              key: const ValueKey('wallpaperBrightnessAutoBadge'),
-              padding: const EdgeInsets.only(right: DesignTokens.spacingSm),
-              child: Text(l10n.wallpaperBrightnessAuto,
+        Wrap(
+          spacing: DesignTokens.spacingSm,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Text(l10n.wallpaperBrightness, style: DesignTokens.body1),
+            Text(brightnessPercent(_brightness), style: DesignTokens.body1),
+            if (_autoLoading)
+              const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+            else if (_showAutoBadge)
+              Text(l10n.wallpaperBrightnessAuto, key: const ValueKey('wallpaperBrightnessAutoBadge'),
                   style: DesignTokens.body2.copyWith(color: DesignTokens.primaryBlue, fontWeight: FontWeight.w600)),
-            ),
-          Text(brightnessPercent(_brightness), style: DesignTokens.body1),
-          const SizedBox(width: DesignTokens.spacingSm),
-          // Back to the server's suggestion when it is known, else to 100%.
-          if (_autoValue != null)
-            TextButton(
-              key: const ValueKey('wallpaperBrightnessToAuto'),
-              onPressed: _busy || _isAuto
-                  ? null
-                  : () => setState(() {
-                        _isAuto = true;
-                        _brightness = _autoValue!;
-                      }),
-              child: Text(l10n.wallpaperBrightnessAuto),
-            )
-          else
-            TextButton(
-              key: const ValueKey('wallpaperBrightnessReset'),
-              onPressed: _busy || sameBrightness(_brightness, 1.0) ? null : () => setState(() => _brightness = 1.0),
-              child: Text(l10n.wallpaperBrightnessReset),
-            ),
-        ]),
+          ],
+        ),
         Slider(
           key: const ValueKey('wallpaperBrightnessSlider'),
           value: _brightness,
@@ -438,11 +445,41 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           onChanged: _busy
               ? null
               : (v) => setState(() {
+                    _brightnessChosen = true;
                     _brightness = snapBrightness(v);
                     _isAuto = false;
                   }),
         ),
-        Text(l10n.wallpaperBrightnessHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+        Wrap(
+          spacing: DesignTokens.spacingSm,
+          children: [
+            TextButton(
+              key: const ValueKey('wallpaperBrightnessReset'),
+              onPressed: _busy || (_brightnessChosen && !_isAuto && sameBrightness(_brightness, 1.0))
+                  ? null
+                  : () => setState(() {
+                        _brightnessChosen = true;
+                        _isAuto = false;
+                        _brightness = 1.0;
+                      }),
+              child: Text(l10n.wallpaperPreserveTone),
+            ),
+            if (_autoValue != null)
+              TextButton(
+                key: const ValueKey('wallpaperBrightnessToAuto'),
+                onPressed: _busy || _isAuto
+                    ? null
+                    : () => setState(() {
+                          _brightnessChosen = true;
+                          _isAuto = true;
+                          _brightness = _autoValue!;
+                        }),
+                child: Text('${l10n.wallpaperBrightnessAuto} ${brightnessPercent(_autoValue!)}'),
+              ),
+          ],
+        ),
+        Text((_autoValue ?? _brightness) >= _strongGain ? l10n.wallpaperHighGain : l10n.wallpaperBrightnessHint,
+            style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
       ];
 
   @override
@@ -450,7 +487,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     final l10n = AppLocalizations.of(context)!;
     final editing = _editing != null;
     return ListenableBuilder(
-      listenable: Listenable.merge([_name, _price, _width, _length]),
+      listenable: Listenable.merge([_name, _price, _width, _length, _rapport]),
       builder: (context, _) => UnsavedChangesGuard(
         hasChanges: !_saved &&
             !editing &&
@@ -459,7 +496,8 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
                 _name.text.trim().isNotEmpty ||
                 _price.text.trim().isNotEmpty ||
                 _width.text.trim().isNotEmpty ||
-                _length.text.trim().isNotEmpty),
+                _length.text.trim().isNotEmpty ||
+                _rapport.text.trim().isNotEmpty),
         child: Scaffold(
           backgroundColor: DesignTokens.backgroundLight,
           appBar: AppBar(
@@ -541,6 +579,8 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
                 inputFormatters: _decimalFormatters,
                 decoration: InputDecoration(
                   labelText: l10n.wallpaperWidth,
+                  helperText: l10n.wallpaperWidthHint,
+                  helperMaxLines: 4,
                   errorText: _width.text.trim().isNotEmpty && !_widthOk ? l10n.wallpaperWidthInvalid : null,
                 ),
               ),
@@ -553,6 +593,20 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.wallpaperLength,
                   errorText: _length.text.trim().isNotEmpty && !_lengthOk ? l10n.wallpaperLengthInvalid : null,
+                ),
+              ),
+              const SizedBox(height: DesignTokens.spacingSm),
+              TextField(
+                key: const ValueKey('wallpaperRapport'),
+                controller: _rapport,
+                enabled: !_busy,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: _decimalFormatters,
+                decoration: InputDecoration(
+                  labelText: l10n.wallpaperRapport,
+                  helperText: l10n.wallpaperRapportHint,
+                  helperMaxLines: 5,
+                  errorText: _rapportOk ? null : l10n.wallpaperRapportInvalid,
                 ),
               ),
               const SizedBox(height: DesignTokens.spacingMd),
