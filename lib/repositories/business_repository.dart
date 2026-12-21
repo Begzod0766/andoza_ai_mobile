@@ -205,12 +205,14 @@ class BusinessRepository {
       );
 
   /// The server's suggested «Yorqinlik» for [bytes], the picture exactly as
-  /// the upload will send it (1.0–1.8, never darker). Nothing is stored.
-  Future<double> autoWallpaperBrightness(List<int> bytes, {String contentType = 'image/jpeg'}) async {
+  /// the upload will send it (1.0–1.6, never darker). Nothing is stored.
+  /// [wallpaperId]: the wallpaper a new photo is for, when editing.
+  Future<double> autoWallpaperBrightness(List<int> bytes,
+      {String contentType = 'image/jpeg', String? wallpaperId}) async {
     final j = await _client.uploadFiles<Map<String, dynamic>>(
       '/seller/wallpapers/auto-brightness',
       files: [('image', bytes, contentType == 'image/png' ? 'wallpaper.png' : 'wallpaper.jpg', contentType)],
-      fields: const {},
+      fields: {'wallpaper_id': ?wallpaperId},
       fromJson: (j) => j as Map<String, dynamic>,
     );
     return (j['brightness'] as num).toDouble();
@@ -229,6 +231,7 @@ class BusinessRepository {
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
+    WallpaperBrightnessMode? brightnessMode,
   }) =>
       _client.uploadFiles<ShopWallpaper>(
         '/seller/wallpapers',
@@ -242,6 +245,7 @@ class BusinessRepository {
           'width_cm': widthCm.toString(),
           'total_length_m': totalLengthM.toString(),
           if (brightness != null) 'brightness': brightnessField(brightness),
+          'brightness_mode': ?brightnessMode?.wire,
         },
         fromJson: (j) => ShopWallpaper.fromJson(j as Map<String, dynamic>),
       );
@@ -260,7 +264,7 @@ class BusinessRepository {
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
-    bool autoBrightness = false,
+    WallpaperBrightnessMode? brightnessMode,
   }) =>
       _client.uploadFiles<ShopWallpaper>(
         '/seller/wallpapers/$id',
@@ -274,9 +278,11 @@ class BusinessRepository {
           'price_uzs': ?priceUzs?.toString(),
           'width_cm': ?widthCm?.toString(),
           'total_length_m': ?totalLengthM?.toString(),
-          if (brightness != null) 'brightness': brightnessField(brightness),
-          // Back to the server's suggestion (never together with brightness).
-          if (autoBrightness && brightness == null) 'auto_brightness': 'true',
+          // «auto» goes back to the server's suggestion (never with brightness);
+          // «manual» alone marks the current value manual without a rewrite.
+          if (brightness != null && brightnessMode != WallpaperBrightnessMode.auto)
+            'brightness': brightnessField(brightness),
+          'brightness_mode': ?brightnessMode?.wire,
         },
         fromJson: (j) => ShopWallpaper.fromJson(j as Map<String, dynamic>),
       );

@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,6 +12,7 @@ import '../../models/business_profile.dart';
 import '../../providers/business_provider.dart';
 import '../../utils/error_mapper.dart';
 import '../../utils/wallpaper_brightness.dart';
+import '../../widgets/business/wallpaper_brightness_preview.dart';
 import '../../widgets/common/app_image.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
@@ -82,20 +84,26 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     _autoValue = w?.brightnessAuto;
   }
 
-  /// What to send as `brightness`. With a new photo, leaving it out lets the
-  /// server apply its own suggestion, so the seller's value always goes (even
-  /// 100%). Without one, every send rewrites the picture: only a change.
-  double? _brightnessToSend({required bool newPhoto}) {
-    if (_isAuto) return null;
+  /// What to send as `brightness` / `brightness_mode` (andoza_ai#621).
+  /// A new picture always says which: «auto» lets the server apply its
+  /// suggestion, «manual» sends the seller's value (even 100%, or the same
+  /// number the server would suggest). Without a new picture only a change
+  /// goes: every value sent rewrites the picture, so a hand-picked value
+  /// equal to the saved one is sent as «manual» alone.
+  ({double? brightness, WallpaperBrightnessMode? mode}) _brightnessToSend({required bool newPhoto}) {
     final w = _editing;
-    if (w == null || newPhoto) return _brightness;
-    return !w.brightnessIsAuto && sameBrightness(_brightness, w.brightness) ? null : _brightness;
-  }
-
-  /// A saved wallpaper put back on the server's suggestion.
-  bool _backToAuto({required bool newPhoto}) {
-    final w = _editing;
-    return w != null && !newPhoto && _isAuto && !w.brightnessIsAuto;
+    if (w == null || newPhoto) {
+      return _isAuto
+          ? (brightness: null, mode: WallpaperBrightnessMode.auto)
+          : (brightness: _brightness, mode: WallpaperBrightnessMode.manual);
+    }
+    if (_isAuto) {
+      return w.brightnessIsAuto ? (brightness: null, mode: null) : (brightness: null, mode: WallpaperBrightnessMode.auto);
+    }
+    if (!sameBrightness(_brightness, w.brightness)) {
+      return (brightness: _brightness, mode: WallpaperBrightnessMode.manual);
+    }
+    return w.brightnessIsAuto ? (brightness: null, mode: WallpaperBrightnessMode.manual) : (brightness: null, mode: null);
   }
 
   /// Asks the server's suggestion for the picture that would be sent now and,
@@ -117,7 +125,8 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       final png = !key && (_photo?.name ?? _photo?.path ?? '').toLowerCase().endsWith('.png');
       value = await ref
           .read(businessRepositoryProvider)
-          .autoWallpaperBrightness(bytes, contentType: png ? 'image/png' : 'image/jpeg');
+          .autoWallpaperBrightness(bytes,
+              contentType: png ? 'image/png' : 'image/jpeg', wallpaperId: _editing?.id);
     } catch (_) {
       value = null;
     }
@@ -238,7 +247,7 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
       final type = cleaned ? 'image/jpeg' : photoType;
       final fileName = type == 'image/png' ? 'wallpaper.png' : 'wallpaper.jpg';
       final w = _editing;
-      final brightness = _brightnessToSend(newPhoto: bytes != null);
+      final send = _brightnessToSend(newPhoto: bytes != null);
       if (w == null) {
         await repo.addWallpaper(
           bytes: bytes!,
@@ -250,7 +259,8 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           priceUzs: price,
           widthCm: width,
           totalLengthM: length,
-          brightness: brightness,
+          brightness: send.brightness,
+          brightnessMode: send.mode,
         );
       } else {
         await repo.updateWallpaper(
@@ -264,8 +274,8 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
           priceUzs: price == w.priceUzs ? null : price,
           widthCm: width == w.widthCm ? null : width,
           totalLengthM: length == w.totalLengthM ? null : length,
-          brightness: brightness,
-          autoBrightness: _backToAuto(newPhoto: bytes != null),
+          brightness: send.brightness,
+          brightnessMode: send.mode,
         );
       }
       ref.invalidate(shopWallpapersProvider);
@@ -283,12 +293,35 @@ class _AddWallpaperScreenState extends ConsumerState<AddWallpaperScreen> {
     }
   }
 
-  /// The picture with the slider's brightness on it (an approximation of the
-  /// server's curve, see [brightnessPreviewMatrix]).
+  /// The picture with the slider's brightness on it, drawn with the server's
+  /// curve (see [WallpaperBrightnessPreview]).
   Widget _preview() {
     final base = _previewBase();
-    if (sameBrightness(_brightness, 1.0)) return base;
-    return ColorFiltered(colorFilter: ColorFilter.matrix(brightnessPreviewMatrix(_brightness)), child: base);
+    final image = _previewImage();
+    if (image == null) {
+      if (sameBrightness(_brightness, 1.0)) return base;
+      return ColorFiltered(colorFilter: ColorFilter.matrix(brightnessPreviewMatrix(_brightness)), child: base);
+    }
+    return WallpaperBrightnessPreview(image: image, brightness: _brightness, fallback: base);
+  }
+
+  // One provider per picture, so the preview decodes it once.
+  Object? _previewSource;
+  ImageProvider? _previewProvider;
+
+  ImageProvider? _previewImage() {
+    final shown = _sendCleaned ? _cleaned : _photoBytes;
+    // The saved picture before its brightness, so the slider is not applied twice.
+    final url = _editing?.brightnessBaseUrl ?? _editing?.url;
+    final Object? source = shown ?? ((url == null || url.isEmpty) ? null : url);
+    if (source == null) return null;
+    if (!identical(source, _previewSource)) {
+      _previewSource = source;
+      _previewProvider = source is String
+          ? CachedNetworkImageProvider(source)
+          : MemoryImage(Uint8List.fromList(source as List<int>));
+    }
+    return _previewProvider;
   }
 
   Widget _previewBase() {

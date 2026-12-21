@@ -13,6 +13,7 @@ import 'package:tamir_uy_mobile_flutter/repositories/business_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/add_product_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/add_wallpaper_screen.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
+import 'package:tamir_uy_mobile_flutter/utils/wallpaper_brightness.dart';
 
 class _FakeRepo implements BusinessRepository {
   final calls = <String>[];
@@ -24,6 +25,8 @@ class _FakeRepo implements BusinessRepository {
   List<int>? sentBytes;
   List<int>? sentOriginal;
   double? sentBrightness;
+  WallpaperBrightnessMode? sentMode;
+  final autoIds = <String?>[];
   final updates = <Map<String, Object?>>[];
   final cleanCalls = <List<int>>[];
 
@@ -32,8 +35,10 @@ class _FakeRepo implements BusinessRepository {
   final autoCalls = <List<int>>[];
 
   @override
-  Future<double> autoWallpaperBrightness(List<int> bytes, {String contentType = 'image/jpeg'}) async {
+  Future<double> autoWallpaperBrightness(List<int> bytes,
+      {String contentType = 'image/jpeg', String? wallpaperId}) async {
     autoCalls.add(bytes);
+    autoIds.add(wallpaperId);
     final v = auto?.call(bytes);
     if (v == null) throw Exception('no auto');
     return v;
@@ -59,11 +64,13 @@ class _FakeRepo implements BusinessRepository {
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
+    WallpaperBrightnessMode? brightnessMode,
   }) async {
     if (failWith != null) throw failWith!;
     sentBytes = bytes;
     sentOriginal = originalBytes;
     sentBrightness = brightness;
+    sentMode = brightnessMode;
     calls.add('add $name $priceUzs $widthCm $totalLengthM $filename');
     return ShopWallpaper(
         id: 'n', name: name, url: 'u', status: 'pending', createdAt: DateTime(2026));
@@ -82,10 +89,10 @@ class _FakeRepo implements BusinessRepository {
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
-    bool autoBrightness = false,
+    WallpaperBrightnessMode? brightnessMode,
   }) async {
     updates.add({
-      if (autoBrightness) 'auto': true,
+      'mode': ?brightnessMode,
       'bytes': bytes,
       'name': name,
       'price': priceUzs,
@@ -271,6 +278,7 @@ void main() {
       await t.tap(_save);
       await t.pumpAndSettle();
       expect(repo.sentBrightness, 1.6);
+      expect(repo.sentMode, WallpaperBrightnessMode.manual);
     });
 
     testWidgets('untouched, a new wallpaper sends no brightness', (t) async {
@@ -284,6 +292,7 @@ void main() {
       await t.tap(_save);
       await t.pumpAndSettle();
       expect(repo.sentBrightness, isNull);
+      expect(repo.sentMode, WallpaperBrightnessMode.auto);
     });
 
     testWidgets('an approved wallpaper can change only its brightness', (t) async {
@@ -301,6 +310,7 @@ void main() {
       await t.tap(_save);
       await t.pumpAndSettle();
       expect(repo.updates.single, {
+        'mode': WallpaperBrightnessMode.manual,
         'bytes': null,
         'name': null,
         'price': null,
@@ -324,6 +334,7 @@ void main() {
       await t.tap(_save);
       await t.pumpAndSettle();
       expect(repo.updates.single['brightness'], isNull);
+      expect(repo.updates.single.containsKey('mode'), isFalse);
       expect(repo.updates.single['price'], 2000);
     });
 
@@ -471,8 +482,9 @@ void main() {
       await t.ensureVisible(_save);
       await t.tap(_save);
       await t.pumpAndSettle();
-      // The seller's own 100% is sent, or the server would brighten it.
+      // The seller's own 100% is sent as manual, or the server would brighten it.
       expect(repo.sentBrightness, 1.0);
+      expect(repo.sentMode, WallpaperBrightnessMode.manual);
     });
 
     testWidgets('«Avto» button puts the suggestion back', (t) async {
@@ -529,7 +541,7 @@ void main() {
       await t.ensureVisible(_save);
       await t.tap(_save);
       await t.pumpAndSettle();
-      expect(repo.updates.single['auto'], isTrue);
+      expect(repo.updates.single['mode'], WallpaperBrightnessMode.auto);
       expect(repo.updates.single['brightness'], isNull);
     });
 
@@ -546,8 +558,42 @@ void main() {
       await t.ensureVisible(_save);
       await t.tap(_save);
       await t.pumpAndSettle();
-      expect(repo.updates.single.containsKey('auto'), isFalse);
+      expect(repo.updates.single.containsKey('mode'), isFalse);
       expect(repo.updates.single['brightness'], isNull);
+    });
+
+    testWidgets('picking the suggested value by hand on a saved «Avto» wallpaper marks it manual', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      final w = ShopWallpaper(
+          id: 'a', name: 'Gul', url: '', status: 'approved', priceUzs: 1000, widthCm: 106, totalLengthM: 10,
+          brightness: 1.55, brightnessAuto: 1.55, brightnessIsAuto: true, createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
+      await slide(t, 1.2);
+      await slide(t, 1.55);
+      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsNothing);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      // Same picture: only the mode changes, nothing is rewritten.
+      expect(repo.updates.single['mode'], WallpaperBrightnessMode.manual);
+      expect(repo.updates.single['brightness'], isNull);
+    });
+
+    testWidgets('a new photo on a saved wallpaper asks the suggestion with its id', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo()..auto = (_) => 1.3;
+      final w = ShopWallpaper(
+          id: 'a', name: 'Gul', url: '', status: 'pending', priceUzs: 1000, widthCm: 106, totalLengthM: 10,
+          createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w, pickImage: _pick)));
+      await t.ensureVisible(find.text('Galereyadan'));
+      await t.tap(find.text('Galereyadan'));
+      await t.pumpAndSettle();
+      expect(repo.autoIds, ['a']);
+      expect(find.text('130%'), findsOneWidget);
     });
   });
 }
