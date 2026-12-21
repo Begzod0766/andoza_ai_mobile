@@ -3318,9 +3318,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickRoomDrawShape => 'Not a rectangle? Draw its shape';
 
   @override
-  String get quickRoomViewSmeta => 'See the estimate';
-
-  @override
   String get quickRoomStartDesign => 'Start designing (3D)';
 
   @override

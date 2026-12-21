@@ -3319,9 +3319,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickRoomDrawShape => 'Комната не прямоугольная? Нарисуйте форму';
 
   @override
-  String get quickRoomViewSmeta => 'Посмотреть смету';
-
-  @override
   String get quickRoomStartDesign => 'Начать дизайн (3D)';
 
   @override
