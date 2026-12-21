@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -111,6 +112,25 @@ void main() {
       expect(brightnessLut(1.55)[163], 235);
       expect(brightnessLut(1.0)[163], 163);
       expect(brightnessLut(1.0).length, 256);
+    });
+
+    test('every channel value is within 1 of the server formula', () {
+      // backend wallpaper_tone.py / frontend wallpaperTone.ts, written out again.
+      int server(int c, double b) {
+        final t = c / 255 * b;
+        final y = (b <= 1 || t <= 0.8) ? t : 1 - 0.2 * math.exp(-(t - 0.8) / 0.2);
+        return (255 * y).round().clamp(0, 255);
+      }
+
+      for (final b in [0.60, 0.85, 1.00, 1.55, 1.80]) {
+        final lut = brightnessLut(b);
+        for (var c = 0; c < 256; c++) {
+          expect((lut[c] - server(c, b)).abs(), lessThanOrEqualTo(1), reason: 'b=$b c=$c');
+        }
+      }
+      // 1.00 leaves the picture as it is.
+      final px = Uint8List.fromList([for (var c = 0; c < 256; c++) ...[c, 255 - c, (c * 7) % 256, 200]]);
+      expect(applyBrightnessLut(px, brightnessLut(1.0)), px);
     });
 
     test('the curve is applied to R, G and B and keeps alpha', () {
