@@ -38,16 +38,33 @@ class E8TutorialTourScreen extends ConsumerWidget {
         children: [
           Text(l10n.demoVideoSectionTitle, style: DesignTokens.subtitle1),
           const SizedBox(height: DesignTokens.spacingSm),
-          // Vertical videos: one portrait card per role, the role whose
-          // panel the user is in first.
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              for (final (i, role) in demoVideoOrder(mode).indexed) ...[
-                if (i > 0) const SizedBox(width: DesignTokens.spacingSm),
-                Expanded(child: DemoVideoCard(role: role)),
-              ],
-            ],
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final roles = demoVideoOrder(mode);
+              // Keep long role names readable when three columns are too narrow.
+              final minWidth = MediaQuery.textScalerOf(context).scale(12) * 9;
+              if (constraints.maxWidth <
+                  roles.length * minWidth +
+                      (roles.length - 1) * DesignTokens.spacingSm) {
+                return Column(
+                  spacing: DesignTokens.spacingSm,
+                  children: [
+                    for (final role in roles)
+                      DemoVideoCard(role: role, compact: true),
+                  ],
+                );
+              }
+              return IntrinsicHeight(
+                child: Row(
+                  spacing: DesignTokens.spacingSm,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final role in roles)
+                      Expanded(child: DemoVideoCard(role: role)),
+                  ],
+                ),
+              );
+            },
           ),
           const SizedBox(height: DesignTokens.spacingXl),
           for (var i = 0; i < steps.length; i++) ...[
@@ -73,12 +90,13 @@ class E8TutorialTourScreen extends ConsumerWidget {
   }
 }
 
-/// A portrait card for one role's demo video.
+/// A card for one role's demo video.
 class DemoVideoCard extends StatelessWidget {
-  DemoVideoCard({required this.role})
+  DemoVideoCard({required this.role, this.compact = false})
     : super(key: ValueKey('demo-video-${role.name}'));
 
   final DemoVideoRole role;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
@@ -98,60 +116,63 @@ class DemoVideoCard extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => context.push('/demo-video/${role.name}'),
-          child: AspectRatio(
-            aspectRatio: 9 / 16,
-            child: Padding(
-              padding: const EdgeInsets.all(DesignTokens.spacingSm),
-              child: Column(
-                children: [
-                  const SizedBox(height: DesignTokens.spacingSm),
-                  Icon(
-                    icon,
-                    color: DesignTokens.white,
-                    size: DesignTokens.iconLg,
+          child: compact
+              ? ListTile(
+                  leading: Icon(icon),
+                  title: Text(title),
+                  subtitle: Text(l10n.onboardingDemoWatchVideo),
+                  trailing: const Icon(Icons.play_circle_outline),
+                  iconColor: DesignTokens.white,
+                  textColor: DesignTokens.white,
+                )
+              : Padding(
+                  padding: const EdgeInsets.all(DesignTokens.spacingSm),
+                  child: Column(
+                    children: [
+                      const SizedBox(height: DesignTokens.spacingSm),
+                      Icon(
+                        icon,
+                        color: DesignTokens.white,
+                        size: DesignTokens.iconLg,
+                      ),
+                      // Fixed gap, not a Spacer: a title that wraps to three lines
+                      // must not move this card's play button out of line.
+                      const SizedBox(height: DesignTokens.spacingLg),
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: DesignTokens.white.withValues(alpha: 0.15),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.play_arrow,
+                          color: DesignTokens.white,
+                          size: 30,
+                        ),
+                      ),
+                      const SizedBox(height: DesignTokens.spacingMd),
+                      const Spacer(),
+                      Text(
+                        title,
+                        textAlign: TextAlign.center,
+                        style: DesignTokens.caption.copyWith(
+                          color: DesignTokens.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.onboardingDemoWatchVideo,
+                        textAlign: TextAlign.center,
+                        style: DesignTokens.caption.copyWith(
+                          color: DesignTokens.white.withValues(alpha: 0.7),
+                          fontSize: 11,
+                        ),
+                      ),
+                    ],
                   ),
-                  // Fixed gap, not a Spacer: a title that wraps to three lines
-                  // must not move this card's play button out of line.
-                  const SizedBox(height: DesignTokens.spacingLg),
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: DesignTokens.white.withValues(alpha: 0.15),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.play_arrow,
-                      color: DesignTokens.white,
-                      size: 30,
-                    ),
-                  ),
-                  const Spacer(),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: DesignTokens.caption.copyWith(
-                      color: DesignTokens.white,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    l10n.onboardingDemoWatchVideo,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: DesignTokens.caption.copyWith(
-                      color: DesignTokens.white.withValues(alpha: 0.7),
-                      fontSize: 11,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+                ),
         ),
       ),
     );

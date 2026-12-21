@@ -311,6 +311,7 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
                     border: Border.all(color: DesignTokens.borderGray),
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _Row(
                         label: l10n.shopMaterials,
@@ -338,8 +339,11 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: DesignTokens.spacingSm,
+                    runSpacing: DesignTokens.spacingXs,
                     children: [
                       Text(l10n.shopTotal, style: DesignTokens.subtitle1),
                       Text(
@@ -436,8 +440,11 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: DesignTokens.spacingSm,
+      runSpacing: DesignTokens.spacingXs,
       children: [
         Text(
           label,

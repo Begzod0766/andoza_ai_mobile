@@ -81,6 +81,7 @@ class E3LaborCostsScreen extends ConsumerWidget {
                     border: Border.all(color: DesignTokens.borderGray),
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _SummaryRow(
                         label: l10n.shopMaterials,
@@ -119,8 +120,11 @@ class E3LaborCostsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: DesignTokens.spacingSm,
+                    runSpacing: DesignTokens.spacingXs,
                     children: [
                       Text(l10n.estimateNewTotal, style: DesignTokens.subtitle1),
                       Text(
@@ -221,8 +225,11 @@ class _SummaryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: DesignTokens.spacingSm,
+      runSpacing: DesignTokens.spacingXs,
       children: [
         Text(
           label,

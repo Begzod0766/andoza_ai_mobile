@@ -63,20 +63,19 @@ class _E5ProjectsScreenState extends ConsumerState<E5ProjectsScreen> {
               horizontal: DesignTokens.screenPaddingHorizontal,
               vertical: DesignTokens.spacingSm,
             ),
-            child: Row(
+            child: Wrap(
+              spacing: DesignTokens.spacingSm,
               children: [
                 _FilterChip(
                   label: l10n.shopFilterAll,
                   selected: _filter == _ProjectFilter.all,
                   onTap: () => setState(() => _filter = _ProjectFilter.all),
                 ),
-                const SizedBox(width: DesignTokens.spacingSm),
                 _FilterChip(
                   label: l10n.profileFilterOngoing,
                   selected: _filter == _ProjectFilter.ongoing,
                   onTap: () => setState(() => _filter = _ProjectFilter.ongoing),
                 ),
-                const SizedBox(width: DesignTokens.spacingSm),
                 _FilterChip(
                   label: l10n.profileFilterFinished,
                   selected: _filter == _ProjectFilter.finished,
