@@ -52,6 +52,10 @@ class ProjectItem {
   /// it picks the card's stage list. Null for an ordinary/unknown room.
   final String? studioRoomType;
 
+  /// The room [studioRoomId] points at was scanned (LiDAR), so the card's
+  /// picture may say «SKAN». False for drawn rooms and local placeholders.
+  final bool scanned;
+
   ProjectItem({
     required this.id,
     required this.name,
@@ -68,6 +72,7 @@ class ProjectItem {
     this.roomVersions = const {},
     this.renovationStageNumber = 1,
     this.studioRoomType,
+    this.scanned = false,
   });
 
   /// The web Studio's stages for the room «Davom etish» opens: 10 for a

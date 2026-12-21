@@ -28,9 +28,16 @@ abstract class RoomOut with _$RoomOut {
     double? perimeter,
     @JsonKey(name: 'openings_count') @Default(0) int openingsCount,
     @JsonKey(name: 'thumbnail_url') String? thumbnailUrl,
+    /// Whether the room came from a LiDAR scan (the server sent a
+    /// `room_scan`). Only the flag is kept, not the scan itself.
+    @JsonKey(name: 'room_scan', readValue: _hasRoomScan, includeToJson: false)
+    @Default(false)
+    bool scanned,
     @JsonKey(name: 'updated_at') required DateTime updatedAt,
   }) = _RoomOut;
 
   factory RoomOut.fromJson(Map<String, dynamic> json) =>
       _$RoomOutFromJson(json);
 }
+
+Object? _hasRoomScan(Map<dynamic, dynamic> json, String key) => json[key] != null;

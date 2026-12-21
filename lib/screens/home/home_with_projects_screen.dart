@@ -370,7 +370,11 @@ class _ProjectCard extends ConsumerWidget {
           // The stage sits on the picture, as on the web's project hero card.
           Stack(
             children: [
-              RoomThumbnail(height: 160, imageUrl: project.thumbnailUrl),
+              RoomThumbnail(
+                height: 160,
+                imageUrl: project.thumbnailUrl,
+                scanned: project.scanned,
+              ),
               Positioned(
                 left: 0,
                 right: 0,
