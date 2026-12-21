@@ -1965,8 +1965,29 @@ class AppLocalizationsUz extends AppLocalizations {
   String get wallpaperBrightness => 'Yorqinlik';
 
   @override
+  String get wallpaperRapport => 'Naqsh takrori (sm)';
+
+  @override
+  String get wallpaperRapportHint =>
+      'Bir xil naqshlar orasidagi vertikal masofani kiriting. Bilmasangiz, bo‘sh qoldiring.';
+
+  @override
+  String get wallpaperRapportInvalid => '1 dan 200 sm gacha kiriting.';
+
+  @override
+  String get wallpaperWidthHint =>
+      'Rulonning haqiqiy enini kiriting. Bu devordagi naqsh kengligini belgilaydi.';
+
+  @override
+  String get wallpaperPreserveTone => 'Surat yorqinligi (100%)';
+
+  @override
+  String get wallpaperHighGain =>
+      'Avto rejim kulrang va kumush tuslarni oqartirishi mumkin. Naqsh xiralashsa, 100% ni tanlang.';
+
+  @override
   String get wallpaperBrightnessHint =>
-      'Server rasmga qarab yorqinlikni o\'zi tanlaydi. Rang qo\'lingizdagi oboyga o\'xshamasa, suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.';
+      'Yorqinlikni haqiqiy oboyga moslang. 100% surat yorqinligini saqlaydi.';
 
   @override
   String get wallpaperBrightnessReset => 'Qaytarish';

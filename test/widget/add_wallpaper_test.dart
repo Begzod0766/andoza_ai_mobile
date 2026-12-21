@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:tamir_uy_mobile_flutter/config/design_tokens.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -61,6 +63,7 @@ class _FakeRepo implements BusinessRepository {
     required int priceUzs,
     required double widthCm,
     required double totalLengthM,
+    double? rapportCm,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
@@ -86,6 +89,7 @@ class _FakeRepo implements BusinessRepository {
     int? priceUzs,
     double? widthCm,
     double? totalLengthM,
+    double? rapportCm,
     List<int>? originalBytes,
     String originalContentType = 'image/jpeg',
     double? brightness,
@@ -93,6 +97,7 @@ class _FakeRepo implements BusinessRepository {
   }) async {
     updates.add({
       'mode': ?brightnessMode,
+      'rapport': ?rapportCm,
       'bytes': bytes,
       'name': name,
       'price': priceUzs,
@@ -121,7 +126,17 @@ Future<XFile?> _pick(ImageSource _) async => XFile.fromData(
 Widget _app(_FakeRepo repo, Widget home, {Locale locale = const Locale('uz')}) => ProviderScope(
       overrides: [businessRepositoryProvider.overrideWithValue(repo)],
       child: MaterialApp.router(
-        routerConfig: GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => home)]),
+        theme: AndozaTheme.lightTheme(),
+        routerConfig: GoRouter(
+          initialLocation: '/editor',
+          routes: [
+            GoRoute(
+              path: '/',
+              builder: (_, _) => const Scaffold(),
+              routes: [GoRoute(path: 'editor', builder: (_, _) => home)],
+            ),
+          ],
+        ),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: locale,
@@ -141,7 +156,35 @@ Future<void> _fill(WidgetTester t, {String name = 'Gul', String price = '85000',
 }
 
 void main() {
-  setUp(() {});
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    final inter = FontLoader('Inter');
+    for (final weight in [400, 500, 600, 700, 800]) {
+      inter.addFont(rootBundle.load('assets/fonts/Inter-$weight.ttf'));
+    }
+    await inter.load();
+  });
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('approved wallpaper controls fit a narrow phone in $locale', (t) async {
+      await t.binding.setSurfaceSize(const Size(320, 568));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final w = ShopWallpaper(id: 'silver', name: 'Silver', url: '', status: 'approved', priceUzs: 1000,
+          widthCm: 30, totalLengthM: 10, brightnessIsAuto: true, brightness: 1.5, brightnessAuto: 1.5,
+          createdAt: DateTime(2026));
+      await t.pumpWidget(_app(_FakeRepo(), AddWallpaperScreen(wallpaper: w), locale: locale));
+      await t.pump();
+      final reset = find.byKey(const ValueKey('wallpaperBrightnessReset'));
+      await Scrollable.ensureVisible(t.element(reset), alignment: 0.5);
+      await t.tap(reset);
+      await t.pumpAndSettle();
+      expect(find.text('100%'), findsOneWidget);
+      await t.scrollUntilVisible(find.byKey(const ValueKey('wallpaperRapport')), 180,
+          scrollable: find.byType(Scrollable).first);
+      await t.pumpAndSettle();
+    });
+  }
+
 
   testWidgets('save stays disabled until a photo is chosen and the numbers are in range', (t) async {
     await t.binding.setSurfaceSize(const Size(800, 1600));
@@ -281,10 +324,10 @@ void main() {
       expect(repo.sentMode, WallpaperBrightnessMode.manual);
     });
 
-    testWidgets('untouched, a new wallpaper sends no brightness', (t) async {
+    testWidgets('a new wallpaper with a moderate suggestion uses auto', (t) async {
       await t.binding.setSurfaceSize(const Size(800, 2000));
       addTearDown(() => t.binding.setSurfaceSize(null));
-      final repo = _FakeRepo();
+      final repo = _FakeRepo()..auto = (_) => 1.3;
       await t.pumpWidget(_app(repo, const AddWallpaperScreen(pickImage: _pick)));
       await t.tap(find.text('Galereyadan'));
       await t.pumpAndSettle();
@@ -461,20 +504,80 @@ void main() {
       return repo;
     }
 
-    testWidgets('a new photo starts at the server suggestion and saves on «Avto»', (t) async {
-      final repo = await newPhoto(t, auto: (_) => 1.55);
-      expect(find.text('155%'), findsOneWidget);
-      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsOneWidget);
+    testWidgets('150% cannot wash out a new neutral wallpaper without opt-in', (t) async {
+      final repo = await newPhoto(t, auto: (_) => 1.5);
+      expect(find.text('100%'), findsOneWidget);
+      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsNothing);
       await _fill(t);
       await t.ensureVisible(_save);
       await t.tap(_save);
       await t.pumpAndSettle();
-      // Left out: the server applies its own suggestion.
+      expect(repo.sentBrightness, 1.0);
+      expect(repo.sentMode, WallpaperBrightnessMode.manual);
+    });
+
+    testWidgets('strong brightness is available by explicit choice', (t) async {
+      final repo = await newPhoto(t, auto: (_) => 1.55);
+      await t.tap(toAuto());
+      await t.pump();
+      expect(find.text('155%'), findsOneWidget);
+      await _fill(t);
+      await t.ensureVisible(_save);
+      await t.tap(_save);
+      await t.pumpAndSettle();
       expect(repo.sentBrightness, isNull);
+      expect(repo.sentMode, WallpaperBrightnessMode.auto);
+    });
+
+    testWidgets('approved silver wallpaper can return to 100% and set the repeat without replacing the file', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      final w = ShopWallpaper(id: 'silver', name: 'Silver', url: '', status: 'approved', priceUzs: 1000,
+          widthCm: 30, totalLengthM: 10, brightnessIsAuto: true, brightness: 1.5, brightnessAuto: 1.5,
+          createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w)));
+      expect(find.text('150%'), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('wallpaperBrightnessReset')));
+      await t.pump();
+      expect(find.text('100%'), findsOneWidget);
+      final repeat = find.byKey(const ValueKey('wallpaperRapport'));
+      for (final value in ['0', '0.5', '201', '1..2']) {
+        await t.enterText(repeat, value);
+        await t.pump();
+        expect(_saveEnabled(t), isFalse);
+      }
+      await t.enterText(repeat, '64,5');
+      await t.pump();
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(find.byType(AddWallpaperScreen), findsNothing);
+      final change = repo.updates.single;
+      expect(change['mode'], WallpaperBrightnessMode.manual);
+      expect(change['brightness'], 1.0);
+      expect(change['rapport'], 64.5);
+      expect(change['width'], isNull);
+      expect(change['bytes'], isNull);
+    });
+
+    testWidgets('clearing an existing repeat sends zero', (t) async {
+      await t.binding.setSurfaceSize(const Size(800, 2000));
+      addTearDown(() => t.binding.setSurfaceSize(null));
+      final repo = _FakeRepo();
+      final w = ShopWallpaper(id: 'a', name: 'Gul', url: '', status: 'approved', priceUzs: 1000,
+          widthCm: 106, totalLengthM: 10, rapportCm: 64, createdAt: DateTime(2026));
+      await t.pumpWidget(_app(repo, AddWallpaperScreen(wallpaper: w)));
+      expect(find.text('64'), findsOneWidget);
+      await t.enterText(find.byKey(const ValueKey('wallpaperRapport')), '');
+      await t.pump();
+      await t.tap(_save);
+      await t.pumpAndSettle();
+      expect(repo.updates.single['rapport'], 0.0);
+      expect(repo.updates.single['brightness'], isNull);
     });
 
     testWidgets('moving the slider leaves «Avto»; the button goes back', (t) async {
-      final repo = await newPhoto(t, auto: (_) => 1.55);
+      final repo = await newPhoto(t, auto: (_) => 1.45);
       await slide(t, 1.0);
       expect(find.text('100%'), findsOneWidget);
       expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsNothing);
@@ -504,25 +607,26 @@ void main() {
     testWidgets('the suggestion follows the picture that will be sent', (t) async {
       final cleaned = List<int>.of(_png);
       final repo = await newPhoto(t, cleaned: cleaned, auto: (b) => identical(b, cleaned) ? 1.55 : 1.3);
-      expect(find.text('155%'), findsOneWidget); // cleaned is the default
+      expect(find.text('100%'), findsOneWidget); // cleaned is the default
       await t.tap(find.text('Asl'));
       await t.pumpAndSettle();
       expect(find.text('130%'), findsOneWidget);
       await t.tap(find.text('Tozalangan'));
       await t.pumpAndSettle();
-      expect(find.text('155%'), findsOneWidget);
+      expect(find.text('100%'), findsOneWidget);
       expect(repo.autoCalls, hasLength(2)); // each picture asked once
     });
 
-    testWidgets('no suggestion: still «Avto», nothing sent, the server decides', (t) async {
+    testWidgets('no suggestion keeps the unadjusted preview on save', (t) async {
       final repo = await newPhoto(t);
       expect(find.text('100%'), findsOneWidget);
-      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsOneWidget);
+      expect(find.byKey(const ValueKey('wallpaperBrightnessAutoBadge')), findsNothing);
       await _fill(t);
       await t.ensureVisible(_save);
       await t.tap(_save);
       await t.pumpAndSettle();
-      expect(repo.sentBrightness, isNull);
+      expect(repo.sentBrightness, 1.0);
+      expect(repo.sentMode, WallpaperBrightnessMode.manual);
     });
 
     testWidgets('a saved wallpaper goes back to the suggestion with auto_brightness', (t) async {

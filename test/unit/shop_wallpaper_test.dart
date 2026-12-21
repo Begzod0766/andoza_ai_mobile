@@ -19,6 +19,7 @@ const _row = {
   'description': null,
   'width_cm': 106.5,
   'height_cm': null,
+  'rapport_cm': 64.5,
   'total_length_m': 10,
   'url': 'https://x/w1.jpg',
   'content_type': 'image/jpeg',
@@ -51,6 +52,7 @@ void main() {
     expect(w.id, 'w1');
     expect(w.priceUzs, 120000);
     expect(w.widthCm, 106.5);
+    expect(w.rapportCm, 64.5);
     expect(w.totalLengthM, 10.0);
     expect(w.status, 'rejected');
     expect(w.createdAt, DateTime.utc(2026, 11, 15, 10));
@@ -187,6 +189,15 @@ void main() {
         'width_cm': '106.5',
         'total_length_m': '10.0',
       });
+    });
+
+    test('repeat is sent in cm and PATCH zero removes it', () async {
+      adapter.body = _json(_row);
+      await repo.addWallpaper(bytes: [1], filename: 'a.jpg', contentType: 'image/jpeg',
+          name: 'Gul', priceUzs: 120000, widthCm: 106.5, totalLengthM: 10, rapportCm: 64.5);
+      expect(Map.fromEntries((adapter.last!.data as FormData).fields)['rapport_cm'], '64.5');
+      await repo.updateWallpaper('w1', rapportCm: 0);
+      expect(Map.fromEntries((adapter.last!.data as FormData).fields), {'rapport_cm': '0.0'});
     });
 
     test('updateWallpaper PATCHes only what changed, no file', () async {

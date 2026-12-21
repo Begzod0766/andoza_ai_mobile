@@ -236,6 +236,7 @@ class ShopWallpaper {
     required this.createdAt,
     this.priceUzs,
     this.widthCm,
+    this.rapportCm,
     this.totalLengthM,
     this.moderationNote,
     this.brightness = 1.0,
@@ -253,6 +254,7 @@ class ShopWallpaper {
   final String url;
   final int? priceUzs;
   final double? widthCm;
+  final double? rapportCm;
   final double? totalLengthM;
 
   /// `pending`, `approved` or `rejected`.
@@ -282,6 +284,7 @@ class ShopWallpaper {
         url: json['url'] as String,
         priceUzs: (json['price_uzs'] as num?)?.toInt(),
         widthCm: (json['width_cm'] as num?)?.toDouble(),
+        rapportCm: (json['rapport_cm'] as num?)?.toDouble(),
         totalLengthM: (json['total_length_m'] as num?)?.toDouble(),
         status: json['status'] as String,
         moderationNote: json['moderation_note'] as String?,

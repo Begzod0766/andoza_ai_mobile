@@ -3604,10 +3604,46 @@ abstract class AppLocalizations {
   /// **'Yorqinlik'**
   String get wallpaperBrightness;
 
+  /// Seller wallpaper form — Pattern repeat (cm)
+  ///
+  /// In uz, this message translates to:
+  /// **'Naqsh takrori (sm)'**
+  String get wallpaperRapport;
+
+  /// Seller wallpaper form — Enter the vertical distance between repeats. Leave blank if unknown.
+  ///
+  /// In uz, this message translates to:
+  /// **'Bir xil naqshlar orasidagi vertikal masofani kiriting. Bilmasangiz, bo‘sh qoldiring.'**
+  String get wallpaperRapportHint;
+
+  /// Seller wallpaper form — Enter a value from 1 to 200 cm.
+  ///
+  /// In uz, this message translates to:
+  /// **'1 dan 200 sm gacha kiriting.'**
+  String get wallpaperRapportInvalid;
+
+  /// Seller wallpaper form — Enter the actual roll width. It sets the width of the pattern on the wall.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rulonning haqiqiy enini kiriting. Bu devordagi naqsh kengligini belgilaydi.'**
+  String get wallpaperWidthHint;
+
+  /// Seller wallpaper form — Photo brightness (100%)
+  ///
+  /// In uz, this message translates to:
+  /// **'Surat yorqinligi (100%)'**
+  String get wallpaperPreserveTone;
+
+  /// Seller wallpaper form — Auto can wash out grey and silver tones. Choose 100% if the pattern fades.
+  ///
+  /// In uz, this message translates to:
+  /// **'Avto rejim kulrang va kumush tuslarni oqartirishi mumkin. Naqsh xiralashsa, 100% ni tanlang.'**
+  String get wallpaperHighGain;
+
   /// Under the brightness slider: match the real roll; an approved wallpaper is not sent back to review
   ///
   /// In uz, this message translates to:
-  /// **'Server rasmga qarab yorqinlikni o\'zi tanlaydi. Rang qo\'lingizdagi oboyga o\'xshamasa, suring. Tasdiqlangan oboy qayta tekshiruvga tushmaydi.'**
+  /// **'Yorqinlikni haqiqiy oboyga moslang. 100% surat yorqinligini saqlaydi.'**
   String get wallpaperBrightnessHint;
 
   /// Button that puts the brightness slider back to 100%

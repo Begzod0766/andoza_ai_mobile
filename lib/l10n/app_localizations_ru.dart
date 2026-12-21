@@ -1972,8 +1972,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wallpaperBrightness => 'Яркость';
 
   @override
+  String get wallpaperRapport => 'Раппорт (см)';
+
+  @override
+  String get wallpaperRapportHint =>
+      'Укажите расстояние по вертикали между повторениями узора. Если оно неизвестно, оставьте поле пустым.';
+
+  @override
+  String get wallpaperRapportInvalid => 'Укажите от 1 до 200 см.';
+
+  @override
+  String get wallpaperWidthHint =>
+      'Укажите фактическую ширину рулона. Она задаёт ширину рисунка на стене.';
+
+  @override
+  String get wallpaperPreserveTone => 'Яркость фото (100%)';
+
+  @override
+  String get wallpaperHighGain =>
+      'Автокоррекция может осветлить серые и серебристые обои. Если узор побледнел, выберите 100%.';
+
+  @override
   String get wallpaperBrightnessHint =>
-      'Яркость подбирает сервер по фото. Если цвет не совпадает с обоями в руках, подвиньте. Одобренные обои не уходят на повторную проверку.';
+      'Сравните с реальными обоями. При 100% сохраняется яркость фото.';
 
   @override
   String get wallpaperBrightnessReset => 'Сбросить';
