@@ -5,7 +5,7 @@ import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/add_product_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/furniture_types.dart';
 
-/// The seller's furniture type (2026-12-12): one 11-tile grid instead of a type
+/// The seller's furniture type (2026-12-12): one 12-tile grid instead of a type
 /// dropdown and a separate room dropdown.
 Future<void> _pump(
   WidgetTester tester, {
@@ -39,9 +39,9 @@ Future<void> _pump(
 void main() {
   formTests();
 
-  test('the 11 types in the order sellers see them', () {
+  test('the 12 types in the order sellers see them', () {
     expect(furnitureTypes, [
-      'oshxona', 'karavot', 'divan', 'stol', 'stul', 'shkaf', 'bolalar', 'ofis', 'hammom', 'lampa', 'boshqa',
+      'oshxona', 'karavot', 'divan', 'stol', 'stul', 'shkaf', 'bolalar', 'ofis', 'hammom', 'lampa', 'eshik', 'boshqa',
     ]);
   });
 
@@ -49,16 +49,16 @@ void main() {
     expect(roomTypeFor('oshxona'), 'oshxona');
     expect(roomTypeFor('karavot'), 'yotoqxona');
     expect(roomTypeFor('hammom'), 'hammom');
-    for (final c in ['divan', 'stol', 'stul', 'shkaf', 'bolalar', 'ofis', 'lampa', 'boshqa']) {
+    for (final c in ['divan', 'stol', 'stul', 'shkaf', 'bolalar', 'ofis', 'lampa', 'eshik', 'boshqa']) {
       expect(roomTypeFor(c), isNull, reason: c);
     }
   });
 
-  testWidgets('all 11 Uzbek labels show', (tester) async {
+  testWidgets('all 12 Uzbek labels show', (tester) async {
     await _pump(tester, value: null, onChanged: (_) {});
     for (final label in [
       'Oshxona mebeli', 'Yotoqxona mebeli', 'Divan / kreslo', 'Stol', 'Stul', 'Shkaf / javon',
-      'Bolalar mebeli', 'Ofis mebeli', 'Hammom mebeli', 'Lyustra va chiroqlar', 'Boshqa',
+      'Bolalar mebeli', 'Ofis mebeli', 'Hammom mebeli', 'Lyustra va chiroqlar', '3D eshiklar', 'Boshqa',
     ]) {
       expect(find.text(label), findsOneWidget, reason: label);
     }
@@ -109,7 +109,7 @@ void formTests() {
   testWidgets('the form shows the type grid and asks no room', (tester) async {
     await _pumpForm(tester);
     expect(find.byType(FurnitureTypeGrid), findsOneWidget);
-    expect(find.text('Qanday mebel?'), findsOneWidget);
+    expect(find.text('Turi'), findsOneWidget);
     expect(find.text('Xona'), findsNothing);
     expect(find.text('Barcha xonalar'), findsNothing);
   });
@@ -119,7 +119,7 @@ void formTests() {
     await tester.ensureVisible(find.widgetWithText(FilledButton, '3D model yaratish va qo\'shish'));
     await tester.tap(find.widgetWithText(FilledButton, '3D model yaratish va qo\'shish'));
     await tester.pumpAndSettle();
-    expect(find.text('Mebel turini tanlang'), findsOneWidget);
+    expect(find.text('Model turini tanlang'), findsOneWidget);
   });
 
   testWidgets('choosing «Lyustra va chiroqlar» sets Joylashuv to the ceiling', (tester) async {

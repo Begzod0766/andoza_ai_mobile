@@ -3541,7 +3541,7 @@ abstract class AppLocalizations {
   /// Tab in the shop's products screen: furniture list
   ///
   /// In uz, this message translates to:
-  /// **'Mebel'**
+  /// **'3D modellar'**
   String get wallpaperTabFurniture;
 
   /// Tab in the shop's products screen: wallpapers list
@@ -3742,10 +3742,82 @@ abstract class AppLocalizations {
   /// **'{width} sm × {length} m'**
   String wallpaperSize(String width, String length);
 
+  /// Seller 3D door form — 3D doors
+  ///
+  /// In uz, this message translates to:
+  /// **'3D eshiklar'**
+  String get doorModelType;
+
+  /// Seller 3D door form — Choose a .glb with one door leaf, no frame and the handle on the right when viewed from the front. After approval, press and hold a door in Studio to select the model.
+  ///
+  /// In uz, this message translates to:
+  /// **'Romsiz bitta eshik tabaqasini .glb formatida tanlang. Old tomondan qaraganda tutqich o‘ngda bo‘lsin. Tasdiqlangach, Studio’da eshikni bosib ushlab, modelni tanlang.'**
+  String get doorModelHint;
+
+  /// Seller 3D door form — Choose .glb file
+  ///
+  /// In uz, this message translates to:
+  /// **'.glb fayl tanlash'**
+  String get doorModelPick;
+
+  /// Seller 3D door form — Choose a GLB 2.0 door model.
+  ///
+  /// In uz, this message translates to:
+  /// **'GLB 2.0 formatidagi eshik faylini tanlang.'**
+  String get doorModelInvalid;
+
+  /// Seller 3D door form — Width (cm)
+  ///
+  /// In uz, this message translates to:
+  /// **'Eni (sm)'**
+  String get doorModelWidth;
+
+  /// Seller 3D door form — Height (cm)
+  ///
+  /// In uz, this message translates to:
+  /// **'Balandligi (sm)'**
+  String get doorModelHeight;
+
+  /// Seller 3D door form — Thickness (cm)
+  ///
+  /// In uz, this message translates to:
+  /// **'Qalinligi (sm)'**
+  String get doorModelDepth;
+
+  /// Seller 3D door form — Model rotation
+  ///
+  /// In uz, this message translates to:
+  /// **'Modelni burish'**
+  String get doorModelYaw;
+
+  /// Seller 3D door form — Enter door width, height and thickness in centimetres.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshikning eni, balandligi va qalinligini santimetrda kiriting.'**
+  String get doorModelSizeError;
+
+  /// Seller 3D door form — Submit door for review
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshikni tekshiruvga yuborish'**
+  String get doorModelSubmit;
+
+  /// Seller 3D door form — Door upload failed. Check the file and dimensions.
+  ///
+  /// In uz, this message translates to:
+  /// **'Eshik yuklanmadi. Fayl va o‘lchamlarni tekshiring.'**
+  String get doorModelFailed;
+
+  /// Seller 3D door form — Catalogue photo (optional)
+  ///
+  /// In uz, this message translates to:
+  /// **'Katalog uchun rasm (ixtiyoriy)'**
+  String get doorModelPhoto;
+
   /// No description provided for @addProductTitle.
   ///
   /// In uz, this message translates to:
-  /// **'Yangi mahsulot'**
+  /// **'Yangi model'**
   String get addProductTitle;
 
   /// No description provided for @addProductPhotoHint.
@@ -6211,7 +6283,7 @@ abstract class AppLocalizations {
   /// Add-type sheet: furniture option subtitle
   ///
   /// In uz, this message translates to:
-  /// **'Rasmidan 3D model yaratamiz'**
+  /// **'Mebel rasmini yoki 3D eshik faylini yuklang'**
   String get addTypeFurnitureHint;
 
   /// Add-type sheet: wallpaper option
@@ -6631,13 +6703,13 @@ abstract class AppLocalizations {
   /// Seller add-furniture form: heading above the furniture type grid.
   ///
   /// In uz, this message translates to:
-  /// **'Qanday mebel?'**
+  /// **'Turi'**
   String get addProductType;
 
   /// Seller add-furniture form: error when submitting without picking a furniture type.
   ///
   /// In uz, this message translates to:
-  /// **'Mebel turini tanlang'**
+  /// **'Model turini tanlang'**
   String get addProductNeedType;
 
   /// Seller tile form: app bar title when adding.

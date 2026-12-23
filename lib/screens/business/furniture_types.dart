@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../widgets/common/icon_tile_grid.dart';
 
-/// The seller's 11 furniture types, in the order they are offered (2026-12-12).
+/// The seller's 12 model types, in the order they are offered (2026-12-12).
 /// Same codes as the backend's `FURNITURE_CATEGORIES`: the first seven old codes keep
 /// their meaning (scan matching and the AI designer read them); only `karavot` now
 /// reads «Yotoqxona mebeli» and `lampa` «Lyustra va chiroqlar» (2026-12-13: sellers looked
@@ -19,6 +19,7 @@ const furnitureTypes = [
   'ofis',
   'hammom',
   'lampa',
+  'eshik',
   'boshqa',
 ];
 
@@ -34,6 +35,7 @@ String furnitureTypeLabel(AppLocalizations l, String code) => switch (code) {
       'ofis' => l.furnitureTypeOfis,
       'hammom' => l.furnitureTypeHammom,
       'lampa' => l.furnitureTypeLampa,
+      'eshik' => l.doorModelType,
       _ => l.furnitureTypeBoshqa,
     };
 
@@ -48,6 +50,7 @@ IconData furnitureTypeIcon(String code) => switch (code) {
       'ofis' => Icons.desk_outlined,
       'hammom' => Icons.bathtub_outlined,
       'lampa' => Icons.light_outlined,
+      'eshik' => Icons.door_front_door_outlined,
       _ => Icons.category_outlined,
     };
 
@@ -89,6 +92,7 @@ final _chandelierName = _re(r'qandil|lyustra|люстр|chandelier|pendant|shift
 /// the floor. The add form fills its «Joylashuv» with this until the seller picks one
 /// (2026-12-13: every seller model was «pol», so a chandelier stood on the floor).
 String placementFor(String? code, String name) {
+  if (code == 'eshik') return 'devor';
   if (code == 'lampa') {
     if (_floorLampName.hasMatch(name)) return 'pol';
     if (_wallLampName.hasMatch(name)) return 'devor';
@@ -102,7 +106,7 @@ String placementFor(String? code, String name) {
   return 'pol';
 }
 
-/// The 11 types as icon tiles; [onChanged] gets the tapped code.
+/// The 12 types as icon tiles; [onChanged] gets the tapped code.
 class FurnitureTypeGrid extends StatelessWidget {
   const FurnitureTypeGrid({super.key, required this.value, required this.onChanged, this.enabled = true});
 

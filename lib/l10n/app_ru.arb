@@ -2046,7 +2046,7 @@
   "shopProductCancel": "Отмена",
   "shopProductFailed": "Не удалось выполнить действие. Попробуйте ещё раз.",
   "shopProductNoPrice": "Цена не указана",
-  "wallpaperTabFurniture": "Мебель",
+  "wallpaperTabFurniture": "3D-модели",
   "wallpaperTabWallpapers": "Обои",
   "wallpapersEmpty": "Обоев пока нет. Сфотографируйте и добавьте первые.",
   "wallpaperAddTitle": "Добавить обои",
@@ -2081,7 +2081,19 @@
   "wallpaperFailed": "Не удалось сохранить обои. Попробуйте ещё раз.",
   "wallpaperSize": "{width} см × {length} м",
   "@wallpaperSize": { "placeholders": { "width": {"type":"String"}, "length": {"type":"String"} } },
-  "addProductTitle": "Новый товар",
+  "doorModelType": "3D-двери",
+  "doorModelHint": "Выберите .glb одной створки без коробки. При взгляде спереди ручка должна быть справа. После одобрения удерживайте дверь в Студии и выберите модель.",
+  "doorModelPick": "Выбрать файл .glb",
+  "doorModelInvalid": "Выберите модель двери в формате GLB 2.0.",
+  "doorModelWidth": "Ширина (см)",
+  "doorModelHeight": "Высота (см)",
+  "doorModelDepth": "Толщина (см)",
+  "doorModelYaw": "Поворот модели",
+  "doorModelSizeError": "Укажите ширину, высоту и толщину двери в сантиметрах.",
+  "doorModelSubmit": "Отправить дверь на проверку",
+  "doorModelFailed": "Не удалось загрузить дверь. Проверьте файл и размеры.",
+  "doorModelPhoto": "Фото для каталога (необязательно)",
+  "addProductTitle": "Новая модель",
   "addProductPhotoHint": "Сфотографируйте мебель чётко (лучше на чистом фоне). 3D-модель мы создадим сами.",
   "addProductGallery": "Из галереи",
   "addProductCamera": "С камеры",
@@ -2645,7 +2657,7 @@
   "templateEstimateHome": "На главную",
   "addTypeTitle": "Что добавить?",
   "addTypeFurniture": "Мебель",
-  "addTypeFurnitureHint": "Создадим 3D-модель по фото",
+  "addTypeFurnitureHint": "Загрузите фото мебели или файл 3D-двери",
   "addTypeWallpaper": "Обои",
   "addTypeWallpaperHint": "Фото, цена, размер рулона",
   "sellerHomeTitle": "Мой магазин",
@@ -2748,11 +2760,11 @@
   "@furnitureTypeBoshqa": {
     "description": "Seller add-furniture form: furniture type tile (anything else). Code boshqa."
   },
-  "addProductType": "Какая мебель?",
+  "addProductType": "Тип",
   "@addProductType": {
     "description": "Seller add-furniture form: heading above the furniture type grid."
   },
-  "addProductNeedType": "Выберите тип мебели",
+  "addProductNeedType": "Выберите тип модели",
   "@addProductNeedType": {
     "description": "Seller add-furniture form: error when submitting without picking a furniture type."
   },

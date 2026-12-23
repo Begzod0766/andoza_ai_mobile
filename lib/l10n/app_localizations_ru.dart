@@ -1936,7 +1936,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopProductNoPrice => 'Цена не указана';
 
   @override
-  String get wallpaperTabFurniture => 'Мебель';
+  String get wallpaperTabFurniture => '3D-модели';
 
   @override
   String get wallpaperTabWallpapers => 'Обои';
@@ -2050,7 +2050,46 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get addProductTitle => 'Новый товар';
+  String get doorModelType => '3D-двери';
+
+  @override
+  String get doorModelHint =>
+      'Выберите .glb одной створки без коробки. При взгляде спереди ручка должна быть справа. После одобрения удерживайте дверь в Студии и выберите модель.';
+
+  @override
+  String get doorModelPick => 'Выбрать файл .glb';
+
+  @override
+  String get doorModelInvalid => 'Выберите модель двери в формате GLB 2.0.';
+
+  @override
+  String get doorModelWidth => 'Ширина (см)';
+
+  @override
+  String get doorModelHeight => 'Высота (см)';
+
+  @override
+  String get doorModelDepth => 'Толщина (см)';
+
+  @override
+  String get doorModelYaw => 'Поворот модели';
+
+  @override
+  String get doorModelSizeError =>
+      'Укажите ширину, высоту и толщину двери в сантиметрах.';
+
+  @override
+  String get doorModelSubmit => 'Отправить дверь на проверку';
+
+  @override
+  String get doorModelFailed =>
+      'Не удалось загрузить дверь. Проверьте файл и размеры.';
+
+  @override
+  String get doorModelPhoto => 'Фото для каталога (необязательно)';
+
+  @override
+  String get addProductTitle => 'Новая модель';
 
   @override
   String get addProductPhotoHint =>
@@ -3395,7 +3434,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addTypeFurniture => 'Мебель';
 
   @override
-  String get addTypeFurnitureHint => 'Создадим 3D-модель по фото';
+  String get addTypeFurnitureHint => 'Загрузите фото мебели или файл 3D-двери';
 
   @override
   String get addTypeWallpaper => 'Обои';
@@ -3624,10 +3663,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get furnitureTypeBoshqa => 'Другое';
 
   @override
-  String get addProductType => 'Какая мебель?';
+  String get addProductType => 'Тип';
 
   @override
-  String get addProductNeedType => 'Выберите тип мебели';
+  String get addProductNeedType => 'Выберите тип модели';
 
   @override
   String get finishAddTileTitle => 'Добавить плитку';

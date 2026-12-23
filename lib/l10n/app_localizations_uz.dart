@@ -1929,7 +1929,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopProductNoPrice => 'Narx ko\'rsatilmagan';
 
   @override
-  String get wallpaperTabFurniture => 'Mebel';
+  String get wallpaperTabFurniture => '3D modellar';
 
   @override
   String get wallpaperTabWallpapers => 'Oboylar';
@@ -2042,7 +2042,46 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get addProductTitle => 'Yangi mahsulot';
+  String get doorModelType => '3D eshiklar';
+
+  @override
+  String get doorModelHint =>
+      'Romsiz bitta eshik tabaqasini .glb formatida tanlang. Old tomondan qaraganda tutqich o‘ngda bo‘lsin. Tasdiqlangach, Studio’da eshikni bosib ushlab, modelni tanlang.';
+
+  @override
+  String get doorModelPick => '.glb fayl tanlash';
+
+  @override
+  String get doorModelInvalid => 'GLB 2.0 formatidagi eshik faylini tanlang.';
+
+  @override
+  String get doorModelWidth => 'Eni (sm)';
+
+  @override
+  String get doorModelHeight => 'Balandligi (sm)';
+
+  @override
+  String get doorModelDepth => 'Qalinligi (sm)';
+
+  @override
+  String get doorModelYaw => 'Modelni burish';
+
+  @override
+  String get doorModelSizeError =>
+      'Eshikning eni, balandligi va qalinligini santimetrda kiriting.';
+
+  @override
+  String get doorModelSubmit => 'Eshikni tekshiruvga yuborish';
+
+  @override
+  String get doorModelFailed =>
+      'Eshik yuklanmadi. Fayl va o‘lchamlarni tekshiring.';
+
+  @override
+  String get doorModelPhoto => 'Katalog uchun rasm (ixtiyoriy)';
+
+  @override
+  String get addProductTitle => 'Yangi model';
 
   @override
   String get addProductPhotoHint =>
@@ -3397,7 +3436,8 @@ class AppLocalizationsUz extends AppLocalizations {
   String get addTypeFurniture => 'Mebel';
 
   @override
-  String get addTypeFurnitureHint => 'Rasmidan 3D model yaratamiz';
+  String get addTypeFurnitureHint =>
+      'Mebel rasmini yoki 3D eshik faylini yuklang';
 
   @override
   String get addTypeWallpaper => 'Oboy';
@@ -3627,10 +3667,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get furnitureTypeBoshqa => 'Boshqa';
 
   @override
-  String get addProductType => 'Qanday mebel?';
+  String get addProductType => 'Turi';
 
   @override
-  String get addProductNeedType => 'Mebel turini tanlang';
+  String get addProductNeedType => 'Model turini tanlang';
 
   @override
   String get finishAddTileTitle => 'Kafel qo\'shish';

@@ -1,5 +1,8 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:file_selector/file_selector.dart' show openFile;
 import '../../utils/currency.dart';
 import 'business_labels.dart';
 
@@ -22,12 +25,11 @@ import '../../widgets/shop/photo_remove_button.dart';
 
 const _placements = ['pol', 'devor', 'shift'];
 
-/// A new product from one photo: the server builds the 3D model with Tripo
-/// (1–2 minutes), then the model joins the shop and waits for an admin — the
-/// same two steps the website's upload dialog does, so a shop owner needs no
-/// .glb file.
+/// A ready-made door leaf is uploaded directly. Other models are built from photos.
 class AddProductScreen extends ConsumerStatefulWidget {
-  const AddProductScreen({super.key});
+  const AddProductScreen({super.key, this.pickDoor});
+
+  final Future<XFile?> Function()? pickDoor;
 
   @override
   ConsumerState<AddProductScreen> createState() => _AddProductScreenState();
@@ -37,6 +39,46 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   final _name = TextEditingController();
   final _price = TextEditingController();
   XFile? _photo;
+  XFile? _doorFile;
+  final _width = TextEditingController();
+  final _height = TextEditingController();
+  final _depth = TextEditingController();
+  int _yaw = 0;
+  bool get _door => _category == 'eshik';
+
+  double? _cm(TextEditingController field) {
+    final n = double.tryParse(field.text.trim().replaceAll(',', '.'));
+    return n != null && n > 0 && n <= 2000 ? n : null;
+  }
+
+  bool get _validDoorSize => [_width, _height, _depth].every((c) => _cm(c) != null);
+
+  Future<void> _pickDoor() async {
+    final l = AppLocalizations.of(context)!;
+    try {
+      // Android document providers may report GLB as application/octet-stream.
+      final file = await (widget.pickDoor?.call() ?? openFile());
+      if (file == null || !mounted) return;
+      final length = await file.length();
+      if (!file.name.toLowerCase().endsWith('.glb') || length < 24 || length > 100 * 1024 * 1024) {
+        throw const FormatException();
+      }
+      final header = ByteData.sublistView(Uint8List.fromList(
+        await file.openRead(0, 20).expand((chunk) => chunk).toList(),
+      ));
+      if (header.getUint32(0, Endian.little) != 0x46546c67 ||
+          header.getUint32(4, Endian.little) != 2 ||
+          header.getUint32(8, Endian.little) != length ||
+          header.getUint32(12, Endian.little) > length - 20 ||
+          header.getUint32(16, Endian.little) != 0x4e4f534a) {
+        throw const FormatException();
+      }
+      if (mounted) setState(() { _doorFile = file; _error = null; });
+    } catch (_) {
+      if (mounted) setState(() { _doorFile = null; _error = l.doorModelInvalid; });
+    }
+  }
+
   final Map<String, XFile> _extras = {}; // 'left' | 'back' | 'right'
   // No default: a seller who skips the type must not file everything as a sofa.
   String? _category;
@@ -69,6 +111,9 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     _cancelled = true;
     _name.dispose();
     _price.dispose();
+    _width.dispose();
+    _height.dispose();
+    _depth.dispose();
     super.dispose();
   }
 
@@ -199,7 +244,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
           return e.message.isNotEmpty && e.message.contains('Tasdiqlanmagan') ? l.addProductTooMany : l.addProductLimit;
       }
     }
-    return l.addProductFailed;
+    return _door ? l.doorModelFailed : l.addProductFailed;
   }
 
   Future<void> _submit() async {
@@ -210,7 +255,11 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       if (ctx != null) Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 250));
       return;
     }
-    if (_photo == null) return setState(() => _error = l10n.addProductNeedPhoto);
+    if (_door && _doorFile == null) return setState(() => _error = l10n.doorModelInvalid);
+    if (_door && !_validDoorSize) {
+      return setState(() => _error = l10n.doorModelSizeError);
+    }
+    if (!_door && _photo == null) return setState(() => _error = l10n.addProductNeedPhoto);
     if (_name.text.trim().isEmpty) return setState(() => _error = l10n.addProductNeedName);
 
     final repo = ref.read(businessRepositoryProvider);
@@ -218,40 +267,47 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     final router = GoRouter.of(context);
     setState(() {
       _error = null;
-      _step = l10n.addProductBuilding;
+      _step = _door ? l10n.addProductUploading : l10n.addProductBuilding;
     });
     try {
-      final bytes = await _photo!.readAsBytes();
-      final isPng = _photo!.path.toLowerCase().endsWith('.png');
+      final bytes = await _photo?.readAsBytes();
+      final isPng = _photo?.path.toLowerCase().endsWith('.png') ?? false;
       final type = isPng ? 'image/png' : 'image/jpeg';
-      final extraViews = <String, (List<int>, String, String)>{};
-      for (final e in _extras.entries) {
-        final m = _meta(await e.value.readAsBytes(), e.value.path, e.key);
-        extraViews[e.key] = (m.bytes, m.name, m.type);
-      }
-      final jobId = await repo.startModelFromPhoto(
-        bytes,
-        isPng ? 'photo.png' : 'photo.jpg',
-        type,
-        extraViews: extraViews,
-      );
+      final List<int> glb;
+      if (_door) {
+        glb = await _doorFile!.readAsBytes();
+      } else {
+        final extraViews = <String, (List<int>, String, String)>{};
+        for (final e in _extras.entries) {
+          final m = _meta(await e.value.readAsBytes(), e.value.path, e.key);
+          extraViews[e.key] = (m.bytes, m.name, m.type);
+        }
+        final jobId = await repo.startModelFromPhoto(
+          bytes!,
+          isPng ? 'photo.png' : 'photo.jpg',
+          type,
+          extraViews: extraViews,
+        );
 
-      String? key;
-      final deadline = DateTime.now().add(const Duration(minutes: 6));
-      while (key == null) {
-        await Future<void>.delayed(const Duration(seconds: 3));
-        if (_cancelled) return;
-        if (DateTime.now().isAfter(deadline)) throw StateError('timeout');
-        final job = await repo.fetchModelJob(jobId);
-        if (job.isFailed) throw StateError('build failed');
-        key = job.key;
-      }
+        String? key;
+        final deadline = DateTime.now().add(const Duration(minutes: 6));
+        while (key == null) {
+          await Future<void>.delayed(const Duration(seconds: 3));
+          if (_cancelled) return;
+          if (DateTime.now().isAfter(deadline)) throw StateError('timeout');
+          final job = await repo.fetchModelJob(jobId);
+          if (job.isFailed) throw StateError('build failed');
+          key = job.key;
+        }
 
+        if (!mounted) return;
+        setState(() => _step = l10n.addProductUploading);
+        glb = await repo.fetchBuiltModel(key);
+      }
       if (!mounted) return;
-      setState(() => _step = l10n.addProductUploading);
-      final glb = await repo.fetchBuiltModel(key);
       await repo.createProduct(
         glb: glb,
+        door: _door ? (width: _cm(_width)!, depth: _cm(_depth)!, height: _cm(_height)!, yaw: _yaw) : null,
         thumbnail: bytes,
         thumbnailType: type,
         name: _name.text.trim(),
@@ -262,6 +318,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
         priceUzs: parseAmount(_price.text),
         styles: _styles,
       );
+      if (!mounted) return;
       ref.invalidate(myProductsProvider);
       messenger.showSnackBar(noteSnackBar(l10n.addProductDone));
       _saved = true;
@@ -280,10 +337,11 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     final l10n = AppLocalizations.of(context)!;
     final busy = _step != null;
     return ListenableBuilder(
-      listenable: Listenable.merge([_name, _price]),
+      listenable: Listenable.merge([_name, _price, _width, _height, _depth]),
       builder: (context, _) => UnsavedChangesGuard(
         hasChanges: !_saved &&
-            (_photo != null ||
+            (_doorFile != null || _width.text.isNotEmpty || _height.text.isNotEmpty || _depth.text.isNotEmpty ||
+                _photo != null ||
                 _extras.isNotEmpty ||
                 _name.text.trim().isNotEmpty ||
                 _price.text.trim().isNotEmpty),
@@ -303,13 +361,50 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
             value: _category,
             enabled: !busy,
             onChanged: (v) => setState(() {
+              if (_door != (v == 'eshik')) {
+                _placementPicked = false;
+                _photo = null;
+                _extras.clear();
+                _error = null;
+              }
               _category = v;
               if (!_placementPicked) _placement = placementFor(v, _name.text);
               if (_error == l10n.addProductNeedType) _error = null;
             }),
           ),
           const SizedBox(height: DesignTokens.spacingMd),
-          Text(l10n.addProductPhotoHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+          if (_door) ...[
+            Text(l10n.doorModelHint),
+            const SizedBox(height: DesignTokens.spacingSm),
+            OutlinedButton.icon(
+              onPressed: busy ? null : _pickDoor,
+              icon: const Icon(Icons.view_in_ar),
+              label: Text(_doorFile?.name ?? l10n.doorModelPick, overflow: TextOverflow.ellipsis),
+            ),
+            for (final field in [(_width, l10n.doorModelWidth), (_height, l10n.doorModelHeight), (_depth, l10n.doorModelDepth)]) ...[
+              const SizedBox(height: DesignTokens.spacingSm),
+              TextField(
+                controller: field.$1,
+                onChanged: (_) {
+                  if (_error == l10n.doorModelSizeError && _validDoorSize) {
+                    setState(() => _error = null);
+                  }
+                },
+                enabled: !busy,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(labelText: field.$2),
+              ),
+            ],
+            const SizedBox(height: DesignTokens.spacingSm),
+            DropdownButtonFormField<int>(
+              initialValue: _yaw,
+              decoration: InputDecoration(labelText: l10n.doorModelYaw),
+              items: [for (final angle in [0, 90, 180, 270]) DropdownMenuItem(value: angle, child: Text('$angle°'))],
+              onChanged: busy ? null : (v) => setState(() => _yaw = v ?? 0),
+            ),
+            const SizedBox(height: DesignTokens.spacingMd),
+          ],
+          Text(_door ? l10n.doorModelPhoto : l10n.addProductPhotoHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
           const SizedBox(height: DesignTokens.spacingSm),
           AspectRatio(
             aspectRatio: 4 / 3,
@@ -318,7 +413,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
               child: ColoredBox(
                 color: DesignTokens.white,
                 child: _photo == null
-                    ? const Icon(Icons.chair_alt_outlined, size: 56, color: DesignTokens.textMuted)
+                    ? Icon(_door ? Icons.door_front_door_outlined : Icons.chair_alt_outlined, size: 56, color: DesignTokens.textMuted)
                     : PhotoWithRemove(
                         onRemove: busy ? null : () => setState(() => _photo = null),
                         child: Image.file(File(_photo!.path), fit: BoxFit.cover),
@@ -345,18 +440,20 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
             ),
           ]),
           const SizedBox(height: DesignTokens.spacingMd),
-          Text(l10n.addProductMoreAngles, style: DesignTokens.heading3),
-          const SizedBox(height: 2),
-          Text(l10n.addProductMoreAnglesHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
-          const SizedBox(height: DesignTokens.spacingSm),
-          Row(children: [
-            _angleTile(l10n, 'left', l10n.addProductAngleLeft, busy),
-            const SizedBox(width: DesignTokens.spacingSm),
-            _angleTile(l10n, 'back', l10n.addProductAngleBack, busy),
-            const SizedBox(width: DesignTokens.spacingSm),
-            _angleTile(l10n, 'right', l10n.addProductAngleRight, busy),
-          ]),
-          const SizedBox(height: DesignTokens.spacingMd),
+          if (!_door) ...[
+            Text(l10n.addProductMoreAngles, style: DesignTokens.heading3),
+            const SizedBox(height: 2),
+            Text(l10n.addProductMoreAnglesHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+            const SizedBox(height: DesignTokens.spacingSm),
+            Row(children: [
+              _angleTile(l10n, 'left', l10n.addProductAngleLeft, busy),
+              const SizedBox(width: DesignTokens.spacingSm),
+              _angleTile(l10n, 'back', l10n.addProductAngleBack, busy),
+              const SizedBox(width: DesignTokens.spacingSm),
+              _angleTile(l10n, 'right', l10n.addProductAngleRight, busy),
+            ]),
+            const SizedBox(height: DesignTokens.spacingMd),
+          ],
           TextField(
             controller: _name,
             enabled: !busy,
@@ -371,7 +468,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
             decoration: InputDecoration(labelText: l10n.shopProductPrice),
           ),
           const SizedBox(height: DesignTokens.spacingSm),
-          DropdownButtonFormField<String>(
+          if (!_door) DropdownButtonFormField<String>(
             // Keyed on the value: initialValue is read once, and the type or the name can change it.
             key: ValueKey('placement_$_placement'),
             initialValue: _placement,
@@ -402,7 +499,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
             FilledButton(
               onPressed: _submit,
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-              child: Text(l10n.addProductSubmit),
+              child: Text(_door ? l10n.doorModelSubmit : l10n.addProductSubmit),
             ),
         ],
       ),

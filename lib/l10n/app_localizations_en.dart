@@ -1930,7 +1930,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopProductNoPrice => 'No price set';
 
   @override
-  String get wallpaperTabFurniture => 'Furniture';
+  String get wallpaperTabFurniture => '3D models';
 
   @override
   String get wallpaperTabWallpapers => 'Wallpapers';
@@ -2044,7 +2044,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get addProductTitle => 'New product';
+  String get doorModelType => '3D doors';
+
+  @override
+  String get doorModelHint =>
+      'Choose a .glb with one door leaf, no frame and the handle on the right when viewed from the front. After approval, press and hold a door in Studio to select the model.';
+
+  @override
+  String get doorModelPick => 'Choose .glb file';
+
+  @override
+  String get doorModelInvalid => 'Choose a GLB 2.0 door model.';
+
+  @override
+  String get doorModelWidth => 'Width (cm)';
+
+  @override
+  String get doorModelHeight => 'Height (cm)';
+
+  @override
+  String get doorModelDepth => 'Thickness (cm)';
+
+  @override
+  String get doorModelYaw => 'Model rotation';
+
+  @override
+  String get doorModelSizeError =>
+      'Enter door width, height and thickness in centimetres.';
+
+  @override
+  String get doorModelSubmit => 'Submit door for review';
+
+  @override
+  String get doorModelFailed =>
+      'Door upload failed. Check the file and dimensions.';
+
+  @override
+  String get doorModelPhoto => 'Catalogue photo (optional)';
+
+  @override
+  String get addProductTitle => 'New model';
 
   @override
   String get addProductPhotoHint =>
@@ -3393,7 +3432,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addTypeFurniture => 'Furniture';
 
   @override
-  String get addTypeFurnitureHint => 'We make a 3D model from a photo';
+  String get addTypeFurnitureHint =>
+      'Upload a furniture photo or a 3D door file';
 
   @override
   String get addTypeWallpaper => 'Wallpaper';
@@ -3621,10 +3661,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get furnitureTypeBoshqa => 'Other';
 
   @override
-  String get addProductType => 'What kind of furniture?';
+  String get addProductType => 'Type';
 
   @override
-  String get addProductNeedType => 'Pick the furniture type';
+  String get addProductNeedType => 'Select a model type';
 
   @override
   String get finishAddTileTitle => 'Add tile';

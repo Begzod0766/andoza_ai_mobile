@@ -155,8 +155,9 @@ class BusinessRepository {
   /// Adds the built model to the shop; it waits for an admin like any upload.
   Future<ShopProduct> createProduct({
     required List<int> glb,
-    required List<int> thumbnail,
-    required String thumbnailType,
+    List<int>? thumbnail,
+    ({double width, double depth, double height, int yaw})? door,
+    String thumbnailType = 'image/jpeg',
     required String name,
     required String category,
     required String placement,
@@ -168,13 +169,19 @@ class BusinessRepository {
         '/seller/furniture',
         files: [
           ('file', glb, 'model.glb', 'model/gltf-binary'),
-          ('thumbnail', thumbnail, 'photo.${thumbnailType == 'image/png' ? 'png' : 'jpg'}', thumbnailType),
+          if (thumbnail != null) ('thumbnail', thumbnail, 'photo.${thumbnailType == 'image/png' ? 'png' : 'jpg'}', thumbnailType),
         ],
         fields: {
           'name_uz': name,
-          'category': category,
-          'placement': placement,
-          'room_type': ?roomType,
+          'category': door == null ? category : 'eshik',
+          'placement': door == null ? placement : 'devor',
+          if (door == null) 'room_type': ?roomType,
+          if (door != null) ...{
+            'model_yaw': door.yaw.toString(),
+            'footprint_w': door.width.toString(),
+            'footprint_d': door.depth.toString(),
+            'height_cm': door.height.toString(),
+          },
           'price_uzs': ?priceUzs?.toString(),
           // Comma-separated in the multipart form; none = suits every style.
           if (styles.isNotEmpty) 'styles': styles.join(','),

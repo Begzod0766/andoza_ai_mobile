@@ -2046,7 +2046,7 @@
   "shopProductCancel": "Cancel",
   "shopProductFailed": "Could not complete the action. Try again.",
   "shopProductNoPrice": "No price set",
-  "wallpaperTabFurniture": "Furniture",
+  "wallpaperTabFurniture": "3D models",
   "wallpaperTabWallpapers": "Wallpapers",
   "wallpapersEmpty": "No wallpapers yet. Take a photo and add your first one.",
   "wallpaperAddTitle": "Add wallpaper",
@@ -2081,7 +2081,19 @@
   "wallpaperFailed": "Could not save the wallpaper. Please try again.",
   "wallpaperSize": "{width} cm × {length} m",
   "@wallpaperSize": { "placeholders": { "width": {"type":"String"}, "length": {"type":"String"} } },
-  "addProductTitle": "New product",
+  "doorModelType": "3D doors",
+  "doorModelHint": "Choose a .glb with one door leaf, no frame and the handle on the right when viewed from the front. After approval, press and hold a door in Studio to select the model.",
+  "doorModelPick": "Choose .glb file",
+  "doorModelInvalid": "Choose a GLB 2.0 door model.",
+  "doorModelWidth": "Width (cm)",
+  "doorModelHeight": "Height (cm)",
+  "doorModelDepth": "Thickness (cm)",
+  "doorModelYaw": "Model rotation",
+  "doorModelSizeError": "Enter door width, height and thickness in centimetres.",
+  "doorModelSubmit": "Submit door for review",
+  "doorModelFailed": "Door upload failed. Check the file and dimensions.",
+  "doorModelPhoto": "Catalogue photo (optional)",
+  "addProductTitle": "New model",
   "addProductPhotoHint": "Take a clear photo of the furniture (a plain background works best). We build the 3D model.",
   "addProductGallery": "From gallery",
   "addProductCamera": "From camera",
@@ -2645,7 +2657,7 @@
   "templateEstimateHome": "To the home screen",
   "addTypeTitle": "What are you adding?",
   "addTypeFurniture": "Furniture",
-  "addTypeFurnitureHint": "We make a 3D model from a photo",
+  "addTypeFurnitureHint": "Upload a furniture photo or a 3D door file",
   "addTypeWallpaper": "Wallpaper",
   "addTypeWallpaperHint": "Photo, price, roll size",
   "sellerHomeTitle": "My shop",
@@ -2748,11 +2760,11 @@
   "@furnitureTypeBoshqa": {
     "description": "Seller add-furniture form: furniture type tile (anything else). Code boshqa."
   },
-  "addProductType": "What kind of furniture?",
+  "addProductType": "Type",
   "@addProductType": {
     "description": "Seller add-furniture form: heading above the furniture type grid."
   },
-  "addProductNeedType": "Pick the furniture type",
+  "addProductNeedType": "Select a model type",
   "@addProductNeedType": {
     "description": "Seller add-furniture form: error when submitting without picking a furniture type."
   },

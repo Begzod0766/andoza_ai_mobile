@@ -193,7 +193,7 @@ void main() {
         ));
     await t.tap(find.text('OPEN'));
     await t.pumpAndSettle();
-    expect(find.text('Rasmidan 3D model yaratamiz'), findsOneWidget);
+    expect(find.text('Mebel rasmini yoki 3D eshik faylini yuklang'), findsOneWidget);
     await t.tap(find.text('Mebel'));
     await t.pumpAndSettle();
     expect(find.text('FURNITURE FORM'), findsOneWidget);
