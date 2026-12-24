@@ -2789,6 +2789,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopFurnitureSection => 'Мебель';
 
   @override
+  String get shopFurnitureEstimatedPrice => 'Примерная цена';
+
+  @override
   String get shopFurnitureNoPrice => 'Цена по договорённости';
 
   @override

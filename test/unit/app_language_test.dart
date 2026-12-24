@@ -51,8 +51,12 @@ class _RecordingAdapter implements HttpClientAdapter {
 /// Answers `/auth/me` with an account in [language].
 class _Repo implements AuthRepository {
   String? language = 'uz';
+  int reads = 0;
   @override
-  Future<User?> getCurrentUser() async => User(id: 'u1', language: language);
+  Future<User?> getCurrentUser() async {
+    reads++;
+    return User(id: 'u1', language: language);
+  }
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
@@ -149,11 +153,28 @@ void main() {
     expect(accountSaves(), isEmpty);
 
     await c.read(localeProvider.notifier).setLocale(const Locale('ru'));
-    await _settle();
+    // Wait for the asynchronous PATCH and markSaved, even on a busy runner.
+    final notifier = c.read(localeProvider.notifier);
+    final timer = Stopwatch()..start();
+    while (notifier.pending && timer.elapsed < const Duration(seconds: 2)) {
+      await _settle();
+    }
     expect(accountSaves(), [
       {'language': 'ru'},
     ]);
     expect(c.read(localeProvider.notifier).pending, isFalse);
+  });
+
+  test('a restored language needs no second profile request', () async {
+    final c = container();
+    c.read(accountLanguageSyncProvider);
+    c.read(authStateProvider.notifier).setSession(
+      const AuthResponse(token: 't', user: User(id: 'u1', language: 'ru')),
+    );
+    await _settle();
+    expect(c.read(localeProvider), const Locale('ru'));
+    expect(repo.reads, 0);
+    expect(accountSaves(), isEmpty);
   });
 
   test("at sign-in the account's language wins over the app's", () async {

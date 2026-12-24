@@ -12,6 +12,7 @@ import '../../models/shop_model.dart';
 import '../../providers/catalog_provider.dart';
 import '../../providers/shop_provider.dart';
 import '../../utils/currency.dart';
+import '../../utils/shop_visibility.dart';
 import '../../widgets/common/error_view.dart';
 import 'furniture_card.dart';
 
@@ -26,6 +27,12 @@ class StorePageScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
+    if (isStudioSampleStore(storeId)) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(l10n.errorNotFound)),
+      );
+    }
     final store = ref.watch(storeProvider(storeId));
     return Scaffold(
       backgroundColor: DesignTokens.backgroundLight,
@@ -269,15 +276,20 @@ class _Grid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      mainAxisSpacing: DesignTokens.spacingMd,
-      crossAxisSpacing: DesignTokens.spacingMd,
-      childAspectRatio: 0.72,
-      children: children,
-    );
+    return LayoutBuilder(builder: (context, constraints) {
+      const gap = DesignTokens.spacingMd;
+      final half = (constraints.maxWidth - gap) / 2;
+      final width = half < MediaQuery.textScalerOf(context).scale(128)
+          ? constraints.maxWidth
+          : half;
+      return Wrap(
+        spacing: gap,
+        runSpacing: gap,
+        children: [
+          for (final child in children) SizedBox(width: width, child: child),
+        ],
+      );
+    });
   }
 }
 
@@ -321,7 +333,7 @@ class _MaterialCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              const Spacer(),
+              const SizedBox(height: DesignTokens.spacingXs),
               Text(
                 formatPricePerUnit(l10n, product.pricePerUnit, product.unit),
                 style: DesignTokens.subtitle2.copyWith(

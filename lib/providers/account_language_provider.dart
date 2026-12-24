@@ -26,15 +26,22 @@ final accountLanguageSyncProvider = Provider<void>((ref) {
     }
   }
 
-  Future<void> onSignIn() async {
+  Future<void> onSignIn(AuthAuthenticated session) async {
     final notifier = ref.read(localeProvider.notifier);
     await notifier.loaded;
-    if (!signedIn()) return;
+    if (!identical(ref.read(authStateProvider), session)) return;
     if (notifier.pending) return save(ref.read(localeProvider).languageCode);
     try {
-      final user = await ref.read(authRepositoryProvider).getCurrentUser();
-      final match = supportedAppLocales.where((l) => l.languageCode == user?.language);
-      if (match.isNotEmpty && signedIn()) await notifier.adopt(match.first);
+      // Restoring a session already fetched /auth/me. Some login responses
+      // omit the language, so keep the lookup for those responses only.
+      final language = session.user.language ??
+          (await ref.read(authRepositoryProvider).getCurrentUser())?.language;
+      final match = supportedAppLocales.where((l) => l.languageCode == language);
+      if (match.isNotEmpty &&
+          identical(ref.read(authStateProvider), session) &&
+          !notifier.pending) {
+        await notifier.adopt(match.first);
+      }
     } catch (e) {
       debugPrint('Account language read failed: $e'); // keep the app's
     }
@@ -45,6 +52,6 @@ final accountLanguageSyncProvider = Provider<void>((ref) {
     if (signedIn() && ref.read(localeProvider.notifier).pending) save(next.languageCode);
   });
   ref.listen<AuthState>(authStateProvider, (prev, next) {
-    if (next is AuthAuthenticated && prev is! AuthAuthenticated) onSignIn();
+    if (next is AuthAuthenticated && prev is! AuthAuthenticated) onSignIn(next);
   });
 });

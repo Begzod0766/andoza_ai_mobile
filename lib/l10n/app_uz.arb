@@ -2807,6 +2807,7 @@
   "@shopFurnitureSection": {
     "description": "Heading of the shops' furniture (3D models) section on the shop home and a shop's page."
   },
+  "shopFurnitureEstimatedPrice": "Taxminiy narx",
   "shopFurnitureNoPrice": "Narxi kelishiladi",
   "@shopFurnitureNoPrice": {
     "description": "Furniture card/page when the shop set no price."

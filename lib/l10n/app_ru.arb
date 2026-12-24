@@ -2317,6 +2317,7 @@
   "blockUstaConfirm": "Заблокировать",
   "blockUstaDone": "Мастер заблокирован",
   "shopFurnitureSection": "Мебель",
+  "shopFurnitureEstimatedPrice": "Примерная цена",
   "shopFurnitureNoPrice": "Цена по договорённости",
   "storePageOpen": "Магазин «{name}»",
   "@storePageOpen": {

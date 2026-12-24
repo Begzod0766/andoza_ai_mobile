@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../utils/shop_visibility.dart';
 import '../../widgets/common/phone_field.dart';
 import '../../config/design_tokens.dart';
 import '../../l10n/app_localizations.dart';
@@ -80,7 +81,11 @@ class _S6CheckoutScreenState extends ConsumerState<S6CheckoutScreen> {
     // A line with no catalog id can never be priced or routed by the server.
     final unlinked = [
       for (final line in lines)
-        if (!_uuidRe.hasMatch(line.product.id)) line.product.name,
+        if (!_uuidRe.hasMatch(line.product.id) ||
+            isStudioSampleStore(line.product.storeId) ||
+            isStudioSampleStore(line.dealer.id) ||
+            line.dealer.pricePerUnit <= 0)
+          line.product.name,
     ];
     if (unlinked.isNotEmpty) {
       messenger.showSnackBar(

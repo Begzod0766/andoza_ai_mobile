@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,6 +8,84 @@ import '../../l10n/app_localizations.dart';
 import '../../models/api/api.dart';
 import '../../utils/currency.dart';
 import '../../widgets/common/app_image.dart';
+
+String furniturePriceLabel(Furniture item, AppLocalizations l10n) {
+  final amount = item.priceUzs;
+  if (amount == null || amount <= 0) return l10n.shopFurnitureNoPrice;
+  final price = formatSom(amount, l10n);
+  return item.priceEstimated
+      ? '${l10n.shopFurnitureEstimatedPrice}\n$price'
+      : price;
+}
+
+/// Keep horizontal scrolling lazy. Reserve the actual localized price height
+/// and enough space for two title lines and one seller line.
+class FurnitureList extends StatelessWidget {
+  const FurnitureList({super.key, required this.items});
+
+  final List<Furniture> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context);
+    final l10n = AppLocalizations.of(context)!;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = math.min(
+          constraints.maxWidth,
+          math.max(160.0, scale.scale(16) * 9),
+        );
+        const inset = 2 * (DesignTokens.spacingSm + 1); // Padding and border.
+        final inner = width - inset;
+        final painter = TextPainter(
+          textDirection: Directionality.of(context),
+          textScaler: scale,
+          locale: Localizations.localeOf(context),
+        );
+        double measure(String text, TextStyle style) {
+          // Text inherits the theme’s letter spacing, which can add a line.
+          painter.text = TextSpan(
+            text: text,
+            style: DefaultTextStyle.of(context).style.merge(style),
+          );
+          painter.layout(maxWidth: inner);
+          return painter.height.ceilToDouble();
+        }
+
+        final labels = items
+            .map((item) => furniturePriceLabel(item, l10n))
+            .toSet();
+        final prices = labels.fold<double>(
+          0,
+          (height, label) =>
+              math.max(height, measure(label, DesignTokens.subtitle2)),
+        );
+        final height =
+            inset +
+            inner / 1.3 +
+            DesignTokens.spacingSm +
+            measure('Ag\nAg', DesignTokens.body2) +
+            measure('Ag', DesignTokens.caption) +
+            DesignTokens.spacingXs +
+            prices;
+        painter.dispose();
+        return SizedBox(
+          height: height.ceilToDouble(),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: items.length,
+            separatorBuilder: (_, _) =>
+                const SizedBox(width: DesignTokens.spacingMd),
+            itemBuilder: (_, index) => SizedBox(
+              width: width,
+              child: FurnitureCard(item: items[index]),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
 
 /// A shop's piece of furniture (one of its 3D models) as a card: picture,
 /// name, shop and price. Opens the furniture's page. Shared by the shop home's
@@ -21,7 +101,6 @@ class FurnitureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final price = item.priceUzs;
     return Semantics(
       button: true,
       child: InkWell(
@@ -62,9 +141,10 @@ class FurnitureCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
-              const Spacer(),
+              if (showStore) const Spacer(),
+              const SizedBox(height: DesignTokens.spacingXs),
               Text(
-                price == null ? l10n.shopFurnitureNoPrice : formatSom(price, l10n),
+                furniturePriceLabel(item, l10n),
                 style: DesignTokens.subtitle2.copyWith(
                   color: DesignTokens.primaryBlue,
                 ),

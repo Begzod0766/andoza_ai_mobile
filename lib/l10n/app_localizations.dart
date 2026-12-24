@@ -5104,6 +5104,12 @@ abstract class AppLocalizations {
   /// **'Mebel'**
   String get shopFurnitureSection;
 
+  /// No description provided for @shopFurnitureEstimatedPrice.
+  ///
+  /// In uz, this message translates to:
+  /// **'Taxminiy narx'**
+  String get shopFurnitureEstimatedPrice;
+
   /// Furniture card/page when the shop set no price.
   ///
   /// In uz, this message translates to:

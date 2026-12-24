@@ -12,6 +12,7 @@ class _PagedAdapter implements HttpClientAdapter {
   _PagedAdapter(this.total);
 
   final int total;
+  String? firstStore;
   final requests = <RequestOptions>[];
 
   @override
@@ -26,7 +27,7 @@ class _PagedAdapter implements HttpClientAdapter {
     final count = (total - start).clamp(0, 100);
     final items = [
       for (var i = start; i < start + count; i++)
-        {'id': 'f$i', 'store_id': 's1', 'category': 'stol', 'name_uz': 'Stol $i', 'price_uzs': 1, 'styles': []},
+        {'id': 'f$i', 'store_id': i == 0 ? firstStore ?? 's1' : 's1', 'category': 'stol', 'name_uz': 'Stol $i', 'price_uzs': 1, 'styles': []},
     ];
     return ResponseBody.fromString(
       jsonEncode({'items': items, 'total': total, 'page': page, 'per_page': 100}),
@@ -55,6 +56,17 @@ void main() {
     expect(items, hasLength(267));
     expect(adapter.requests.map((r) => r.queryParameters['page']), [1, 2, 3]);
     expect(adapter.requests.every((r) => r.queryParameters['per_page'] == 100), isTrue);
+  });
+
+  test('store paging continues past 100 and skips the sample after paging', () async {
+    final (repo, adapter) = _repo(101);
+    adapter.firstStore = '5b39f95f-7c5e-48e6-82fa-2fab5ab5a8fd';
+    final items = await repo.getAllFurniture(storeId: 's1');
+    expect(adapter.requests.map((r) => r.queryParameters['store']), ['s1', 's1']);
+    expect(items, hasLength(100));
+    expect(items.first.id, 'f1');
+    expect(items.last.id, 'f100');
+    expect(items.first.priceEstimated, isFalse);
   });
 
   test('a search is sent to the server as q', () async {

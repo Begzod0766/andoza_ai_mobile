@@ -2784,6 +2784,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopFurnitureSection => 'Mebel';
 
   @override
+  String get shopFurnitureEstimatedPrice => 'Taxminiy narx';
+
+  @override
   String get shopFurnitureNoPrice => 'Narxi kelishiladi';
 
   @override

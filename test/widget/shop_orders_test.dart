@@ -127,9 +127,9 @@ Widget _app(List<Override> overrides, Widget home) => ProviderScope(
 
 const _uuid = '11111111-1111-4111-8111-111111111111';
 
-CartNotifier _cart(String productId, {int dealerPrice = 100}) {
+CartNotifier _cart(String productId, {int dealerPrice = 100, String dealerId = 'd1'}) {
   final dealer = Dealer(
-    id: 'd1',
+    id: dealerId,
     name: 'Dealer',
     isOfficial: true,
     district: 'Chilonzor',
@@ -247,6 +247,21 @@ void main() {
     expect(container.read(cartProvider), hasLength(1));
     expect(container.read(ordersProvider), isEmpty);
     expect(find.byType(S6CheckoutScreen), findsOneWidget);
+  });
+
+  testWidgets('checkout rejects a Studio sample even with a valid catalog id', (tester) async {
+    final orders = _FakeOrders();
+    await tester.pumpWidget(
+      _app([
+        ordersRepositoryProvider.overrideWithValue(orders),
+        cartProvider.overrideWith((ref) =>
+            _cart(_uuid, dealerId: '5b39f95f-7c5e-48e6-82fa-2fab5ab5a8fd')),
+      ], const S6CheckoutScreen()),
+    );
+    await tester.tap(find.text('Buyurtma berish'));
+    await tester.pumpAndSettle();
+    expect(orders.calls, 0);
+    expect(find.textContaining('katalogiga bog'), findsOneWidget);
   });
 
   testWidgets('checkout: a line with no catalog id is caught before sending', (

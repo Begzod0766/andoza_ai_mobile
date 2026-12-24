@@ -1,5 +1,6 @@
 import '../models/api/api.dart';
 import '../services/api_client.dart';
+import '../utils/shop_visibility.dart';
 
 /// Read access to the backend catalog: materials, furniture, partner stores,
 /// and the craftsmen (ustalar) directory. Endpoints are mounted under
@@ -64,24 +65,35 @@ class CatalogRepository {
   /// server caps a page at 100), up to [maxPages] pages. [query] is the
   /// server-side name search (`q`, at most 100 characters).
   Future<List<Material>> getAllMaterials({String? category, String? query, int maxPages = 10}) {
-    return _allPages(
+    return _allPages<Material>(
       (page) async {
         final r = await getMaterials(category: category, query: query, page: page, perPage: 100);
         return (items: r.items, total: r.total);
       },
       maxPages,
-    );
+    ).then((items) => items.where((item) => !isStudioSampleStore(item.storeId)).toList());
   }
 
   /// Every live furniture item matching the filters, as [getAllMaterials].
-  Future<List<Furniture>> getAllFurniture({String? category, String? query, int maxPages = 10}) {
-    return _allPages(
+  Future<List<Furniture>> getAllFurniture({
+    String? category,
+    String? query,
+    String? storeId,
+    int maxPages = 10,
+  }) {
+    return _allPages<Furniture>(
       (page) async {
-        final r = await getFurniture(category: category, query: query, page: page, perPage: 100);
+        final r = await getFurniture(
+          category: category,
+          storeId: storeId,
+          query: query,
+          page: page,
+          perPage: 100,
+        );
         return (items: r.items, total: r.total);
       },
       maxPages,
-    );
+    ).then((items) => items.where((item) => !isStudioSampleStore(item.storeId)).toList());
   }
 
   static Future<List<T>> _allPages<T>(
@@ -113,6 +125,7 @@ class CatalogRepository {
       '/materials/$materialId/offers',
       fromJson: (json) => (json as List<dynamic>)
           .map((e) => MaterialOffer.fromJson(e as Map<String, dynamic>))
+          .where((offer) => !isStudioSampleStore(offer.storeId) && offer.priceUzs > 0)
           .toList(),
     );
   }
@@ -123,6 +136,7 @@ class CatalogRepository {
       '/stores',
       fromJson: (json) => (json as List<dynamic>)
           .map((e) => Store.fromJson(e as Map<String, dynamic>))
+          .where((store) => !isStudioSampleStore(store.id))
           .toList(),
     );
   }

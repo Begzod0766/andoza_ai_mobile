@@ -39,8 +39,7 @@ final furnitureSearchProvider =
 final storeFurnitureProvider = FutureProvider.autoDispose
     .family<List<Furniture>, String>((ref, storeId) async {
       final repo = ref.watch(catalogRepositoryProvider);
-      final result = await repo.getFurniture(storeId: storeId, perPage: 100);
-      return result.items;
+      return repo.getAllFurniture(storeId: storeId);
     });
 
 /// One furniture item by id — for its page when it was opened without the

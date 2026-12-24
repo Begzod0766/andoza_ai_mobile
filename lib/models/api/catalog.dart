@@ -54,6 +54,7 @@ abstract class Furniture with _$Furniture {
     required String category,
     @JsonKey(name: 'name_uz') required String nameUz,
     @JsonKey(name: 'price_uzs') int? priceUzs,
+    @JsonKey(name: 'price_estimated') @Default(false) bool priceEstimated,
     @JsonKey(name: 'glb_url') String? glbUrl,
     @JsonKey(name: 'thumbnail_url') String? thumbnailUrl,
     @JsonKey(name: 'footprint_w') double? footprintW,

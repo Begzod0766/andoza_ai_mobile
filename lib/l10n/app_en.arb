@@ -2317,6 +2317,7 @@
   "blockUstaConfirm": "Block",
   "blockUstaDone": "Craftsman blocked",
   "shopFurnitureSection": "Furniture",
+  "shopFurnitureEstimatedPrice": "Estimated price",
   "shopFurnitureNoPrice": "Price on request",
   "storePageOpen": "{name} shop",
   "@storePageOpen": {

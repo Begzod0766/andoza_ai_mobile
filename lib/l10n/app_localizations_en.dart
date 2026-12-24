@@ -2786,6 +2786,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopFurnitureSection => 'Furniture';
 
   @override
+  String get shopFurnitureEstimatedPrice => 'Estimated price';
+
+  @override
   String get shopFurnitureNoPrice => 'Price on request';
 
   @override

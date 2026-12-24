@@ -10,6 +10,7 @@ import '../../models/api/api.dart';
 import '../../providers/apartment_provider.dart';
 import '../../providers/catalog_provider.dart';
 import '../../utils/currency.dart';
+import '../../utils/shop_visibility.dart';
 import '../../widgets/common/error_view.dart';
 import '../studio/studio_webview_screen.dart';
 import 'furniture_card.dart';
@@ -59,7 +60,12 @@ class _FurnitureView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final price = item.priceUzs;
+    if (isStudioSampleStore(item.storeId)) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(l10n.errorNotFound)),
+      );
+    }
     final size = furnitureSizeLabel(item);
     final storeId = item.storeId;
     return Scaffold(
@@ -102,14 +108,17 @@ class _FurnitureView extends StatelessWidget {
                 Text(item.nameUz, style: DesignTokens.heading3),
                 const SizedBox(height: DesignTokens.spacingXs),
                 Text(
-                  price == null ? l10n.shopFurnitureNoPrice : formatSom(price, l10n),
+                  furniturePriceLabel(item, l10n),
                   style: DesignTokens.heading3.copyWith(
                     color: DesignTokens.primaryBlue,
                   ),
                 ),
                 if (size != null) ...[
                   const SizedBox(height: DesignTokens.spacingMd),
-                  Row(
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    spacing: DesignTokens.spacingSm,
+                    runSpacing: DesignTokens.spacingXs,
                     children: [
                       Text(
                         l10n.furnitureSize,
@@ -117,7 +126,6 @@ class _FurnitureView extends StatelessWidget {
                           color: DesignTokens.textGray,
                         ),
                       ),
-                      const Spacer(),
                       Text(
                         l10n.furnitureSizeValue(size),
                         style: DesignTokens.body2,

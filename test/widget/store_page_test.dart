@@ -90,9 +90,11 @@ Future<List<Uri>> _pump(
   List<Product> materials = const [_paint, _otherShopsPaint],
   List<Apartment> flats = const [],
   Object? storeError,
+  double width = 585,
+  double textScale = 1,
 }) async {
   // A phone-sized screen, so a page's lower rows are laid out.
-  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.physicalSize = Size(width * 2, 2532);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   final opened = <Uri>[];
@@ -158,6 +160,10 @@ Future<List<Uri>> _pump(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: const Locale('uz'),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: child!,
+        ),
       ),
     ),
   );
@@ -166,6 +172,21 @@ Future<List<Uri>> _pump(
 }
 
 void main() {
+  for (final path in ['/shop/furniture/f1', '/shop/store/s1', '/shop/search']) {
+    testWidgets('$path at 320 with 200% text', (tester) async {
+      final item = _sofa.copyWith(priceEstimated: true);
+      await _pump(tester, path, width: 320, textScale: 2,
+          storeFurniture: [item], allFurniture: [item]);
+      if (path == '/shop/search') {
+        await tester.enterText(find.byType(TextField), 'divan');
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+      }
+      expect(find.textContaining('Taxminiy narx'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   group('store page', () {
     testWidgets('shows the shop, its contacts and only its own products', (
       tester,
@@ -225,6 +246,24 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text("Do'kon haqida shikoyat"), findsOneWidget);
     });
+  });
+
+  testWidgets('detail distinguishes estimated, missing and unavailable prices', (tester) async {
+    for (final price in [0, -1, null, 4500000]) {
+      await _pump(tester, '/shop/furniture/f1', storeFurniture: [
+        _sofa.copyWith(priceUzs: price, priceEstimated: true),
+      ]);
+      expect(find.textContaining(price == 4500000 ? 'Taxminiy narx' : 'Narxi kelishiladi'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('deep links cannot display the Studio sample product', (tester) async {
+    await _pump(tester, '/shop/furniture/f1', storeFurniture: [
+      _sofa.copyWith(storeId: '5b39f95f-7c5e-48e6-82fa-2fab5ab5a8fd'),
+    ]);
+    expect(find.text('Burchak divan'), findsNothing);
+    expect(find.textContaining('4 500 000'), findsNothing);
   });
 
   group('furniture page', () {
