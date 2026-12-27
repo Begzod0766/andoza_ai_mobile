@@ -461,7 +461,7 @@ ARCore `DepthScanActivity.kt`) va uning Dart qismi (`services/lidar_service.dart
 
 ## Tillar va tema
 
-- **Tillar:** o'zbek (standart), rus va ingliz, har birida 870 ta kalit.
+- **Tillar:** o'zbek (standart), rus va ingliz, har birida 1352 ta kalit.
   - Tanlov `SharedPreferences` dagi `app_locale` kalitida saqlanadi.
   - Til sozlamalar ekranida o'zgartiriladi.
   - Batafsil: [../LOCALIZATION.md](../LOCALIZATION.md).
