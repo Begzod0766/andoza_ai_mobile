@@ -42,6 +42,7 @@ Ilovada 3D paket yo'q: 3D ish to'liq veb-studiyada bajariladi. Shrift — Inter 
 | `services/` | `api_client.dart`, `secure_storage.dart`, `sse_client.dart`, `room_plan_handoff.dart`, `pdf_share_service.dart`, `lidar_service.dart` (eski, ishlatilmaydi). |
 | `features/room_scan/` | LiDAR skaner: native ko'prik, ma'lumotni o'girish, tugallanmagan skanerni saqlash. |
 | `features/tour/` | Uy ekrani va sotuvchi paneli turlari (qarang: pastda). |
+| `screens/business/material_form/` | Sotuvchining 8 ta «mahsulot qo'shish» formasi uchun umumiy asos: holat, tekshiruv va yuborish (`MaterialFormState`), sahifa (`MaterialFormScaffold`), kichik vidjetlar. Formada faqat o'z maydonlari qoladi. |
 | `geometry/` | Xona ko'pburchagi geometriyasi (skaner natijasini tozalash, `RoomPlan` tekshiruvi). |
 | `models/` | Ma'lumot modellari (freezed/json). |
 | `l10n/` | Tarjima fayllari (`app_uz.arb`, `app_ru.arb`, `app_en.arb`) va generatsiya qilingan `AppLocalizations`. |
