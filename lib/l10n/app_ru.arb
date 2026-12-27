@@ -1,9 +1,5 @@
 {
   "@@locale": "ru",
-  "appTitle": "Andoza AI",
-  "@appTitle": {
-    "description": "Product name. Shown as the login screen heading and used as the app's brand label."
-  },
   "actionRetry": "Повторить попытку",
   "@actionRetry": {
     "description": "Retry. Button on error views that re-attempts the failed action."
@@ -52,14 +48,6 @@
   "@navProfile": {
     "description": "Bottom navigation tab: Profile."
   },
-  "loginEmailHint": "Email",
-  "@loginEmailHint": {
-    "description": "Login screen: hint text for the email/username field."
-  },
-  "loginPasswordHint": "Пароль",
-  "@loginPasswordHint": {
-    "description": "Login screen: hint text for the password field."
-  },
   "loginShowPassword": "Показать пароль",
   "@loginShowPassword": {
     "description": "Login screen: tooltip on the eye icon that reveals the password."
@@ -67,18 +55,6 @@
   "loginHidePassword": "Скрыть пароль",
   "@loginHidePassword": {
     "description": "Login screen: tooltip on the eye icon that masks the password."
-  },
-  "loginButton": "Войти",
-  "@loginButton": {
-    "description": "Login screen: submit button label."
-  },
-  "loginEmptyFields": "Пожалуйста, заполните все поля",
-  "@loginEmptyFields": {
-    "description": "Login screen: snackbar shown when the user submits with an empty email or password."
-  },
-  "brandName": "AndozaAI",
-  "@brandName": {
-    "description": "Brand wordmark (no space). Shown on the splash screen and the Home status pill."
   },
   "navAddProject": "Добавить новый проект",
   "@navAddProject": {
@@ -233,23 +209,6 @@
   "@loginErrorRegisterFailed": {
     "description": "Register error: a generic registration failure."
   },
-  "homeWelcome": "Добро пожаловать",
-  "@homeWelcome": {
-    "description": "Home header: small 'Welcome' label above the user's name."
-  },
-  "homeGreetingNamed": "Привет, {name}! 👋",
-  "@homeGreetingNamed": {
-    "description": "Home header: personalized greeting when the user's name is known.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "homeGreeting": "Привет! 👋",
-  "@homeGreeting": {
-    "description": "Home header: greeting fallback when the user's name is unknown."
-  },
   "homeEmptyTitle": "Добавьте свою первую комнату",
   "@homeEmptyTitle": {
     "description": "Home empty state: title prompting the user to add their first room."
@@ -371,38 +330,6 @@
   "homeAreaValue": "{area} м²",
   "homeEstimateMln": "{amount} млн",
   "homeStatDash": "—",
-  "stageSuvoq": "штукатурка",
-  "@stageSuvoq": {
-    "description": "Renovation stage name: plastering (suvoq)."
-  },
-  "stageShpaklovka": "шпаклёвка",
-  "@stageShpaklovka": {
-    "description": "Renovation stage name: putty/finishing (shpaklovka)."
-  },
-  "stageBoyoqOboi": "краска/обои",
-  "@stageBoyoqOboi": {
-    "description": "Renovation stage name: paint/wallpaper (bo'yoq/oboi)."
-  },
-  "stagePol": "пол",
-  "@stagePol": {
-    "description": "Renovation stage name: flooring (pol)."
-  },
-  "stageMebel": "мебель",
-  "@stageMebel": {
-    "description": "Renovation stage name: furniture (mebel)."
-  },
-  "stageElektr": "электрика",
-  "@stageElektr": {
-    "description": "Renovation stage name: electrical (elektr)."
-  },
-  "stageYoruglik": "освещение",
-  "@stageYoruglik": {
-    "description": "Renovation stage name: lighting (yorug'lik)."
-  },
-  "stageSantexnika": "сантехника",
-  "@stageSantexnika": {
-    "description": "Renovation stage name: plumbing (santexnika)."
-  },
   "commonYes": "Да",
   "@commonYes": {
     "description": "Generic affirmative ('Yes'). Used for boolean spec values."
@@ -638,14 +565,6 @@
   "@shopTotal": {
     "description": "S7 order confirmation: total label ('Total')."
   },
-  "shopMasterNotified": "Мастер уведомлён",
-  "@shopMasterNotified": {
-    "description": "S7 order confirmation: snackbar confirming the craftsman was notified."
-  },
-  "shopHandToMaster": "Передать мастеру",
-  "@shopHandToMaster": {
-    "description": "S7 order confirmation: secondary button that notifies the craftsman the materials arrived."
-  },
   "shopBackToShop": "Вернуться в магазин",
   "@shopBackToShop": {
     "description": "S7 order confirmation: text button returning to the shop home ('Back to shop')."
@@ -657,7 +576,6 @@
   "unsavedChangesStay": "Остаться",
   "roomSaveFailed": "Комната не сохранилась на сервере. Проверьте интернет и попробуйте ещё раз.",
   "newProjectArScanTitle": "Измерить камерой",
-  "newProjectArScanCaption": "Отметьте углы пола камерой",
   "arScanFindFloor": "Наведите телефон на пол и медленно поводите им",
   "arScanCornersHint": "Наведите прицел на следующий угол и добавьте его",
   "arScanAddCorner": "Добавить угол",
@@ -694,17 +612,9 @@
   "arScanRejected_wall_too_long": "Одна стена длиннее 30 м — угол отмечен не там",
   "scanReviewArcoreAccuracy": "Измерение камерой: возможна погрешность ±3–5%, важные стены проверьте рулеткой",
   "shopNoResults": "Ничего не найдено",
-  "shopSearchResultsTitle": "Результаты поиска",
-  "@shopSearchResultsTitle": {
-    "description": "E10 search results: app bar title ('Search results')."
-  },
   "shopFilterForProject": "Подходит проекту",
   "@shopFilterForProject": {
     "description": "E10 search results: filter chip limiting results to items matching the active project."
-  },
-  "shopFilterRating": "Рейтинг",
-  "@shopFilterRating": {
-    "description": "E10 search results: filter chip sorting by rating."
   },
   "shopRecentSearches": "Недавние запросы",
   "shopRecentClear": "Очистить",
@@ -803,10 +713,6 @@
   "@mastersSendEstimate": {
     "description": "U4 master profile: primary button to send the estimate to the master."
   },
-  "mastersSendMessage": "Написать сообщение",
-  "@mastersSendMessage": {
-    "description": "U4 master profile: secondary button to write a message."
-  },
   "mastersSendConfirmTitle": "Отправить ваш проект мастеру {name}?",
   "@mastersSendConfirmTitle": {
     "description": "U5 send-smeta sheet: personalized confirmation title.",
@@ -827,18 +733,6 @@
   "mastersProjectsLoadFailed": "Не удалось загрузить проекты",
   "@mastersProjectsLoadFailed": {
     "description": "U5 send-smeta sheet: the customer's projects could not be loaded."
-  },
-  "mastersProjectSummaryValue": "{area} м² · {price}",
-  "@mastersProjectSummaryValue": {
-    "description": "U5 send-smeta sheet: project summary area and price.",
-    "placeholders": {
-      "area": {
-        "type": "String"
-      },
-      "price": {
-        "type": "String"
-      }
-    }
   },
   "mastersCommentHint": "Комментарий (необязательно)",
   "phoneErrorInvalid": "Неверный номер телефона. Пример: +998 90 123 45 67",
@@ -861,10 +755,6 @@
   "profileDefaultName": "Пользователь",
   "@profileDefaultName": {
     "description": "E4 profile: fallback display name when the user has no name ('User')."
-  },
-  "profileComingSoon": "Скоро",
-  "@profileComingSoon": {
-    "description": "E4 profile: snackbar for not-yet-available features ('Coming soon')."
   },
   "profileStatProjects": "проектов",
   "@profileStatProjects": {
@@ -899,14 +789,6 @@
   "@profileMenuSavedDesigns": {
     "description": "E4 profile menu / E11 title: 'Saved designs'."
   },
-  "profileMenuAddresses": "Мои адреса",
-  "@profileMenuAddresses": {
-    "description": "E4 profile menu: 'My addresses'."
-  },
-  "profileMenuPaymentMethods": "Способы оплаты",
-  "@profileMenuPaymentMethods": {
-    "description": "E4 profile menu: 'Payment methods'."
-  },
   "profileMenuLanguage": "Язык",
   "@profileMenuLanguage": {
     "description": "E4 profile menu: 'Language'."
@@ -922,10 +804,6 @@
   "profileMenuLogout": "Выйти",
   "@profileMenuLogout": {
     "description": "E4 profile menu: 'Log out'."
-  },
-  "profileLanguageUzbek": "Узбекский",
-  "@profileLanguageUzbek": {
-    "description": "E4 profile: snackbar showing the current language ('Uzbek')."
   },
   "profileFilterOngoing": "В процессе",
   "@profileFilterOngoing": {
@@ -1027,35 +905,6 @@
   "onboardingDemoTryMyself": "Попробую сам",
   "@onboardingDemoTryMyself": {
     "description": "E8 tutorial: button to try the app directly ('I'll try it myself')."
-  },
-  "interiorWallpaperAdded": "✓ Обои добавлены в библиотеку",
-  "@interiorWallpaperAdded": {
-    "description": "Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library."
-  },
-  "interiorUploadFailed": "Не удалось загрузить: {error}",
-  "@interiorUploadFailed": {
-    "description": "Wallpaper library sheet: snackbar shown when the wallpaper upload fails.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "interiorWallpaperLibrary": "Библиотека обоев",
-  "@interiorWallpaperLibrary": {
-    "description": "Wallpaper library sheet: title ('Wallpaper library')."
-  },
-  "interiorUploading": "Загружается…",
-  "@interiorUploading": {
-    "description": "Wallpaper library sheet: upload button label while an image is uploading."
-  },
-  "interiorUploadImage": "Загрузить изображение",
-  "@interiorUploadImage": {
-    "description": "Wallpaper library sheet: upload button label ('Upload image')."
-  },
-  "interiorNoWallpapers": "Обоев пока нет — загрузите первое изображение",
-  "@interiorNoWallpapers": {
-    "description": "Wallpaper library sheet: empty-state message inviting the user to upload the first wallpaper."
   },
   "estimateTitlePrefix": "Смета ремонта",
   "@estimateTitlePrefix": {
@@ -1293,10 +1142,6 @@
       }
     }
   },
-  "studioWebViewTitle": "3D Студия",
-  "@studioWebViewTitle": {
-    "description": "Studio WebView: default app-bar title when no room-specific title is given."
-  },
   "actionPrev": "Назад",
   "@actionPrev": {
     "description": "Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation."
@@ -1353,33 +1198,13 @@
   "@newProjectTitle": {
     "description": "New-project bottom sheet title."
   },
-  "newProjectSubtitle": "Как хотите добавить комнату?",
-  "@newProjectSubtitle": {
-    "description": "New-project bottom sheet subtitle ('How do you want to add the room?')."
-  },
-  "newProjectWizardTitle": "3D Мастер",
-  "@newProjectWizardTitle": {
-    "description": "New-project entry: 3D wizard title."
-  },
-  "newProjectWizardCaption": "Введите размеры комнаты",
-  "@newProjectWizardCaption": {
-    "description": "New-project card: 3D wizard caption (3-5 words, read by screen readers too)."
-  },
   "newProjectLidarTitle": "LiDAR сканер",
   "@newProjectLidarTitle": {
     "description": "New-project entry and scan screen app bar: LiDAR scanner title."
   },
-  "newProjectLidarCaption": "Отсканируйте комнату с LiDAR",
-  "@newProjectLidarCaption": {
-    "description": "New-project card: LiDAR scanner caption (3-5 words, read by screen readers too)."
-  },
   "newProjectDrawTitle": "Нарисуйте сами",
   "@newProjectDrawTitle": {
     "description": "New-project entry and unsupported-LiDAR fallback: draw-it-yourself title."
-  },
-  "newProjectDrawCaption": "Нарисуйте комнату пальцем",
-  "@newProjectDrawCaption": {
-    "description": "New-project card: draw-it-yourself caption (3-5 words, read by screen readers too)."
   },
   "summaryOpeningsCount": "{count} шт.",
   "@summaryOpeningsCount": {
@@ -1477,38 +1302,9 @@
   "@wizardStartDesign": {
     "description": "3D wizard summary secondary CTA ('Start decorating')."
   },
-  "lidarScanning": "Сканирование...",
-  "@lidarScanning": {
-    "description": "LiDAR scanning screen: 'Scanning...' status."
-  },
-  "lidarMoveHint": "Медленно перемещайте телефон",
-  "@lidarMoveHint": {
-    "description": "LiDAR scanning screen hint: 'Move the phone slowly'."
-  },
-  "lidarLabelWall": "стена",
-  "@lidarLabelWall": {
-    "description": "LiDAR scanning found-stat label: wall (used as '{count} devor')."
-  },
-  "lidarLabelDoor": "дверь",
-  "@lidarLabelDoor": {
-    "description": "LiDAR scanning found-stat label: door."
-  },
-  "lidarLabelWindow": "окно",
-  "@lidarLabelWindow": {
-    "description": "LiDAR scanning found-stat label: window."
-  },
   "scanReviewTitle": "Результат сканирования",
   "@scanReviewTitle": {
     "description": "Room-scan review page app bar title ('Scan result')."
-  },
-  "scanReviewDetected": "Обнаружено: {value}",
-  "@scanReviewDetected": {
-    "description": "Room-scan review: detected ceiling height.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
   },
   "scanReviewWalls": "Стены ({count})",
   "@scanReviewWalls": {
@@ -1528,20 +1324,6 @@
       }
     }
   },
-  "scanReviewObjects": "Найденные предметы ({count})",
-  "@scanReviewObjects": {
-    "description": "Room-scan review: detected-objects section header with count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "scanReviewNoObjects": "Предметы не найдены",
-  "@scanReviewNoObjects": {
-    "description": "Room-scan review: shown when no objects were detected."
-  },
-  "scanReviewObjectsDetectedNotice": "Обнаружено предметов: {count} — увидите их в студии во «Вид скана»",
   "scanReviewRescan": "Пересканировать",
   "@scanReviewRescan": {
     "description": "Room-scan review: re-scan button."
@@ -1561,10 +1343,6 @@
   "scanReviewSummaryWindows": "Окна",
   "@scanReviewSummaryWindows": {
     "description": "Room-scan review summary chip label: windows."
-  },
-  "scanReviewSummaryObjects": "Предметы",
-  "@scanReviewSummaryObjects": {
-    "description": "Room-scan review summary chip label: detected objects."
   },
   "scanReviewSummaryLowConfidence": "{count} элементов измерено с низкой точностью — проверьте размеры.",
   "@scanReviewSummaryLowConfidence": {
@@ -1636,75 +1414,6 @@
   "@pendingScanDiscard": {
     "description": "Resume-interrupted-scan dialog: button to discard the saved scan."
   },
-  "scanCategoryTable": "Стол",
-  "@scanCategoryTable": {
-    "description": "Detected-object category label: table."
-  },
-  "scanCategoryChair": "Стул",
-  "@scanCategoryChair": {
-    "description": "Detected-object category label: chair."
-  },
-  "scanCategorySofa": "Диван",
-  "@scanCategorySofa": {
-    "description": "Detected-object category label: sofa."
-  },
-  "scanCategoryBed": "Кровать",
-  "@scanCategoryBed": {
-    "description": "Detected-object category label: bed."
-  },
-  "scanCategoryStorage": "Шкаф",
-  "@scanCategoryStorage": {
-    "description": "Detected-object category label: storage (cabinet/wardrobe)."
-  },
-  "scanCategoryRefrigerator": "Холодильник",
-  "@scanCategoryRefrigerator": {
-    "description": "Detected-object category label: refrigerator."
-  },
-  "scanCategoryStove": "Плита",
-  "@scanCategoryStove": {
-    "description": "Detected-object category label: stove."
-  },
-  "scanCategorySink": "Раковина",
-  "@scanCategorySink": {
-    "description": "Detected-object category label: sink."
-  },
-  "scanCategoryToilet": "Унитаз",
-  "@scanCategoryToilet": {
-    "description": "Detected-object category label: toilet."
-  },
-  "scanCategoryBathtub": "Ванна",
-  "@scanCategoryBathtub": {
-    "description": "Detected-object category label: bathtub."
-  },
-  "scanCategoryWasher": "Стиральная машина",
-  "@scanCategoryWasher": {
-    "description": "Detected-object category label: washing machine."
-  },
-  "scanCategoryTelevision": "Телевизор",
-  "@scanCategoryTelevision": {
-    "description": "Detected-object category label: television."
-  },
-  "scanCategoryFireplace": "Камин",
-  "@scanCategoryFireplace": {
-    "description": "Detected-object category label: fireplace."
-  },
-  "scanCategoryStairs": "Лестница",
-  "@scanCategoryStairs": {
-    "description": "Detected-object category label: stairs."
-  },
-  "scanCategoryOther": "Другое",
-  "@scanCategoryOther": {
-    "description": "Detected-object category label: fallback for an unrecognized category."
-  },
-  "scanReviewError": "Ошибка: {error}",
-  "@scanReviewError": {
-    "description": "Room-scan review: generic error snackbar with detail.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "scanBusy": "Сканер уже работает.",
   "@scanBusy": {
     "description": "Room-scan screen error: a scan is already running."
@@ -1712,15 +1421,6 @@
   "scanFailedRetry": "Ошибка сканирования. Попробуйте снова.",
   "@scanFailedRetry": {
     "description": "Room-scan screen error: scanning failed, try again."
-  },
-  "scanErrorPrefixed": "Ошибка: {message}",
-  "@scanErrorPrefixed": {
-    "description": "Room-scan screen error with underlying message.",
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
   },
   "scanNotDetected": "Комната не обнаружена. Попробуйте снова.",
   "@scanNotDetected": {
@@ -1780,10 +1480,6 @@
       }
     }
   },
-  "a11yEditProfile": "Редактировать профиль",
-  "@a11yEditProfile": {
-    "description": "Accessibility label for the icon-only edit button next to the profile name."
-  },
   "a11yMastersListView": "Вид списком",
   "@a11yMastersListView": {
     "description": "Accessibility label for the button that switches the masters map to the list view."
@@ -1792,101 +1488,9 @@
   "@settingsScreenTitle": {
       "description": "E9 preferences screen: AppBar title."
   },
-  "settingsNotificationsSectionTitle": "Уведомления",
-  "@settingsNotificationsSectionTitle": {
-      "description": "E9 preferences screen: 'Notifications' section header."
-  },
-  "settingsPushNotificationsTitle": "Push-уведомления",
-  "@settingsPushNotificationsTitle": {
-      "description": "E9 preferences screen: push notifications toggle title."
-  },
-  "settingsPushNotificationsSubtitle": "Получайте обновления о проектах и подрядчиках",
-  "@settingsPushNotificationsSubtitle": {
-      "description": "E9 preferences screen: push notifications toggle subtitle."
-  },
-  "settingsEmailDigestTitle": "Email-рассылка",
-  "@settingsEmailDigestTitle": {
-      "description": "E9 preferences screen: email digest toggle title."
-  },
-  "settingsEmailDigestSubtitle": "Еженедельная сводка по вашим проектам",
-  "@settingsEmailDigestSubtitle": {
-      "description": "E9 preferences screen: email digest toggle subtitle."
-  },
-  "settingsMarketingEmailsTitle": "Рекламные письма",
-  "@settingsMarketingEmailsTitle": {
-      "description": "E9 preferences screen: marketing emails toggle title."
-  },
-  "settingsMarketingEmailsSubtitle": "Новости о новых функциях и предложениях",
-  "@settingsMarketingEmailsSubtitle": {
-      "description": "E9 preferences screen: marketing emails toggle subtitle."
-  },
-  "settingsUnitsDisplaySectionTitle": "Единицы измерения и экран",
-  "@settingsUnitsDisplaySectionTitle": {
-      "description": "E9 preferences screen: 'Units & Display' section header."
-  },
-  "settingsMeasurementUnitsTitle": "Единицы измерения",
-  "@settingsMeasurementUnitsTitle": {
-      "description": "E9 preferences screen: measurement units dropdown label."
-  },
-  "settingsUnitMetric": "Метрическая (м²)",
-  "@settingsUnitMetric": {
-      "description": "E9 preferences screen: metric unit system dropdown option."
-  },
-  "settingsUnitImperial": "Имперская (фут²)",
-  "@settingsUnitImperial": {
-      "description": "E9 preferences screen: imperial unit system dropdown option."
-  },
-  "settingsThemeTitle": "Тема",
-  "@settingsThemeTitle": {
-      "description": "E9 preferences screen: theme dropdown label."
-  },
-  "settingsThemeLight": "Светлая",
-  "@settingsThemeLight": {
-      "description": "E9 preferences screen: light theme dropdown option."
-  },
-  "settingsThemeDark": "Тёмная",
-  "@settingsThemeDark": {
-      "description": "E9 preferences screen: dark theme dropdown option."
-  },
-  "settingsThemeSystem": "Системная",
-  "@settingsThemeSystem": {
-      "description": "E9 preferences screen: system theme dropdown option."
-  },
-  "settingsLargeTextTitle": "Крупный текст",
-  "@settingsLargeTextTitle": {
-      "description": "E9 preferences screen: large text toggle title."
-  },
-  "settingsLargeTextSubtitle": "Увеличить размер текста для удобства чтения",
-  "@settingsLargeTextSubtitle": {
-      "description": "E9 preferences screen: large text toggle subtitle."
-  },
   "settingsProjectSettingsSectionTitle": "Настройки проекта",
   "@settingsProjectSettingsSectionTitle": {
       "description": "E9 preferences screen: 'Project Settings' section header."
-  },
-  "settingsAutoSaveTitle": "Автосохранение проектов",
-  "@settingsAutoSaveTitle": {
-      "description": "E9 preferences screen: auto-save toggle title."
-  },
-  "settingsAutoSaveSubtitle": "Автоматически сохранять вашу работу по мере продвижения",
-  "@settingsAutoSaveSubtitle": {
-      "description": "E9 preferences screen: auto-save toggle subtitle."
-  },
-  "settingsCloudSyncTitle": "Облачная синхронизация",
-  "@settingsCloudSyncTitle": {
-      "description": "E9 preferences screen: cloud sync toggle title."
-  },
-  "settingsCloudSyncSubtitle": "Синхронизируйте проекты на всех ваших устройствах",
-  "@settingsCloudSyncSubtitle": {
-      "description": "E9 preferences screen: cloud sync toggle subtitle."
-  },
-  "settingsCloudSyncEnabledMessage": "Облачная синхронизация включена",
-  "@settingsCloudSyncEnabledMessage": {
-      "description": "E9 preferences screen: snackbar shown after turning cloud sync on."
-  },
-  "settingsCloudSyncDisabledMessage": "Облачная синхронизация отключена",
-  "@settingsCloudSyncDisabledMessage": {
-      "description": "E9 preferences screen: snackbar shown after turning cloud sync off."
   },
   "settingsClearCacheTitle": "Очистить кэш",
   "@settingsClearCacheTitle": {
@@ -1925,14 +1529,6 @@
   "@settingsPrivacyPolicySubtitle": {
       "description": "E9 preferences screen: privacy policy action tile subtitle."
   },
-  "settingsTermsOfServiceTitle": "Условия использования",
-  "@settingsTermsOfServiceTitle": {
-      "description": "E9 preferences screen: terms of service action tile title."
-  },
-  "settingsTermsOfServiceSubtitle": "Ознакомьтесь с условиями и положениями",
-  "@settingsTermsOfServiceSubtitle": {
-      "description": "E9 preferences screen: terms of service action tile subtitle."
-  },
   "settingsLinkOpenFailedMessage": "Не удалось открыть ссылку: {url}",
   "@settingsLinkOpenFailedMessage": {
       "description": "E9 preferences screen: snackbar shown when a privacy/terms link fails to open.",
@@ -1953,22 +1549,6 @@
   "settingsBuildNumberLabel": "Номер сборки",
   "@settingsBuildNumberLabel": {
       "description": "E9 preferences screen: build number row label."
-  },
-  "settingsCheckForUpdatesButton": "Проверить обновления",
-  "@settingsCheckForUpdatesButton": {
-      "description": "E9 preferences screen: 'Check for Updates' button."
-  },
-  "settingsUpdatesDialogTitle": "Обновления",
-  "@settingsUpdatesDialogTitle": {
-      "description": "E9 preferences screen: check-for-updates dialog title."
-  },
-  "settingsUpdatesDialogBody": "У вас установлена последняя версия приложения.",
-  "@settingsUpdatesDialogBody": {
-      "description": "E9 preferences screen: check-for-updates dialog body."
-  },
-  "settingsUpdatesDialogOk": "ОК",
-  "@settingsUpdatesDialogOk": {
-      "description": "E9 preferences screen: check-for-updates dialog dismiss button."
   },
   "registerRoleTitle": "Кто вы?",
   "roleUser": "Пользователь",
@@ -2002,7 +1582,6 @@
   "businessSubmit": "Отправить заявку",
   "businessSkip": "Позже",
   "businessErrorName": "Укажите название",
-  "businessErrorPhone": "Введите телефон полностью, с +998",
   "businessErrorPrice": "Максимальная цена не может быть меньше минимальной",
   "businessErrorExists": "У вас уже есть такая заявка",
   "businessErrorFailed": "Не удалось отправить заявку. Попробуйте ещё раз.",
@@ -2015,8 +1594,6 @@
   "businessPendingHint": "Заявка на проверке у администраторов. После подтверждения вы появитесь в списке.",
   "businessApprovedHint": "Ваш профиль виден в списке.",
   "businessResubmit": "Отправить повторно",
-  "businessComingProducts": "Управление товарами скоро",
-  "businessComingRequests": "Заявки клиентов скоро",
   "businessLoadFailed": "Не удалось загрузить данные",
   "profileMenuBusiness": "Мой бизнес",
   "profileMenuBecomePartner": "Присоединиться как магазин или мастер",
@@ -2097,9 +1674,6 @@
   "addProductPhotoHint": "Сфотографируйте мебель чётко (лучше на чистом фоне). 3D-модель мы создадим сами.",
   "addProductGallery": "Из галереи",
   "addProductCamera": "С камеры",
-  "addProductCategory": "Тип",
-  "addProductRoom": "Комната",
-  "addProductRoomAll": "Все комнаты",
   "addProductPlacement": "Размещение",
   "addProductSubmit": "Создать 3D-модель и добавить",
   "addProductBuilding": "Создаём 3D-модель… около 1–2 минут, не закрывайте приложение",
@@ -2111,13 +1685,6 @@
   "addProductUnavailable": "Сервис 3D-моделей сейчас недоступен",
   "addProductLimit": "Лимит на сегодня исчерпан. Попробуйте завтра.",
   "addProductTooMany": "Много неодобренных товаров. Дождитесь проверки.",
-  "categoryDivan": "Диван",
-  "categoryStol": "Стол",
-  "categoryStul": "Стул",
-  "categoryKaravot": "Кровать",
-  "categoryShkaf": "Шкаф",
-  "categoryLampa": "Лампа",
-  "categoryBoshqa": "Другое",
   "roomMehmonxona": "Гостиная",
   "roomOshxona": "Кухня",
   "roomYotoqxona": "Спальня",
@@ -2140,7 +1707,6 @@
   "ustaLeadsTitle": "Заявки клиентов",
   "ustaLeadsOpen": "Заявки клиентов",
   "ustaLeadsEmpty": "Заявок пока нет. Когда клиенты обратятся к вам со сметой, они появятся здесь.",
-  "ustaLeadCall": "Позвонить",
   "ustaLeadNoPhone": "Телефон не указан",
   "ustaLeadClient": "Клиент",
   "ustaLeadEstimate": "Смета: {total} (строк: {lines})",
@@ -2150,7 +1716,6 @@
   "leadStatusContacted": "Связались",
   "leadStatusClosed": "Закрыта",
   "ustaLeadMarkViewed": "Просмотрено",
-  "ustaLeadMarkContacted": "Связались",
   "ustaLeadMarkClosed": "Закрыть",
   "ustaEditOpen": "Изменить профиль",
   "ustaEditTitle": "Мой профиль мастера",
@@ -2661,7 +2226,6 @@
   "addTypeFurnitureHint": "Загрузите фото мебели или файл 3D-двери",
   "addTypeWallpaper": "Обои",
   "addTypeWallpaperHint": "Фото, цена, размер рулона",
-  "sellerHomeTitle": "Мой магазин",
   "sellerHomeSeeAll": "Смотреть все",
   "sellerHomeAdd": "Добавить",
   "wallpaperApprovedPhotoLocked": "Фото одобренных обоев заменить нельзя — добавьте новые обои.",
@@ -2676,7 +2240,6 @@
   "sellerModeToSellerHint": "Ваш магазин, товары и заказы",
   "ustaModeToUsta": "Вернуться в режим мастера",
   "ustaModeToUstaHint": "Заявки, портфолио и ваши проекты",
-  "sellerPanelStats": "Статистика",
   "sellerPanelOrdersEmpty": "Заказов пока нет",
   "sellerPanelOrderItems": "Товаров: {count}",
   "sellerStatCatalog": "В каталоге",

@@ -10,9 +10,6 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Andoza AI';
-
-  @override
   String get actionRetry => 'Retry';
 
   @override
@@ -49,25 +46,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navProfile => 'Profile';
 
   @override
-  String get loginEmailHint => 'Email';
-
-  @override
-  String get loginPasswordHint => 'Password';
-
-  @override
   String get loginShowPassword => 'Show password';
 
   @override
   String get loginHidePassword => 'Hide password';
-
-  @override
-  String get loginButton => 'Log in';
-
-  @override
-  String get loginEmptyFields => 'Please fill in all fields';
-
-  @override
-  String get brandName => 'AndozaAI';
 
   @override
   String get navAddProject => 'Add new project';
@@ -197,17 +179,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginErrorRegisterFailed => 'Registration failed.';
 
   @override
-  String get homeWelcome => 'Welcome';
-
-  @override
-  String homeGreetingNamed(String name) {
-    return 'Hi, $name! 👋';
-  }
-
-  @override
-  String get homeGreeting => 'Hi! 👋';
-
-  @override
   String get homeEmptyTitle => 'Add your first room';
 
   @override
@@ -324,30 +295,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeStatDash => '—';
-
-  @override
-  String get stageSuvoq => 'plastering';
-
-  @override
-  String get stageShpaklovka => 'putty';
-
-  @override
-  String get stageBoyoqOboi => 'paint/wallpaper';
-
-  @override
-  String get stagePol => 'flooring';
-
-  @override
-  String get stageMebel => 'furniture';
-
-  @override
-  String get stageElektr => 'electrical';
-
-  @override
-  String get stageYoruglik => 'lighting';
-
-  @override
-  String get stageSantexnika => 'plumbing';
 
   @override
   String get commonYes => 'Yes';
@@ -556,12 +503,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopTotal => 'Total';
 
   @override
-  String get shopMasterNotified => 'Master notified';
-
-  @override
-  String get shopHandToMaster => 'Hand to master';
-
-  @override
   String get shopBackToShop => 'Back to shop';
 
   @override
@@ -586,9 +527,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newProjectArScanTitle => 'Measure with camera';
-
-  @override
-  String get newProjectArScanCaption => 'Mark floor corners with the camera';
 
   @override
   String get arScanFindFloor =>
@@ -711,13 +649,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shopNoResults => 'Nothing found';
 
   @override
-  String get shopSearchResultsTitle => 'Search results';
-
-  @override
   String get shopFilterForProject => 'Matches my project';
-
-  @override
-  String get shopFilterRating => 'Rating';
 
   @override
   String get shopRecentSearches => 'Recent searches';
@@ -805,9 +737,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mastersSendEstimate => 'Send estimate';
 
   @override
-  String get mastersSendMessage => 'Send message';
-
-  @override
   String mastersSendConfirmTitle(String name) {
     return 'Send your project to $name?';
   }
@@ -821,11 +750,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mastersProjectsLoadFailed => 'Couldn\'t load your projects';
-
-  @override
-  String mastersProjectSummaryValue(String area, String price) {
-    return '$area m² · $price';
-  }
 
   @override
   String get mastersCommentHint => 'Comment (optional)';
@@ -851,9 +775,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileDefaultName => 'User';
 
   @override
-  String get profileComingSoon => 'Coming soon';
-
-  @override
   String get profileStatProjects => 'projects';
 
   @override
@@ -877,12 +798,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileMenuSavedDesigns => 'Saved designs';
 
   @override
-  String get profileMenuAddresses => 'My addresses';
-
-  @override
-  String get profileMenuPaymentMethods => 'Payment methods';
-
-  @override
   String get profileMenuLanguage => 'Language';
 
   @override
@@ -893,9 +808,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileMenuLogout => 'Log out';
-
-  @override
-  String get profileLanguageUzbek => 'Uzbek';
 
   @override
   String get profileFilterOngoing => 'Ongoing';
@@ -994,27 +906,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDemoTryMyself => 'I\'ll try it myself';
-
-  @override
-  String get interiorWallpaperAdded => '✓ Wallpaper added to library';
-
-  @override
-  String interiorUploadFailed(String error) {
-    return 'Upload failed: $error';
-  }
-
-  @override
-  String get interiorWallpaperLibrary => 'Wallpaper library';
-
-  @override
-  String get interiorUploading => 'Uploading…';
-
-  @override
-  String get interiorUploadImage => 'Upload image';
-
-  @override
-  String get interiorNoWallpapers =>
-      'No wallpaper yet — upload the first image';
 
   @override
   String get estimateTitlePrefix => 'Renovation estimate';
@@ -1181,9 +1072,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get studioWebViewTitle => '3D Studio';
-
-  @override
   String get actionPrev => 'Previous';
 
   @override
@@ -1226,25 +1114,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newProjectTitle => 'New project';
 
   @override
-  String get newProjectSubtitle => 'How would you like to add a room?';
-
-  @override
-  String get newProjectWizardTitle => '3D Wizard';
-
-  @override
-  String get newProjectWizardCaption => 'Enter the room size';
-
-  @override
   String get newProjectLidarTitle => 'LiDAR scanner';
 
   @override
-  String get newProjectLidarCaption => 'Scan the room with LiDAR';
-
-  @override
   String get newProjectDrawTitle => 'Draw it yourself';
-
-  @override
-  String get newProjectDrawCaption => 'Draw the room with a finger';
 
   @override
   String summaryOpeningsCount(int count) {
@@ -1323,27 +1196,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wizardStartDesign => 'Start decorating';
 
   @override
-  String get lidarScanning => 'Scanning...';
-
-  @override
-  String get lidarMoveHint => 'Move your phone slowly';
-
-  @override
-  String get lidarLabelWall => 'wall';
-
-  @override
-  String get lidarLabelDoor => 'door';
-
-  @override
-  String get lidarLabelWindow => 'window';
-
-  @override
   String get scanReviewTitle => 'Scan result';
-
-  @override
-  String scanReviewDetected(String value) {
-    return 'Detected: $value';
-  }
 
   @override
   String scanReviewWalls(int count) {
@@ -1353,19 +1206,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String scanReviewWall(int number) {
     return 'Wall $number';
-  }
-
-  @override
-  String scanReviewObjects(int count) {
-    return 'Found objects ($count)';
-  }
-
-  @override
-  String get scanReviewNoObjects => 'No objects found';
-
-  @override
-  String scanReviewObjectsDetectedNotice(int count) {
-    return '$count objects detected — you\'ll see them in Studio under \"Scan view\"';
   }
 
   @override
@@ -1382,9 +1222,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanReviewSummaryWindows => 'Windows';
-
-  @override
-  String get scanReviewSummaryObjects => 'Objects';
 
   @override
   String scanReviewSummaryLowConfidence(int count) {
@@ -1444,11 +1281,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String scanReviewError(String error) {
-    return 'Error: $error';
-  }
-
-  @override
   String scanReviewCeilingHeightValue(String h) {
     return '$h m';
   }
@@ -1467,60 +1299,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pendingScanDiscard => 'Discard';
 
   @override
-  String get scanCategoryTable => 'Table';
-
-  @override
-  String get scanCategoryChair => 'Chair';
-
-  @override
-  String get scanCategorySofa => 'Sofa';
-
-  @override
-  String get scanCategoryBed => 'Bed';
-
-  @override
-  String get scanCategoryStorage => 'Storage';
-
-  @override
-  String get scanCategoryRefrigerator => 'Refrigerator';
-
-  @override
-  String get scanCategoryStove => 'Stove';
-
-  @override
-  String get scanCategorySink => 'Sink';
-
-  @override
-  String get scanCategoryToilet => 'Toilet';
-
-  @override
-  String get scanCategoryBathtub => 'Bathtub';
-
-  @override
-  String get scanCategoryWasher => 'Washing machine';
-
-  @override
-  String get scanCategoryTelevision => 'Television';
-
-  @override
-  String get scanCategoryFireplace => 'Fireplace';
-
-  @override
-  String get scanCategoryStairs => 'Stairs';
-
-  @override
-  String get scanCategoryOther => 'Other';
-
-  @override
   String get scanBusy => 'The scanner is already running.';
 
   @override
   String get scanFailedRetry => 'Scanning failed. Please try again.';
-
-  @override
-  String scanErrorPrefixed(String message) {
-    return 'Error: $message';
-  }
 
   @override
   String get scanNotDetected => 'Room not detected. Please try again.';
@@ -1564,90 +1346,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get a11yEditProfile => 'Edit profile';
-
-  @override
   String get a11yMastersListView => 'List view';
 
   @override
   String get settingsScreenTitle => 'Preferences';
 
   @override
-  String get settingsNotificationsSectionTitle => 'Notifications';
-
-  @override
-  String get settingsPushNotificationsTitle => 'Push Notifications';
-
-  @override
-  String get settingsPushNotificationsSubtitle =>
-      'Get updates about projects and contractors';
-
-  @override
-  String get settingsEmailDigestTitle => 'Email Digest';
-
-  @override
-  String get settingsEmailDigestSubtitle => 'Weekly summary of your projects';
-
-  @override
-  String get settingsMarketingEmailsTitle => 'Marketing Emails';
-
-  @override
-  String get settingsMarketingEmailsSubtitle =>
-      'News about new features and offers';
-
-  @override
-  String get settingsUnitsDisplaySectionTitle => 'Units & Display';
-
-  @override
-  String get settingsMeasurementUnitsTitle => 'Measurement Units';
-
-  @override
-  String get settingsUnitMetric => 'Metric (m²)';
-
-  @override
-  String get settingsUnitImperial => 'Imperial (ft²)';
-
-  @override
-  String get settingsThemeTitle => 'Theme';
-
-  @override
-  String get settingsThemeLight => 'Light';
-
-  @override
-  String get settingsThemeDark => 'Dark';
-
-  @override
-  String get settingsThemeSystem => 'System';
-
-  @override
-  String get settingsLargeTextTitle => 'Large Text';
-
-  @override
-  String get settingsLargeTextSubtitle =>
-      'Increase text size for better readability';
-
-  @override
   String get settingsProjectSettingsSectionTitle => 'Project Settings';
-
-  @override
-  String get settingsAutoSaveTitle => 'Auto-Save Projects';
-
-  @override
-  String get settingsAutoSaveSubtitle =>
-      'Automatically save your work as you progress';
-
-  @override
-  String get settingsCloudSyncTitle => 'Cloud Sync';
-
-  @override
-  String get settingsCloudSyncSubtitle =>
-      'Sync projects across all your devices';
-
-  @override
-  String get settingsCloudSyncEnabledMessage => 'Cloud sync turned on';
-
-  @override
-  String get settingsCloudSyncDisabledMessage => 'Cloud sync turned off';
 
   @override
   String get settingsClearCacheTitle => 'Clear Cache';
@@ -1676,12 +1381,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrivacyPolicySubtitle => 'Read our privacy policy';
 
   @override
-  String get settingsTermsOfServiceTitle => 'Terms of Service';
-
-  @override
-  String get settingsTermsOfServiceSubtitle => 'Review terms and conditions';
-
-  @override
   String settingsLinkOpenFailedMessage(String url) {
     return 'Couldn\'t open the link: $url';
   }
@@ -1694,19 +1393,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsBuildNumberLabel => 'Build Number';
-
-  @override
-  String get settingsCheckForUpdatesButton => 'Check for Updates';
-
-  @override
-  String get settingsUpdatesDialogTitle => 'Updates';
-
-  @override
-  String get settingsUpdatesDialogBody =>
-      'You\'re on the latest version of the app.';
-
-  @override
-  String get settingsUpdatesDialogOk => 'OK';
 
   @override
   String get registerRoleTitle => 'Who are you?';
@@ -1806,9 +1492,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessErrorName => 'Enter a name';
 
   @override
-  String get businessErrorPhone => 'Enter the full phone number with +998';
-
-  @override
   String get businessErrorPrice =>
       'The maximum price cannot be below the minimum';
 
@@ -1846,12 +1529,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessResubmit => 'Resubmit';
-
-  @override
-  String get businessComingProducts => 'Product management coming soon';
-
-  @override
-  String get businessComingRequests => 'Customer requests coming soon';
 
   @override
   String get businessLoadFailed => 'Could not load the data';
@@ -2096,15 +1773,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addProductCamera => 'From camera';
 
   @override
-  String get addProductCategory => 'Type';
-
-  @override
-  String get addProductRoom => 'Room';
-
-  @override
-  String get addProductRoomAll => 'All rooms';
-
-  @override
   String get addProductPlacement => 'Placement';
 
   @override
@@ -2142,27 +1810,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addProductTooMany =>
       'Many products await approval. Wait for them to be reviewed.';
-
-  @override
-  String get categoryDivan => 'Sofa';
-
-  @override
-  String get categoryStol => 'Table';
-
-  @override
-  String get categoryStul => 'Chair';
-
-  @override
-  String get categoryKaravot => 'Bed';
-
-  @override
-  String get categoryShkaf => 'Wardrobe';
-
-  @override
-  String get categoryLampa => 'Lamp';
-
-  @override
-  String get categoryBoshqa => 'Other';
 
   @override
   String get roomMehmonxona => 'Living room';
@@ -2234,9 +1881,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No requests yet. They show up here when customers contact you with an estimate.';
 
   @override
-  String get ustaLeadCall => 'Call';
-
-  @override
   String get ustaLeadNoPhone => 'No phone given';
 
   @override
@@ -2261,9 +1905,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ustaLeadMarkViewed => 'Viewed';
-
-  @override
-  String get ustaLeadMarkContacted => 'Contacted';
 
   @override
   String get ustaLeadMarkClosed => 'Close';
@@ -3445,9 +3086,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addTypeWallpaperHint => 'Photo, price, roll size';
 
   @override
-  String get sellerHomeTitle => 'My shop';
-
-  @override
   String get sellerHomeSeeAll => 'See all';
 
   @override
@@ -3490,9 +3128,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ustaModeToUstaHint => 'Requests, portfolio and your projects';
-
-  @override
-  String get sellerPanelStats => 'Statistics';
 
   @override
   String get sellerPanelOrdersEmpty => 'No orders yet';

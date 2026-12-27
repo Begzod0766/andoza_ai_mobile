@@ -116,7 +116,7 @@ void main() {
     await _pump(t, products: _furniture.take(2).toList());
     expect(find.text("Mening Do'konim"), findsOneWidget);
     expect(
-      find.text(l10n.sellerHomeTitle),
+      find.text("Mening do'konim"),
       findsNothing,
       reason: 'the products block has no second shop title',
     );

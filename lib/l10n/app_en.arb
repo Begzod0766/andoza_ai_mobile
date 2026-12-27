@@ -1,9 +1,5 @@
 {
   "@@locale": "en",
-  "appTitle": "Andoza AI",
-  "@appTitle": {
-    "description": "Product name. Shown as the login screen heading and used as the app's brand label."
-  },
   "actionRetry": "Retry",
   "@actionRetry": {
     "description": "Retry. Button on error views that re-attempts the failed action."
@@ -52,14 +48,6 @@
   "@navProfile": {
     "description": "Bottom navigation tab: Profile."
   },
-  "loginEmailHint": "Email",
-  "@loginEmailHint": {
-    "description": "Login screen: hint text for the email/username field."
-  },
-  "loginPasswordHint": "Password",
-  "@loginPasswordHint": {
-    "description": "Login screen: hint text for the password field."
-  },
   "loginShowPassword": "Show password",
   "@loginShowPassword": {
     "description": "Login screen: tooltip on the eye icon that reveals the password."
@@ -67,18 +55,6 @@
   "loginHidePassword": "Hide password",
   "@loginHidePassword": {
     "description": "Login screen: tooltip on the eye icon that masks the password."
-  },
-  "loginButton": "Log in",
-  "@loginButton": {
-    "description": "Login screen: submit button label."
-  },
-  "loginEmptyFields": "Please fill in all fields",
-  "@loginEmptyFields": {
-    "description": "Login screen: snackbar shown when the user submits with an empty email or password."
-  },
-  "brandName": "AndozaAI",
-  "@brandName": {
-    "description": "Brand wordmark (no space). Shown on the splash screen and the Home status pill."
   },
   "navAddProject": "Add new project",
   "@navAddProject": {
@@ -233,23 +209,6 @@
   "@loginErrorRegisterFailed": {
     "description": "Register error: a generic registration failure."
   },
-  "homeWelcome": "Welcome",
-  "@homeWelcome": {
-    "description": "Home header: small 'Welcome' label above the user's name."
-  },
-  "homeGreetingNamed": "Hi, {name}! 👋",
-  "@homeGreetingNamed": {
-    "description": "Home header: personalized greeting when the user's name is known.",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "homeGreeting": "Hi! 👋",
-  "@homeGreeting": {
-    "description": "Home header: greeting fallback when the user's name is unknown."
-  },
   "homeEmptyTitle": "Add your first room",
   "@homeEmptyTitle": {
     "description": "Home empty state: title prompting the user to add their first room."
@@ -371,38 +330,6 @@
   "homeAreaValue": "{area} m²",
   "homeEstimateMln": "{amount}M",
   "homeStatDash": "—",
-  "stageSuvoq": "plastering",
-  "@stageSuvoq": {
-    "description": "Renovation stage name: plastering (suvoq)."
-  },
-  "stageShpaklovka": "putty",
-  "@stageShpaklovka": {
-    "description": "Renovation stage name: putty/finishing (shpaklovka)."
-  },
-  "stageBoyoqOboi": "paint/wallpaper",
-  "@stageBoyoqOboi": {
-    "description": "Renovation stage name: paint/wallpaper (bo'yoq/oboi)."
-  },
-  "stagePol": "flooring",
-  "@stagePol": {
-    "description": "Renovation stage name: flooring (pol)."
-  },
-  "stageMebel": "furniture",
-  "@stageMebel": {
-    "description": "Renovation stage name: furniture (mebel)."
-  },
-  "stageElektr": "electrical",
-  "@stageElektr": {
-    "description": "Renovation stage name: electrical (elektr)."
-  },
-  "stageYoruglik": "lighting",
-  "@stageYoruglik": {
-    "description": "Renovation stage name: lighting (yorug'lik)."
-  },
-  "stageSantexnika": "plumbing",
-  "@stageSantexnika": {
-    "description": "Renovation stage name: plumbing (santexnika)."
-  },
   "commonYes": "Yes",
   "@commonYes": {
     "description": "Generic affirmative ('Yes'). Used for boolean spec values."
@@ -638,14 +565,6 @@
   "@shopTotal": {
     "description": "S7 order confirmation: total label ('Total')."
   },
-  "shopMasterNotified": "Master notified",
-  "@shopMasterNotified": {
-    "description": "S7 order confirmation: snackbar confirming the craftsman was notified."
-  },
-  "shopHandToMaster": "Hand to master",
-  "@shopHandToMaster": {
-    "description": "S7 order confirmation: secondary button that notifies the craftsman the materials arrived."
-  },
   "shopBackToShop": "Back to shop",
   "@shopBackToShop": {
     "description": "S7 order confirmation: text button returning to the shop home ('Back to shop')."
@@ -657,7 +576,6 @@
   "unsavedChangesStay": "Stay",
   "roomSaveFailed": "The room wasn't saved to the server. Check your connection and try again.",
   "newProjectArScanTitle": "Measure with camera",
-  "newProjectArScanCaption": "Mark floor corners with the camera",
   "arScanFindFloor": "Point the phone at the floor and move it slowly",
   "arScanCornersHint": "Aim at the next corner and add it",
   "arScanAddCorner": "Add corner",
@@ -694,17 +612,9 @@
   "arScanRejected_wall_too_long": "One wall came out longer than 30 m — a corner landed in the wrong place",
   "scanReviewArcoreAccuracy": "Camera measurement: expect ±3–5% error, check important walls with a tape",
   "shopNoResults": "Nothing found",
-  "shopSearchResultsTitle": "Search results",
-  "@shopSearchResultsTitle": {
-    "description": "E10 search results: app bar title ('Search results')."
-  },
   "shopFilterForProject": "Matches my project",
   "@shopFilterForProject": {
     "description": "E10 search results: filter chip limiting results to items matching the active project."
-  },
-  "shopFilterRating": "Rating",
-  "@shopFilterRating": {
-    "description": "E10 search results: filter chip sorting by rating."
   },
   "shopRecentSearches": "Recent searches",
   "shopRecentClear": "Clear",
@@ -803,10 +713,6 @@
   "@mastersSendEstimate": {
     "description": "U4 master profile: primary button to send the estimate to the master."
   },
-  "mastersSendMessage": "Send message",
-  "@mastersSendMessage": {
-    "description": "U4 master profile: secondary button to write a message."
-  },
   "mastersSendConfirmTitle": "Send your project to {name}?",
   "@mastersSendConfirmTitle": {
     "description": "U5 send-smeta sheet: personalized confirmation title.",
@@ -827,18 +733,6 @@
   "mastersProjectsLoadFailed": "Couldn't load your projects",
   "@mastersProjectsLoadFailed": {
     "description": "U5 send-smeta sheet: the customer's projects could not be loaded."
-  },
-  "mastersProjectSummaryValue": "{area} m² · {price}",
-  "@mastersProjectSummaryValue": {
-    "description": "U5 send-smeta sheet: project summary area and price.",
-    "placeholders": {
-      "area": {
-        "type": "String"
-      },
-      "price": {
-        "type": "String"
-      }
-    }
   },
   "mastersCommentHint": "Comment (optional)",
   "phoneErrorInvalid": "Invalid phone number. Example: +998 90 123 45 67",
@@ -861,10 +755,6 @@
   "profileDefaultName": "User",
   "@profileDefaultName": {
     "description": "E4 profile: fallback display name when the user has no name ('User')."
-  },
-  "profileComingSoon": "Coming soon",
-  "@profileComingSoon": {
-    "description": "E4 profile: snackbar for not-yet-available features ('Coming soon')."
   },
   "profileStatProjects": "projects",
   "@profileStatProjects": {
@@ -899,14 +789,6 @@
   "@profileMenuSavedDesigns": {
     "description": "E4 profile menu / E11 title: 'Saved designs'."
   },
-  "profileMenuAddresses": "My addresses",
-  "@profileMenuAddresses": {
-    "description": "E4 profile menu: 'My addresses'."
-  },
-  "profileMenuPaymentMethods": "Payment methods",
-  "@profileMenuPaymentMethods": {
-    "description": "E4 profile menu: 'Payment methods'."
-  },
   "profileMenuLanguage": "Language",
   "@profileMenuLanguage": {
     "description": "E4 profile menu: 'Language'."
@@ -922,10 +804,6 @@
   "profileMenuLogout": "Log out",
   "@profileMenuLogout": {
     "description": "E4 profile menu: 'Log out'."
-  },
-  "profileLanguageUzbek": "Uzbek",
-  "@profileLanguageUzbek": {
-    "description": "E4 profile: snackbar showing the current language ('Uzbek')."
   },
   "profileFilterOngoing": "Ongoing",
   "@profileFilterOngoing": {
@@ -1027,35 +905,6 @@
   "onboardingDemoTryMyself": "I'll try it myself",
   "@onboardingDemoTryMyself": {
     "description": "E8 tutorial: button to try the app directly ('I'll try it myself')."
-  },
-  "interiorWallpaperAdded": "✓ Wallpaper added to library",
-  "@interiorWallpaperAdded": {
-    "description": "Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library."
-  },
-  "interiorUploadFailed": "Upload failed: {error}",
-  "@interiorUploadFailed": {
-    "description": "Wallpaper library sheet: snackbar shown when the wallpaper upload fails.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
-  "interiorWallpaperLibrary": "Wallpaper library",
-  "@interiorWallpaperLibrary": {
-    "description": "Wallpaper library sheet: title ('Wallpaper library')."
-  },
-  "interiorUploading": "Uploading…",
-  "@interiorUploading": {
-    "description": "Wallpaper library sheet: upload button label while an image is uploading."
-  },
-  "interiorUploadImage": "Upload image",
-  "@interiorUploadImage": {
-    "description": "Wallpaper library sheet: upload button label ('Upload image')."
-  },
-  "interiorNoWallpapers": "No wallpaper yet — upload the first image",
-  "@interiorNoWallpapers": {
-    "description": "Wallpaper library sheet: empty-state message inviting the user to upload the first wallpaper."
   },
   "estimateTitlePrefix": "Renovation estimate",
   "@estimateTitlePrefix": {
@@ -1293,10 +1142,6 @@
       }
     }
   },
-  "studioWebViewTitle": "3D Studio",
-  "@studioWebViewTitle": {
-    "description": "Studio WebView: default app-bar title when no room-specific title is given."
-  },
   "actionPrev": "Previous",
   "@actionPrev": {
     "description": "Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation."
@@ -1353,33 +1198,13 @@
   "@newProjectTitle": {
     "description": "New-project bottom sheet title."
   },
-  "newProjectSubtitle": "How would you like to add a room?",
-  "@newProjectSubtitle": {
-    "description": "New-project bottom sheet subtitle ('How do you want to add the room?')."
-  },
-  "newProjectWizardTitle": "3D Wizard",
-  "@newProjectWizardTitle": {
-    "description": "New-project entry: 3D wizard title."
-  },
-  "newProjectWizardCaption": "Enter the room size",
-  "@newProjectWizardCaption": {
-    "description": "New-project card: 3D wizard caption (3-5 words, read by screen readers too)."
-  },
   "newProjectLidarTitle": "LiDAR scanner",
   "@newProjectLidarTitle": {
     "description": "New-project entry and scan screen app bar: LiDAR scanner title."
   },
-  "newProjectLidarCaption": "Scan the room with LiDAR",
-  "@newProjectLidarCaption": {
-    "description": "New-project card: LiDAR scanner caption (3-5 words, read by screen readers too)."
-  },
   "newProjectDrawTitle": "Draw it yourself",
   "@newProjectDrawTitle": {
     "description": "New-project entry and unsupported-LiDAR fallback: draw-it-yourself title."
-  },
-  "newProjectDrawCaption": "Draw the room with a finger",
-  "@newProjectDrawCaption": {
-    "description": "New-project card: draw-it-yourself caption (3-5 words, read by screen readers too)."
   },
   "summaryOpeningsCount": "{count}",
   "@summaryOpeningsCount": {
@@ -1477,38 +1302,9 @@
   "@wizardStartDesign": {
     "description": "3D wizard summary secondary CTA ('Start decorating')."
   },
-  "lidarScanning": "Scanning...",
-  "@lidarScanning": {
-    "description": "LiDAR scanning screen: 'Scanning...' status."
-  },
-  "lidarMoveHint": "Move your phone slowly",
-  "@lidarMoveHint": {
-    "description": "LiDAR scanning screen hint: 'Move the phone slowly'."
-  },
-  "lidarLabelWall": "wall",
-  "@lidarLabelWall": {
-    "description": "LiDAR scanning found-stat label: wall (used as '{count} devor')."
-  },
-  "lidarLabelDoor": "door",
-  "@lidarLabelDoor": {
-    "description": "LiDAR scanning found-stat label: door."
-  },
-  "lidarLabelWindow": "window",
-  "@lidarLabelWindow": {
-    "description": "LiDAR scanning found-stat label: window."
-  },
   "scanReviewTitle": "Scan result",
   "@scanReviewTitle": {
     "description": "Room-scan review page app bar title ('Scan result')."
-  },
-  "scanReviewDetected": "Detected: {value}",
-  "@scanReviewDetected": {
-    "description": "Room-scan review: detected ceiling height.",
-    "placeholders": {
-      "value": {
-        "type": "String"
-      }
-    }
   },
   "scanReviewWalls": "Walls ({count})",
   "@scanReviewWalls": {
@@ -1528,20 +1324,6 @@
       }
     }
   },
-  "scanReviewObjects": "Found objects ({count})",
-  "@scanReviewObjects": {
-    "description": "Room-scan review: detected-objects section header with count.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "scanReviewNoObjects": "No objects found",
-  "@scanReviewNoObjects": {
-    "description": "Room-scan review: shown when no objects were detected."
-  },
-  "scanReviewObjectsDetectedNotice": "{count} objects detected — you'll see them in Studio under \"Scan view\"",
   "scanReviewRescan": "Rescan",
   "@scanReviewRescan": {
     "description": "Room-scan review: re-scan button."
@@ -1561,10 +1343,6 @@
   "scanReviewSummaryWindows": "Windows",
   "@scanReviewSummaryWindows": {
     "description": "Room-scan review summary chip label: windows."
-  },
-  "scanReviewSummaryObjects": "Objects",
-  "@scanReviewSummaryObjects": {
-    "description": "Room-scan review summary chip label: detected objects."
   },
   "scanReviewSummaryLowConfidence": "{count} items were measured with low confidence — please check the dimensions.",
   "@scanReviewSummaryLowConfidence": {
@@ -1636,75 +1414,6 @@
   "@pendingScanDiscard": {
     "description": "Resume-interrupted-scan dialog: button to discard the saved scan."
   },
-  "scanCategoryTable": "Table",
-  "@scanCategoryTable": {
-    "description": "Detected-object category label: table."
-  },
-  "scanCategoryChair": "Chair",
-  "@scanCategoryChair": {
-    "description": "Detected-object category label: chair."
-  },
-  "scanCategorySofa": "Sofa",
-  "@scanCategorySofa": {
-    "description": "Detected-object category label: sofa."
-  },
-  "scanCategoryBed": "Bed",
-  "@scanCategoryBed": {
-    "description": "Detected-object category label: bed."
-  },
-  "scanCategoryStorage": "Storage",
-  "@scanCategoryStorage": {
-    "description": "Detected-object category label: storage (cabinet/wardrobe)."
-  },
-  "scanCategoryRefrigerator": "Refrigerator",
-  "@scanCategoryRefrigerator": {
-    "description": "Detected-object category label: refrigerator."
-  },
-  "scanCategoryStove": "Stove",
-  "@scanCategoryStove": {
-    "description": "Detected-object category label: stove."
-  },
-  "scanCategorySink": "Sink",
-  "@scanCategorySink": {
-    "description": "Detected-object category label: sink."
-  },
-  "scanCategoryToilet": "Toilet",
-  "@scanCategoryToilet": {
-    "description": "Detected-object category label: toilet."
-  },
-  "scanCategoryBathtub": "Bathtub",
-  "@scanCategoryBathtub": {
-    "description": "Detected-object category label: bathtub."
-  },
-  "scanCategoryWasher": "Washing machine",
-  "@scanCategoryWasher": {
-    "description": "Detected-object category label: washing machine."
-  },
-  "scanCategoryTelevision": "Television",
-  "@scanCategoryTelevision": {
-    "description": "Detected-object category label: television."
-  },
-  "scanCategoryFireplace": "Fireplace",
-  "@scanCategoryFireplace": {
-    "description": "Detected-object category label: fireplace."
-  },
-  "scanCategoryStairs": "Stairs",
-  "@scanCategoryStairs": {
-    "description": "Detected-object category label: stairs."
-  },
-  "scanCategoryOther": "Other",
-  "@scanCategoryOther": {
-    "description": "Detected-object category label: fallback for an unrecognized category."
-  },
-  "scanReviewError": "Error: {error}",
-  "@scanReviewError": {
-    "description": "Room-scan review: generic error snackbar with detail.",
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "scanBusy": "The scanner is already running.",
   "@scanBusy": {
     "description": "Room-scan screen error: a scan is already running."
@@ -1712,15 +1421,6 @@
   "scanFailedRetry": "Scanning failed. Please try again.",
   "@scanFailedRetry": {
     "description": "Room-scan screen error: scanning failed, try again."
-  },
-  "scanErrorPrefixed": "Error: {message}",
-  "@scanErrorPrefixed": {
-    "description": "Room-scan screen error with underlying message.",
-    "placeholders": {
-      "message": {
-        "type": "String"
-      }
-    }
   },
   "scanNotDetected": "Room not detected. Please try again.",
   "@scanNotDetected": {
@@ -1780,10 +1480,6 @@
       }
     }
   },
-  "a11yEditProfile": "Edit profile",
-  "@a11yEditProfile": {
-    "description": "Accessibility label for the icon-only edit button next to the profile name."
-  },
   "a11yMastersListView": "List view",
   "@a11yMastersListView": {
     "description": "Accessibility label for the button that switches the masters map to the list view."
@@ -1792,101 +1488,9 @@
   "@settingsScreenTitle": {
       "description": "E9 preferences screen: AppBar title."
   },
-  "settingsNotificationsSectionTitle": "Notifications",
-  "@settingsNotificationsSectionTitle": {
-      "description": "E9 preferences screen: 'Notifications' section header."
-  },
-  "settingsPushNotificationsTitle": "Push Notifications",
-  "@settingsPushNotificationsTitle": {
-      "description": "E9 preferences screen: push notifications toggle title."
-  },
-  "settingsPushNotificationsSubtitle": "Get updates about projects and contractors",
-  "@settingsPushNotificationsSubtitle": {
-      "description": "E9 preferences screen: push notifications toggle subtitle."
-  },
-  "settingsEmailDigestTitle": "Email Digest",
-  "@settingsEmailDigestTitle": {
-      "description": "E9 preferences screen: email digest toggle title."
-  },
-  "settingsEmailDigestSubtitle": "Weekly summary of your projects",
-  "@settingsEmailDigestSubtitle": {
-      "description": "E9 preferences screen: email digest toggle subtitle."
-  },
-  "settingsMarketingEmailsTitle": "Marketing Emails",
-  "@settingsMarketingEmailsTitle": {
-      "description": "E9 preferences screen: marketing emails toggle title."
-  },
-  "settingsMarketingEmailsSubtitle": "News about new features and offers",
-  "@settingsMarketingEmailsSubtitle": {
-      "description": "E9 preferences screen: marketing emails toggle subtitle."
-  },
-  "settingsUnitsDisplaySectionTitle": "Units & Display",
-  "@settingsUnitsDisplaySectionTitle": {
-      "description": "E9 preferences screen: 'Units & Display' section header."
-  },
-  "settingsMeasurementUnitsTitle": "Measurement Units",
-  "@settingsMeasurementUnitsTitle": {
-      "description": "E9 preferences screen: measurement units dropdown label."
-  },
-  "settingsUnitMetric": "Metric (m²)",
-  "@settingsUnitMetric": {
-      "description": "E9 preferences screen: metric unit system dropdown option."
-  },
-  "settingsUnitImperial": "Imperial (ft²)",
-  "@settingsUnitImperial": {
-      "description": "E9 preferences screen: imperial unit system dropdown option."
-  },
-  "settingsThemeTitle": "Theme",
-  "@settingsThemeTitle": {
-      "description": "E9 preferences screen: theme dropdown label."
-  },
-  "settingsThemeLight": "Light",
-  "@settingsThemeLight": {
-      "description": "E9 preferences screen: light theme dropdown option."
-  },
-  "settingsThemeDark": "Dark",
-  "@settingsThemeDark": {
-      "description": "E9 preferences screen: dark theme dropdown option."
-  },
-  "settingsThemeSystem": "System",
-  "@settingsThemeSystem": {
-      "description": "E9 preferences screen: system theme dropdown option."
-  },
-  "settingsLargeTextTitle": "Large Text",
-  "@settingsLargeTextTitle": {
-      "description": "E9 preferences screen: large text toggle title."
-  },
-  "settingsLargeTextSubtitle": "Increase text size for better readability",
-  "@settingsLargeTextSubtitle": {
-      "description": "E9 preferences screen: large text toggle subtitle."
-  },
   "settingsProjectSettingsSectionTitle": "Project Settings",
   "@settingsProjectSettingsSectionTitle": {
       "description": "E9 preferences screen: 'Project Settings' section header."
-  },
-  "settingsAutoSaveTitle": "Auto-Save Projects",
-  "@settingsAutoSaveTitle": {
-      "description": "E9 preferences screen: auto-save toggle title."
-  },
-  "settingsAutoSaveSubtitle": "Automatically save your work as you progress",
-  "@settingsAutoSaveSubtitle": {
-      "description": "E9 preferences screen: auto-save toggle subtitle."
-  },
-  "settingsCloudSyncTitle": "Cloud Sync",
-  "@settingsCloudSyncTitle": {
-      "description": "E9 preferences screen: cloud sync toggle title."
-  },
-  "settingsCloudSyncSubtitle": "Sync projects across all your devices",
-  "@settingsCloudSyncSubtitle": {
-      "description": "E9 preferences screen: cloud sync toggle subtitle."
-  },
-  "settingsCloudSyncEnabledMessage": "Cloud sync turned on",
-  "@settingsCloudSyncEnabledMessage": {
-      "description": "E9 preferences screen: snackbar shown after turning cloud sync on."
-  },
-  "settingsCloudSyncDisabledMessage": "Cloud sync turned off",
-  "@settingsCloudSyncDisabledMessage": {
-      "description": "E9 preferences screen: snackbar shown after turning cloud sync off."
   },
   "settingsClearCacheTitle": "Clear Cache",
   "@settingsClearCacheTitle": {
@@ -1925,14 +1529,6 @@
   "@settingsPrivacyPolicySubtitle": {
       "description": "E9 preferences screen: privacy policy action tile subtitle."
   },
-  "settingsTermsOfServiceTitle": "Terms of Service",
-  "@settingsTermsOfServiceTitle": {
-      "description": "E9 preferences screen: terms of service action tile title."
-  },
-  "settingsTermsOfServiceSubtitle": "Review terms and conditions",
-  "@settingsTermsOfServiceSubtitle": {
-      "description": "E9 preferences screen: terms of service action tile subtitle."
-  },
   "settingsLinkOpenFailedMessage": "Couldn't open the link: {url}",
   "@settingsLinkOpenFailedMessage": {
       "description": "E9 preferences screen: snackbar shown when a privacy/terms link fails to open.",
@@ -1953,22 +1549,6 @@
   "settingsBuildNumberLabel": "Build Number",
   "@settingsBuildNumberLabel": {
       "description": "E9 preferences screen: build number row label."
-  },
-  "settingsCheckForUpdatesButton": "Check for Updates",
-  "@settingsCheckForUpdatesButton": {
-      "description": "E9 preferences screen: 'Check for Updates' button."
-  },
-  "settingsUpdatesDialogTitle": "Updates",
-  "@settingsUpdatesDialogTitle": {
-      "description": "E9 preferences screen: check-for-updates dialog title."
-  },
-  "settingsUpdatesDialogBody": "You're on the latest version of the app.",
-  "@settingsUpdatesDialogBody": {
-      "description": "E9 preferences screen: check-for-updates dialog body."
-  },
-  "settingsUpdatesDialogOk": "OK",
-  "@settingsUpdatesDialogOk": {
-      "description": "E9 preferences screen: check-for-updates dialog dismiss button."
   },
   "registerRoleTitle": "Who are you?",
   "roleUser": "User",
@@ -2002,7 +1582,6 @@
   "businessSubmit": "Submit application",
   "businessSkip": "Later",
   "businessErrorName": "Enter a name",
-  "businessErrorPhone": "Enter the full phone number with +998",
   "businessErrorPrice": "The maximum price cannot be below the minimum",
   "businessErrorExists": "You already have this application",
   "businessErrorFailed": "Could not send the application. Please try again.",
@@ -2015,8 +1594,6 @@
   "businessPendingHint": "Your application is with the admins. Once approved you will appear in the list.",
   "businessApprovedHint": "Your profile is visible in the list.",
   "businessResubmit": "Resubmit",
-  "businessComingProducts": "Product management coming soon",
-  "businessComingRequests": "Customer requests coming soon",
   "businessLoadFailed": "Could not load the data",
   "profileMenuBusiness": "My business",
   "profileMenuBecomePartner": "Join as a shop or craftsman",
@@ -2097,9 +1674,6 @@
   "addProductPhotoHint": "Take a clear photo of the furniture (a plain background works best). We build the 3D model.",
   "addProductGallery": "From gallery",
   "addProductCamera": "From camera",
-  "addProductCategory": "Type",
-  "addProductRoom": "Room",
-  "addProductRoomAll": "All rooms",
   "addProductPlacement": "Placement",
   "addProductSubmit": "Build 3D model and add",
   "addProductBuilding": "Building the 3D model… about 1–2 minutes, keep the app open",
@@ -2111,13 +1685,6 @@
   "addProductUnavailable": "The 3D model service is unavailable right now",
   "addProductLimit": "Today's limit is used up. Try again tomorrow.",
   "addProductTooMany": "Many products await approval. Wait for them to be reviewed.",
-  "categoryDivan": "Sofa",
-  "categoryStol": "Table",
-  "categoryStul": "Chair",
-  "categoryKaravot": "Bed",
-  "categoryShkaf": "Wardrobe",
-  "categoryLampa": "Lamp",
-  "categoryBoshqa": "Other",
   "roomMehmonxona": "Living room",
   "roomOshxona": "Kitchen",
   "roomYotoqxona": "Bedroom",
@@ -2140,7 +1707,6 @@
   "ustaLeadsTitle": "Customer requests",
   "ustaLeadsOpen": "Customer requests",
   "ustaLeadsEmpty": "No requests yet. They show up here when customers contact you with an estimate.",
-  "ustaLeadCall": "Call",
   "ustaLeadNoPhone": "No phone given",
   "ustaLeadClient": "Customer",
   "ustaLeadEstimate": "Estimate: {total} ({lines} lines)",
@@ -2150,7 +1716,6 @@
   "leadStatusContacted": "Contacted",
   "leadStatusClosed": "Closed",
   "ustaLeadMarkViewed": "Viewed",
-  "ustaLeadMarkContacted": "Contacted",
   "ustaLeadMarkClosed": "Close",
   "ustaEditOpen": "Edit profile",
   "ustaEditTitle": "My craftsman profile",
@@ -2661,7 +2226,6 @@
   "addTypeFurnitureHint": "Upload a furniture photo or a 3D door file",
   "addTypeWallpaper": "Wallpaper",
   "addTypeWallpaperHint": "Photo, price, roll size",
-  "sellerHomeTitle": "My shop",
   "sellerHomeSeeAll": "See all",
   "sellerHomeAdd": "Add",
   "wallpaperApprovedPhotoLocked": "An approved wallpaper's photo can't be changed — add a new wallpaper.",
@@ -2676,7 +2240,6 @@
   "sellerModeToSellerHint": "Your shop, products and orders",
   "ustaModeToUsta": "Back to master mode",
   "ustaModeToUstaHint": "Requests, portfolio and your projects",
-  "sellerPanelStats": "Statistics",
   "sellerPanelOrdersEmpty": "No orders yet",
   "sellerPanelOrderItems": "{count} item(s)",
   "sellerStatCatalog": "In catalog",

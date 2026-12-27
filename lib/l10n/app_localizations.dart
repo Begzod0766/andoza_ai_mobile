@@ -100,12 +100,6 @@ abstract class AppLocalizations {
     Locale('uz'),
   ];
 
-  /// Product name. Shown as the login screen heading and used as the app's brand label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Andoza AI'**
-  String get appTitle;
-
   /// Retry. Button on error views that re-attempts the failed action.
   ///
   /// In uz, this message translates to:
@@ -178,18 +172,6 @@ abstract class AppLocalizations {
   /// **'Profil'**
   String get navProfile;
 
-  /// Login screen: hint text for the email/username field.
-  ///
-  /// In uz, this message translates to:
-  /// **'Email'**
-  String get loginEmailHint;
-
-  /// Login screen: hint text for the password field.
-  ///
-  /// In uz, this message translates to:
-  /// **'Parol'**
-  String get loginPasswordHint;
-
   /// Login screen: tooltip on the eye icon that reveals the password.
   ///
   /// In uz, this message translates to:
@@ -201,24 +183,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Parolni yashirish'**
   String get loginHidePassword;
-
-  /// Login screen: submit button label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kirish'**
-  String get loginButton;
-
-  /// Login screen: snackbar shown when the user submits with an empty email or password.
-  ///
-  /// In uz, this message translates to:
-  /// **'Barcha maydonlarni to\'ldiring'**
-  String get loginEmptyFields;
-
-  /// Brand wordmark (no space). Shown on the splash screen and the Home status pill.
-  ///
-  /// In uz, this message translates to:
-  /// **'AndozaAI'**
-  String get brandName;
 
   /// Accessibility label for the center orange FAB in the bottom nav that opens the new-project sheet.
   ///
@@ -448,24 +412,6 @@ abstract class AppLocalizations {
   /// **'Ro\'yxatdan o\'tishda xato yuz berdi.'**
   String get loginErrorRegisterFailed;
 
-  /// Home header: small 'Welcome' label above the user's name.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xush kelibsiz'**
-  String get homeWelcome;
-
-  /// Home header: personalized greeting when the user's name is known.
-  ///
-  /// In uz, this message translates to:
-  /// **'Salom, {name}! 👋'**
-  String homeGreetingNamed(String name);
-
-  /// Home header: greeting fallback when the user's name is unknown.
-  ///
-  /// In uz, this message translates to:
-  /// **'Salom! 👋'**
-  String get homeGreeting;
-
   /// Home empty state: title prompting the user to add their first room.
   ///
   /// In uz, this message translates to:
@@ -669,54 +615,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'—'**
   String get homeStatDash;
-
-  /// Renovation stage name: plastering (suvoq).
-  ///
-  /// In uz, this message translates to:
-  /// **'suvoq'**
-  String get stageSuvoq;
-
-  /// Renovation stage name: putty/finishing (shpaklovka).
-  ///
-  /// In uz, this message translates to:
-  /// **'shpaklovka'**
-  String get stageShpaklovka;
-
-  /// Renovation stage name: paint/wallpaper (bo'yoq/oboi).
-  ///
-  /// In uz, this message translates to:
-  /// **'bo\'yoq/oboi'**
-  String get stageBoyoqOboi;
-
-  /// Renovation stage name: flooring (pol).
-  ///
-  /// In uz, this message translates to:
-  /// **'pol'**
-  String get stagePol;
-
-  /// Renovation stage name: furniture (mebel).
-  ///
-  /// In uz, this message translates to:
-  /// **'mebel'**
-  String get stageMebel;
-
-  /// Renovation stage name: electrical (elektr).
-  ///
-  /// In uz, this message translates to:
-  /// **'elektr'**
-  String get stageElektr;
-
-  /// Renovation stage name: lighting (yorug'lik).
-  ///
-  /// In uz, this message translates to:
-  /// **'yorug\'lik'**
-  String get stageYoruglik;
-
-  /// Renovation stage name: plumbing (santexnika).
-  ///
-  /// In uz, this message translates to:
-  /// **'santexnika'**
-  String get stageSantexnika;
 
   /// Generic affirmative ('Yes'). Used for boolean spec values.
   ///
@@ -1090,18 +988,6 @@ abstract class AppLocalizations {
   /// **'Jami'**
   String get shopTotal;
 
-  /// S7 order confirmation: snackbar confirming the craftsman was notified.
-  ///
-  /// In uz, this message translates to:
-  /// **'Usta xabardor qilindi'**
-  String get shopMasterNotified;
-
-  /// S7 order confirmation: secondary button that notifies the craftsman the materials arrived.
-  ///
-  /// In uz, this message translates to:
-  /// **'Ustaga topshirish'**
-  String get shopHandToMaster;
-
   /// S7 order confirmation: text button returning to the shop home ('Back to shop').
   ///
   /// In uz, this message translates to:
@@ -1149,12 +1035,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Kamera bilan o\'lchash'**
   String get newProjectArScanTitle;
-
-  /// New-project card on Android: camera (ARCore) measure caption (3-5 words, read by screen readers too).
-  ///
-  /// In uz, this message translates to:
-  /// **'Pol burchaklarini kamera bilan belgilang'**
-  String get newProjectArScanCaption;
 
   /// Android ARCore floor-plan scanner
   ///
@@ -1372,23 +1252,11 @@ abstract class AppLocalizations {
   /// **'Hech narsa topilmadi'**
   String get shopNoResults;
 
-  /// E10 search results: app bar title ('Search results').
-  ///
-  /// In uz, this message translates to:
-  /// **'Qidiruv natijalari'**
-  String get shopSearchResultsTitle;
-
   /// E10 search results: filter chip limiting results to items matching the active project.
   ///
   /// In uz, this message translates to:
   /// **'Loyihamga mos'**
   String get shopFilterForProject;
-
-  /// E10 search results: filter chip sorting by rating.
-  ///
-  /// In uz, this message translates to:
-  /// **'Reyting'**
-  String get shopFilterRating;
 
   /// Shop search page: heading over the searches saved on this device
   ///
@@ -1528,12 +1396,6 @@ abstract class AppLocalizations {
   /// **'Smetani yuborish'**
   String get mastersSendEstimate;
 
-  /// U4 master profile: secondary button to write a message.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xabar yozish'**
-  String get mastersSendMessage;
-
   /// U5 send-smeta sheet: personalized confirmation title.
   ///
   /// In uz, this message translates to:
@@ -1557,12 +1419,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Loyihalarni yuklab bo\'lmadi'**
   String get mastersProjectsLoadFailed;
-
-  /// U5 send-smeta sheet: project summary area and price.
-  ///
-  /// In uz, this message translates to:
-  /// **'{area} m² · {price}'**
-  String mastersProjectSummaryValue(String area, String price);
 
   /// U5 send-smeta sheet: optional comment field hint.
   ///
@@ -1606,12 +1462,6 @@ abstract class AppLocalizations {
   /// **'Foydalanuvchi'**
   String get profileDefaultName;
 
-  /// E4 profile: snackbar for not-yet-available features ('Coming soon').
-  ///
-  /// In uz, this message translates to:
-  /// **'Tez kunda'**
-  String get profileComingSoon;
-
   /// E4 profile: stat card label for project count.
   ///
   /// In uz, this message translates to:
@@ -1654,18 +1504,6 @@ abstract class AppLocalizations {
   /// **'Saqlangan dizaynlar'**
   String get profileMenuSavedDesigns;
 
-  /// E4 profile menu: 'My addresses'.
-  ///
-  /// In uz, this message translates to:
-  /// **'Manzillarim'**
-  String get profileMenuAddresses;
-
-  /// E4 profile menu: 'Payment methods'.
-  ///
-  /// In uz, this message translates to:
-  /// **'To\'lov usullari'**
-  String get profileMenuPaymentMethods;
-
   /// E4 profile menu: 'Language'.
   ///
   /// In uz, this message translates to:
@@ -1689,12 +1527,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Chiqish'**
   String get profileMenuLogout;
-
-  /// E4 profile: snackbar showing the current language ('Uzbek').
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'zbekcha'**
-  String get profileLanguageUzbek;
 
   /// E5 projects: filter chip / status badge for ongoing projects.
   ///
@@ -1857,42 +1689,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'O\'zim sinab ko\'raman'**
   String get onboardingDemoTryMyself;
-
-  /// Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library.
-  ///
-  /// In uz, this message translates to:
-  /// **'✓ Oboy kutubxonaga qo\'shildi'**
-  String get interiorWallpaperAdded;
-
-  /// Wallpaper library sheet: snackbar shown when the wallpaper upload fails.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yuklab bo\'lmadi: {error}'**
-  String interiorUploadFailed(String error);
-
-  /// Wallpaper library sheet: title ('Wallpaper library').
-  ///
-  /// In uz, this message translates to:
-  /// **'Oboy kutubxonasi'**
-  String get interiorWallpaperLibrary;
-
-  /// Wallpaper library sheet: upload button label while an image is uploading.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yuklanmoqda…'**
-  String get interiorUploading;
-
-  /// Wallpaper library sheet: upload button label ('Upload image').
-  ///
-  /// In uz, this message translates to:
-  /// **'Rasm yuklash'**
-  String get interiorUploadImage;
-
-  /// Wallpaper library sheet: empty-state message inviting the user to upload the first wallpaper.
-  ///
-  /// In uz, this message translates to:
-  /// **'Hali oboy yo\'q — birinchi bo\'lib rasm yuklang'**
-  String get interiorNoWallpapers;
 
   /// E1 estimation: app bar title prefix, followed by the room name and dimensions ('Renovation estimate').
   ///
@@ -2164,12 +1960,6 @@ abstract class AppLocalizations {
   /// **'Studio yuklanmadi: {error}'**
   String studioLoadFailed(String error);
 
-  /// Studio WebView: default app-bar title when no room-specific title is given.
-  ///
-  /// In uz, this message translates to:
-  /// **'3D Studio'**
-  String get studioWebViewTitle;
-
   /// Previous-step button label ('Back') in the wall-measurement and 3D wizard step navigation.
   ///
   /// In uz, this message translates to:
@@ -2254,47 +2044,17 @@ abstract class AppLocalizations {
   /// **'Yangi loyiha'**
   String get newProjectTitle;
 
-  /// New-project bottom sheet subtitle ('How do you want to add the room?').
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonani qanday qo\'shmoqchisiz?'**
-  String get newProjectSubtitle;
-
-  /// New-project entry: 3D wizard title.
-  ///
-  /// In uz, this message translates to:
-  /// **'3D Master'**
-  String get newProjectWizardTitle;
-
-  /// New-project card: 3D wizard caption (3-5 words, read by screen readers too).
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona o\'lchamlarini kiriting'**
-  String get newProjectWizardCaption;
-
   /// New-project entry and scan screen app bar: LiDAR scanner title.
   ///
   /// In uz, this message translates to:
   /// **'LiDAR skaner'**
   String get newProjectLidarTitle;
 
-  /// New-project card: LiDAR scanner caption (3-5 words, read by screen readers too).
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonani LiDAR bilan skanerlang'**
-  String get newProjectLidarCaption;
-
   /// New-project entry and unsupported-LiDAR fallback: draw-it-yourself title.
   ///
   /// In uz, this message translates to:
   /// **'O\'zingiz chizing'**
   String get newProjectDrawTitle;
-
-  /// New-project card: draw-it-yourself caption (3-5 words, read by screen readers too).
-  ///
-  /// In uz, this message translates to:
-  /// **'Xonani barmoq bilan chizing'**
-  String get newProjectDrawCaption;
 
   /// Room summary / wizard openings count value (e.g. '3 ta').
   ///
@@ -2434,47 +2194,11 @@ abstract class AppLocalizations {
   /// **'Bezashni boshlash'**
   String get wizardStartDesign;
 
-  /// LiDAR scanning screen: 'Scanning...' status.
-  ///
-  /// In uz, this message translates to:
-  /// **'Skanerlanyapti...'**
-  String get lidarScanning;
-
-  /// LiDAR scanning screen hint: 'Move the phone slowly'.
-  ///
-  /// In uz, this message translates to:
-  /// **'Telefonni sekin harakatlantiring'**
-  String get lidarMoveHint;
-
-  /// LiDAR scanning found-stat label: wall (used as '{count} devor').
-  ///
-  /// In uz, this message translates to:
-  /// **'devor'**
-  String get lidarLabelWall;
-
-  /// LiDAR scanning found-stat label: door.
-  ///
-  /// In uz, this message translates to:
-  /// **'eshik'**
-  String get lidarLabelDoor;
-
-  /// LiDAR scanning found-stat label: window.
-  ///
-  /// In uz, this message translates to:
-  /// **'deraza'**
-  String get lidarLabelWindow;
-
   /// Room-scan review page app bar title ('Scan result').
   ///
   /// In uz, this message translates to:
   /// **'Skan natijasi'**
   String get scanReviewTitle;
-
-  /// Room-scan review: detected ceiling height.
-  ///
-  /// In uz, this message translates to:
-  /// **'Aniqlangan: {value}'**
-  String scanReviewDetected(String value);
 
   /// Room-scan review: walls section header with count.
   ///
@@ -2487,24 +2211,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Devor {number}'**
   String scanReviewWall(int number);
-
-  /// Room-scan review: detected-objects section header with count.
-  ///
-  /// In uz, this message translates to:
-  /// **'Topilgan buyumlar ({count})'**
-  String scanReviewObjects(int count);
-
-  /// Room-scan review: shown when no objects were detected.
-  ///
-  /// In uz, this message translates to:
-  /// **'Buyum topilmadi'**
-  String get scanReviewNoObjects;
-
-  /// Room-scan review: snackbar shown right after continuing to the studio, when the scan detected at least one object, pointing the user at the studio's scan-overlay toggle so the detection isn't missed.
-  ///
-  /// In uz, this message translates to:
-  /// **'{count} ta buyum aniqlandi — Studio\'da \"Skan ko\'rinishi\"da ko\'rasiz'**
-  String scanReviewObjectsDetectedNotice(int count);
 
   /// Room-scan review: re-scan button.
   ///
@@ -2535,12 +2241,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Deraza'**
   String get scanReviewSummaryWindows;
-
-  /// Room-scan review summary chip label: detected objects.
-  ///
-  /// In uz, this message translates to:
-  /// **'Buyum'**
-  String get scanReviewSummaryObjects;
 
   /// Room-scan review summary: warning that some detected items carry a low RoomPlan confidence.
   ///
@@ -2626,12 +2326,6 @@ abstract class AppLocalizations {
   /// **'Xona ko\'rinishi yuklanmadi: {error} Loyiha kartasi rasmsiz ko\'rinadi.'**
   String scanReviewThumbnailFailed(String error);
 
-  /// Room-scan review: generic error snackbar with detail.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xatolik: {error}'**
-  String scanReviewError(String error);
-
   /// Room-scan review: ceiling-height choice chip label, e.g. '2.7 m'.
   ///
   /// In uz, this message translates to:
@@ -2662,96 +2356,6 @@ abstract class AppLocalizations {
   /// **'Bekor qilish'**
   String get pendingScanDiscard;
 
-  /// Detected-object category label: table.
-  ///
-  /// In uz, this message translates to:
-  /// **'Stol'**
-  String get scanCategoryTable;
-
-  /// Detected-object category label: chair.
-  ///
-  /// In uz, this message translates to:
-  /// **'Stul'**
-  String get scanCategoryChair;
-
-  /// Detected-object category label: sofa.
-  ///
-  /// In uz, this message translates to:
-  /// **'Divan'**
-  String get scanCategorySofa;
-
-  /// Detected-object category label: bed.
-  ///
-  /// In uz, this message translates to:
-  /// **'Karavot'**
-  String get scanCategoryBed;
-
-  /// Detected-object category label: storage (cabinet/wardrobe).
-  ///
-  /// In uz, this message translates to:
-  /// **'Shkaf'**
-  String get scanCategoryStorage;
-
-  /// Detected-object category label: refrigerator.
-  ///
-  /// In uz, this message translates to:
-  /// **'Muzlatgich'**
-  String get scanCategoryRefrigerator;
-
-  /// Detected-object category label: stove.
-  ///
-  /// In uz, this message translates to:
-  /// **'Plita'**
-  String get scanCategoryStove;
-
-  /// Detected-object category label: sink.
-  ///
-  /// In uz, this message translates to:
-  /// **'Rakovina'**
-  String get scanCategorySink;
-
-  /// Detected-object category label: toilet.
-  ///
-  /// In uz, this message translates to:
-  /// **'Unitaz'**
-  String get scanCategoryToilet;
-
-  /// Detected-object category label: bathtub.
-  ///
-  /// In uz, this message translates to:
-  /// **'Vanna'**
-  String get scanCategoryBathtub;
-
-  /// Detected-object category label: washing machine.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kir yuvish mashinasi'**
-  String get scanCategoryWasher;
-
-  /// Detected-object category label: television.
-  ///
-  /// In uz, this message translates to:
-  /// **'Televizor'**
-  String get scanCategoryTelevision;
-
-  /// Detected-object category label: fireplace.
-  ///
-  /// In uz, this message translates to:
-  /// **'Kamin'**
-  String get scanCategoryFireplace;
-
-  /// Detected-object category label: stairs.
-  ///
-  /// In uz, this message translates to:
-  /// **'Zina'**
-  String get scanCategoryStairs;
-
-  /// Detected-object category label: fallback for an unrecognized category.
-  ///
-  /// In uz, this message translates to:
-  /// **'Boshqa'**
-  String get scanCategoryOther;
-
   /// Room-scan screen error: a scan is already running.
   ///
   /// In uz, this message translates to:
@@ -2763,12 +2367,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Skanerlashda xatolik. Qayta urinib ko\'ring.'**
   String get scanFailedRetry;
-
-  /// Room-scan screen error with underlying message.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xatolik: {message}'**
-  String scanErrorPrefixed(String message);
 
   /// Room-scan screen error: no valid room detected.
   ///
@@ -2842,12 +2440,6 @@ abstract class AppLocalizations {
   /// **'{dealer} bilan xabar almashish hali mavjud emas'**
   String shopDealerMessageUnavailable(String dealer);
 
-  /// Accessibility label for the icon-only edit button next to the profile name.
-  ///
-  /// In uz, this message translates to:
-  /// **'Profilni tahrirlash'**
-  String get a11yEditProfile;
-
   /// Accessibility label for the button that switches the masters map to the list view.
   ///
   /// In uz, this message translates to:
@@ -2860,149 +2452,11 @@ abstract class AppLocalizations {
   /// **'Sozlamalar'**
   String get settingsScreenTitle;
 
-  /// E9 preferences screen: 'Notifications' section header.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bildirishnomalar'**
-  String get settingsNotificationsSectionTitle;
-
-  /// E9 preferences screen: push notifications toggle title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Push-bildirishnomalar'**
-  String get settingsPushNotificationsTitle;
-
-  /// E9 preferences screen: push notifications toggle subtitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'Loyihalar va pudratchilar haqida yangiliklarni oling'**
-  String get settingsPushNotificationsSubtitle;
-
-  /// E9 preferences screen: email digest toggle title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Elektron pochta xulosasi'**
-  String get settingsEmailDigestTitle;
-
-  /// E9 preferences screen: email digest toggle subtitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'Loyihalaringiz bo\'yicha haftalik xulosa'**
-  String get settingsEmailDigestSubtitle;
-
-  /// E9 preferences screen: marketing emails toggle title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Reklama xabarlari'**
-  String get settingsMarketingEmailsTitle;
-
-  /// E9 preferences screen: marketing emails toggle subtitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yangi imkoniyatlar va takliflar haqida xabarlar'**
-  String get settingsMarketingEmailsSubtitle;
-
-  /// E9 preferences screen: 'Units & Display' section header.
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'lchov birliklari va ekran'**
-  String get settingsUnitsDisplaySectionTitle;
-
-  /// E9 preferences screen: measurement units dropdown label.
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'lchov birliklari'**
-  String get settingsMeasurementUnitsTitle;
-
-  /// E9 preferences screen: metric unit system dropdown option.
-  ///
-  /// In uz, this message translates to:
-  /// **'Metrik (m²)'**
-  String get settingsUnitMetric;
-
-  /// E9 preferences screen: imperial unit system dropdown option.
-  ///
-  /// In uz, this message translates to:
-  /// **'Imperial (ft²)'**
-  String get settingsUnitImperial;
-
-  /// E9 preferences screen: theme dropdown label.
-  ///
-  /// In uz, this message translates to:
-  /// **'Mavzu'**
-  String get settingsThemeTitle;
-
-  /// E9 preferences screen: light theme dropdown option.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yorug\''**
-  String get settingsThemeLight;
-
-  /// E9 preferences screen: dark theme dropdown option.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qorong\'i'**
-  String get settingsThemeDark;
-
-  /// E9 preferences screen: system theme dropdown option.
-  ///
-  /// In uz, this message translates to:
-  /// **'Tizim'**
-  String get settingsThemeSystem;
-
-  /// E9 preferences screen: large text toggle title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Katta matn'**
-  String get settingsLargeTextTitle;
-
-  /// E9 preferences screen: large text toggle subtitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'O\'qishni qulaylashtirish uchun matn hajmini kattalashtiring'**
-  String get settingsLargeTextSubtitle;
-
   /// E9 preferences screen: 'Project Settings' section header.
   ///
   /// In uz, this message translates to:
   /// **'Loyiha sozlamalari'**
   String get settingsProjectSettingsSectionTitle;
-
-  /// E9 preferences screen: auto-save toggle title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Loyihalarni avtomatik saqlash'**
-  String get settingsAutoSaveTitle;
-
-  /// E9 preferences screen: auto-save toggle subtitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'Ishingiz jarayonida avtomatik ravishda saqlanadi'**
-  String get settingsAutoSaveSubtitle;
-
-  /// E9 preferences screen: cloud sync toggle title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bulutli sinxronizatsiya'**
-  String get settingsCloudSyncTitle;
-
-  /// E9 preferences screen: cloud sync toggle subtitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'Loyihalarni barcha qurilmalaringizda sinxronlang'**
-  String get settingsCloudSyncSubtitle;
-
-  /// E9 preferences screen: snackbar shown after turning cloud sync on.
-  ///
-  /// In uz, this message translates to:
-  /// **'Cloud sync yoqildi'**
-  String get settingsCloudSyncEnabledMessage;
-
-  /// E9 preferences screen: snackbar shown after turning cloud sync off.
-  ///
-  /// In uz, this message translates to:
-  /// **'Cloud sync o\'chirildi'**
-  String get settingsCloudSyncDisabledMessage;
 
   /// E9 preferences screen: clear cache action tile title.
   ///
@@ -3052,18 +2506,6 @@ abstract class AppLocalizations {
   /// **'Maxfiylik siyosatimiz bilan tanishing'**
   String get settingsPrivacyPolicySubtitle;
 
-  /// E9 preferences screen: terms of service action tile title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Foydalanish shartlari'**
-  String get settingsTermsOfServiceTitle;
-
-  /// E9 preferences screen: terms of service action tile subtitle.
-  ///
-  /// In uz, this message translates to:
-  /// **'Shartlar va qoidalarni ko\'rib chiqing'**
-  String get settingsTermsOfServiceSubtitle;
-
   /// E9 preferences screen: snackbar shown when a privacy/terms link fails to open.
   ///
   /// In uz, this message translates to:
@@ -3087,30 +2529,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Build raqami'**
   String get settingsBuildNumberLabel;
-
-  /// E9 preferences screen: 'Check for Updates' button.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yangilanishlarni tekshirish'**
-  String get settingsCheckForUpdatesButton;
-
-  /// E9 preferences screen: check-for-updates dialog title.
-  ///
-  /// In uz, this message translates to:
-  /// **'Yangilanishlar'**
-  String get settingsUpdatesDialogTitle;
-
-  /// E9 preferences screen: check-for-updates dialog body.
-  ///
-  /// In uz, this message translates to:
-  /// **'Siz ilovaning eng so\'nggi versiyasidasiz.'**
-  String get settingsUpdatesDialogBody;
-
-  /// E9 preferences screen: check-for-updates dialog dismiss button.
-  ///
-  /// In uz, this message translates to:
-  /// **'OK'**
-  String get settingsUpdatesDialogOk;
 
   /// No description provided for @registerRoleTitle.
   ///
@@ -3304,12 +2722,6 @@ abstract class AppLocalizations {
   /// **'Nomni kiriting'**
   String get businessErrorName;
 
-  /// No description provided for @businessErrorPhone.
-  ///
-  /// In uz, this message translates to:
-  /// **'Telefonni +998 bilan to\'liq kiriting'**
-  String get businessErrorPhone;
-
   /// No description provided for @businessErrorPrice.
   ///
   /// In uz, this message translates to:
@@ -3381,18 +2793,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Qayta yuborish'**
   String get businessResubmit;
-
-  /// No description provided for @businessComingProducts.
-  ///
-  /// In uz, this message translates to:
-  /// **'Mahsulotlar boshqaruvi tez kunda'**
-  String get businessComingProducts;
-
-  /// No description provided for @businessComingRequests.
-  ///
-  /// In uz, this message translates to:
-  /// **'Mijoz so\'rovlari tez kunda'**
-  String get businessComingRequests;
 
   /// No description provided for @businessLoadFailed.
   ///
@@ -3838,24 +3238,6 @@ abstract class AppLocalizations {
   /// **'Kameradan'**
   String get addProductCamera;
 
-  /// No description provided for @addProductCategory.
-  ///
-  /// In uz, this message translates to:
-  /// **'Turi'**
-  String get addProductCategory;
-
-  /// No description provided for @addProductRoom.
-  ///
-  /// In uz, this message translates to:
-  /// **'Xona'**
-  String get addProductRoom;
-
-  /// No description provided for @addProductRoomAll.
-  ///
-  /// In uz, this message translates to:
-  /// **'Barcha xonalar'**
-  String get addProductRoomAll;
-
   /// No description provided for @addProductPlacement.
   ///
   /// In uz, this message translates to:
@@ -3921,48 +3303,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Tasdiqlanmagan mahsulotlar ko\'p. Ular ko\'rib chiqilishini kuting.'**
   String get addProductTooMany;
-
-  /// No description provided for @categoryDivan.
-  ///
-  /// In uz, this message translates to:
-  /// **'Divan'**
-  String get categoryDivan;
-
-  /// No description provided for @categoryStol.
-  ///
-  /// In uz, this message translates to:
-  /// **'Stol'**
-  String get categoryStol;
-
-  /// No description provided for @categoryStul.
-  ///
-  /// In uz, this message translates to:
-  /// **'Stul'**
-  String get categoryStul;
-
-  /// No description provided for @categoryKaravot.
-  ///
-  /// In uz, this message translates to:
-  /// **'Karavot'**
-  String get categoryKaravot;
-
-  /// No description provided for @categoryShkaf.
-  ///
-  /// In uz, this message translates to:
-  /// **'Shkaf'**
-  String get categoryShkaf;
-
-  /// No description provided for @categoryLampa.
-  ///
-  /// In uz, this message translates to:
-  /// **'Lampa'**
-  String get categoryLampa;
-
-  /// No description provided for @categoryBoshqa.
-  ///
-  /// In uz, this message translates to:
-  /// **'Boshqa'**
-  String get categoryBoshqa;
 
   /// No description provided for @roomMehmonxona.
   ///
@@ -4096,12 +3436,6 @@ abstract class AppLocalizations {
   /// **'Hali so\'rov yo\'q. Mijozlar sizga smeta bilan murojaat qilganda shu yerda ko\'rinadi.'**
   String get ustaLeadsEmpty;
 
-  /// No description provided for @ustaLeadCall.
-  ///
-  /// In uz, this message translates to:
-  /// **'Qo\'ng\'iroq qilish'**
-  String get ustaLeadCall;
-
   /// No description provided for @ustaLeadNoPhone.
   ///
   /// In uz, this message translates to:
@@ -4149,12 +3483,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'Ko\'rildi'**
   String get ustaLeadMarkViewed;
-
-  /// No description provided for @ustaLeadMarkContacted.
-  ///
-  /// In uz, this message translates to:
-  /// **'Bog\'lanildi'**
-  String get ustaLeadMarkContacted;
 
   /// No description provided for @ustaLeadMarkClosed.
   ///
@@ -6304,12 +5632,6 @@ abstract class AppLocalizations {
   /// **'Rasm, narx, rulon o\'lchami'**
   String get addTypeWallpaperHint;
 
-  /// Title of the shop block on a shop owner's Home screen
-  ///
-  /// In uz, this message translates to:
-  /// **'Mening do\'konim'**
-  String get sellerHomeTitle;
-
   /// Shop block on Home: link to Mahsulotlarim
   ///
   /// In uz, this message translates to:
@@ -6393,12 +5715,6 @@ abstract class AppLocalizations {
   /// In uz, this message translates to:
   /// **'So\'rovlar, portfolio va loyihalaringiz'**
   String get ustaModeToUstaHint;
-
-  /// Seller panel on Home: heading of the numbers from /seller/stats
-  ///
-  /// In uz, this message translates to:
-  /// **'Statistika'**
-  String get sellerPanelStats;
 
   /// Seller panel on Home: orders section with no orders
   ///
