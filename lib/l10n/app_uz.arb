@@ -1,10 +1,6 @@
 {
   "@@locale": "uz",
 
-  "appTitle": "Andoza AI",
-  "@appTitle": {
-    "description": "Product name. Shown as the login screen heading and used as the app's brand label."
-  },
 
   "actionRetry": "Qayta urinish",
   "@actionRetry": {
@@ -56,14 +52,6 @@
     "description": "Bottom navigation tab: Profile."
   },
 
-  "loginEmailHint": "Email",
-  "@loginEmailHint": {
-    "description": "Login screen: hint text for the email/username field."
-  },
-  "loginPasswordHint": "Parol",
-  "@loginPasswordHint": {
-    "description": "Login screen: hint text for the password field."
-  },
   "loginShowPassword": "Parolni ko'rsatish",
   "@loginShowPassword": {
     "description": "Login screen: tooltip on the eye icon that reveals the password."
@@ -72,20 +60,8 @@
   "@loginHidePassword": {
     "description": "Login screen: tooltip on the eye icon that masks the password."
   },
-  "loginButton": "Kirish",
-  "@loginButton": {
-    "description": "Login screen: submit button label."
-  },
-  "loginEmptyFields": "Barcha maydonlarni to'ldiring",
-  "@loginEmptyFields": {
-    "description": "Login screen: snackbar shown when the user submits with an empty email or password."
-  },
 
 
-  "brandName": "AndozaAI",
-  "@brandName": {
-    "description": "Brand wordmark (no space). Shown on the splash screen and the Home status pill."
-  },
 
   "navAddProject": "Yangi loyiha qo'shish",
   "@navAddProject": {
@@ -248,21 +224,6 @@
     "description": "Register error: a generic registration failure."
   },
 
-  "homeWelcome": "Xush kelibsiz",
-  "@homeWelcome": {
-    "description": "Home header: small 'Welcome' label above the user's name."
-  },
-  "homeGreetingNamed": "Salom, {name}! 👋",
-  "@homeGreetingNamed": {
-    "description": "Home header: personalized greeting when the user's name is known.",
-    "placeholders": {
-      "name": { "type": "String" }
-    }
-  },
-  "homeGreeting": "Salom! 👋",
-  "@homeGreeting": {
-    "description": "Home header: greeting fallback when the user's name is unknown."
-  },
   "homeEmptyTitle": "Birinchi xonangizni qo'shing",
   "@homeEmptyTitle": {
     "description": "Home empty state: title prompting the user to add their first room."
@@ -417,38 +378,6 @@
   "homeStatDash": "—",
   "@homeStatDash": {
     "description": "Home (with projects): stat-chip value shown when the room has no data for that stat yet."
-  },
-  "stageSuvoq": "suvoq",
-  "@stageSuvoq": {
-    "description": "Renovation stage name: plastering (suvoq)."
-  },
-  "stageShpaklovka": "shpaklovka",
-  "@stageShpaklovka": {
-    "description": "Renovation stage name: putty/finishing (shpaklovka)."
-  },
-  "stageBoyoqOboi": "bo'yoq/oboi",
-  "@stageBoyoqOboi": {
-    "description": "Renovation stage name: paint/wallpaper (bo'yoq/oboi)."
-  },
-  "stagePol": "pol",
-  "@stagePol": {
-    "description": "Renovation stage name: flooring (pol)."
-  },
-  "stageMebel": "mebel",
-  "@stageMebel": {
-    "description": "Renovation stage name: furniture (mebel)."
-  },
-  "stageElektr": "elektr",
-  "@stageElektr": {
-    "description": "Renovation stage name: electrical (elektr)."
-  },
-  "stageYoruglik": "yorug'lik",
-  "@stageYoruglik": {
-    "description": "Renovation stage name: lighting (yorug'lik)."
-  },
-  "stageSantexnika": "santexnika",
-  "@stageSantexnika": {
-    "description": "Renovation stage name: plumbing (santexnika)."
   },
 
   "commonYes": "Ha",
@@ -701,14 +630,6 @@
   "@shopTotal": {
     "description": "S7 order confirmation: total label ('Total')."
   },
-  "shopMasterNotified": "Usta xabardor qilindi",
-  "@shopMasterNotified": {
-    "description": "S7 order confirmation: snackbar confirming the craftsman was notified."
-  },
-  "shopHandToMaster": "Ustaga topshirish",
-  "@shopHandToMaster": {
-    "description": "S7 order confirmation: secondary button that notifies the craftsman the materials arrived."
-  },
   "shopBackToShop": "Do'konga qaytish",
   "@shopBackToShop": {
     "description": "S7 order confirmation: text button returning to the shop home ('Back to shop')."
@@ -740,10 +661,6 @@
   "newProjectArScanTitle": "Kamera bilan o'lchash",
   "@newProjectArScanTitle": {
     "description": "Android ARCore floor-plan scanner"
-  },
-  "newProjectArScanCaption": "Pol burchaklarini kamera bilan belgilang",
-  "@newProjectArScanCaption": {
-    "description": "New-project card on Android: camera (ARCore) measure caption (3-5 words, read by screen readers too)."
   },
   "arScanFindFloor": "Telefonni polga qaratib sekin aylantiring",
   "@arScanFindFloor": {
@@ -889,17 +806,9 @@
   "@shopNoResults": {
     "description": "Shop list: loaded fine, but nothing matches"
   },
-  "shopSearchResultsTitle": "Qidiruv natijalari",
-  "@shopSearchResultsTitle": {
-    "description": "E10 search results: app bar title ('Search results')."
-  },
   "shopFilterForProject": "Loyihamga mos",
   "@shopFilterForProject": {
     "description": "E10 search results: filter chip limiting results to items matching the active project."
-  },
-  "shopFilterRating": "Reyting",
-  "@shopFilterRating": {
-    "description": "E10 search results: filter chip sorting by rating."
   },
   "shopRecentSearches": "Oxirgi qidiruvlar",
   "@shopRecentSearches": {
@@ -1013,10 +922,6 @@
   "@mastersSendEstimate": {
     "description": "U4 master profile: primary button to send the estimate to the master."
   },
-  "mastersSendMessage": "Xabar yozish",
-  "@mastersSendMessage": {
-    "description": "U4 master profile: secondary button to write a message."
-  },
   "mastersSendConfirmTitle": "Loyihangizni {name} akaga yuborasizmi?",
   "@mastersSendConfirmTitle": {
     "description": "U5 send-smeta sheet: personalized confirmation title.",
@@ -1035,14 +940,6 @@
   "mastersProjectsLoadFailed": "Loyihalarni yuklab bo'lmadi",
   "@mastersProjectsLoadFailed": {
     "description": "U5 send-smeta sheet: the customer's projects could not be loaded."
-  },
-  "mastersProjectSummaryValue": "{area} m² · {price}",
-  "@mastersProjectSummaryValue": {
-    "description": "U5 send-smeta sheet: project summary area and price.",
-    "placeholders": {
-      "area": { "type": "String" },
-      "price": { "type": "String" }
-    }
   },
   "mastersCommentHint": "Izoh (ixtiyoriy)",
   "@mastersCommentHint": {
@@ -1067,10 +964,6 @@
   "profileDefaultName": "Foydalanuvchi",
   "@profileDefaultName": {
     "description": "E4 profile: fallback display name when the user has no name ('User')."
-  },
-  "profileComingSoon": "Tez kunda",
-  "@profileComingSoon": {
-    "description": "E4 profile: snackbar for not-yet-available features ('Coming soon')."
   },
   "profileStatProjects": "loyiha",
   "@profileStatProjects": {
@@ -1103,14 +996,6 @@
   "@profileMenuSavedDesigns": {
     "description": "E4 profile menu / E11 title: 'Saved designs'."
   },
-  "profileMenuAddresses": "Manzillarim",
-  "@profileMenuAddresses": {
-    "description": "E4 profile menu: 'My addresses'."
-  },
-  "profileMenuPaymentMethods": "To'lov usullari",
-  "@profileMenuPaymentMethods": {
-    "description": "E4 profile menu: 'Payment methods'."
-  },
   "profileMenuLanguage": "Til",
   "@profileMenuLanguage": {
     "description": "E4 profile menu: 'Language'."
@@ -1126,10 +1011,6 @@
   "profileMenuLogout": "Chiqish",
   "@profileMenuLogout": {
     "description": "E4 profile menu: 'Log out'."
-  },
-  "profileLanguageUzbek": "O'zbekcha",
-  "@profileLanguageUzbek": {
-    "description": "E4 profile: snackbar showing the current language ('Uzbek')."
   },
   "profileFilterOngoing": "Davom etayotgan",
   "@profileFilterOngoing": {
@@ -1251,33 +1132,6 @@
 
 
 
-  "interiorWallpaperAdded": "✓ Oboy kutubxonaga qo'shildi",
-  "@interiorWallpaperAdded": {
-    "description": "Wallpaper library sheet: snackbar confirming an uploaded wallpaper was added to the library."
-  },
-  "interiorUploadFailed": "Yuklab bo'lmadi: {error}",
-  "@interiorUploadFailed": {
-    "description": "Wallpaper library sheet: snackbar shown when the wallpaper upload fails.",
-    "placeholders": {
-      "error": { "type": "String" }
-    }
-  },
-  "interiorWallpaperLibrary": "Oboy kutubxonasi",
-  "@interiorWallpaperLibrary": {
-    "description": "Wallpaper library sheet: title ('Wallpaper library')."
-  },
-  "interiorUploading": "Yuklanmoqda…",
-  "@interiorUploading": {
-    "description": "Wallpaper library sheet: upload button label while an image is uploading."
-  },
-  "interiorUploadImage": "Rasm yuklash",
-  "@interiorUploadImage": {
-    "description": "Wallpaper library sheet: upload button label ('Upload image')."
-  },
-  "interiorNoWallpapers": "Hali oboy yo'q — birinchi bo'lib rasm yuklang",
-  "@interiorNoWallpapers": {
-    "description": "Wallpaper library sheet: empty-state message inviting the user to upload the first wallpaper."
-  },
 
 
   "estimateTitlePrefix": "Remont smetasi",
@@ -1497,10 +1351,6 @@
       "error": { "type": "String" }
     }
   },
-  "studioWebViewTitle": "3D Studio",
-  "@studioWebViewTitle": {
-    "description": "Studio WebView: default app-bar title when no room-specific title is given."
-  },
 
   "actionPrev": "Ortga",
   "@actionPrev": {
@@ -1563,33 +1413,13 @@
   "@newProjectTitle": {
     "description": "New-project bottom sheet title."
   },
-  "newProjectSubtitle": "Xonani qanday qo'shmoqchisiz?",
-  "@newProjectSubtitle": {
-    "description": "New-project bottom sheet subtitle ('How do you want to add the room?')."
-  },
-  "newProjectWizardTitle": "3D Master",
-  "@newProjectWizardTitle": {
-    "description": "New-project entry: 3D wizard title."
-  },
-  "newProjectWizardCaption": "Xona o'lchamlarini kiriting",
-  "@newProjectWizardCaption": {
-    "description": "New-project card: 3D wizard caption (3-5 words, read by screen readers too)."
-  },
   "newProjectLidarTitle": "LiDAR skaner",
   "@newProjectLidarTitle": {
     "description": "New-project entry and scan screen app bar: LiDAR scanner title."
   },
-  "newProjectLidarCaption": "Xonani LiDAR bilan skanerlang",
-  "@newProjectLidarCaption": {
-    "description": "New-project card: LiDAR scanner caption (3-5 words, read by screen readers too)."
-  },
   "newProjectDrawTitle": "O'zingiz chizing",
   "@newProjectDrawTitle": {
     "description": "New-project entry and unsupported-LiDAR fallback: draw-it-yourself title."
-  },
-  "newProjectDrawCaption": "Xonani barmoq bilan chizing",
-  "@newProjectDrawCaption": {
-    "description": "New-project card: draw-it-yourself caption (3-5 words, read by screen readers too)."
   },
 
   "summaryOpeningsCount": "{count} ta",
@@ -1691,38 +1521,11 @@
   },
 
 
-  "lidarScanning": "Skanerlanyapti...",
-  "@lidarScanning": {
-    "description": "LiDAR scanning screen: 'Scanning...' status."
-  },
-  "lidarMoveHint": "Telefonni sekin harakatlantiring",
-  "@lidarMoveHint": {
-    "description": "LiDAR scanning screen hint: 'Move the phone slowly'."
-  },
-  "lidarLabelWall": "devor",
-  "@lidarLabelWall": {
-    "description": "LiDAR scanning found-stat label: wall (used as '{count} devor')."
-  },
-  "lidarLabelDoor": "eshik",
-  "@lidarLabelDoor": {
-    "description": "LiDAR scanning found-stat label: door."
-  },
-  "lidarLabelWindow": "deraza",
-  "@lidarLabelWindow": {
-    "description": "LiDAR scanning found-stat label: window."
-  },
 
 
   "scanReviewTitle": "Skan natijasi",
   "@scanReviewTitle": {
     "description": "Room-scan review page app bar title ('Scan result')."
-  },
-  "scanReviewDetected": "Aniqlangan: {value}",
-  "@scanReviewDetected": {
-    "description": "Room-scan review: detected ceiling height.",
-    "placeholders": {
-      "value": { "type": "String" }
-    }
   },
   "scanReviewWalls": "Devorlar ({count})",
   "@scanReviewWalls": {
@@ -1736,24 +1539,6 @@
     "description": "Room-scan review: per-wall row label, e.g. 'Devor 1'.",
     "placeholders": {
       "number": { "type": "int" }
-    }
-  },
-  "scanReviewObjects": "Topilgan buyumlar ({count})",
-  "@scanReviewObjects": {
-    "description": "Room-scan review: detected-objects section header with count.",
-    "placeholders": {
-      "count": { "type": "int" }
-    }
-  },
-  "scanReviewNoObjects": "Buyum topilmadi",
-  "@scanReviewNoObjects": {
-    "description": "Room-scan review: shown when no objects were detected."
-  },
-  "scanReviewObjectsDetectedNotice": "{count} ta buyum aniqlandi — Studio'da \"Skan ko'rinishi\"da ko'rasiz",
-  "@scanReviewObjectsDetectedNotice": {
-    "description": "Room-scan review: snackbar shown right after continuing to the studio, when the scan detected at least one object, pointing the user at the studio's scan-overlay toggle so the detection isn't missed.",
-    "placeholders": {
-      "count": { "type": "int" }
     }
   },
   "scanReviewRescan": "Qayta skanerlash",
@@ -1775,10 +1560,6 @@
   "scanReviewSummaryWindows": "Deraza",
   "@scanReviewSummaryWindows": {
     "description": "Room-scan review summary chip label: windows."
-  },
-  "scanReviewSummaryObjects": "Buyum",
-  "@scanReviewSummaryObjects": {
-    "description": "Room-scan review summary chip label: detected objects."
   },
   "scanReviewSummaryLowConfidence": "{count} ta element past aniqlikda o'lchandi — o'lchamlarni tekshiring.",
   "@scanReviewSummaryLowConfidence": {
@@ -1848,13 +1629,6 @@
       "error": { "type": "String" }
     }
   },
-  "scanReviewError": "Xatolik: {error}",
-  "@scanReviewError": {
-    "description": "Room-scan review: generic error snackbar with detail.",
-    "placeholders": {
-      "error": { "type": "String" }
-    }
-  },
   "scanReviewCeilingHeightValue": "{h} m",
   "@scanReviewCeilingHeightValue": {
     "description": "Room-scan review: ceiling-height choice chip label, e.g. '2.7 m'.",
@@ -1878,66 +1652,6 @@
   "@pendingScanDiscard": {
     "description": "Resume-interrupted-scan dialog: button to discard the saved scan."
   },
-  "scanCategoryTable": "Stol",
-  "@scanCategoryTable": {
-    "description": "Detected-object category label: table."
-  },
-  "scanCategoryChair": "Stul",
-  "@scanCategoryChair": {
-    "description": "Detected-object category label: chair."
-  },
-  "scanCategorySofa": "Divan",
-  "@scanCategorySofa": {
-    "description": "Detected-object category label: sofa."
-  },
-  "scanCategoryBed": "Karavot",
-  "@scanCategoryBed": {
-    "description": "Detected-object category label: bed."
-  },
-  "scanCategoryStorage": "Shkaf",
-  "@scanCategoryStorage": {
-    "description": "Detected-object category label: storage (cabinet/wardrobe)."
-  },
-  "scanCategoryRefrigerator": "Muzlatgich",
-  "@scanCategoryRefrigerator": {
-    "description": "Detected-object category label: refrigerator."
-  },
-  "scanCategoryStove": "Plita",
-  "@scanCategoryStove": {
-    "description": "Detected-object category label: stove."
-  },
-  "scanCategorySink": "Rakovina",
-  "@scanCategorySink": {
-    "description": "Detected-object category label: sink."
-  },
-  "scanCategoryToilet": "Unitaz",
-  "@scanCategoryToilet": {
-    "description": "Detected-object category label: toilet."
-  },
-  "scanCategoryBathtub": "Vanna",
-  "@scanCategoryBathtub": {
-    "description": "Detected-object category label: bathtub."
-  },
-  "scanCategoryWasher": "Kir yuvish mashinasi",
-  "@scanCategoryWasher": {
-    "description": "Detected-object category label: washing machine."
-  },
-  "scanCategoryTelevision": "Televizor",
-  "@scanCategoryTelevision": {
-    "description": "Detected-object category label: television."
-  },
-  "scanCategoryFireplace": "Kamin",
-  "@scanCategoryFireplace": {
-    "description": "Detected-object category label: fireplace."
-  },
-  "scanCategoryStairs": "Zina",
-  "@scanCategoryStairs": {
-    "description": "Detected-object category label: stairs."
-  },
-  "scanCategoryOther": "Boshqa",
-  "@scanCategoryOther": {
-    "description": "Detected-object category label: fallback for an unrecognized category."
-  },
 
   "scanBusy": "Skaner allaqachon ishlayapti.",
   "@scanBusy": {
@@ -1946,13 +1660,6 @@
   "scanFailedRetry": "Skanerlashda xatolik. Qayta urinib ko'ring.",
   "@scanFailedRetry": {
     "description": "Room-scan screen error: scanning failed, try again."
-  },
-  "scanErrorPrefixed": "Xatolik: {message}",
-  "@scanErrorPrefixed": {
-    "description": "Room-scan screen error with underlying message.",
-    "placeholders": {
-      "message": { "type": "String" }
-    }
   },
   "scanNotDetected": "Xona aniqlanmadi. Qayta urinib ko'ring.",
   "@scanNotDetected": {
@@ -2009,10 +1716,6 @@
       "dealer": { "type": "String" }
     }
   },
-  "a11yEditProfile": "Profilni tahrirlash",
-  "@a11yEditProfile": {
-    "description": "Accessibility label for the icon-only edit button next to the profile name."
-  },
   "a11yMastersListView": "Ro'yxat ko'rinishi",
   "@a11yMastersListView": {
     "description": "Accessibility label for the button that switches the masters map to the list view."
@@ -2021,101 +1724,9 @@
   "@settingsScreenTitle": {
       "description": "E9 preferences screen: AppBar title."
   },
-  "settingsNotificationsSectionTitle": "Bildirishnomalar",
-  "@settingsNotificationsSectionTitle": {
-      "description": "E9 preferences screen: 'Notifications' section header."
-  },
-  "settingsPushNotificationsTitle": "Push-bildirishnomalar",
-  "@settingsPushNotificationsTitle": {
-      "description": "E9 preferences screen: push notifications toggle title."
-  },
-  "settingsPushNotificationsSubtitle": "Loyihalar va pudratchilar haqida yangiliklarni oling",
-  "@settingsPushNotificationsSubtitle": {
-      "description": "E9 preferences screen: push notifications toggle subtitle."
-  },
-  "settingsEmailDigestTitle": "Elektron pochta xulosasi",
-  "@settingsEmailDigestTitle": {
-      "description": "E9 preferences screen: email digest toggle title."
-  },
-  "settingsEmailDigestSubtitle": "Loyihalaringiz bo'yicha haftalik xulosa",
-  "@settingsEmailDigestSubtitle": {
-      "description": "E9 preferences screen: email digest toggle subtitle."
-  },
-  "settingsMarketingEmailsTitle": "Reklama xabarlari",
-  "@settingsMarketingEmailsTitle": {
-      "description": "E9 preferences screen: marketing emails toggle title."
-  },
-  "settingsMarketingEmailsSubtitle": "Yangi imkoniyatlar va takliflar haqida xabarlar",
-  "@settingsMarketingEmailsSubtitle": {
-      "description": "E9 preferences screen: marketing emails toggle subtitle."
-  },
-  "settingsUnitsDisplaySectionTitle": "O'lchov birliklari va ekran",
-  "@settingsUnitsDisplaySectionTitle": {
-      "description": "E9 preferences screen: 'Units & Display' section header."
-  },
-  "settingsMeasurementUnitsTitle": "O'lchov birliklari",
-  "@settingsMeasurementUnitsTitle": {
-      "description": "E9 preferences screen: measurement units dropdown label."
-  },
-  "settingsUnitMetric": "Metrik (m²)",
-  "@settingsUnitMetric": {
-      "description": "E9 preferences screen: metric unit system dropdown option."
-  },
-  "settingsUnitImperial": "Imperial (ft²)",
-  "@settingsUnitImperial": {
-      "description": "E9 preferences screen: imperial unit system dropdown option."
-  },
-  "settingsThemeTitle": "Mavzu",
-  "@settingsThemeTitle": {
-      "description": "E9 preferences screen: theme dropdown label."
-  },
-  "settingsThemeLight": "Yorug'",
-  "@settingsThemeLight": {
-      "description": "E9 preferences screen: light theme dropdown option."
-  },
-  "settingsThemeDark": "Qorong'i",
-  "@settingsThemeDark": {
-      "description": "E9 preferences screen: dark theme dropdown option."
-  },
-  "settingsThemeSystem": "Tizim",
-  "@settingsThemeSystem": {
-      "description": "E9 preferences screen: system theme dropdown option."
-  },
-  "settingsLargeTextTitle": "Katta matn",
-  "@settingsLargeTextTitle": {
-      "description": "E9 preferences screen: large text toggle title."
-  },
-  "settingsLargeTextSubtitle": "O'qishni qulaylashtirish uchun matn hajmini kattalashtiring",
-  "@settingsLargeTextSubtitle": {
-      "description": "E9 preferences screen: large text toggle subtitle."
-  },
   "settingsProjectSettingsSectionTitle": "Loyiha sozlamalari",
   "@settingsProjectSettingsSectionTitle": {
       "description": "E9 preferences screen: 'Project Settings' section header."
-  },
-  "settingsAutoSaveTitle": "Loyihalarni avtomatik saqlash",
-  "@settingsAutoSaveTitle": {
-      "description": "E9 preferences screen: auto-save toggle title."
-  },
-  "settingsAutoSaveSubtitle": "Ishingiz jarayonida avtomatik ravishda saqlanadi",
-  "@settingsAutoSaveSubtitle": {
-      "description": "E9 preferences screen: auto-save toggle subtitle."
-  },
-  "settingsCloudSyncTitle": "Bulutli sinxronizatsiya",
-  "@settingsCloudSyncTitle": {
-      "description": "E9 preferences screen: cloud sync toggle title."
-  },
-  "settingsCloudSyncSubtitle": "Loyihalarni barcha qurilmalaringizda sinxronlang",
-  "@settingsCloudSyncSubtitle": {
-      "description": "E9 preferences screen: cloud sync toggle subtitle."
-  },
-  "settingsCloudSyncEnabledMessage": "Cloud sync yoqildi",
-  "@settingsCloudSyncEnabledMessage": {
-      "description": "E9 preferences screen: snackbar shown after turning cloud sync on."
-  },
-  "settingsCloudSyncDisabledMessage": "Cloud sync o'chirildi",
-  "@settingsCloudSyncDisabledMessage": {
-      "description": "E9 preferences screen: snackbar shown after turning cloud sync off."
   },
   "settingsClearCacheTitle": "Keshni tozalash",
   "@settingsClearCacheTitle": {
@@ -2154,14 +1765,6 @@
   "@settingsPrivacyPolicySubtitle": {
       "description": "E9 preferences screen: privacy policy action tile subtitle."
   },
-  "settingsTermsOfServiceTitle": "Foydalanish shartlari",
-  "@settingsTermsOfServiceTitle": {
-      "description": "E9 preferences screen: terms of service action tile title."
-  },
-  "settingsTermsOfServiceSubtitle": "Shartlar va qoidalarni ko'rib chiqing",
-  "@settingsTermsOfServiceSubtitle": {
-      "description": "E9 preferences screen: terms of service action tile subtitle."
-  },
   "settingsLinkOpenFailedMessage": "Havolani ochib bo'lmadi: {url}",
   "@settingsLinkOpenFailedMessage": {
       "description": "E9 preferences screen: snackbar shown when a privacy/terms link fails to open.",
@@ -2182,22 +1785,6 @@
   "settingsBuildNumberLabel": "Build raqami",
   "@settingsBuildNumberLabel": {
       "description": "E9 preferences screen: build number row label."
-  },
-  "settingsCheckForUpdatesButton": "Yangilanishlarni tekshirish",
-  "@settingsCheckForUpdatesButton": {
-      "description": "E9 preferences screen: 'Check for Updates' button."
-  },
-  "settingsUpdatesDialogTitle": "Yangilanishlar",
-  "@settingsUpdatesDialogTitle": {
-      "description": "E9 preferences screen: check-for-updates dialog title."
-  },
-  "settingsUpdatesDialogBody": "Siz ilovaning eng so'nggi versiyasidasiz.",
-  "@settingsUpdatesDialogBody": {
-      "description": "E9 preferences screen: check-for-updates dialog body."
-  },
-  "settingsUpdatesDialogOk": "OK",
-  "@settingsUpdatesDialogOk": {
-      "description": "E9 preferences screen: check-for-updates dialog dismiss button."
   },
   "registerRoleTitle": "Siz kimsiz?",
   "roleUser": "Foydalanuvchi",
@@ -2242,7 +1829,6 @@
   "businessSubmit": "Arizani yuborish",
   "businessSkip": "Keyinroq",
   "businessErrorName": "Nomni kiriting",
-  "businessErrorPhone": "Telefonni +998 bilan to'liq kiriting",
   "businessErrorPrice": "Maksimal narx minimaldan kam bo'lmasin",
   "businessErrorExists": "Sizda allaqachon bunday ariza bor",
   "businessErrorFailed": "Arizani yuborib bo'lmadi. Qayta urinib ko'ring.",
@@ -2255,8 +1841,6 @@
   "businessPendingHint": "Ariza adminlar tomonidan ko'rib chiqilmoqda. Tasdiqlangach ro'yxatda ko'rinasiz.",
   "businessApprovedHint": "Profilingiz ro'yxatda ko'rinadi.",
   "businessResubmit": "Qayta yuborish",
-  "businessComingProducts": "Mahsulotlar boshqaruvi tez kunda",
-  "businessComingRequests": "Mijoz so'rovlari tez kunda",
   "businessLoadFailed": "Ma'lumotni yuklab bo'lmadi",
   "profileMenuBusiness": "Biznesim",
   "profileMenuBecomePartner": "Do'kon yoki usta sifatida qo'shilish",
@@ -2382,9 +1966,6 @@
   "addProductPhotoHint": "Mebelning aniq rasmini oling (toza fon yaxshi). 3D modelni o'zimiz yaratamiz.",
   "addProductGallery": "Galereyadan",
   "addProductCamera": "Kameradan",
-  "addProductCategory": "Turi",
-  "addProductRoom": "Xona",
-  "addProductRoomAll": "Barcha xonalar",
   "addProductPlacement": "Joylashuvi",
   "addProductSubmit": "3D model yaratish va qo'shish",
   "addProductBuilding": "3D model yaratilmoqda… taxminan 1–2 daqiqa, ilovani yopmang",
@@ -2396,13 +1977,6 @@
   "addProductUnavailable": "3D model xizmati hozir mavjud emas",
   "addProductLimit": "Bugungi limit tugadi. Ertaga qayta urinib ko'ring.",
   "addProductTooMany": "Tasdiqlanmagan mahsulotlar ko'p. Ular ko'rib chiqilishini kuting.",
-  "categoryDivan": "Divan",
-  "categoryStol": "Stol",
-  "categoryStul": "Stul",
-  "categoryKaravot": "Karavot",
-  "categoryShkaf": "Shkaf",
-  "categoryLampa": "Lampa",
-  "categoryBoshqa": "Boshqa",
   "roomMehmonxona": "Mehmonxona",
   "roomOshxona": "Oshxona",
   "roomYotoqxona": "Yotoqxona",
@@ -2436,7 +2010,6 @@
   "ustaLeadsTitle": "Mijoz so'rovlari",
   "ustaLeadsOpen": "Mijoz so'rovlari",
   "ustaLeadsEmpty": "Hali so'rov yo'q. Mijozlar sizga smeta bilan murojaat qilganda shu yerda ko'rinadi.",
-  "ustaLeadCall": "Qo'ng'iroq qilish",
   "ustaLeadNoPhone": "Telefon ko'rsatilmagan",
   "ustaLeadClient": "Mijoz",
   "ustaLeadEstimate": "Smeta: {total} ({lines} ta qator)",
@@ -2446,7 +2019,6 @@
   "leadStatusContacted": "Bog'lanildi",
   "leadStatusClosed": "Yopildi",
   "ustaLeadMarkViewed": "Ko'rildi",
-  "ustaLeadMarkContacted": "Bog'lanildi",
   "ustaLeadMarkClosed": "Yopish",
   "ustaEditOpen": "Profilni tahrirlash",
   "ustaEditTitle": "Usta profilim",
@@ -3672,8 +3244,6 @@
   "@addTypeWallpaper": {"description": "Add-type sheet: wallpaper option"},
   "addTypeWallpaperHint": "Rasm, narx, rulon o'lchami",
   "@addTypeWallpaperHint": {"description": "Add-type sheet: wallpaper option subtitle"},
-  "sellerHomeTitle": "Mening do'konim",
-  "@sellerHomeTitle": {"description": "Title of the shop block on a shop owner's Home screen"},
   "sellerHomeSeeAll": "Hammasini ko'rish",
   "@sellerHomeSeeAll": {"description": "Shop block on Home: link to Mahsulotlarim"},
   "sellerHomeAdd": "Qo'shish",
@@ -3708,8 +3278,6 @@
   "@ustaModeToUsta": {"description": "Profil, buyer/seller mode of a usta: returns to the usta panel"},
   "ustaModeToUstaHint": "So'rovlar, portfolio va loyihalaringiz",
   "@ustaModeToUstaHint": {"description": "Subtitle under ustaModeToUsta"},
-  "sellerPanelStats": "Statistika",
-  "@sellerPanelStats": {"description": "Seller panel on Home: heading of the numbers from /seller/stats"},
   "sellerPanelOrdersEmpty": "Hali buyurtma yo'q",
   "@sellerPanelOrdersEmpty": {"description": "Seller panel on Home: orders section with no orders"},
   "sellerPanelOrderItems": "{count} ta mahsulot",

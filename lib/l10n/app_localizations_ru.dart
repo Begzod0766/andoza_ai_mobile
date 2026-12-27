@@ -10,9 +10,6 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Andoza AI';
-
-  @override
   String get actionRetry => 'Повторить попытку';
 
   @override
@@ -49,25 +46,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navProfile => 'Профиль';
 
   @override
-  String get loginEmailHint => 'Email';
-
-  @override
-  String get loginPasswordHint => 'Пароль';
-
-  @override
   String get loginShowPassword => 'Показать пароль';
 
   @override
   String get loginHidePassword => 'Скрыть пароль';
-
-  @override
-  String get loginButton => 'Войти';
-
-  @override
-  String get loginEmptyFields => 'Пожалуйста, заполните все поля';
-
-  @override
-  String get brandName => 'AndozaAI';
 
   @override
   String get navAddProject => 'Добавить новый проект';
@@ -196,17 +178,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get loginErrorRegisterFailed => 'Ошибка при регистрации.';
 
   @override
-  String get homeWelcome => 'Добро пожаловать';
-
-  @override
-  String homeGreetingNamed(String name) {
-    return 'Привет, $name! 👋';
-  }
-
-  @override
-  String get homeGreeting => 'Привет! 👋';
-
-  @override
   String get homeEmptyTitle => 'Добавьте свою первую комнату';
 
   @override
@@ -317,30 +288,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get homeStatDash => '—';
-
-  @override
-  String get stageSuvoq => 'штукатурка';
-
-  @override
-  String get stageShpaklovka => 'шпаклёвка';
-
-  @override
-  String get stageBoyoqOboi => 'краска/обои';
-
-  @override
-  String get stagePol => 'пол';
-
-  @override
-  String get stageMebel => 'мебель';
-
-  @override
-  String get stageElektr => 'электрика';
-
-  @override
-  String get stageYoruglik => 'освещение';
-
-  @override
-  String get stageSantexnika => 'сантехника';
 
   @override
   String get commonYes => 'Да';
@@ -549,12 +496,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopTotal => 'Итого';
 
   @override
-  String get shopMasterNotified => 'Мастер уведомлён';
-
-  @override
-  String get shopHandToMaster => 'Передать мастеру';
-
-  @override
   String get shopBackToShop => 'Вернуться в магазин';
 
   @override
@@ -578,9 +519,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get newProjectArScanTitle => 'Измерить камерой';
-
-  @override
-  String get newProjectArScanCaption => 'Отметьте углы пола камерой';
 
   @override
   String get arScanFindFloor =>
@@ -706,13 +644,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shopNoResults => 'Ничего не найдено';
 
   @override
-  String get shopSearchResultsTitle => 'Результаты поиска';
-
-  @override
   String get shopFilterForProject => 'Подходит проекту';
-
-  @override
-  String get shopFilterRating => 'Рейтинг';
 
   @override
   String get shopRecentSearches => 'Недавние запросы';
@@ -801,9 +733,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mastersSendEstimate => 'Отправить смету';
 
   @override
-  String get mastersSendMessage => 'Написать сообщение';
-
-  @override
   String mastersSendConfirmTitle(String name) {
     return 'Отправить ваш проект мастеру $name?';
   }
@@ -817,11 +746,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mastersProjectsLoadFailed => 'Не удалось загрузить проекты';
-
-  @override
-  String mastersProjectSummaryValue(String area, String price) {
-    return '$area м² · $price';
-  }
 
   @override
   String get mastersCommentHint => 'Комментарий (необязательно)';
@@ -847,9 +771,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileDefaultName => 'Пользователь';
 
   @override
-  String get profileComingSoon => 'Скоро';
-
-  @override
   String get profileStatProjects => 'проектов';
 
   @override
@@ -873,12 +794,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileMenuSavedDesigns => 'Сохранённые дизайны';
 
   @override
-  String get profileMenuAddresses => 'Мои адреса';
-
-  @override
-  String get profileMenuPaymentMethods => 'Способы оплаты';
-
-  @override
   String get profileMenuLanguage => 'Язык';
 
   @override
@@ -889,9 +804,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileMenuLogout => 'Выйти';
-
-  @override
-  String get profileLanguageUzbek => 'Узбекский';
 
   @override
   String get profileFilterOngoing => 'В процессе';
@@ -993,27 +905,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingDemoTryMyself => 'Попробую сам';
-
-  @override
-  String get interiorWallpaperAdded => '✓ Обои добавлены в библиотеку';
-
-  @override
-  String interiorUploadFailed(String error) {
-    return 'Не удалось загрузить: $error';
-  }
-
-  @override
-  String get interiorWallpaperLibrary => 'Библиотека обоев';
-
-  @override
-  String get interiorUploading => 'Загружается…';
-
-  @override
-  String get interiorUploadImage => 'Загрузить изображение';
-
-  @override
-  String get interiorNoWallpapers =>
-      'Обоев пока нет — загрузите первое изображение';
 
   @override
   String get estimateTitlePrefix => 'Смета ремонта';
@@ -1179,9 +1070,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get studioWebViewTitle => '3D Студия';
-
-  @override
   String get actionPrev => 'Назад';
 
   @override
@@ -1224,25 +1112,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get newProjectTitle => 'Новый проект';
 
   @override
-  String get newProjectSubtitle => 'Как хотите добавить комнату?';
-
-  @override
-  String get newProjectWizardTitle => '3D Мастер';
-
-  @override
-  String get newProjectWizardCaption => 'Введите размеры комнаты';
-
-  @override
   String get newProjectLidarTitle => 'LiDAR сканер';
 
   @override
-  String get newProjectLidarCaption => 'Отсканируйте комнату с LiDAR';
-
-  @override
   String get newProjectDrawTitle => 'Нарисуйте сами';
-
-  @override
-  String get newProjectDrawCaption => 'Нарисуйте комнату пальцем';
 
   @override
   String summaryOpeningsCount(int count) {
@@ -1321,27 +1194,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get wizardStartDesign => 'Начать оформление';
 
   @override
-  String get lidarScanning => 'Сканирование...';
-
-  @override
-  String get lidarMoveHint => 'Медленно перемещайте телефон';
-
-  @override
-  String get lidarLabelWall => 'стена';
-
-  @override
-  String get lidarLabelDoor => 'дверь';
-
-  @override
-  String get lidarLabelWindow => 'окно';
-
-  @override
   String get scanReviewTitle => 'Результат сканирования';
-
-  @override
-  String scanReviewDetected(String value) {
-    return 'Обнаружено: $value';
-  }
 
   @override
   String scanReviewWalls(int count) {
@@ -1351,19 +1204,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String scanReviewWall(int number) {
     return 'Стена $number';
-  }
-
-  @override
-  String scanReviewObjects(int count) {
-    return 'Найденные предметы ($count)';
-  }
-
-  @override
-  String get scanReviewNoObjects => 'Предметы не найдены';
-
-  @override
-  String scanReviewObjectsDetectedNotice(int count) {
-    return 'Обнаружено предметов: $count — увидите их в студии во «Вид скана»';
   }
 
   @override
@@ -1380,9 +1220,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanReviewSummaryWindows => 'Окна';
-
-  @override
-  String get scanReviewSummaryObjects => 'Предметы';
 
   @override
   String scanReviewSummaryLowConfidence(int count) {
@@ -1442,11 +1279,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String scanReviewError(String error) {
-    return 'Ошибка: $error';
-  }
-
-  @override
   String scanReviewCeilingHeightValue(String h) {
     return '$h m';
   }
@@ -1465,60 +1297,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pendingScanDiscard => 'Отменить';
 
   @override
-  String get scanCategoryTable => 'Стол';
-
-  @override
-  String get scanCategoryChair => 'Стул';
-
-  @override
-  String get scanCategorySofa => 'Диван';
-
-  @override
-  String get scanCategoryBed => 'Кровать';
-
-  @override
-  String get scanCategoryStorage => 'Шкаф';
-
-  @override
-  String get scanCategoryRefrigerator => 'Холодильник';
-
-  @override
-  String get scanCategoryStove => 'Плита';
-
-  @override
-  String get scanCategorySink => 'Раковина';
-
-  @override
-  String get scanCategoryToilet => 'Унитаз';
-
-  @override
-  String get scanCategoryBathtub => 'Ванна';
-
-  @override
-  String get scanCategoryWasher => 'Стиральная машина';
-
-  @override
-  String get scanCategoryTelevision => 'Телевизор';
-
-  @override
-  String get scanCategoryFireplace => 'Камин';
-
-  @override
-  String get scanCategoryStairs => 'Лестница';
-
-  @override
-  String get scanCategoryOther => 'Другое';
-
-  @override
   String get scanBusy => 'Сканер уже работает.';
 
   @override
   String get scanFailedRetry => 'Ошибка сканирования. Попробуйте снова.';
-
-  @override
-  String scanErrorPrefixed(String message) {
-    return 'Ошибка: $message';
-  }
 
   @override
   String get scanNotDetected => 'Комната не обнаружена. Попробуйте снова.';
@@ -1562,93 +1344,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get a11yEditProfile => 'Редактировать профиль';
-
-  @override
   String get a11yMastersListView => 'Вид списком';
 
   @override
   String get settingsScreenTitle => 'Настройки';
 
   @override
-  String get settingsNotificationsSectionTitle => 'Уведомления';
-
-  @override
-  String get settingsPushNotificationsTitle => 'Push-уведомления';
-
-  @override
-  String get settingsPushNotificationsSubtitle =>
-      'Получайте обновления о проектах и подрядчиках';
-
-  @override
-  String get settingsEmailDigestTitle => 'Email-рассылка';
-
-  @override
-  String get settingsEmailDigestSubtitle =>
-      'Еженедельная сводка по вашим проектам';
-
-  @override
-  String get settingsMarketingEmailsTitle => 'Рекламные письма';
-
-  @override
-  String get settingsMarketingEmailsSubtitle =>
-      'Новости о новых функциях и предложениях';
-
-  @override
-  String get settingsUnitsDisplaySectionTitle => 'Единицы измерения и экран';
-
-  @override
-  String get settingsMeasurementUnitsTitle => 'Единицы измерения';
-
-  @override
-  String get settingsUnitMetric => 'Метрическая (м²)';
-
-  @override
-  String get settingsUnitImperial => 'Имперская (фут²)';
-
-  @override
-  String get settingsThemeTitle => 'Тема';
-
-  @override
-  String get settingsThemeLight => 'Светлая';
-
-  @override
-  String get settingsThemeDark => 'Тёмная';
-
-  @override
-  String get settingsThemeSystem => 'Системная';
-
-  @override
-  String get settingsLargeTextTitle => 'Крупный текст';
-
-  @override
-  String get settingsLargeTextSubtitle =>
-      'Увеличить размер текста для удобства чтения';
-
-  @override
   String get settingsProjectSettingsSectionTitle => 'Настройки проекта';
-
-  @override
-  String get settingsAutoSaveTitle => 'Автосохранение проектов';
-
-  @override
-  String get settingsAutoSaveSubtitle =>
-      'Автоматически сохранять вашу работу по мере продвижения';
-
-  @override
-  String get settingsCloudSyncTitle => 'Облачная синхронизация';
-
-  @override
-  String get settingsCloudSyncSubtitle =>
-      'Синхронизируйте проекты на всех ваших устройствах';
-
-  @override
-  String get settingsCloudSyncEnabledMessage =>
-      'Облачная синхронизация включена';
-
-  @override
-  String get settingsCloudSyncDisabledMessage =>
-      'Облачная синхронизация отключена';
 
   @override
   String get settingsClearCacheTitle => 'Очистить кэш';
@@ -1679,13 +1381,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Ознакомьтесь с нашей политикой конфиденциальности';
 
   @override
-  String get settingsTermsOfServiceTitle => 'Условия использования';
-
-  @override
-  String get settingsTermsOfServiceSubtitle =>
-      'Ознакомьтесь с условиями и положениями';
-
-  @override
   String settingsLinkOpenFailedMessage(String url) {
     return 'Не удалось открыть ссылку: $url';
   }
@@ -1698,19 +1393,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsBuildNumberLabel => 'Номер сборки';
-
-  @override
-  String get settingsCheckForUpdatesButton => 'Проверить обновления';
-
-  @override
-  String get settingsUpdatesDialogTitle => 'Обновления';
-
-  @override
-  String get settingsUpdatesDialogBody =>
-      'У вас установлена последняя версия приложения.';
-
-  @override
-  String get settingsUpdatesDialogOk => 'ОК';
 
   @override
   String get registerRoleTitle => 'Кто вы?';
@@ -1811,9 +1493,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get businessErrorName => 'Укажите название';
 
   @override
-  String get businessErrorPhone => 'Введите телефон полностью, с +998';
-
-  @override
   String get businessErrorPrice =>
       'Максимальная цена не может быть меньше минимальной';
 
@@ -1851,12 +1530,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get businessResubmit => 'Отправить повторно';
-
-  @override
-  String get businessComingProducts => 'Управление товарами скоро';
-
-  @override
-  String get businessComingRequests => 'Заявки клиентов скоро';
 
   @override
   String get businessLoadFailed => 'Не удалось загрузить данные';
@@ -2102,15 +1775,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addProductCamera => 'С камеры';
 
   @override
-  String get addProductCategory => 'Тип';
-
-  @override
-  String get addProductRoom => 'Комната';
-
-  @override
-  String get addProductRoomAll => 'Все комнаты';
-
-  @override
   String get addProductPlacement => 'Размещение';
 
   @override
@@ -2146,27 +1810,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get addProductTooMany =>
       'Много неодобренных товаров. Дождитесь проверки.';
-
-  @override
-  String get categoryDivan => 'Диван';
-
-  @override
-  String get categoryStol => 'Стол';
-
-  @override
-  String get categoryStul => 'Стул';
-
-  @override
-  String get categoryKaravot => 'Кровать';
-
-  @override
-  String get categoryShkaf => 'Шкаф';
-
-  @override
-  String get categoryLampa => 'Лампа';
-
-  @override
-  String get categoryBoshqa => 'Другое';
 
   @override
   String get roomMehmonxona => 'Гостиная';
@@ -2238,9 +1881,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Заявок пока нет. Когда клиенты обратятся к вам со сметой, они появятся здесь.';
 
   @override
-  String get ustaLeadCall => 'Позвонить';
-
-  @override
   String get ustaLeadNoPhone => 'Телефон не указан';
 
   @override
@@ -2265,9 +1905,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ustaLeadMarkViewed => 'Просмотрено';
-
-  @override
-  String get ustaLeadMarkContacted => 'Связались';
 
   @override
   String get ustaLeadMarkClosed => 'Закрыть';
@@ -3446,9 +3083,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addTypeWallpaperHint => 'Фото, цена, размер рулона';
 
   @override
-  String get sellerHomeTitle => 'Мой магазин';
-
-  @override
   String get sellerHomeSeeAll => 'Смотреть все';
 
   @override
@@ -3492,9 +3126,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get ustaModeToUstaHint => 'Заявки, портфолио и ваши проекты';
-
-  @override
-  String get sellerPanelStats => 'Статистика';
 
   @override
   String get sellerPanelOrdersEmpty => 'Заказов пока нет';

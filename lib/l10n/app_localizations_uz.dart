@@ -10,9 +10,6 @@ class AppLocalizationsUz extends AppLocalizations {
   AppLocalizationsUz([String locale = 'uz']) : super(locale);
 
   @override
-  String get appTitle => 'Andoza AI';
-
-  @override
   String get actionRetry => 'Qayta urinish';
 
   @override
@@ -49,25 +46,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
-  String get loginEmailHint => 'Email';
-
-  @override
-  String get loginPasswordHint => 'Parol';
-
-  @override
   String get loginShowPassword => 'Parolni ko\'rsatish';
 
   @override
   String get loginHidePassword => 'Parolni yashirish';
-
-  @override
-  String get loginButton => 'Kirish';
-
-  @override
-  String get loginEmptyFields => 'Barcha maydonlarni to\'ldiring';
-
-  @override
-  String get brandName => 'AndozaAI';
 
   @override
   String get navAddProject => 'Yangi loyiha qo\'shish';
@@ -198,17 +180,6 @@ class AppLocalizationsUz extends AppLocalizations {
       'Ro\'yxatdan o\'tishda xato yuz berdi.';
 
   @override
-  String get homeWelcome => 'Xush kelibsiz';
-
-  @override
-  String homeGreetingNamed(String name) {
-    return 'Salom, $name! 👋';
-  }
-
-  @override
-  String get homeGreeting => 'Salom! 👋';
-
-  @override
   String get homeEmptyTitle => 'Birinchi xonangizni qo\'shing';
 
   @override
@@ -319,30 +290,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get homeStatDash => '—';
-
-  @override
-  String get stageSuvoq => 'suvoq';
-
-  @override
-  String get stageShpaklovka => 'shpaklovka';
-
-  @override
-  String get stageBoyoqOboi => 'bo\'yoq/oboi';
-
-  @override
-  String get stagePol => 'pol';
-
-  @override
-  String get stageMebel => 'mebel';
-
-  @override
-  String get stageElektr => 'elektr';
-
-  @override
-  String get stageYoruglik => 'yorug\'lik';
-
-  @override
-  String get stageSantexnika => 'santexnika';
 
   @override
   String get commonYes => 'Ha';
@@ -551,12 +498,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopTotal => 'Jami';
 
   @override
-  String get shopMasterNotified => 'Usta xabardor qilindi';
-
-  @override
-  String get shopHandToMaster => 'Ustaga topshirish';
-
-  @override
   String get shopBackToShop => 'Do\'konga qaytish';
 
   @override
@@ -580,10 +521,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get newProjectArScanTitle => 'Kamera bilan o\'lchash';
-
-  @override
-  String get newProjectArScanCaption =>
-      'Pol burchaklarini kamera bilan belgilang';
 
   @override
   String get arScanFindFloor => 'Telefonni polga qaratib sekin aylantiring';
@@ -709,13 +646,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get shopNoResults => 'Hech narsa topilmadi';
 
   @override
-  String get shopSearchResultsTitle => 'Qidiruv natijalari';
-
-  @override
   String get shopFilterForProject => 'Loyihamga mos';
-
-  @override
-  String get shopFilterRating => 'Reyting';
 
   @override
   String get shopRecentSearches => 'Oxirgi qidiruvlar';
@@ -802,9 +733,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get mastersSendEstimate => 'Smetani yuborish';
 
   @override
-  String get mastersSendMessage => 'Xabar yozish';
-
-  @override
   String mastersSendConfirmTitle(String name) {
     return 'Loyihangizni $name akaga yuborasizmi?';
   }
@@ -818,11 +746,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get mastersProjectsLoadFailed => 'Loyihalarni yuklab bo\'lmadi';
-
-  @override
-  String mastersProjectSummaryValue(String area, String price) {
-    return '$area m² · $price';
-  }
 
   @override
   String get mastersCommentHint => 'Izoh (ixtiyoriy)';
@@ -848,9 +771,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get profileDefaultName => 'Foydalanuvchi';
 
   @override
-  String get profileComingSoon => 'Tez kunda';
-
-  @override
   String get profileStatProjects => 'loyiha';
 
   @override
@@ -874,12 +794,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get profileMenuSavedDesigns => 'Saqlangan dizaynlar';
 
   @override
-  String get profileMenuAddresses => 'Manzillarim';
-
-  @override
-  String get profileMenuPaymentMethods => 'To\'lov usullari';
-
-  @override
   String get profileMenuLanguage => 'Til';
 
   @override
@@ -890,9 +804,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get profileMenuLogout => 'Chiqish';
-
-  @override
-  String get profileLanguageUzbek => 'O\'zbekcha';
 
   @override
   String get profileFilterOngoing => 'Davom etayotgan';
@@ -986,27 +897,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get onboardingDemoTryMyself => 'O\'zim sinab ko\'raman';
-
-  @override
-  String get interiorWallpaperAdded => '✓ Oboy kutubxonaga qo\'shildi';
-
-  @override
-  String interiorUploadFailed(String error) {
-    return 'Yuklab bo\'lmadi: $error';
-  }
-
-  @override
-  String get interiorWallpaperLibrary => 'Oboy kutubxonasi';
-
-  @override
-  String get interiorUploading => 'Yuklanmoqda…';
-
-  @override
-  String get interiorUploadImage => 'Rasm yuklash';
-
-  @override
-  String get interiorNoWallpapers =>
-      'Hali oboy yo\'q — birinchi bo\'lib rasm yuklang';
 
   @override
   String get estimateTitlePrefix => 'Remont smetasi';
@@ -1173,9 +1063,6 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get studioWebViewTitle => '3D Studio';
-
-  @override
   String get actionPrev => 'Ortga';
 
   @override
@@ -1218,25 +1105,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get newProjectTitle => 'Yangi loyiha';
 
   @override
-  String get newProjectSubtitle => 'Xonani qanday qo\'shmoqchisiz?';
-
-  @override
-  String get newProjectWizardTitle => '3D Master';
-
-  @override
-  String get newProjectWizardCaption => 'Xona o\'lchamlarini kiriting';
-
-  @override
   String get newProjectLidarTitle => 'LiDAR skaner';
 
   @override
-  String get newProjectLidarCaption => 'Xonani LiDAR bilan skanerlang';
-
-  @override
   String get newProjectDrawTitle => 'O\'zingiz chizing';
-
-  @override
-  String get newProjectDrawCaption => 'Xonani barmoq bilan chizing';
 
   @override
   String summaryOpeningsCount(int count) {
@@ -1315,27 +1187,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get wizardStartDesign => 'Bezashni boshlash';
 
   @override
-  String get lidarScanning => 'Skanerlanyapti...';
-
-  @override
-  String get lidarMoveHint => 'Telefonni sekin harakatlantiring';
-
-  @override
-  String get lidarLabelWall => 'devor';
-
-  @override
-  String get lidarLabelDoor => 'eshik';
-
-  @override
-  String get lidarLabelWindow => 'deraza';
-
-  @override
   String get scanReviewTitle => 'Skan natijasi';
-
-  @override
-  String scanReviewDetected(String value) {
-    return 'Aniqlangan: $value';
-  }
 
   @override
   String scanReviewWalls(int count) {
@@ -1345,19 +1197,6 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String scanReviewWall(int number) {
     return 'Devor $number';
-  }
-
-  @override
-  String scanReviewObjects(int count) {
-    return 'Topilgan buyumlar ($count)';
-  }
-
-  @override
-  String get scanReviewNoObjects => 'Buyum topilmadi';
-
-  @override
-  String scanReviewObjectsDetectedNotice(int count) {
-    return '$count ta buyum aniqlandi — Studio\'da \"Skan ko\'rinishi\"da ko\'rasiz';
   }
 
   @override
@@ -1374,9 +1213,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get scanReviewSummaryWindows => 'Deraza';
-
-  @override
-  String get scanReviewSummaryObjects => 'Buyum';
 
   @override
   String scanReviewSummaryLowConfidence(int count) {
@@ -1437,11 +1273,6 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String scanReviewError(String error) {
-    return 'Xatolik: $error';
-  }
-
-  @override
   String scanReviewCeilingHeightValue(String h) {
     return '$h m';
   }
@@ -1460,60 +1291,10 @@ class AppLocalizationsUz extends AppLocalizations {
   String get pendingScanDiscard => 'Bekor qilish';
 
   @override
-  String get scanCategoryTable => 'Stol';
-
-  @override
-  String get scanCategoryChair => 'Stul';
-
-  @override
-  String get scanCategorySofa => 'Divan';
-
-  @override
-  String get scanCategoryBed => 'Karavot';
-
-  @override
-  String get scanCategoryStorage => 'Shkaf';
-
-  @override
-  String get scanCategoryRefrigerator => 'Muzlatgich';
-
-  @override
-  String get scanCategoryStove => 'Plita';
-
-  @override
-  String get scanCategorySink => 'Rakovina';
-
-  @override
-  String get scanCategoryToilet => 'Unitaz';
-
-  @override
-  String get scanCategoryBathtub => 'Vanna';
-
-  @override
-  String get scanCategoryWasher => 'Kir yuvish mashinasi';
-
-  @override
-  String get scanCategoryTelevision => 'Televizor';
-
-  @override
-  String get scanCategoryFireplace => 'Kamin';
-
-  @override
-  String get scanCategoryStairs => 'Zina';
-
-  @override
-  String get scanCategoryOther => 'Boshqa';
-
-  @override
   String get scanBusy => 'Skaner allaqachon ishlayapti.';
 
   @override
   String get scanFailedRetry => 'Skanerlashda xatolik. Qayta urinib ko\'ring.';
-
-  @override
-  String scanErrorPrefixed(String message) {
-    return 'Xatolik: $message';
-  }
 
   @override
   String get scanNotDetected => 'Xona aniqlanmadi. Qayta urinib ko\'ring.';
@@ -1557,91 +1338,13 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get a11yEditProfile => 'Profilni tahrirlash';
-
-  @override
   String get a11yMastersListView => 'Ro\'yxat ko\'rinishi';
 
   @override
   String get settingsScreenTitle => 'Sozlamalar';
 
   @override
-  String get settingsNotificationsSectionTitle => 'Bildirishnomalar';
-
-  @override
-  String get settingsPushNotificationsTitle => 'Push-bildirishnomalar';
-
-  @override
-  String get settingsPushNotificationsSubtitle =>
-      'Loyihalar va pudratchilar haqida yangiliklarni oling';
-
-  @override
-  String get settingsEmailDigestTitle => 'Elektron pochta xulosasi';
-
-  @override
-  String get settingsEmailDigestSubtitle =>
-      'Loyihalaringiz bo\'yicha haftalik xulosa';
-
-  @override
-  String get settingsMarketingEmailsTitle => 'Reklama xabarlari';
-
-  @override
-  String get settingsMarketingEmailsSubtitle =>
-      'Yangi imkoniyatlar va takliflar haqida xabarlar';
-
-  @override
-  String get settingsUnitsDisplaySectionTitle => 'O\'lchov birliklari va ekran';
-
-  @override
-  String get settingsMeasurementUnitsTitle => 'O\'lchov birliklari';
-
-  @override
-  String get settingsUnitMetric => 'Metrik (m²)';
-
-  @override
-  String get settingsUnitImperial => 'Imperial (ft²)';
-
-  @override
-  String get settingsThemeTitle => 'Mavzu';
-
-  @override
-  String get settingsThemeLight => 'Yorug\'';
-
-  @override
-  String get settingsThemeDark => 'Qorong\'i';
-
-  @override
-  String get settingsThemeSystem => 'Tizim';
-
-  @override
-  String get settingsLargeTextTitle => 'Katta matn';
-
-  @override
-  String get settingsLargeTextSubtitle =>
-      'O\'qishni qulaylashtirish uchun matn hajmini kattalashtiring';
-
-  @override
   String get settingsProjectSettingsSectionTitle => 'Loyiha sozlamalari';
-
-  @override
-  String get settingsAutoSaveTitle => 'Loyihalarni avtomatik saqlash';
-
-  @override
-  String get settingsAutoSaveSubtitle =>
-      'Ishingiz jarayonida avtomatik ravishda saqlanadi';
-
-  @override
-  String get settingsCloudSyncTitle => 'Bulutli sinxronizatsiya';
-
-  @override
-  String get settingsCloudSyncSubtitle =>
-      'Loyihalarni barcha qurilmalaringizda sinxronlang';
-
-  @override
-  String get settingsCloudSyncEnabledMessage => 'Cloud sync yoqildi';
-
-  @override
-  String get settingsCloudSyncDisabledMessage => 'Cloud sync o\'chirildi';
 
   @override
   String get settingsClearCacheTitle => 'Keshni tozalash';
@@ -1672,13 +1375,6 @@ class AppLocalizationsUz extends AppLocalizations {
       'Maxfiylik siyosatimiz bilan tanishing';
 
   @override
-  String get settingsTermsOfServiceTitle => 'Foydalanish shartlari';
-
-  @override
-  String get settingsTermsOfServiceSubtitle =>
-      'Shartlar va qoidalarni ko\'rib chiqing';
-
-  @override
   String settingsLinkOpenFailedMessage(String url) {
     return 'Havolani ochib bo\'lmadi: $url';
   }
@@ -1691,19 +1387,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get settingsBuildNumberLabel => 'Build raqami';
-
-  @override
-  String get settingsCheckForUpdatesButton => 'Yangilanishlarni tekshirish';
-
-  @override
-  String get settingsUpdatesDialogTitle => 'Yangilanishlar';
-
-  @override
-  String get settingsUpdatesDialogBody =>
-      'Siz ilovaning eng so\'nggi versiyasidasiz.';
-
-  @override
-  String get settingsUpdatesDialogOk => 'OK';
 
   @override
   String get registerRoleTitle => 'Siz kimsiz?';
@@ -1804,9 +1487,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get businessErrorName => 'Nomni kiriting';
 
   @override
-  String get businessErrorPhone => 'Telefonni +998 bilan to\'liq kiriting';
-
-  @override
   String get businessErrorPrice => 'Maksimal narx minimaldan kam bo\'lmasin';
 
   @override
@@ -1843,12 +1523,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get businessResubmit => 'Qayta yuborish';
-
-  @override
-  String get businessComingProducts => 'Mahsulotlar boshqaruvi tez kunda';
-
-  @override
-  String get businessComingRequests => 'Mijoz so\'rovlari tez kunda';
 
   @override
   String get businessLoadFailed => 'Ma\'lumotni yuklab bo\'lmadi';
@@ -2094,15 +1768,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get addProductCamera => 'Kameradan';
 
   @override
-  String get addProductCategory => 'Turi';
-
-  @override
-  String get addProductRoom => 'Xona';
-
-  @override
-  String get addProductRoomAll => 'Barcha xonalar';
-
-  @override
   String get addProductPlacement => 'Joylashuvi';
 
   @override
@@ -2139,27 +1804,6 @@ class AppLocalizationsUz extends AppLocalizations {
   @override
   String get addProductTooMany =>
       'Tasdiqlanmagan mahsulotlar ko\'p. Ular ko\'rib chiqilishini kuting.';
-
-  @override
-  String get categoryDivan => 'Divan';
-
-  @override
-  String get categoryStol => 'Stol';
-
-  @override
-  String get categoryStul => 'Stul';
-
-  @override
-  String get categoryKaravot => 'Karavot';
-
-  @override
-  String get categoryShkaf => 'Shkaf';
-
-  @override
-  String get categoryLampa => 'Lampa';
-
-  @override
-  String get categoryBoshqa => 'Boshqa';
 
   @override
   String get roomMehmonxona => 'Mehmonxona';
@@ -2231,9 +1875,6 @@ class AppLocalizationsUz extends AppLocalizations {
       'Hali so\'rov yo\'q. Mijozlar sizga smeta bilan murojaat qilganda shu yerda ko\'rinadi.';
 
   @override
-  String get ustaLeadCall => 'Qo\'ng\'iroq qilish';
-
-  @override
   String get ustaLeadNoPhone => 'Telefon ko\'rsatilmagan';
 
   @override
@@ -2258,9 +1899,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get ustaLeadMarkViewed => 'Ko\'rildi';
-
-  @override
-  String get ustaLeadMarkContacted => 'Bog\'lanildi';
 
   @override
   String get ustaLeadMarkClosed => 'Yopish';
@@ -3449,9 +3087,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get addTypeWallpaperHint => 'Rasm, narx, rulon o\'lchami';
 
   @override
-  String get sellerHomeTitle => 'Mening do\'konim';
-
-  @override
   String get sellerHomeSeeAll => 'Hammasini ko\'rish';
 
   @override
@@ -3496,9 +3131,6 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get ustaModeToUstaHint => 'So\'rovlar, portfolio va loyihalaringiz';
-
-  @override
-  String get sellerPanelStats => 'Statistika';
 
   @override
   String get sellerPanelOrdersEmpty => 'Hali buyurtma yo\'q';

@@ -37,8 +37,8 @@ Ilovada 3D paket yo'q: 3D ish to'liq veb-studiyada bajariladi. Shrift — Inter 
 | `main.dart` | `ProviderScope` → `MaterialApp.router`: tema (`AndozaTheme.lightTheme()`, faqat yorug'), til, router. |
 | `config/` | `app_config.dart` (`--dart-define` sozlamalari), `design_tokens.dart` (ranglar, shrift, oraliqlar), `router.dart` (yo'llar). |
 | `screens/` | Ekranlar, bo'limlar bo'yicha: auth, home, room_setup, scanning, studio, estimation, shop, masters, profile, settings, onboarding, business va boshqalar. `app_shell.dart` — pastki menyu. |
-| `providers/` | Riverpod provayderlari (21 ta): auth, kvartiralar, xona saqlash, smeta, savat, buyurtmalar, ustalar, biznes, til va boshqalar. |
-| `repositories/` | Backend bilan ishlash (12 ta): har bir mavzu uchun bitta fayl. Qarang: [API.md](API.md). |
+| `providers/` | Riverpod provayderlari (19 ta): auth, kvartiralar, xona saqlash, smeta, savat, buyurtmalar, ustalar, biznes, til va boshqalar. |
+| `repositories/` | Backend bilan ishlash (11 ta): har bir mavzu uchun bitta fayl. Qarang: [API.md](API.md). |
 | `services/` | `api_client.dart`, `secure_storage.dart`, `sse_client.dart`, `room_plan_handoff.dart`, `pdf_share_service.dart`, `lidar_service.dart` (eski, ishlatilmaydi). |
 | `features/room_scan/` | LiDAR skaner: native ko'prik, ma'lumotni o'girish, tugallanmagan skanerni saqlash. |
 | `features/tour/` | Uy ekrani va sotuvchi paneli turlari (qarang: pastda). |
@@ -149,7 +149,7 @@ Standart: do'kon bo'lsa `seller`, faqat usta bo'lsa `usta`. Har rejimning 5 slot
 Buyurtmalar/Murojaatlar belgisidagi raqamlar — `nav_badges.dart` (faqat joriy
 rejim manbalari o'qiladi). Tab bo'lgan `/business/...` ekranlarida orqaga strelka
 yo'q (`isTabRoot`). Profil'da mavjud boshqa rejimlarga o'tish tugmalari; almashganda
-`/` ga o'tiladi. `sellerModeProvider` endi `appModeProvider == seller` dan olinadi.
+`/` ga o'tiladi. Sotuvchi rejimi: `appModeProvider == AppMode.seller`.
 Bir nechta rejimli hisobda Uy (`home_route.dart`) tepasida rejim belgisi bor
 (`screens/home/mode_switcher.dart`: «Sotuvchi ▾» → root navigator'dagi sheet, tanlansa
 Profil tugmalari kabi `/` ga). Ikkala yo'l ham `switchAppMode`: rejim va `/` bitta
@@ -461,7 +461,7 @@ ARCore `DepthScanActivity.kt`) va uning Dart qismi (`services/lidar_service.dart
 
 ## Tillar va tema
 
-- **Tillar:** o'zbek (standart), rus va ingliz, har birida 870 ta kalit.
+- **Tillar:** o'zbek (standart), rus va ingliz, har birida 1352 ta kalit.
   - Tanlov `SharedPreferences` dagi `app_locale` kalitida saqlanadi.
   - Til sozlamalar ekranida o'zgartiriladi.
   - Batafsil: [../LOCALIZATION.md](../LOCALIZATION.md).

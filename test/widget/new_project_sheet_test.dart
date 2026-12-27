@@ -107,7 +107,7 @@ void main() {
     // The self-entry and template cards work on any phone.
     expect(find.text(l10n.newProjectAnyPhone), findsNWidgets(2));
     // Technology names are gone from the sheet (testers, item 5).
-    expect(find.text(l10n.newProjectWizardTitle), findsNothing);
+    expect(find.text('3D Master'), findsNothing);
     expect(find.text(l10n.newProjectLidarTitle), findsNothing);
   }, variant: _iOS);
 
