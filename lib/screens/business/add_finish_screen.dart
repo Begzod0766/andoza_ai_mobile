@@ -16,14 +16,14 @@ import '../../widgets/common/unsaved_changes_guard.dart';
 import 'business_labels.dart';
 import '../../widgets/common/form_title.dart';
 import '../../widgets/common/note_snack_bar.dart';
+import 'material_form/material_form_state.dart' show FinishImagePicker;
 import 'photo_pick.dart';
 import '../../widgets/shop/photo_remove_button.dart';
 
+export 'material_form/material_form_state.dart' show FinishImagePicker;
+
 /// Which form: a tile, or a parquet/laminate board.
 enum FinishKind { tile, board }
-
-/// Picks one image; a seam so tests need no platform channel.
-typedef FinishImagePicker = Future<XFile?> Function(ImageSource source);
 
 Future<XFile?> _defaultPicker(ImageSource source) =>
     ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
