@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tamir_uy_mobile_flutter/features/app_mode/app_mode.dart';
-import 'package:tamir_uy_mobile_flutter/features/seller_mode/seller_mode.dart';
 import 'package:tamir_uy_mobile_flutter/features/tour/home_tour_store.dart';
 import 'package:tamir_uy_mobile_flutter/l10n/app_localizations.dart';
 import 'package:tamir_uy_mobile_flutter/models/api/api.dart';
@@ -180,7 +179,7 @@ void main() {
   group('default mode by role', () {
     testWidgets('a shop owner opens on the seller panel', (t) async {
       final c = await _pumpApp(t, roles: _shopOwner);
-      expect(c.read(sellerModeProvider), isTrue);
+      expect(c.read(appModeProvider) == AppMode.seller, isTrue);
       expect(find.text('Mebel Markaz'), findsOneWidget);
       expect(find.text(l10n.shopProductsTitle), findsOneWidget, reason: 'products block, once');
       expect(find.text('Divan Milano'), findsWidgets);
@@ -200,7 +199,7 @@ void main() {
 
     testWidgets('an ordinary user keeps the projects Home and new-project "+"', (t) async {
       final c = await _pumpApp(t, roles: AccountRoles.plainUser);
-      expect(c.read(sellerModeProvider), isFalse);
+      expect(c.read(appModeProvider) == AppMode.seller, isFalse);
       expect(find.text('Mening uyim'), findsWidgets);
       expect(find.text(l10n.shopProductsTitle), findsNothing);
       expect(find.bySemanticsLabel(l10n.navAddProject), findsOneWidget);
@@ -209,7 +208,7 @@ void main() {
 
     testWidgets('an usta without a shop is not in seller mode; Home is the usta panel', (t) async {
       final c = await _pumpApp(t, roles: const AccountRoles(roles: ['user', 'usta']));
-      expect(c.read(sellerModeProvider), isFalse);
+      expect(c.read(appModeProvider) == AppMode.seller, isFalse);
       expect(find.byType(UstaPanelScreen), findsOneWidget);
     });
 
@@ -242,7 +241,7 @@ void main() {
           reason: 'no project entry in seller mode');
       await t.tap(find.text(l10n.sellerModeToBuyer));
       await t.pumpAndSettle();
-      expect(c.read(sellerModeProvider), isFalse);
+      expect(c.read(appModeProvider) == AppMode.seller, isFalse);
       // Lands on Home: the seller's own projects are there.
       expect(find.text('Mening uyim'), findsWidgets);
       expect(find.text(l10n.shopProductsTitle), findsNothing, reason: 'shop block not shown twice');
@@ -253,7 +252,7 @@ void main() {
       expect(find.text(l10n.sellerModeToBuyer), findsNothing);
       await t.tap(find.text(l10n.sellerModeToSeller));
       await t.pumpAndSettle();
-      expect(c.read(sellerModeProvider), isTrue);
+      expect(c.read(appModeProvider) == AppMode.seller, isTrue);
       expect(find.text('Mebel Markaz'), findsOneWidget);
       expect(find.text('Mening uyim'), findsNothing);
     });
@@ -269,7 +268,7 @@ void main() {
 
     testWidgets('a stored buyer choice survives a restart', (t) async {
       final c = await _pumpApp(t, roles: _shopOwner, prefs: {appModePrefKey: 'buyer'});
-      expect(c.read(sellerModeProvider), isFalse);
+      expect(c.read(appModeProvider) == AppMode.seller, isFalse);
       expect(find.text('Mening uyim'), findsWidgets);
       expect(find.bySemanticsLabel(l10n.navAddProject), findsOneWidget);
     });
