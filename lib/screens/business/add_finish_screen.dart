@@ -16,8 +16,6 @@ enum FinishKind { tile, board }
 /// The common tile sizes, in mm, short side first (the server stores them so).
 const _tileSizes = [(300, 300), (300, 600), (600, 600), (600, 1200)];
 
-/// Same bounds as the server (`/seller/materials`).
-
 /// Adds a shop's tile or parquet/laminate (2026-12-12; it waits for an admin), or
 /// edits one ([material]). An approved row keeps its photo; changing its price or a
 /// property sends it back to review, so the form asks first.

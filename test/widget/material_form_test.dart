@@ -10,6 +10,8 @@ import 'package:tamir_uy_mobile_flutter/models/business_profile.dart';
 import 'package:tamir_uy_mobile_flutter/models/seller_material.dart';
 import 'package:tamir_uy_mobile_flutter/providers/business_provider.dart';
 import 'package:tamir_uy_mobile_flutter/repositories/seller_material_repository.dart';
+import 'package:tamir_uy_mobile_flutter/screens/business/add_opening_screen.dart';
+import 'package:tamir_uy_mobile_flutter/screens/business/add_paint_screen.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/material_form/material_form_fields.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/material_form/material_form_scaffold.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/material_form/material_form_state.dart';
@@ -121,8 +123,8 @@ SellerMaterial _saved({ModerationStatus status = ModerationStatus.approved, Stri
       createdAt: DateTime(2026, 12, 27),
     );
 
-Future<void> _pump(WidgetTester t, _Form form) async {
-  await t.binding.setSurfaceSize(const Size(400, 1400));
+Future<void> _pump(WidgetTester t, Widget form, {double height = 1400}) async {
+  await t.binding.setSurfaceSize(Size(400, height));
   addTearDown(() => t.binding.setSurfaceSize(null));
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('home'))),
@@ -212,11 +214,15 @@ void main() {
       ),
     );
     await _fill(t);
+    final price = _text(t, 'price');
+    await _tap(t, find.text(l10n.addProductGallery));
     await _save(t);
     expect(find.text(detail), findsOneWidget);
     expect(_text(t, 'name'), 'Kafel');
+    expect(_text(t, 'price'), price);
     await _save(t);
     expect(saves, hasLength(2));
+    expect(saves.last?.bytes, _png);
     expect(find.text('home'), findsOneWidget);
     expect(find.text(l10n.finishSentForReview), findsOneWidget);
   });
@@ -344,5 +350,31 @@ void main() {
     await _pump(t, _Form(saves: [], material: _saved(status: ModerationStatus.rejected)));
     expect(find.text(l10n.finishRejectedResubmit), findsOneWidget);
     expect(find.text(l10n.addProductGallery), findsOneWidget);
+  });
+
+  // Where two forms differ from the shared behaviour on purpose.
+  testWidgets('a saved door without a photo is asked for one', (t) async {
+    final door = SellerMaterial(
+      id: 'd1',
+      category: SellerMaterialCategory.eshik,
+      name: 'Eshik',
+      priceUzs: 1450000,
+      status: ModerationStatus.pending,
+      createdAt: DateTime(2026, 12, 27),
+    );
+    await _pump(t, AddOpeningScreen(kind: SellerMaterialCategory.eshik, material: door, pickImage: _pickJpg), height: 2600);
+    expect(find.text(l10n.finishNeedPhoto), findsNothing);
+    await _save(t);
+    expect(find.text(l10n.finishNeedPhoto), findsOneWidget);
+  });
+
+  testWidgets('a second tap on a paint colour keeps it', (t) async {
+    await _pump(t, const AddPaintScreen());
+    final swatch = _field('paintSwatch${paintPresets.first}');
+    await _tap(t, swatch);
+    final picked = _text(t, 'paintHex');
+    expect(picked, isNotEmpty);
+    await _tap(t, swatch);
+    expect(_text(t, 'paintHex'), picked);
   });
 }

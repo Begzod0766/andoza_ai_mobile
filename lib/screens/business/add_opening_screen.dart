@@ -56,8 +56,6 @@ class _AddOpeningScreenState extends ConsumerState<AddOpeningScreen> with Materi
   List<TextEditingController> get extraFields => [_width, _height];
   @override
   bool get hasExtraInput => _doorKind != null || _doorUse != null || _scheme != null || _frame != null || _glazing != null;
-  @override
-  bool get photoRequired => true;
 
   /// A saved row without its photo is asked for one too.
   @override
