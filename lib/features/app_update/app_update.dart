@@ -26,7 +26,8 @@ const promptedVersionKey = 'app_update.prompted_version';
 const promptedCodeKey = 'app_update.prompted_code';
 
 const appStoreId = '6833439406';
-const androidPackage = 'uz.andozaai.app';
+const iosBundleId = 'uz.andozaai.app';
+const androidPackage = 'andozaai.com';
 
 /// How long a check may take before it is given up (silently).
 const updateCheckTimeout = Duration(seconds: 6);
@@ -227,7 +228,7 @@ final appStoreVersionFetcherProvider = Provider<Future<String?> Function()>((
     );
     final res = await dio.get<String>(
       'https://itunes.apple.com/lookup',
-      queryParameters: {'bundleId': androidPackage, 'country': 'uz'},
+      queryParameters: {'bundleId': iosBundleId, 'country': 'uz'},
     );
     final body = jsonDecode(res.data ?? '') as Map<String, dynamic>;
     final results = body['results'];
@@ -241,23 +242,23 @@ final playUpdaterProvider = Provider<PlayUpdater>(
   (ref) => const InAppPlayUpdater(),
 );
 
+List<Uri> storeUrls(UpdatePlatform platform) => switch (platform) {
+  UpdatePlatform.ios => [
+    Uri.parse('itms-apps://apps.apple.com/app/id$appStoreId'),
+    Uri.parse('https://apps.apple.com/app/id$appStoreId'),
+  ],
+  UpdatePlatform.android => [
+    Uri.parse('market://details?id=$androidPackage'),
+    Uri.parse('https://play.google.com/store/apps/details?id=$androidPackage'),
+  ],
+};
+
 /// Opens the app's store page.
 final storeOpenerProvider = Provider<Future<void> Function(UpdatePlatform)>((
   ref,
 ) {
   return (platform) async {
-    final urls = switch (platform) {
-      UpdatePlatform.ios => [
-        Uri.parse('itms-apps://apps.apple.com/app/id$appStoreId'),
-        Uri.parse('https://apps.apple.com/app/id$appStoreId'),
-      ],
-      UpdatePlatform.android => [
-        Uri.parse('market://details?id=$androidPackage'),
-        Uri.parse(
-          'https://play.google.com/store/apps/details?id=$androidPackage',
-        ),
-      ],
-    };
+    final urls = storeUrls(platform);
     for (final url in urls) {
       try {
         if (await launchUrl(url, mode: LaunchMode.externalApplication)) {

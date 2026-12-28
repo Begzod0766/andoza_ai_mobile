@@ -2,6 +2,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tamir_uy_mobile_flutter/features/app_update/app_update.dart';
 
 void main() {
+  test('store links use the published identifier for each platform', () {
+    expect(storeUrls(UpdatePlatform.android).map((uri) => uri.toString()), [
+      'market://details?id=andozaai.com',
+      'https://play.google.com/store/apps/details?id=andozaai.com',
+    ]);
+    expect(iosBundleId, 'uz.andozaai.app');
+    expect(storeUrls(UpdatePlatform.ios).map((uri) => uri.toString()), [
+      'itms-apps://apps.apple.com/app/id6833439406',
+      'https://apps.apple.com/app/id6833439406',
+    ]);
+  });
+
   group('compareVersions', () {
     test('compares numerically, not as text', () {
       expect(compareVersions('1.0.10', '1.0.9'), greaterThan(0));
