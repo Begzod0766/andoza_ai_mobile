@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:io';
+
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart' show openFile;
@@ -19,6 +19,9 @@ import '../../utils/error_mapper.dart';
 import '../../utils/currency.dart';
 import '../../utils/seller_model.dart';
 import 'business_labels.dart';
+import '../../utils/model_photo.dart';
+import 'model_dimensions.dart';
+import 'seller_preview.dart';
 import 'furniture_types.dart';
 import 'style_chips.dart';
 import '../../widgets/common/note_snack_bar.dart';
@@ -41,17 +44,24 @@ class AddProductScreen extends ConsumerStatefulWidget {
 class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   final _name = TextEditingController();
   final _price = TextEditingController();
-  XFile? _photo;
+  ModelPhoto? _photo;
   String? _fileName;
   Uint8List? _model;
   bool _fromFile = false;
   bool _picking = false;
   bool get _direct => _door || _fromFile;
-  ModelSize? get _size => modelSize(_width.text, _depth.text, _height.text);
-  final _width = TextEditingController();
-  final _height = TextEditingController();
-  final _depth = TextEditingController();
-  int _yaw = 0;
+  ModelDimensions _dimensions = ModelDimensions();
+  int get _yaw => _dimensions.yaw;
+
+  void _clearModel() {
+    _photo = null;
+    _model = null;
+    _fileName = null;
+    _dimensions = ModelDimensions();
+    _extras.clear();
+    _error = null;
+  }
+
   bool get _door => _category == 'eshik';
 
   Future<void> _pickModel() async {
@@ -60,6 +70,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     try {
       final file = await (widget.pickModel?.call() ?? openFile());
       if (file == null || !mounted) return;
+      setState(_clearModel);
       final length = await file.length();
       if (length > maxModelBytes) throw const ModelTooLarge();
       if (!file.name.toLowerCase().endsWith('.glb') || length < 24) throw const FormatException();
@@ -91,7 +102,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     }
   }
 
-  final Map<String, XFile> _extras = {}; // 'left' | 'back' | 'right'
+  final Map<String, ModelPhoto> _extras = {}; // 'left' | 'back' | 'right'
   // No default: a seller who skips the type must not file everything as a sofa.
   String? _category;
   final _typeKey = GlobalKey();
@@ -123,14 +134,14 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     _cancelled = true;
     _name.dispose();
     _price.dispose();
-    _width.dispose();
-    _height.dispose();
-    _depth.dispose();
+
     super.dispose();
   }
 
-  static Future<XFile?> _picker(ImageSource source) =>
-      ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
+  Future<XFile?> _picker(ImageSource source) {
+    if (_direct && source == ImageSource.gallery) return ImagePicker().pickImage(source: source);
+    return ImagePicker().pickImage(source: source, maxWidth: 1600, imageQuality: 88);
+  }
 
   /// [pickPhotoSafely], with its failure shown instead of a silent no-op.
   Future<XFile?> _safePick(ImageSource source) async {
@@ -144,9 +155,37 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     }
   }
 
-  Future<void> _pick(ImageSource source) async {
-    final f = await _safePick(source);
-    if (f != null && mounted) setState(() => _photo = f);
+  Future<void> _pick(ImageSource source, {String? view}) async {
+    final l = AppLocalizations.of(context)!;
+    setState(() => _picking = true);
+    try {
+      final file = await _safePick(source);
+      if (file == null || !mounted) return;
+      final image = await ModelPhoto.read(file, thumbnail: view == null);
+      if (!mounted) return;
+      setState(() {
+        if (view == null) {
+          _photo = image;
+        } else {
+          _extras[view] = image;
+        }
+        _error = null;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      final error = view == null ? l.modelThumbError : l.photoPickFailed;
+      setState(() {
+        if (view == null) {
+          _photo = null;
+        } else {
+          _extras.remove(view);
+        }
+        _error = error;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(noteSnackBar(error));
+    } finally {
+      if (mounted) setState(() => _picking = false);
+    }
   }
 
   Future<void> _pickExtra(String view) async {
@@ -172,8 +211,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       ),
     );
     if (source == null) return;
-    final f = await _safePick(source);
-    if (f != null && mounted) setState(() => _extras[view] = f);
+    if (mounted) await _pick(source, view: view);
   }
 
   Widget _angleTile(AppLocalizations l, String view, String label, bool busy) {
@@ -194,7 +232,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                       color: DesignTokens.white,
                       child: f == null
                           ? const Icon(Icons.add_a_photo_outlined, color: DesignTokens.textMuted)
-                          : Image.file(File(f.path), fit: BoxFit.cover),
+                          : Image.memory(f.bytes, cacheWidth: 320, fit: BoxFit.cover),
                     ),
                     if (f != null && !busy)
                       // 22px badge, 48px hit area (Material minimum tap target):
@@ -238,11 +276,6 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
         ],
       ),
     );
-  }
-
-  static ({List<int> bytes, String name, String type}) _meta(List<int> bytes, String path, String stem) {
-    final png = path.toLowerCase().endsWith('.png');
-    return (bytes: bytes, name: '$stem.${png ? 'png' : 'jpg'}', type: png ? 'image/png' : 'image/jpeg');
   }
 
   String _placementLabel(AppLocalizations l, String v) => switch (v) {
@@ -290,7 +323,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       ScaffoldMessenger.of(context).showSnackBar(noteSnackBar(message));
       return;
     }
-    final size = _size;
+    final size = _dimensions.size;
     if (size == null) {
       return setState(() => _error = _door ? l10n.doorModelSizeError : l10n.modelSizeError);
     }
@@ -307,24 +340,17 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     try {
       await repo.requireModelCategory(_category!);
       if (!mounted) return;
-      final bytes = await _photo?.readAsBytes();
-      final isPng = _photo?.path.toLowerCase().endsWith('.png') ?? false;
-      final type = isPng ? 'image/png' : 'image/jpeg';
+      final bytes = _photo?.bytes;
+      final type = _photo?.mime ?? 'image/jpeg';
       final List<int> glb;
       if (_direct) {
         glb = _model!;
       } else {
         final extraViews = <String, (List<int>, String, String)>{};
         for (final e in _extras.entries) {
-          final m = _meta(await e.value.readAsBytes(), e.value.path, e.key);
-          extraViews[e.key] = (m.bytes, m.name, m.type);
+          extraViews[e.key] = (e.value.bytes, e.value.filename(e.key), e.value.mime);
         }
-        final jobId = await repo.startModelFromPhoto(
-          bytes!,
-          isPng ? 'photo.png' : 'photo.jpg',
-          type,
-          extraViews: extraViews,
-        );
+        final jobId = await repo.startModelFromPhoto(bytes!, _photo!.filename('photo'), type, extraViews: extraViews);
 
         String? key;
         final deadline = DateTime.now().add(const Duration(minutes: 6));
@@ -377,14 +403,12 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     final fileError =
         _direct && _model == null && [l10n.modelTooLarge, l10n.modelInvalid, l10n.doorModelInvalid].contains(_error);
     return ListenableBuilder(
-      listenable: Listenable.merge([_name, _price, _width, _height, _depth]),
+      listenable: Listenable.merge([_name, _price]),
       builder: (context, _) => UnsavedChangesGuard(
         hasChanges:
             !_saved &&
             (_model != null ||
-                _width.text.isNotEmpty ||
-                _height.text.isNotEmpty ||
-                _depth.text.isNotEmpty ||
+                _dimensions.hasValues ||
                 _photo != null ||
                 _extras.isNotEmpty ||
                 _name.text.trim().isNotEmpty ||
@@ -405,18 +429,10 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                 value: _category,
                 enabled: !busy,
                 onChanged: (v) => setState(() {
-                  if (_category != v) _error = null;
-                  if (_door != (v == 'eshik')) {
-                    _placementPicked = false;
-                    _photo = null;
-                    _model = null;
-                    _fileName = null;
-                    _width.clear();
-                    _depth.clear();
-                    _height.clear();
-                    _yaw = 0;
-                    _extras.clear();
+                  if (_category != v) {
                     _error = null;
+                    _placementPicked = false;
+                    if (_door != (v == 'eshik')) _clearModel();
                   }
                   _category = v;
                   if (!_placementPicked) _placement = placementFor(v, _name.text);
@@ -435,6 +451,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                         onSelected: busy
                             ? null
                             : (_) => setState(() {
+                                if (_fromFile != mode) _clearModel();
                                 _fromFile = mode;
                                 _error = null;
                               }),
@@ -451,37 +468,40 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                   icon: const Icon(Icons.view_in_ar),
                   label: Text(_fileName ?? l10n.doorModelPick, overflow: TextOverflow.ellipsis),
                 ),
-              ],
-              if (_category != null) ...[
-                for (final field in [
-                  (_width, l10n.doorModelWidth),
-                  if (_door) (_height, l10n.doorModelHeight),
-                  (_depth, _door ? l10n.doorModelDepth : l10n.modelDepth),
-                  if (!_door) (_height, l10n.doorModelHeight),
-                ]) ...[
-                  const SizedBox(height: DesignTokens.spacingSm),
-                  TextField(
-                    controller: field.$1,
-                    onChanged: (_) {
-                      if ((_error == l10n.modelSizeError || _error == l10n.doorModelSizeError) && _size != null) {
-                        setState(() => _error = null);
+                if (_model case final bytes?)
+                  SellerPreview(
+                    key: ObjectKey(bytes),
+                    bytes: bytes,
+                    yaw: _yaw,
+                    onMeasured: (size) {
+                      if (mounted && identical(_model, bytes)) {
+                        setState(() => _dimensions.measured(size));
                       }
                     },
-                    enabled: !busy,
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(labelText: field.$2),
                   ),
-                ],
+              ],
+              if (_category != null) ...[
+                ModelDimensionFields(
+                  draft: _dimensions,
+                  door: _door,
+                  enabled: !busy,
+                  onChanged: () => setState(() {
+                    if ((_error == l10n.doorModelSizeError || _error == l10n.modelSizeError) &&
+                        _dimensions.size != null) {
+                      _error = null;
+                    }
+                  }),
+                ),
                 const SizedBox(height: DesignTokens.spacingSm),
                 if (_direct)
                   DropdownButtonFormField<int>(
-                    key: ValueKey(_door),
+                    key: ObjectKey(_dimensions),
                     initialValue: _yaw,
                     decoration: InputDecoration(labelText: l10n.doorModelYaw),
                     items: [
                       for (final angle in [0, 90, 180, 270]) DropdownMenuItem(value: angle, child: Text('$angle°')),
                     ],
-                    onChanged: busy ? null : (v) => setState(() => _yaw = v ?? 0),
+                    onChanged: busy ? null : (v) => setState(() => _dimensions.turn(v ?? 0)),
                   ),
                 const SizedBox(height: DesignTokens.spacingMd),
               ],
@@ -490,6 +510,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                 style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
               ),
               const SizedBox(height: DesignTokens.spacingSm),
+              Text(l10n.modelThumbHint, style: DesignTokens.caption),
               AspectRatio(
                 aspectRatio: 4 / 3,
                 child: ClipRRect(
@@ -504,7 +525,7 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
                           )
                         : PhotoWithRemove(
                             onRemove: busy ? null : () => setState(() => _photo = null),
-                            child: Image.file(File(_photo!.path), fit: BoxFit.cover),
+                            child: Image.memory(_photo!.bytes, cacheWidth: 900, fit: BoxFit.cover),
                           ),
                   ),
                 ),

@@ -95,7 +95,7 @@ final _chandelierName = _re(r'qandil|lyustra|люстр|chandelier|pendant|shift
 /// (2026-12-13: every seller model was «pol», so a chandelier stood on the floor).
 String placementFor(String? code, String name) {
   if (code == 'parda' || code == 'eshik') return 'devor';
-  if (extraFurnitureTypes.contains(code)) return 'pol';
+  if (code == 'gilam') return 'pol';
   if (code == 'lampa') {
     if (_floorLampName.hasMatch(name)) return 'pol';
     if (_wallLampName.hasMatch(name)) return 'devor';

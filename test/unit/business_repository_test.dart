@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -126,8 +127,8 @@ void main() {
         await repo.createProduct(
           glb: [1],
           size: (width:100.5,depth:60.0,height:75.0),
-          thumbnail: [2],
-          thumbnailType: 'image/jpeg',
+          thumbnail: File('assets/images/2.0x/google_g.png').readAsBytesSync(),
+          thumbnailType: 'image/png',
           name: 'Divan',
           category: 'divan',
           placement: 'pol',

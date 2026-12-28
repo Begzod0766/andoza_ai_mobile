@@ -134,6 +134,7 @@ flutter:
   uses-material-design: true
 
   assets:
+    - assets/seller_preview/
     - assets/images/andozaai-mark.png
     - assets/images/andozaai-lockup.png
     # Google's "G" for the Google sign-in button (1x/2x/3x variants).

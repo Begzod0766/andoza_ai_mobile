@@ -2,6 +2,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../models/business_profile.dart';
 import '../utils/seller_model.dart';
+import '../utils/model_photo.dart';
 import '../services/api_client.dart';
 import '../utils/wallpaper_brightness.dart';
 
@@ -195,12 +196,16 @@ class BusinessRepository {
     List<String> styles = const [],
   }) async {
     if (glb.length > maxModelBytes) throw const ModelTooLarge();
+    if (thumbnail != null && (thumbnail.isEmpty || thumbnail.length > maxThumbnailBytes ||
+        modelPhotoMime(thumbnail) != thumbnailType)) {
+      throw const FormatException('Invalid model thumbnail');
+    }
     await requireModelCategory(category);
     return _client.uploadFiles<ShopProduct>(
       '/seller/furniture',
       files: [
         ('file', glb, 'model.glb', 'model/gltf-binary'),
-        if (thumbnail != null) ('thumbnail', thumbnail, 'photo.${thumbnailType == 'image/png' ? 'png' : 'jpg'}', thumbnailType),
+        if (thumbnail != null) ('thumbnail', thumbnail, 'photo.${modelPhotoExtension(thumbnailType)}', thumbnailType),
       ],
       fields: {
         'name_uz': name,

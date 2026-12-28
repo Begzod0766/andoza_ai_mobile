@@ -1758,6 +1758,30 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось загрузить модель. Проверьте файл и подключение к интернету.';
 
   @override
+  String get modelCameraReset => 'Вернуть исходный вид';
+
+  @override
+  String get modelPreviewFailed =>
+      'Не удалось открыть 3D-просмотр. Введите размеры вручную.';
+
+  @override
+  String get modelPreviewHint =>
+      'Проведите пальцем, чтобы повернуть вид, или разведите два пальца для увеличения. Синяя стрелка указывает вперёд.';
+
+  @override
+  String get modelKeepRatio => 'Сохранять пропорции';
+
+  @override
+  String get modelResetSize => 'Исходные размеры';
+
+  @override
+  String get modelThumbError =>
+      'Выберите корректное изображение JPEG, PNG или WebP размером до 5 МБ.';
+
+  @override
+  String get modelThumbHint => 'JPEG, PNG или WebP до 5 МБ';
+
+  @override
   String get modelSubmit => 'Отправить модель на проверку';
 
   @override

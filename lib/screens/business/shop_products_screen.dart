@@ -19,6 +19,7 @@ import 'business_labels.dart';
 import '../../widgets/common/app_image.dart';
 import 'style_chips.dart';
 import 'furniture_types.dart';
+import 'model_dimensions.dart';
 import '../../utils/seller_model.dart';
 
 /// "Mahsulotlarim": the shop's own 3D models in every moderation status, with
@@ -879,9 +880,8 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
   final name = TextEditingController(text: product.name);
   final price = TextEditingController(text: product.priceUzs == null ? '' : formatAmount(product.priceUzs!));
   final form = GlobalKey<FormState>();
-  final original = [product.footprintW,product.footprintD,product.heightCm];
-  final dimensions = [for(final n in original) n?.toString() ?? ''];
-  bool dimensionsChanged() => dimensions.indexed.any((e)=>e.$2 != (original[e.$1]?.toString() ?? ''));
+  // The server returns dimensions already oriented to model_yaw.
+  final dimensions = ModelDimensions(product.footprintW, product.footprintD, product.heightCm);
   ModelSize? changedSize;
   var styles = product.styles;
   final action = await showModalBottomSheet<String>(
@@ -911,16 +911,10 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
             decoration: InputDecoration(labelText: l10n.shopProductPrice),
           ),
           const SizedBox(height: DesignTokens.spacingMd),
-          Form(key: form, child: Column(children: [
-            for(final (i, label) in [l10n.doorModelWidth, product.category == 'eshik' ? l10n.doorModelDepth : l10n.modelDepth, l10n.doorModelHeight].indexed)
-              TextFormField(
-                initialValue: dimensions[i],
-                decoration: InputDecoration(labelText:label,errorMaxLines:4),
-                keyboardType: const TextInputType.numberWithOptions(decimal:true),
-                onChanged:(v) => dimensions[i]=v,
-                validator: (v) => !dimensionsChanged() || parseModelCm(v ?? '',height:i==2)!=null ? null : l10n.modelSizeError,
-              ),
-          ])),
+          Form(
+            key: form,
+            child: ModelDimensionFields(draft: dimensions, door: product.category == 'eshik'),
+          ),
           StatefulBuilder(
             builder: (ctx, setSheet) => StyleChips(
               value: styles,
@@ -930,10 +924,8 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
           const SizedBox(height: DesignTokens.spacingMd),
           FilledButton(
               onPressed: () {
-                if(!form.currentState!.validate()) return;
-                if(dimensionsChanged()) {
-                  changedSize = modelSize(dimensions[0],dimensions[1],dimensions[2]);
-                }
+                if (!form.currentState!.validate()) return;
+                if (dimensions.changed) changedSize = dimensions.size;
                 Navigator.of(ctx).pop('save');
               }, child: Text(l10n.shopProductSave)),
           TextButton(

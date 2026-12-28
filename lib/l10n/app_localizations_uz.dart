@@ -1751,6 +1751,30 @@ class AppLocalizationsUz extends AppLocalizations {
       'Model yuklanmadi. Fayl va internet aloqasini tekshiring.';
 
   @override
+  String get modelCameraReset => 'Ko‘rinishni tiklash';
+
+  @override
+  String get modelPreviewFailed =>
+      '3D ko‘rinishni ochib bo‘lmadi. O‘lchamlarni qo‘lda kiriting.';
+
+  @override
+  String get modelPreviewHint =>
+      'Aylantirish uchun suring, yaqinlashtirish uchun ikki barmoqni yoying. Ko‘k strelka old tomonni ko‘rsatadi.';
+
+  @override
+  String get modelKeepRatio => 'Nisbatlarni saqlash';
+
+  @override
+  String get modelResetSize => 'Dastlabki o‘lchamlar';
+
+  @override
+  String get modelThumbError =>
+      '5 MB gacha bo‘lgan haqiqiy JPEG, PNG yoki WebP rasmini tanlang.';
+
+  @override
+  String get modelThumbHint => 'JPEG, PNG yoki WebP, 5 MB gacha';
+
+  @override
   String get modelSubmit => 'Modelni tekshiruvga yuborish';
 
   @override

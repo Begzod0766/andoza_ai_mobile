@@ -1756,6 +1756,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Upload failed. Check the model file and your connection.';
 
   @override
+  String get modelCameraReset => 'Reset view';
+
+  @override
+  String get modelPreviewFailed =>
+      '3D preview unavailable. Enter dimensions manually.';
+
+  @override
+  String get modelPreviewHint =>
+      'Drag to orbit and pinch to zoom. The blue arrow points to the front.';
+
+  @override
+  String get modelKeepRatio => 'Keep proportions';
+
+  @override
+  String get modelResetSize => 'Restore original size';
+
+  @override
+  String get modelThumbError =>
+      'Choose a valid JPEG, PNG or WebP image up to 5 MB.';
+
+  @override
+  String get modelThumbHint => 'JPEG, PNG or WebP up to 5 MB';
+
+  @override
   String get modelSubmit => 'Submit model for review';
 
   @override

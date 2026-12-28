@@ -3208,6 +3208,48 @@ abstract class AppLocalizations {
   /// **'Model yuklanmadi. Fayl va internet aloqasini tekshiring.'**
   String get modelUploadFailed;
 
+  /// No description provided for @modelCameraReset.
+  ///
+  /// In uz, this message translates to:
+  /// **'Ko‘rinishni tiklash'**
+  String get modelCameraReset;
+
+  /// No description provided for @modelPreviewFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'3D ko‘rinishni ochib bo‘lmadi. O‘lchamlarni qo‘lda kiriting.'**
+  String get modelPreviewFailed;
+
+  /// No description provided for @modelPreviewHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'Aylantirish uchun suring, yaqinlashtirish uchun ikki barmoqni yoying. Ko‘k strelka old tomonni ko‘rsatadi.'**
+  String get modelPreviewHint;
+
+  /// No description provided for @modelKeepRatio.
+  ///
+  /// In uz, this message translates to:
+  /// **'Nisbatlarni saqlash'**
+  String get modelKeepRatio;
+
+  /// No description provided for @modelResetSize.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dastlabki o‘lchamlar'**
+  String get modelResetSize;
+
+  /// No description provided for @modelThumbError.
+  ///
+  /// In uz, this message translates to:
+  /// **'5 MB gacha bo‘lgan haqiqiy JPEG, PNG yoki WebP rasmini tanlang.'**
+  String get modelThumbError;
+
+  /// No description provided for @modelThumbHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'JPEG, PNG yoki WebP, 5 MB gacha'**
+  String get modelThumbHint;
+
   /// No description provided for @modelSubmit.
   ///
   /// In uz, this message translates to:

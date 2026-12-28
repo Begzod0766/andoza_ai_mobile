@@ -154,4 +154,33 @@ void formTests() {
     expect(find.text('Polda'), findsOneWidget);
     expect(find.text('Shiftda'), findsNothing);
   });
+
+  testWidgets('a decorative mirror defaults to wall until the seller overrides it', (tester) async {
+    await _pumpForm(tester);
+    await tester.tap(find.text('Dekor'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Nomi'), 'Devoriy ko‘zgu');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Devorda'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Polda').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Devoriy ko‘zgu'), 'Devoriy ko‘zgu 2');
+    await tester.pumpAndSettle();
+    expect(find.text('Polda'), findsOneWidget);
+  });
+
+  testWidgets('switching from table to curtain clears the manual floor choice', (tester) async {
+    await _pumpForm(tester);
+    await tester.tap(find.text('Stol'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Polda'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Polda').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Parda'));
+    await tester.pumpAndSettle();
+    expect(find.text('Devorda'), findsOneWidget);
+    expect(find.text('Polda'), findsNothing);
+  });
 }
