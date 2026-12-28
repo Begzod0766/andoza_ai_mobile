@@ -1,6 +1,7 @@
 import 'package:latlong2/latlong.dart';
 
 import '../models/business_profile.dart';
+import '../utils/seller_model.dart';
 import '../services/api_client.dart';
 import '../utils/wallpaper_brightness.dart';
 
@@ -101,6 +102,7 @@ class BusinessRepository {
     int? priceUzs,
     bool? isActive,
     List<String>? styles,
+    ModelSize? size,
   }) =>
       _client.patch<ShopProduct>(
         '/seller/furniture/$id',
@@ -108,6 +110,11 @@ class BusinessRepository {
           'name_uz': ?name,
           'price_uzs': ?priceUzs,
           'is_active': ?isActive,
+          if (size != null) ...{
+            'footprint_w': size.width,
+            'footprint_d': size.depth,
+            'height_cm': size.height,
+          },
           'styles': ?styles,
         },
         fromJson: (j) => ShopProduct.fromJson(j as Map<String, dynamic>),
@@ -152,11 +159,33 @@ class BusinessRepository {
   Future<List<int>> fetchBuiltModel(String key) =>
       _client.getBytes('/models/from-photo/glb', queryParameters: {'key': key});
 
+  // The four new codes and exact_size ship in the same catalog API revision.
+  // Inspect raw JSON: deserializing would make an absent marker look like false.
+  // Explicit category lists take precedence if provided by a newer server.
+  final _confirmedCategories = <String>{};
+  Future<void> requireModelCategory(String category) async {
+    if (!furnitureTypes.contains(category)) throw const UnsupportedModelCategory();
+    if (!extraFurnitureTypes.contains(category) || _confirmedCategories.contains(category)) return;
+    final supported = await _client.get<bool>(
+      '/furniture',
+      queryParameters: {'per_page': 1},
+      fromJson: (j) {
+        final codes = (j as Map)['furniture_categories'];
+        if (codes is List) return codes.contains(category);
+        final rows = j['items'];
+        return rows is List && rows.isNotEmpty && rows.first is Map && rows.first['exact_size'] is bool;
+      },
+    );
+    if (!supported) throw const UnsupportedModelCategory();
+    _confirmedCategories.add(category);
+  }
+
   /// Adds the built model to the shop; it waits for an admin like any upload.
   Future<ShopProduct> createProduct({
     required List<int> glb,
     List<int>? thumbnail,
-    ({double width, double depth, double height, int yaw})? door,
+    required ModelSize size,
+    int? yaw,
     String thumbnailType = 'image/jpeg',
     required String name,
     required String category,
@@ -164,30 +193,31 @@ class BusinessRepository {
     String? roomType,
     int? priceUzs,
     List<String> styles = const [],
-  }) =>
-      _client.uploadFiles<ShopProduct>(
-        '/seller/furniture',
-        files: [
-          ('file', glb, 'model.glb', 'model/gltf-binary'),
-          if (thumbnail != null) ('thumbnail', thumbnail, 'photo.${thumbnailType == 'image/png' ? 'png' : 'jpg'}', thumbnailType),
-        ],
-        fields: {
-          'name_uz': name,
-          'category': door == null ? category : 'eshik',
-          'placement': door == null ? placement : 'devor',
-          if (door == null) 'room_type': ?roomType,
-          if (door != null) ...{
-            'model_yaw': door.yaw.toString(),
-            'footprint_w': door.width.toString(),
-            'footprint_d': door.depth.toString(),
-            'height_cm': door.height.toString(),
-          },
-          'price_uzs': ?priceUzs?.toString(),
-          // Comma-separated in the multipart form; none = suits every style.
-          if (styles.isNotEmpty) 'styles': styles.join(','),
-        },
-        fromJson: (j) => ShopProduct.fromJson(j as Map<String, dynamic>),
-      );
+  }) async {
+    if (glb.length > maxModelBytes) throw const ModelTooLarge();
+    await requireModelCategory(category);
+    return _client.uploadFiles<ShopProduct>(
+      '/seller/furniture',
+      files: [
+        ('file', glb, 'model.glb', 'model/gltf-binary'),
+        if (thumbnail != null) ('thumbnail', thumbnail, 'photo.${thumbnailType == 'image/png' ? 'png' : 'jpg'}', thumbnailType),
+      ],
+      fields: {
+        'name_uz': name,
+        'category': category,
+        'placement': category == 'eshik' ? 'devor' : placement,
+        if (category != 'eshik') 'room_type': ?roomType,
+        'model_yaw': ?yaw?.toString(),
+        'footprint_w': size.width.toString(),
+        'footprint_d': size.depth.toString(),
+        'height_cm': size.height.toString(),
+        'price_uzs': ?priceUzs?.toString(),
+        // Comma-separated in the multipart form; none = suits every style.
+        if (styles.isNotEmpty) 'styles': styles.join(','),
+      },
+      fromJson: (j) => ShopProduct.fromJson(j as Map<String, dynamic>),
+    );
+  }
 
   Future<void> deleteProduct(String id) => _client.delete('/seller/furniture/$id');
 

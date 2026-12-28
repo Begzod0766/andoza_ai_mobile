@@ -113,12 +113,12 @@ class _StoreBody extends ConsumerWidget {
         if (furnitureItems.isNotEmpty) ...[
           Text(l10n.shopFurnitureSection, style: DesignTokens.heading3),
           const SizedBox(height: DesignTokens.spacingMd),
-          _Grid(
+          FurnitureFilter(items: furnitureItems, builder:(filtered)=>_Grid(
             children: [
-              for (final item in furnitureItems)
+              for (final item in filtered)
                 FurnitureCard(item: item, showStore: false),
             ],
-          ),
+          )),
           const SizedBox(height: DesignTokens.spacingLg),
         ],
         if (materials.isNotEmpty) ...[

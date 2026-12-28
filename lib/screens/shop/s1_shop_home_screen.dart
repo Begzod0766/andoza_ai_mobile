@@ -277,7 +277,7 @@ class _FurnitureRail extends ConsumerWidget {
       children: [
         Text(l10n.shopFurnitureSection, style: DesignTokens.heading3),
         const SizedBox(height: DesignTokens.spacingMd),
-        FurnitureList(items: items),
+        FurnitureFilter(items: items, builder: (filtered) => FurnitureList(items: filtered)),
         const SizedBox(height: DesignTokens.spacingLg),
         Text(l10n.shopMaterials, style: DesignTokens.heading3),
         const SizedBox(height: DesignTokens.spacingMd),

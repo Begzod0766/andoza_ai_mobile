@@ -1716,6 +1716,52 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get furnitureTypeRug => 'Gilam';
+
+  @override
+  String get furnitureTypeCurtain => 'Parda';
+
+  @override
+  String get furnitureTypeAppliance => 'Maishiy texnika';
+
+  @override
+  String get furnitureTypeDecor => 'Dekor';
+
+  @override
+  String get modelPhotoMode => 'Rasmdan 3D yaratish';
+
+  @override
+  String get modelFileMode => 'Tayyor GLB';
+
+  @override
+  String get modelDepth => 'Chuqurligi (sm)';
+
+  @override
+  String get modelSizeError =>
+      'O‘lchamlarni santimetrda kiriting. Eni va chuqurligi 0,01–2000 sm, balandligi 0,01–1000 sm. Kasr qismida ko‘pi bilan 2 raqam.';
+
+  @override
+  String get modelTooLarge => 'GLB fayli 50 MB dan oshmasligi kerak.';
+
+  @override
+  String get modelInvalid => 'Geometriyasi mavjud GLB 2.0 faylini tanlang.';
+
+  @override
+  String get modelUploadFailed =>
+      'Model yuklanmadi. Fayl va internet aloqasini tekshiring.';
+
+  @override
+  String get modelSubmit => 'Modelni tekshiruvga yuborish';
+
+  @override
+  String get modelNotSupported =>
+      'Server hozircha bu turdagi modelni qabul qilmaydi. Keyinroq qayta urinib ko‘ring.';
+
+  @override
+  String get modelGlbHint =>
+      'GLB 2.0, 50 MB gacha. Model AI orqali qayta yaratilmaydi.';
+
+  @override
   String get doorModelType => '3D eshiklar';
 
   @override
@@ -1742,7 +1788,7 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get doorModelSizeError =>
-      'Eshikning eni, balandligi va qalinligini santimetrda kiriting.';
+      'O‘lchamlarni santimetrda kiriting. Eni va qalinligi 0,01–2000 sm, balandligi 0,01–1000 sm. Kasr qismida ko‘pi bilan 2 raqam.';
 
   @override
   String get doorModelSubmit => 'Eshikni tekshiruvga yuborish';

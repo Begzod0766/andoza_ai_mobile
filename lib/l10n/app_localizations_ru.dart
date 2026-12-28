@@ -1723,6 +1723,52 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get furnitureTypeRug => 'Ковёр';
+
+  @override
+  String get furnitureTypeCurtain => 'Шторы';
+
+  @override
+  String get furnitureTypeAppliance => 'Бытовая техника';
+
+  @override
+  String get furnitureTypeDecor => 'Декор';
+
+  @override
+  String get modelPhotoMode => 'Создать 3D по фото';
+
+  @override
+  String get modelFileMode => 'Готовый GLB';
+
+  @override
+  String get modelDepth => 'Глубина (см)';
+
+  @override
+  String get modelSizeError =>
+      'Введите размеры в сантиметрах. Ширина и глубина 0,01–2000 см, высота 0,01–1000 см. Не более двух знаков после запятой.';
+
+  @override
+  String get modelTooLarge => 'Размер GLB не должен превышать 50 МБ.';
+
+  @override
+  String get modelInvalid => 'Выберите файл GLB 2.0 с геометрией.';
+
+  @override
+  String get modelUploadFailed =>
+      'Не удалось загрузить модель. Проверьте файл и подключение к интернету.';
+
+  @override
+  String get modelSubmit => 'Отправить модель на проверку';
+
+  @override
+  String get modelNotSupported =>
+      'Сервер пока не принимает этот тип модели. Попробуйте позже.';
+
+  @override
+  String get modelGlbHint =>
+      'GLB 2.0 до 50 МБ. Модель загружается без генерации ИИ.';
+
+  @override
   String get doorModelType => '3D-двери';
 
   @override
@@ -1749,7 +1795,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get doorModelSizeError =>
-      'Укажите ширину, высоту и толщину двери в сантиметрах.';
+      'Введите размеры в сантиметрах. Ширина и толщина 0,01–2000 см, высота 0,01–1000 см. Не более двух знаков после запятой.';
 
   @override
   String get doorModelSubmit => 'Отправить дверь на проверку';

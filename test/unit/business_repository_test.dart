@@ -125,6 +125,7 @@ void main() {
       try {
         await repo.createProduct(
           glb: [1],
+          size: (width:100.5,depth:60.0,height:75.0),
           thumbnail: [2],
           thumbnailType: 'image/jpeg',
           name: 'Divan',

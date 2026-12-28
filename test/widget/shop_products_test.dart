@@ -1,3 +1,4 @@
+import 'package:tamir_uy_mobile_flutter/utils/seller_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:tamir_uy_mobile_flutter/utils/wallpaper_brightness.dart';
 
 class _FakeRepo implements BusinessRepository {
   final calls = <String>[];
+  ModelSize? savedSize;
   List<ShopProduct> items = const [
     ShopProduct(
         id: 'a', name: 'Divan Milano', category: 'divan', priceUzs: 4500000,
@@ -28,8 +30,10 @@ class _FakeRepo implements BusinessRepository {
     String? name,
     int? priceUzs,
     bool? isActive,
+    ModelSize? size,
     List<String>? styles,
   }) async {
+    savedSize = size;
     calls.add(styles == null ? 'update $id active=$isActive' : 'update $id styles=${styles.join(',')}');
     return items.first;
   }
@@ -116,6 +120,37 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.byTooltip('Orqaga'), findsOneWidget);
+  });
+
+  testWidgets('editing measurements validates decimal precision and saves the three axes', (tester) async {
+    final repo = _FakeRepo();
+    await tester.binding.setSurfaceSize(const Size(800, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(ProviderScope(
+      overrides: [businessRepositoryProvider.overrideWithValue(repo)],
+      child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('uz'),
+        home: ShopProductsScreen(),
+      ),
+    ));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Divan Milano'));
+    await tester.pumpAndSettle();
+    final fields = find.byType(TextFormField);
+    for(final (i,text) in ['60,25','55.5','85.001'].indexed) {
+      await tester.enterText(fields.at(i),text);
+    }
+    await tester.tap(find.text('Saqlash'));
+    await tester.pumpAndSettle();
+    expect(repo.calls,isEmpty);
+    expect(find.textContaining('santimetrda kiriting'),findsOneWidget);
+    await tester.enterText(fields.at(2),'85.01');
+    await tester.tap(find.text('Saqlash'));
+    await tester.pumpAndSettle();
+    expect(repo.savedSize,(width:60.25,depth:55.5,height:85.01));
   });
 
   testWidgets('editing a product sends the styles picked, in the API order', (tester) async {

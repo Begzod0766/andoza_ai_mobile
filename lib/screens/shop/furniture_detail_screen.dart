@@ -9,11 +9,12 @@ import '../../l10n/app_localizations.dart';
 import '../../models/api/api.dart';
 import '../../providers/apartment_provider.dart';
 import '../../providers/catalog_provider.dart';
-import '../../utils/currency.dart';
+import '../../utils/seller_model.dart';
 import '../../utils/shop_visibility.dart';
 import '../../widgets/common/error_view.dart';
 import '../studio/studio_webview_screen.dart';
 import 'furniture_card.dart';
+import '../business/furniture_types.dart';
 
 /// A shop's piece of furniture: picture, price, size, the shop selling it, and
 /// "Xonamga qo'yish" — which opens one of the user's rooms in the Studio with
@@ -106,6 +107,7 @@ class _FurnitureView extends StatelessWidget {
                 ),
                 const SizedBox(height: DesignTokens.spacingMd),
                 Text(item.nameUz, style: DesignTokens.heading3),
+                if(furnitureTypes.contains(item.category)) Text(furnitureTypeLabel(l10n,item.category),style: DesignTokens.caption),
                 const SizedBox(height: DesignTokens.spacingXs),
                 Text(
                   furniturePriceLabel(item, l10n),
@@ -192,7 +194,7 @@ String? furnitureSizeLabel(Furniture item) {
   final d = item.footprintD;
   if (w == null || d == null) return null;
   final h = item.heightCm;
-  return [w, d, ?h].map(formatQuantity).join(' × ');
+  return [w, d, ?h].map(formatModelCm).join(' × ');
 }
 
 /// The row that opens a shop's page ("Mebel Plus do'koni").

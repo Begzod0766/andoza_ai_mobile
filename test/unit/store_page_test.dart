@@ -140,11 +140,11 @@ void main() {
             category: 'divan',
             nameUz: 'D',
             footprintW: 220,
-            footprintD: 90.5,
+            footprintD: 90.55,
             heightCm: 80,
           ),
         ),
-        '220 × 90.5 × 80',
+        '220 × 90.55 × 80',
       );
     });
 

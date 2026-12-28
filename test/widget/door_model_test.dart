@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import '../support/sample_model.dart';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +14,14 @@ import 'package:tamir_uy_mobile_flutter/repositories/business_repository.dart';
 import 'package:tamir_uy_mobile_flutter/screens/business/add_product_screen.dart';
 import 'package:tamir_uy_mobile_flutter/services/api_client.dart';
 
+class _OversizedFile extends XFile {
+  _OversizedFile() : super('large.glb');
+  @override
+  Future<int> length() async => 52428801;
+  @override
+  Future<Uint8List> readAsBytes() => throw StateError('Must reject before reading');
+}
+
 class _Upload implements HttpClientAdapter {
   final requests = <RequestOptions>[];
 
@@ -22,6 +32,18 @@ class _Upload implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     requests.add(options);
+    if (options.path.endsWith('/models/from-photo/glb')) {
+      return ResponseBody.fromBytes(sampleModel(), 200);
+    }
+    if (options.path.endsWith('/models/from-photo') || options.path.endsWith('/jobs/test')) {
+      return ResponseBody.fromString(
+        '{"job_id":"test","status":"SUCCESS","result":{"status":"ok","key":"mock"}}',
+        200,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
+    }
     return ResponseBody.fromString(
       '{"id":"door","name_uz":"Classic","category":"eshik","status":"pending"}',
       201,
@@ -36,35 +58,18 @@ class _Upload implements HttpClientAdapter {
 }
 
 void main() {
-  testWidgets(
-    'door upload checks the GLB and posts a wall leaf directly for review',
-    (t) async {
+  for (final mode in ['door', 'file', 'photo']) {
+    final door = mode == 'door';
+    final photo = mode == 'photo';
+    testWidgets('seller 3D model flow: $mode', (t) async {
       await t.binding.setSurfaceSize(const Size(520, 3200));
       addTearDown(() => t.binding.setSurfaceSize(null));
       final upload = _Upload();
-      final client = ApiClient(
-        baseUrl: 'http://test.local/api/v1',
-        appVersion: () async => '1.0.0',
-      );
+      final client = ApiClient(baseUrl: 'http://test.local/api/v1', appVersion: () async => '1.0.0');
       client.httpDioForTest.httpClientAdapter = upload;
-      final glb = Uint8List.fromList([
-        ...'glTF'.codeUnits,
-        2,
-        0,
-        0,
-        0,
-        48,
-        0,
-        0,
-        0,
-        28,
-        0,
-        0,
-        0,
-        ...'JSON'.codeUnits,
-        ...'{"asset":{"version":"2.0"}} '.codeUnits,
-      ]);
+      final glb = sampleModel();
       var valid = false;
+      var oversized = true;
       final router = GoRouter(
         initialLocation: '/new',
         routes: [
@@ -75,10 +80,10 @@ void main() {
               GoRoute(
                 path: 'new',
                 builder: (_, _) => AddProductScreen(
-                  pickDoor: () async => XFile.fromData(
-                    valid ? glb : Uint8List(48),
-                    path: 'leaf.glb',
-                  ),
+                  pickPhoto: (_) async =>
+                      XFile.fromData(Uint8List.fromList([1, 2, 3]), path: 'assets/images/2.0x/google_g.png'),
+                  pickModel: () async =>
+                      oversized ? _OversizedFile() : XFile.fromData(valid ? glb : Uint8List(48), path: 'leaf.glb'),
                 ),
               ),
             ],
@@ -88,11 +93,7 @@ void main() {
       addTearDown(router.dispose);
       await t.pumpWidget(
         ProviderScope(
-          overrides: [
-            businessRepositoryProvider.overrideWithValue(
-              BusinessRepository(client),
-            ),
-          ],
+          overrides: [businessRepositoryProvider.overrideWithValue(BusinessRepository(client))],
           child: MaterialApp.router(
             routerConfig: router,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -102,17 +103,35 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      await t.tap(find.text('3D eshiklar'));
+      await t.tap(find.text(door ? '3D eshiklar' : 'Stol'));
       await t.pumpAndSettle();
-      expect(find.text('Polda'), findsNothing);
-      await t.tap(find.text('.glb fayl tanlash'));
-      await t.pumpAndSettle();
-      expect(find.textContaining('GLB 2.0'), findsOneWidget);
-      valid = true;
-      await t.tap(find.text('.glb fayl tanlash'));
-      await t.pumpAndSettle();
-      expect(find.text('leaf.glb'), findsOneWidget);
-      final submit = find.text('Eshikni tekshiruvga yuborish');
+      if (photo) {
+        await t.tap(find.byIcon(Icons.photo_library_outlined));
+        await t.pumpAndSettle();
+      } else {
+        if (!door) await t.tap(find.text('Tayyor GLB'));
+        await t.pumpAndSettle();
+        if (door) expect(find.text('Polda'), findsNothing);
+        await t.tap(find.text('.glb fayl tanlash'));
+        await t.pumpAndSettle();
+        expect(find.textContaining('GLB fayli 50 MB'), findsOneWidget);
+        expect(upload.requests, isEmpty);
+        oversized = false;
+        await t.tap(find.text('.glb fayl tanlash'));
+        await t.pumpAndSettle();
+        expect(find.textContaining(door ? 'GLB 2.0 formatidagi' : 'Geometriyasi'), findsOneWidget);
+        valid = true;
+        await t.tap(find.text('.glb fayl tanlash'));
+        await t.pumpAndSettle();
+        expect(find.text('leaf.glb'), findsOneWidget);
+      }
+      final submit = find.text(
+        photo
+            ? "3D model yaratish va qo'shish"
+            : door
+            ? 'Eshikni tekshiruvga yuborish'
+            : 'Modelni tekshiruvga yuborish',
+      );
       await t.tap(submit);
       await t.pumpAndSettle();
       expect(upload.requests, isEmpty);
@@ -124,31 +143,36 @@ void main() {
       }
       await t.pump();
       expect(sizeError, findsNothing);
-      await t.tap(find.text('0°'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('90°').last);
-      await t.pumpAndSettle();
+      if (!photo) {
+        await t.tap(find.text('0°'));
+        await t.pumpAndSettle();
+        await t.tap(find.text('90°').last);
+        await t.pumpAndSettle();
+      }
       await t.tap(submit);
       await t.pumpAndSettle(
         const Duration(milliseconds: 100),
         EnginePhase.sendSemanticsUpdate,
         const Duration(seconds: 10),
       );
-      final request = upload.requests.single;
+      if (photo) {
+        expect(upload.requests.map((e) => e.path.split('/').last), ['from-photo', 'test', 'glb', 'furniture']);
+      }
+      final request = photo ? upload.requests.last : upload.requests.single;
       expect(request.method, 'POST');
       expect(request.path, endsWith('/seller/furniture'));
       final data = request.data as FormData;
-      expect(data.files.single.value.filename, 'model.glb');
+      expect(data.files.first.value.filename, 'model.glb');
       expect(Map.fromEntries(data.fields), {
         'name_uz': 'Classic',
-        'category': 'eshik',
-        'placement': 'devor',
+        'category': door ? 'eshik' : 'stol',
+        'placement': door ? 'devor' : 'pol',
         'footprint_w': '90.0',
-        'footprint_d': '4.5',
-        'height_cm': '210.0',
-        'model_yaw': '90',
+        'footprint_d': door ? '4.5' : '210.0',
+        'height_cm': door ? '210.0' : '4.5',
+        if (!photo) 'model_yaw': '90',
       });
       expect(find.byType(AddProductScreen), findsNothing);
-    },
-  );
+    });
+  }
 }

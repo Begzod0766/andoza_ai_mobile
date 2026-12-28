@@ -3142,6 +3142,90 @@ abstract class AppLocalizations {
   /// **'{width} sm × {length} m'**
   String wallpaperSize(String width, String length);
 
+  /// No description provided for @furnitureTypeRug.
+  ///
+  /// In uz, this message translates to:
+  /// **'Gilam'**
+  String get furnitureTypeRug;
+
+  /// No description provided for @furnitureTypeCurtain.
+  ///
+  /// In uz, this message translates to:
+  /// **'Parda'**
+  String get furnitureTypeCurtain;
+
+  /// No description provided for @furnitureTypeAppliance.
+  ///
+  /// In uz, this message translates to:
+  /// **'Maishiy texnika'**
+  String get furnitureTypeAppliance;
+
+  /// No description provided for @furnitureTypeDecor.
+  ///
+  /// In uz, this message translates to:
+  /// **'Dekor'**
+  String get furnitureTypeDecor;
+
+  /// No description provided for @modelPhotoMode.
+  ///
+  /// In uz, this message translates to:
+  /// **'Rasmdan 3D yaratish'**
+  String get modelPhotoMode;
+
+  /// No description provided for @modelFileMode.
+  ///
+  /// In uz, this message translates to:
+  /// **'Tayyor GLB'**
+  String get modelFileMode;
+
+  /// No description provided for @modelDepth.
+  ///
+  /// In uz, this message translates to:
+  /// **'Chuqurligi (sm)'**
+  String get modelDepth;
+
+  /// No description provided for @modelSizeError.
+  ///
+  /// In uz, this message translates to:
+  /// **'O‘lchamlarni santimetrda kiriting. Eni va chuqurligi 0,01–2000 sm, balandligi 0,01–1000 sm. Kasr qismida ko‘pi bilan 2 raqam.'**
+  String get modelSizeError;
+
+  /// No description provided for @modelTooLarge.
+  ///
+  /// In uz, this message translates to:
+  /// **'GLB fayli 50 MB dan oshmasligi kerak.'**
+  String get modelTooLarge;
+
+  /// No description provided for @modelInvalid.
+  ///
+  /// In uz, this message translates to:
+  /// **'Geometriyasi mavjud GLB 2.0 faylini tanlang.'**
+  String get modelInvalid;
+
+  /// No description provided for @modelUploadFailed.
+  ///
+  /// In uz, this message translates to:
+  /// **'Model yuklanmadi. Fayl va internet aloqasini tekshiring.'**
+  String get modelUploadFailed;
+
+  /// No description provided for @modelSubmit.
+  ///
+  /// In uz, this message translates to:
+  /// **'Modelni tekshiruvga yuborish'**
+  String get modelSubmit;
+
+  /// No description provided for @modelNotSupported.
+  ///
+  /// In uz, this message translates to:
+  /// **'Server hozircha bu turdagi modelni qabul qilmaydi. Keyinroq qayta urinib ko‘ring.'**
+  String get modelNotSupported;
+
+  /// No description provided for @modelGlbHint.
+  ///
+  /// In uz, this message translates to:
+  /// **'GLB 2.0, 50 MB gacha. Model AI orqali qayta yaratilmaydi.'**
+  String get modelGlbHint;
+
   /// Seller 3D door form — 3D doors
   ///
   /// In uz, this message translates to:
@@ -3193,7 +3277,7 @@ abstract class AppLocalizations {
   /// Seller 3D door form — Enter door width, height and thickness in centimetres.
   ///
   /// In uz, this message translates to:
-  /// **'Eshikning eni, balandligi va qalinligini santimetrda kiriting.'**
+  /// **'O‘lchamlarni santimetrda kiriting. Eni va qalinligi 0,01–2000 sm, balandligi 0,01–1000 sm. Kasr qismida ko‘pi bilan 2 raqam.'**
   String get doorModelSizeError;
 
   /// Seller 3D door form — Submit door for review

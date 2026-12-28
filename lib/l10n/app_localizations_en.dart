@@ -1721,6 +1721,52 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get furnitureTypeRug => 'Rug';
+
+  @override
+  String get furnitureTypeCurtain => 'Curtains';
+
+  @override
+  String get furnitureTypeAppliance => 'Home appliances';
+
+  @override
+  String get furnitureTypeDecor => 'Decor';
+
+  @override
+  String get modelPhotoMode => 'Create 3D from photos';
+
+  @override
+  String get modelFileMode => 'Upload GLB';
+
+  @override
+  String get modelDepth => 'Depth (cm)';
+
+  @override
+  String get modelSizeError =>
+      'Enter dimensions in centimetres with up to two decimal places. Width and depth 0.01–2000 cm, height 0.01–1000 cm.';
+
+  @override
+  String get modelTooLarge => 'The GLB file must be 50 MB or smaller.';
+
+  @override
+  String get modelInvalid => 'Choose a GLB 2.0 file containing geometry.';
+
+  @override
+  String get modelUploadFailed =>
+      'Upload failed. Check the model file and your connection.';
+
+  @override
+  String get modelSubmit => 'Submit model for review';
+
+  @override
+  String get modelNotSupported =>
+      'The server does not support this category yet. Try again later.';
+
+  @override
+  String get modelGlbHint =>
+      'GLB 2.0 up to 50 MB. Uploaded directly without AI generation.';
+
+  @override
   String get doorModelType => '3D doors';
 
   @override
@@ -1747,7 +1793,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doorModelSizeError =>
-      'Enter door width, height and thickness in centimetres.';
+      'Enter dimensions in centimetres with up to two decimal places. Width and thickness 0.01–2000 cm, height 0.01–1000 cm.';
 
   @override
   String get doorModelSubmit => 'Submit door for review';

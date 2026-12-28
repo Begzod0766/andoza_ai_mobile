@@ -598,7 +598,7 @@ as int,
 /// @nodoc
 mixin _$Furniture {
 
- String get id;@JsonKey(name: 'store_id') String? get storeId;@JsonKey(name: 'store_name') String? get storeName; String get category;@JsonKey(name: 'name_uz') String get nameUz;@JsonKey(name: 'price_uzs') int? get priceUzs;@JsonKey(name: 'price_estimated') bool get priceEstimated;@JsonKey(name: 'glb_url') String? get glbUrl;@JsonKey(name: 'thumbnail_url') String? get thumbnailUrl;@JsonKey(name: 'footprint_w') double? get footprintW;@JsonKey(name: 'footprint_d') double? get footprintD;@JsonKey(name: 'height_cm') double? get heightCm;
+ String get id;@JsonKey(name: 'store_id') String? get storeId;@JsonKey(name: 'store_name') String? get storeName; String get category;@JsonKey(name: 'name_uz') String get nameUz;@JsonKey(name: 'price_uzs') int? get priceUzs;@JsonKey(name: 'price_estimated') bool get priceEstimated;@JsonKey(name: 'glb_url') String? get glbUrl;@JsonKey(name: 'thumbnail_url') String? get thumbnailUrl;@JsonKey(name: 'footprint_w') double? get footprintW;@JsonKey(name: 'footprint_d') double? get footprintD;@JsonKey(name: 'height_cm') double? get heightCm;@JsonKey(name: 'exact_size') bool get exactSize;
 /// Create a copy of Furniture
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -612,20 +612,20 @@ $FurnitureCopyWith<Furniture> get copyWith => _$FurnitureCopyWithImpl<Furniture>
 @override
 bool operator ==(Object other) {
   final _this = this as Furniture;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Furniture&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.storeId, _this.storeId) || other.storeId == _this.storeId)&&(identical(other.storeName, _this.storeName) || other.storeName == _this.storeName)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.nameUz, _this.nameUz) || other.nameUz == _this.nameUz)&&(identical(other.priceUzs, _this.priceUzs) || other.priceUzs == _this.priceUzs)&&(identical(other.priceEstimated, _this.priceEstimated) || other.priceEstimated == _this.priceEstimated)&&(identical(other.glbUrl, _this.glbUrl) || other.glbUrl == _this.glbUrl)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.footprintW, _this.footprintW) || other.footprintW == _this.footprintW)&&(identical(other.footprintD, _this.footprintD) || other.footprintD == _this.footprintD)&&(identical(other.heightCm, _this.heightCm) || other.heightCm == _this.heightCm));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Furniture&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.storeId, _this.storeId) || other.storeId == _this.storeId)&&(identical(other.storeName, _this.storeName) || other.storeName == _this.storeName)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.nameUz, _this.nameUz) || other.nameUz == _this.nameUz)&&(identical(other.priceUzs, _this.priceUzs) || other.priceUzs == _this.priceUzs)&&(identical(other.priceEstimated, _this.priceEstimated) || other.priceEstimated == _this.priceEstimated)&&(identical(other.glbUrl, _this.glbUrl) || other.glbUrl == _this.glbUrl)&&(identical(other.thumbnailUrl, _this.thumbnailUrl) || other.thumbnailUrl == _this.thumbnailUrl)&&(identical(other.footprintW, _this.footprintW) || other.footprintW == _this.footprintW)&&(identical(other.footprintD, _this.footprintD) || other.footprintD == _this.footprintD)&&(identical(other.heightCm, _this.heightCm) || other.heightCm == _this.heightCm)&&(identical(other.exactSize, _this.exactSize) || other.exactSize == _this.exactSize));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Furniture;
-  return Object.hash(runtimeType,_this.id,_this.storeId,_this.storeName,_this.category,_this.nameUz,_this.priceUzs,_this.priceEstimated,_this.glbUrl,_this.thumbnailUrl,_this.footprintW,_this.footprintD,_this.heightCm);
+  return Object.hash(runtimeType,_this.id,_this.storeId,_this.storeName,_this.category,_this.nameUz,_this.priceUzs,_this.priceEstimated,_this.glbUrl,_this.thumbnailUrl,_this.footprintW,_this.footprintD,_this.heightCm,_this.exactSize);
 }
 
 @override
 String toString() {
   final _this = this as Furniture;
-  return 'Furniture(id: ${_this.id}, storeId: ${_this.storeId}, storeName: ${_this.storeName}, category: ${_this.category}, nameUz: ${_this.nameUz}, priceUzs: ${_this.priceUzs}, priceEstimated: ${_this.priceEstimated}, glbUrl: ${_this.glbUrl}, thumbnailUrl: ${_this.thumbnailUrl}, footprintW: ${_this.footprintW}, footprintD: ${_this.footprintD}, heightCm: ${_this.heightCm})';
+  return 'Furniture(id: ${_this.id}, storeId: ${_this.storeId}, storeName: ${_this.storeName}, category: ${_this.category}, nameUz: ${_this.nameUz}, priceUzs: ${_this.priceUzs}, priceEstimated: ${_this.priceEstimated}, glbUrl: ${_this.glbUrl}, thumbnailUrl: ${_this.thumbnailUrl}, footprintW: ${_this.footprintW}, footprintD: ${_this.footprintD}, heightCm: ${_this.heightCm}, exactSize: ${_this.exactSize})';
 }
 
 
@@ -636,7 +636,7 @@ abstract mixin class $FurnitureCopyWith<$Res>  {
   factory $FurnitureCopyWith(Furniture value, $Res Function(Furniture) _then) = _$FurnitureCopyWithImpl;
 @useResult
 $Res call({
- String id,@JsonKey(name: 'store_id') String? storeId,@JsonKey(name: 'store_name') String? storeName, String category,@JsonKey(name: 'name_uz') String nameUz,@JsonKey(name: 'price_uzs') int? priceUzs,@JsonKey(name: 'price_estimated') bool priceEstimated,@JsonKey(name: 'glb_url') String? glbUrl,@JsonKey(name: 'thumbnail_url') String? thumbnailUrl,@JsonKey(name: 'footprint_w') double? footprintW,@JsonKey(name: 'footprint_d') double? footprintD,@JsonKey(name: 'height_cm') double? heightCm
+ String id,@JsonKey(name: 'store_id') String? storeId,@JsonKey(name: 'store_name') String? storeName, String category,@JsonKey(name: 'name_uz') String nameUz,@JsonKey(name: 'price_uzs') int? priceUzs,@JsonKey(name: 'price_estimated') bool priceEstimated,@JsonKey(name: 'glb_url') String? glbUrl,@JsonKey(name: 'thumbnail_url') String? thumbnailUrl,@JsonKey(name: 'footprint_w') double? footprintW,@JsonKey(name: 'footprint_d') double? footprintD,@JsonKey(name: 'height_cm') double? heightCm,@JsonKey(name: 'exact_size') bool exactSize
 });
 
 
@@ -653,7 +653,7 @@ class _$FurnitureCopyWithImpl<$Res>
 
 /// Create a copy of Furniture
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? storeId = freezed,Object? storeName = freezed,Object? category = null,Object? nameUz = null,Object? priceUzs = freezed,Object? priceEstimated = null,Object? glbUrl = freezed,Object? thumbnailUrl = freezed,Object? footprintW = freezed,Object? footprintD = freezed,Object? heightCm = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? storeId = freezed,Object? storeName = freezed,Object? category = null,Object? nameUz = null,Object? priceUzs = freezed,Object? priceEstimated = null,Object? glbUrl = freezed,Object? thumbnailUrl = freezed,Object? footprintW = freezed,Object? footprintD = freezed,Object? heightCm = freezed,Object? exactSize = null,}) {
   return _then(Furniture(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,storeId: freezed == storeId ? _self.storeId : storeId // ignore: cast_nullable_to_non_nullable
@@ -667,7 +667,8 @@ as String?,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnai
 as String?,footprintW: freezed == footprintW ? _self.footprintW : footprintW // ignore: cast_nullable_to_non_nullable
 as double?,footprintD: freezed == footprintD ? _self.footprintD : footprintD // ignore: cast_nullable_to_non_nullable
 as double?,heightCm: freezed == heightCm ? _self.heightCm : heightCm // ignore: cast_nullable_to_non_nullable
-as double?,
+as double?,exactSize: null == exactSize ? _self.exactSize : exactSize // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -752,10 +753,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'store_id')  String? storeId, @JsonKey(name: 'store_name')  String? storeName,  String category, @JsonKey(name: 'name_uz')  String nameUz, @JsonKey(name: 'price_uzs')  int? priceUzs, @JsonKey(name: 'price_estimated')  bool priceEstimated, @JsonKey(name: 'glb_url')  String? glbUrl, @JsonKey(name: 'thumbnail_url')  String? thumbnailUrl, @JsonKey(name: 'footprint_w')  double? footprintW, @JsonKey(name: 'footprint_d')  double? footprintD, @JsonKey(name: 'height_cm')  double? heightCm)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'store_id')  String? storeId, @JsonKey(name: 'store_name')  String? storeName,  String category, @JsonKey(name: 'name_uz')  String nameUz, @JsonKey(name: 'price_uzs')  int? priceUzs, @JsonKey(name: 'price_estimated')  bool priceEstimated, @JsonKey(name: 'glb_url')  String? glbUrl, @JsonKey(name: 'thumbnail_url')  String? thumbnailUrl, @JsonKey(name: 'footprint_w')  double? footprintW, @JsonKey(name: 'footprint_d')  double? footprintD, @JsonKey(name: 'height_cm')  double? heightCm, @JsonKey(name: 'exact_size')  bool exactSize)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Furniture() when $default != null:
-return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.nameUz,_that.priceUzs,_that.priceEstimated,_that.glbUrl,_that.thumbnailUrl,_that.footprintW,_that.footprintD,_that.heightCm);case _:
+return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.nameUz,_that.priceUzs,_that.priceEstimated,_that.glbUrl,_that.thumbnailUrl,_that.footprintW,_that.footprintD,_that.heightCm,_that.exactSize);case _:
   return orElse();
 
 }
@@ -773,10 +774,10 @@ return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.name
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'store_id')  String? storeId, @JsonKey(name: 'store_name')  String? storeName,  String category, @JsonKey(name: 'name_uz')  String nameUz, @JsonKey(name: 'price_uzs')  int? priceUzs, @JsonKey(name: 'price_estimated')  bool priceEstimated, @JsonKey(name: 'glb_url')  String? glbUrl, @JsonKey(name: 'thumbnail_url')  String? thumbnailUrl, @JsonKey(name: 'footprint_w')  double? footprintW, @JsonKey(name: 'footprint_d')  double? footprintD, @JsonKey(name: 'height_cm')  double? heightCm)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id, @JsonKey(name: 'store_id')  String? storeId, @JsonKey(name: 'store_name')  String? storeName,  String category, @JsonKey(name: 'name_uz')  String nameUz, @JsonKey(name: 'price_uzs')  int? priceUzs, @JsonKey(name: 'price_estimated')  bool priceEstimated, @JsonKey(name: 'glb_url')  String? glbUrl, @JsonKey(name: 'thumbnail_url')  String? thumbnailUrl, @JsonKey(name: 'footprint_w')  double? footprintW, @JsonKey(name: 'footprint_d')  double? footprintD, @JsonKey(name: 'height_cm')  double? heightCm, @JsonKey(name: 'exact_size')  bool exactSize)  $default,) {final _that = this;
 switch (_that) {
 case _Furniture():
-return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.nameUz,_that.priceUzs,_that.priceEstimated,_that.glbUrl,_that.thumbnailUrl,_that.footprintW,_that.footprintD,_that.heightCm);case _:
+return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.nameUz,_that.priceUzs,_that.priceEstimated,_that.glbUrl,_that.thumbnailUrl,_that.footprintW,_that.footprintD,_that.heightCm,_that.exactSize);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -793,10 +794,10 @@ return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.name
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'store_id')  String? storeId, @JsonKey(name: 'store_name')  String? storeName,  String category, @JsonKey(name: 'name_uz')  String nameUz, @JsonKey(name: 'price_uzs')  int? priceUzs, @JsonKey(name: 'price_estimated')  bool priceEstimated, @JsonKey(name: 'glb_url')  String? glbUrl, @JsonKey(name: 'thumbnail_url')  String? thumbnailUrl, @JsonKey(name: 'footprint_w')  double? footprintW, @JsonKey(name: 'footprint_d')  double? footprintD, @JsonKey(name: 'height_cm')  double? heightCm)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id, @JsonKey(name: 'store_id')  String? storeId, @JsonKey(name: 'store_name')  String? storeName,  String category, @JsonKey(name: 'name_uz')  String nameUz, @JsonKey(name: 'price_uzs')  int? priceUzs, @JsonKey(name: 'price_estimated')  bool priceEstimated, @JsonKey(name: 'glb_url')  String? glbUrl, @JsonKey(name: 'thumbnail_url')  String? thumbnailUrl, @JsonKey(name: 'footprint_w')  double? footprintW, @JsonKey(name: 'footprint_d')  double? footprintD, @JsonKey(name: 'height_cm')  double? heightCm, @JsonKey(name: 'exact_size')  bool exactSize)?  $default,) {final _that = this;
 switch (_that) {
 case _Furniture() when $default != null:
-return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.nameUz,_that.priceUzs,_that.priceEstimated,_that.glbUrl,_that.thumbnailUrl,_that.footprintW,_that.footprintD,_that.heightCm);case _:
+return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.nameUz,_that.priceUzs,_that.priceEstimated,_that.glbUrl,_that.thumbnailUrl,_that.footprintW,_that.footprintD,_that.heightCm,_that.exactSize);case _:
   return null;
 
 }
@@ -808,7 +809,7 @@ return $default(_that.id,_that.storeId,_that.storeName,_that.category,_that.name
 @JsonSerializable()
 
 class _Furniture implements Furniture {
-  const _Furniture({required this.id, @JsonKey(name: 'store_id') this.storeId, @JsonKey(name: 'store_name') this.storeName, required this.category, @JsonKey(name: 'name_uz') required this.nameUz, @JsonKey(name: 'price_uzs') this.priceUzs, @JsonKey(name: 'price_estimated') this.priceEstimated = false, @JsonKey(name: 'glb_url') this.glbUrl, @JsonKey(name: 'thumbnail_url') this.thumbnailUrl, @JsonKey(name: 'footprint_w') this.footprintW, @JsonKey(name: 'footprint_d') this.footprintD, @JsonKey(name: 'height_cm') this.heightCm});
+  const _Furniture({required this.id, @JsonKey(name: 'store_id') this.storeId, @JsonKey(name: 'store_name') this.storeName, required this.category, @JsonKey(name: 'name_uz') required this.nameUz, @JsonKey(name: 'price_uzs') this.priceUzs, @JsonKey(name: 'price_estimated') this.priceEstimated = false, @JsonKey(name: 'glb_url') this.glbUrl, @JsonKey(name: 'thumbnail_url') this.thumbnailUrl, @JsonKey(name: 'footprint_w') this.footprintW, @JsonKey(name: 'footprint_d') this.footprintD, @JsonKey(name: 'height_cm') this.heightCm, @JsonKey(name: 'exact_size') this.exactSize = false});
   factory _Furniture.fromJson(Map<String, dynamic> json) => _$FurnitureFromJson(json);
 
 @override final  String id;
@@ -823,6 +824,7 @@ class _Furniture implements Furniture {
 @override@JsonKey(name: 'footprint_w') final  double? footprintW;
 @override@JsonKey(name: 'footprint_d') final  double? footprintD;
 @override@JsonKey(name: 'height_cm') final  double? heightCm;
+@override@JsonKey(name: 'exact_size') final  bool exactSize;
 
 /// Create a copy of Furniture
 /// with the given fields replaced by the non-null parameter values.
@@ -837,18 +839,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Furniture&&(identical(other.id, id) || other.id == id)&&(identical(other.storeId, storeId) || other.storeId == storeId)&&(identical(other.storeName, storeName) || other.storeName == storeName)&&(identical(other.category, category) || other.category == category)&&(identical(other.nameUz, nameUz) || other.nameUz == nameUz)&&(identical(other.priceUzs, priceUzs) || other.priceUzs == priceUzs)&&(identical(other.priceEstimated, priceEstimated) || other.priceEstimated == priceEstimated)&&(identical(other.glbUrl, glbUrl) || other.glbUrl == glbUrl)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.footprintW, footprintW) || other.footprintW == footprintW)&&(identical(other.footprintD, footprintD) || other.footprintD == footprintD)&&(identical(other.heightCm, heightCm) || other.heightCm == heightCm));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Furniture&&(identical(other.id, id) || other.id == id)&&(identical(other.storeId, storeId) || other.storeId == storeId)&&(identical(other.storeName, storeName) || other.storeName == storeName)&&(identical(other.category, category) || other.category == category)&&(identical(other.nameUz, nameUz) || other.nameUz == nameUz)&&(identical(other.priceUzs, priceUzs) || other.priceUzs == priceUzs)&&(identical(other.priceEstimated, priceEstimated) || other.priceEstimated == priceEstimated)&&(identical(other.glbUrl, glbUrl) || other.glbUrl == glbUrl)&&(identical(other.thumbnailUrl, thumbnailUrl) || other.thumbnailUrl == thumbnailUrl)&&(identical(other.footprintW, footprintW) || other.footprintW == footprintW)&&(identical(other.footprintD, footprintD) || other.footprintD == footprintD)&&(identical(other.heightCm, heightCm) || other.heightCm == heightCm)&&(identical(other.exactSize, exactSize) || other.exactSize == exactSize));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,storeId,storeName,category,nameUz,priceUzs,priceEstimated,glbUrl,thumbnailUrl,footprintW,footprintD,heightCm);
+    return Object.hash(runtimeType,id,storeId,storeName,category,nameUz,priceUzs,priceEstimated,glbUrl,thumbnailUrl,footprintW,footprintD,heightCm,exactSize);
 }
 
 @override
 String toString() {
-    return 'Furniture(id: $id, storeId: $storeId, storeName: $storeName, category: $category, nameUz: $nameUz, priceUzs: $priceUzs, priceEstimated: $priceEstimated, glbUrl: $glbUrl, thumbnailUrl: $thumbnailUrl, footprintW: $footprintW, footprintD: $footprintD, heightCm: $heightCm)';
+    return 'Furniture(id: $id, storeId: $storeId, storeName: $storeName, category: $category, nameUz: $nameUz, priceUzs: $priceUzs, priceEstimated: $priceEstimated, glbUrl: $glbUrl, thumbnailUrl: $thumbnailUrl, footprintW: $footprintW, footprintD: $footprintD, heightCm: $heightCm, exactSize: $exactSize)';
 }
 
 
@@ -859,7 +861,7 @@ abstract mixin class _$FurnitureCopyWith<$Res> implements $FurnitureCopyWith<$Re
   factory _$FurnitureCopyWith(_Furniture value, $Res Function(_Furniture) _then) = __$FurnitureCopyWithImpl;
 @override @useResult
 $Res call({
- String id,@JsonKey(name: 'store_id') String? storeId,@JsonKey(name: 'store_name') String? storeName, String category,@JsonKey(name: 'name_uz') String nameUz,@JsonKey(name: 'price_uzs') int? priceUzs,@JsonKey(name: 'price_estimated') bool priceEstimated,@JsonKey(name: 'glb_url') String? glbUrl,@JsonKey(name: 'thumbnail_url') String? thumbnailUrl,@JsonKey(name: 'footprint_w') double? footprintW,@JsonKey(name: 'footprint_d') double? footprintD,@JsonKey(name: 'height_cm') double? heightCm
+ String id,@JsonKey(name: 'store_id') String? storeId,@JsonKey(name: 'store_name') String? storeName, String category,@JsonKey(name: 'name_uz') String nameUz,@JsonKey(name: 'price_uzs') int? priceUzs,@JsonKey(name: 'price_estimated') bool priceEstimated,@JsonKey(name: 'glb_url') String? glbUrl,@JsonKey(name: 'thumbnail_url') String? thumbnailUrl,@JsonKey(name: 'footprint_w') double? footprintW,@JsonKey(name: 'footprint_d') double? footprintD,@JsonKey(name: 'height_cm') double? heightCm,@JsonKey(name: 'exact_size') bool exactSize
 });
 
 
@@ -876,7 +878,7 @@ class __$FurnitureCopyWithImpl<$Res>
 
 /// Create a copy of Furniture
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? storeId = freezed,Object? storeName = freezed,Object? category = null,Object? nameUz = null,Object? priceUzs = freezed,Object? priceEstimated = null,Object? glbUrl = freezed,Object? thumbnailUrl = freezed,Object? footprintW = freezed,Object? footprintD = freezed,Object? heightCm = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? storeId = freezed,Object? storeName = freezed,Object? category = null,Object? nameUz = null,Object? priceUzs = freezed,Object? priceEstimated = null,Object? glbUrl = freezed,Object? thumbnailUrl = freezed,Object? footprintW = freezed,Object? footprintD = freezed,Object? heightCm = freezed,Object? exactSize = null,}) {
   return _then(_Furniture(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,storeId: freezed == storeId ? _self.storeId : storeId // ignore: cast_nullable_to_non_nullable
@@ -890,7 +892,8 @@ as String?,thumbnailUrl: freezed == thumbnailUrl ? _self.thumbnailUrl : thumbnai
 as String?,footprintW: freezed == footprintW ? _self.footprintW : footprintW // ignore: cast_nullable_to_non_nullable
 as double?,footprintD: freezed == footprintD ? _self.footprintD : footprintD // ignore: cast_nullable_to_non_nullable
 as double?,heightCm: freezed == heightCm ? _self.heightCm : heightCm // ignore: cast_nullable_to_non_nullable
-as double?,
+as double?,exactSize: null == exactSize ? _self.exactSize : exactSize // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

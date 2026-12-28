@@ -397,7 +397,7 @@ class _FurnitureMatches extends ConsumerWidget {
       children: [
         Text(l10n.shopFurnitureSection, style: DesignTokens.subtitle2),
         const SizedBox(height: DesignTokens.spacingSm),
-        FurnitureList(items: items),
+        FurnitureFilter(items: items, builder: (filtered) => FurnitureList(items: filtered)),
         const SizedBox(height: DesignTokens.spacingLg),
         Text(l10n.shopMaterials, style: DesignTokens.subtitle2),
         const SizedBox(height: DesignTokens.spacingSm),

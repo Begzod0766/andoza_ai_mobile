@@ -197,8 +197,10 @@ class ShopProduct {
     this.thumbnailUrl,
     this.moderationNote,
     this.styles = const [],
+    this.footprintW, this.footprintD, this.heightCm,
   });
 
+  final double? footprintW, footprintD, heightCm;
   final String id;
   final String name;
   final String category;
@@ -212,6 +214,9 @@ class ShopProduct {
   final String? moderationNote;
 
   factory ShopProduct.fromJson(Map<String, dynamic> json) => ShopProduct(
+        footprintW: (json['footprint_w'] as num?)?.toDouble(),
+        footprintD: (json['footprint_d'] as num?)?.toDouble(),
+        heightCm: (json['height_cm'] as num?)?.toDouble(),
         id: json['id'] as String,
         name: json['name_uz'] as String,
         category: json['category'] as String,

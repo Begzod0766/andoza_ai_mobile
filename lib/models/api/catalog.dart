@@ -60,6 +60,7 @@ abstract class Furniture with _$Furniture {
     @JsonKey(name: 'footprint_w') double? footprintW,
     @JsonKey(name: 'footprint_d') double? footprintD,
     @JsonKey(name: 'height_cm') double? heightCm,
+    @JsonKey(name: 'exact_size') @Default(false) bool exactSize,
   }) = _Furniture;
 
   factory Furniture.fromJson(Map<String, dynamic> json) =>

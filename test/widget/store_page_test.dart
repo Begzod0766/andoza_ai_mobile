@@ -172,6 +172,22 @@ Future<List<Uri>> _pump(
 }
 
 void main() {
+  testWidgets('320px store filters the four seller categories without losing products', (tester) async {
+    await _pump(tester,'/shop/store/s1',width:320,storeFurniture:[
+      for(final code in ['gilam','parda','maishiy_texnika','dekor'])
+        Furniture(id:code,category:code,nameUz:'Item $code'),
+    ]);
+    for(final (label,code) in [('Gilam','gilam'),('Parda','parda'),('Maishiy texnika','maishiy_texnika'),('Dekor','dekor')]){
+      final chip = find.widgetWithText(ChoiceChip,label);
+      await tester.ensureVisible(chip);
+      await tester.pumpAndSettle();
+      await tester.tap(chip);
+      await tester.pumpAndSettle();
+      expect(find.text('Item $code'),findsOneWidget);
+      expect(find.textContaining('Item '),findsOneWidget);
+      expect(tester.takeException(),isNull);
+    }
+  });
   for (final path in ['/shop/furniture/f1', '/shop/store/s1', '/shop/search']) {
     testWidgets('$path at 320 with 200% text', (tester) async {
       final item = _sofa.copyWith(priceEstimated: true);

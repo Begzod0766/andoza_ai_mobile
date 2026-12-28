@@ -65,6 +65,7 @@ _Furniture _$FurnitureFromJson(Map<String, dynamic> json) => _Furniture(
   footprintW: (json['footprint_w'] as num?)?.toDouble(),
   footprintD: (json['footprint_d'] as num?)?.toDouble(),
   heightCm: (json['height_cm'] as num?)?.toDouble(),
+  exactSize: json['exact_size'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$FurnitureToJson(_Furniture instance) =>
@@ -81,6 +82,7 @@ Map<String, dynamic> _$FurnitureToJson(_Furniture instance) =>
       'footprint_w': instance.footprintW,
       'footprint_d': instance.footprintD,
       'height_cm': instance.heightCm,
+      'exact_size': instance.exactSize,
     };
 
 _PaginatedFurniture _$PaginatedFurnitureFromJson(Map<String, dynamic> json) =>

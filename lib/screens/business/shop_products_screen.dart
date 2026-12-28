@@ -18,6 +18,8 @@ import 'add_plumbing_screen.dart' show plumbingKindIcon, plumbingKindTitle, plum
 import 'business_labels.dart';
 import '../../widgets/common/app_image.dart';
 import 'style_chips.dart';
+import 'furniture_types.dart';
+import '../../utils/seller_model.dart';
 
 /// "Mahsulotlarim": the shop's own 3D models in every moderation status, with
 /// the few things an owner may change on a phone — name, price, hiding an
@@ -822,6 +824,14 @@ class _ProductTile extends ConsumerWidget {
                   children: [
                     Text(product.name,
                         maxLines: 1, overflow: TextOverflow.ellipsis, style: DesignTokens.subtitle2),
+                    Text(furnitureTypeLabel(l10n, product.category), style: DesignTokens.caption),
+                    if (product.footprintW != null && product.footprintD != null && product.heightCm != null)
+                      Text(
+                        l10n.furnitureSizeValue(
+                          [product.footprintW!, product.footprintD!, product.heightCm!].map(formatModelCm).join(' × '),
+                        ),
+                        style: DesignTokens.caption,
+                      ),
                     const SizedBox(height: 2),
                     Text(
                       product.priceUzs == null ? l10n.shopProductNoPrice : formatSom(product.priceUzs!, l10n),
@@ -868,6 +878,11 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
   final repo = ref.read(businessRepositoryProvider);
   final name = TextEditingController(text: product.name);
   final price = TextEditingController(text: product.priceUzs == null ? '' : formatAmount(product.priceUzs!));
+  final form = GlobalKey<FormState>();
+  final original = [product.footprintW,product.footprintD,product.heightCm];
+  final dimensions = [for(final n in original) n?.toString() ?? ''];
+  bool dimensionsChanged() => dimensions.indexed.any((e)=>e.$2 != (original[e.$1]?.toString() ?? ''));
+  ModelSize? changedSize;
   var styles = product.styles;
   final action = await showModalBottomSheet<String>(
     context: context,
@@ -885,6 +900,7 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(l10n.shopProductEdit, style: DesignTokens.heading3),
+          Text(furnitureTypeLabel(l10n, product.category)),
           const SizedBox(height: DesignTokens.spacingMd),
           TextField(controller: name, decoration: InputDecoration(labelText: l10n.shopProductName)),
           const SizedBox(height: DesignTokens.spacingSm),
@@ -895,6 +911,16 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
             decoration: InputDecoration(labelText: l10n.shopProductPrice),
           ),
           const SizedBox(height: DesignTokens.spacingMd),
+          Form(key: form, child: Column(children: [
+            for(final (i, label) in [l10n.doorModelWidth, product.category == 'eshik' ? l10n.doorModelDepth : l10n.modelDepth, l10n.doorModelHeight].indexed)
+              TextFormField(
+                initialValue: dimensions[i],
+                decoration: InputDecoration(labelText:label,errorMaxLines:4),
+                keyboardType: const TextInputType.numberWithOptions(decimal:true),
+                onChanged:(v) => dimensions[i]=v,
+                validator: (v) => !dimensionsChanged() || parseModelCm(v ?? '',height:i==2)!=null ? null : l10n.modelSizeError,
+              ),
+          ])),
           StatefulBuilder(
             builder: (ctx, setSheet) => StyleChips(
               value: styles,
@@ -903,7 +929,13 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
           ),
           const SizedBox(height: DesignTokens.spacingMd),
           FilledButton(
-              onPressed: () => Navigator.of(ctx).pop('save'), child: Text(l10n.shopProductSave)),
+              onPressed: () {
+                if(!form.currentState!.validate()) return;
+                if(dimensionsChanged()) {
+                  changedSize = modelSize(dimensions[0],dimensions[1],dimensions[2]);
+                }
+                Navigator.of(ctx).pop('save');
+              }, child: Text(l10n.shopProductSave)),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop('delete'),
             style: TextButton.styleFrom(foregroundColor: DesignTokens.errorRed),
@@ -923,6 +955,7 @@ Future<void> showEditProductSheet(BuildContext context, WidgetRef ref, ShopProdu
       ref,
       () => repo.updateProduct(
         product.id,
+        size: changedSize,
         name: newName.isEmpty || newName == product.name ? null : newName,
         priceUzs: newPrice == product.priceUzs ? null : newPrice,
         // Sent only when changed: [] clears them, an absent field leaves them.

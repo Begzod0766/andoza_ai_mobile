@@ -3,8 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart' show openFile;
-import '../../utils/currency.dart';
-import 'business_labels.dart';
+import 'package:flutter/foundation.dart' show compute;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +16,9 @@ import '../../providers/business_provider.dart';
 import '../../services/api_client.dart';
 import '../../widgets/common/unsaved_changes_guard.dart';
 import '../../utils/error_mapper.dart';
+import '../../utils/currency.dart';
+import '../../utils/seller_model.dart';
+import 'business_labels.dart';
 import 'furniture_types.dart';
 import 'style_chips.dart';
 import '../../widgets/common/note_snack_bar.dart';
@@ -25,11 +27,12 @@ import '../../widgets/shop/photo_remove_button.dart';
 
 const _placements = ['pol', 'devor', 'shift'];
 
-/// A ready-made door leaf is uploaded directly. Other models are built from photos.
+/// Doors require a GLB. Other models can also be generated from photos.
 class AddProductScreen extends ConsumerStatefulWidget {
-  const AddProductScreen({super.key, this.pickDoor});
+  const AddProductScreen({super.key, this.pickModel, this.pickPhoto});
 
-  final Future<XFile?> Function()? pickDoor;
+  final Future<XFile?> Function()? pickModel;
+  final Future<XFile?> Function(ImageSource)? pickPhoto;
 
   @override
   ConsumerState<AddProductScreen> createState() => _AddProductScreenState();
@@ -39,43 +42,52 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   final _name = TextEditingController();
   final _price = TextEditingController();
   XFile? _photo;
-  XFile? _doorFile;
+  String? _fileName;
+  Uint8List? _model;
+  bool _fromFile = false;
+  bool _picking = false;
+  bool get _direct => _door || _fromFile;
+  ModelSize? get _size => modelSize(_width.text, _depth.text, _height.text);
   final _width = TextEditingController();
   final _height = TextEditingController();
   final _depth = TextEditingController();
   int _yaw = 0;
   bool get _door => _category == 'eshik';
 
-  double? _cm(TextEditingController field) {
-    final n = double.tryParse(field.text.trim().replaceAll(',', '.'));
-    return n != null && n > 0 && n <= 2000 ? n : null;
-  }
-
-  bool get _validDoorSize => [_width, _height, _depth].every((c) => _cm(c) != null);
-
-  Future<void> _pickDoor() async {
+  Future<void> _pickModel() async {
     final l = AppLocalizations.of(context)!;
+    setState(() => _picking = true);
     try {
-      // Android document providers may report GLB as application/octet-stream.
-      final file = await (widget.pickDoor?.call() ?? openFile());
+      final file = await (widget.pickModel?.call() ?? openFile());
       if (file == null || !mounted) return;
       final length = await file.length();
-      if (!file.name.toLowerCase().endsWith('.glb') || length < 24 || length > 100 * 1024 * 1024) {
-        throw const FormatException();
+      if (length > maxModelBytes) throw const ModelTooLarge();
+      if (!file.name.toLowerCase().endsWith('.glb') || length < 24) throw const FormatException();
+      final bytes = await file.readAsBytes();
+      if (bytes.length > maxModelBytes) throw const ModelTooLarge();
+      final valid = bytes.length < 65536 ? validSellerGlb(bytes) : await compute(validSellerGlb, bytes);
+      if (!valid) throw const FormatException();
+      if (mounted) {
+        setState(() {
+          _model = bytes;
+          _fileName = file.name;
+          _error = null;
+        });
       }
-      final header = ByteData.sublistView(Uint8List.fromList(
-        await file.openRead(0, 20).expand((chunk) => chunk).toList(),
-      ));
-      if (header.getUint32(0, Endian.little) != 0x46546c67 ||
-          header.getUint32(4, Endian.little) != 2 ||
-          header.getUint32(8, Endian.little) != length ||
-          header.getUint32(12, Endian.little) > length - 20 ||
-          header.getUint32(16, Endian.little) != 0x4e4f534a) {
-        throw const FormatException();
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _model = null;
+          _fileName = null;
+          _error = e is ModelTooLarge
+              ? l.modelTooLarge
+              : _door
+              ? l.doorModelInvalid
+              : l.modelInvalid;
+        });
       }
-      if (mounted) setState(() { _doorFile = file; _error = null; });
-    } catch (_) {
-      if (mounted) setState(() { _doorFile = null; _error = l.doorModelInvalid; });
+    } finally {
+      if (mounted) setState(() => _picking = false);
     }
   }
 
@@ -123,11 +135,10 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   /// [pickPhotoSafely], with its failure shown instead of a silent no-op.
   Future<XFile?> _safePick(ImageSource source) async {
     try {
-      return await pickPhotoSafely(_picker, source, context: context);
+      return await pickPhotoSafely(widget.pickPhoto ?? _picker, source, context: context);
     } on PhotoPickFailed {
       if (mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
+        ScaffoldMessenger.of(context).showSnackBar(noteSnackBar(AppLocalizations.of(context)!.photoPickFailed));
       }
       return null;
     }
@@ -143,18 +154,21 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     final source = await showModalBottomSheet<ImageSource>(
       context: context,
       builder: (ctx) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(
-            leading: const Icon(Icons.photo_camera_outlined),
-            title: Text(l10n.addProductCamera),
-            onTap: () => Navigator.pop(ctx, ImageSource.camera),
-          ),
-          ListTile(
-            leading: const Icon(Icons.photo_library_outlined),
-            title: Text(l10n.addProductGallery),
-            onTap: () => Navigator.pop(ctx, ImageSource.gallery),
-          ),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l10n.addProductCamera),
+              onTap: () => Navigator.pop(ctx, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.addProductGallery),
+              onTap: () => Navigator.pop(ctx, ImageSource.gallery),
+            ),
+          ],
+        ),
       ),
     );
     if (source == null) return;
@@ -165,59 +179,64 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   Widget _angleTile(AppLocalizations l, String view, String label, bool busy) {
     final f = _extras[view];
     return Expanded(
-      child: Column(children: [
-        AspectRatio(
-          aspectRatio: 1,
-          child: GestureDetector(
-            onTap: busy ? null : () => _pickExtra(view),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-              child: Stack(fit: StackFit.expand, children: [
-                ColoredBox(
-                  color: DesignTokens.white,
-                  child: f == null
-                      ? const Icon(Icons.add_a_photo_outlined, color: DesignTokens.textMuted)
-                      : Image.file(File(f.path), fit: BoxFit.cover),
-                ),
-                if (f != null && !busy)
-                  // 22px badge, 48px hit area (Material minimum tap target):
-                  // the transparent padding around it catches the tap.
-                  Positioned(
-                    top: 0,
-                    right: 0,
-                    child: Tooltip(
-                      message: l.addProductAngleRemove,
-                      child: Semantics(
-                        button: true,
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => setState(() => _extras.remove(view)),
-                          child: const SizedBox(
-                            width: 48,
-                            height: 48,
-                            child: Align(
-                              alignment: Alignment.topRight,
-                              child: Padding(
-                                padding: EdgeInsets.all(2),
-                                child: CircleAvatar(
-                                  radius: 11,
-                                  backgroundColor: Colors.black54,
-                                  child: Icon(Icons.delete_outline, size: 14, color: Colors.white),
+      child: Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 1,
+            child: GestureDetector(
+              onTap: busy ? null : () => _pickExtra(view),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    ColoredBox(
+                      color: DesignTokens.white,
+                      child: f == null
+                          ? const Icon(Icons.add_a_photo_outlined, color: DesignTokens.textMuted)
+                          : Image.file(File(f.path), fit: BoxFit.cover),
+                    ),
+                    if (f != null && !busy)
+                      // 22px badge, 48px hit area (Material minimum tap target):
+                      // the transparent padding around it catches the tap.
+                      Positioned(
+                        top: 0,
+                        right: 0,
+                        child: Tooltip(
+                          message: l.addProductAngleRemove,
+                          child: Semantics(
+                            button: true,
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () => setState(() => _extras.remove(view)),
+                              child: const SizedBox(
+                                width: 48,
+                                height: 48,
+                                child: Align(
+                                  alignment: Alignment.topRight,
+                                  child: Padding(
+                                    padding: EdgeInsets.all(2),
+                                    child: CircleAvatar(
+                                      radius: 11,
+                                      backgroundColor: Colors.black54,
+                                      child: Icon(Icons.delete_outline, size: 14, color: Colors.white),
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ),
-              ]),
+                  ],
+                ),
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(label, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
-      ]),
+          const SizedBox(height: 4),
+          Text(label, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+        ],
+      ),
     );
   }
 
@@ -227,12 +246,14 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   }
 
   String _placementLabel(AppLocalizations l, String v) => switch (v) {
-        'pol' => l.placementPol,
-        'devor' => l.placementDevor,
-        _ => l.placementShift,
-      };
+    'pol' => l.placementPol,
+    'devor' => l.placementDevor,
+    _ => l.placementShift,
+  };
 
   String _errorText(AppLocalizations l, Object e) {
+    if (e is UnsupportedModelCategory) return l.modelNotSupported;
+    if (e is ModelTooLarge) return l.modelTooLarge;
     if (e is ApiException) {
       switch (e.statusCode) {
         case 503:
@@ -244,7 +265,11 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
           return e.message.isNotEmpty && e.message.contains('Tasdiqlanmagan') ? l.addProductTooMany : l.addProductLimit;
       }
     }
-    return _door ? l.doorModelFailed : l.addProductFailed;
+    return _door
+        ? l.doorModelFailed
+        : _direct
+        ? l.modelUploadFailed
+        : l.addProductFailed;
   }
 
   Future<void> _submit() async {
@@ -255,11 +280,21 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       if (ctx != null) Scrollable.ensureVisible(ctx, duration: const Duration(milliseconds: 250));
       return;
     }
-    if (_door && _doorFile == null) return setState(() => _error = l10n.doorModelInvalid);
-    if (_door && !_validDoorSize) {
-      return setState(() => _error = l10n.doorModelSizeError);
+    if (_direct && _model == null) {
+      final message = _error == l10n.modelTooLarge
+          ? l10n.modelTooLarge
+          : _door
+          ? l10n.doorModelInvalid
+          : l10n.modelInvalid;
+      setState(() => _error = message);
+      ScaffoldMessenger.of(context).showSnackBar(noteSnackBar(message));
+      return;
     }
-    if (!_door && _photo == null) return setState(() => _error = l10n.addProductNeedPhoto);
+    final size = _size;
+    if (size == null) {
+      return setState(() => _error = _door ? l10n.doorModelSizeError : l10n.modelSizeError);
+    }
+    if (!_direct && _photo == null) return setState(() => _error = l10n.addProductNeedPhoto);
     if (_name.text.trim().isEmpty) return setState(() => _error = l10n.addProductNeedName);
 
     final repo = ref.read(businessRepositoryProvider);
@@ -267,15 +302,17 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
     final router = GoRouter.of(context);
     setState(() {
       _error = null;
-      _step = _door ? l10n.addProductUploading : l10n.addProductBuilding;
+      _step = _direct ? l10n.addProductUploading : l10n.addProductBuilding;
     });
     try {
+      await repo.requireModelCategory(_category!);
+      if (!mounted) return;
       final bytes = await _photo?.readAsBytes();
       final isPng = _photo?.path.toLowerCase().endsWith('.png') ?? false;
       final type = isPng ? 'image/png' : 'image/jpeg';
       final List<int> glb;
-      if (_door) {
-        glb = await _doorFile!.readAsBytes();
+      if (_direct) {
+        glb = _model!;
       } else {
         final extraViews = <String, (List<int>, String, String)>{};
         for (final e in _extras.entries) {
@@ -307,7 +344,8 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
       if (!mounted) return;
       await repo.createProduct(
         glb: glb,
-        door: _door ? (width: _cm(_width)!, depth: _cm(_depth)!, height: _cm(_height)!, yaw: _yaw) : null,
+        size: size,
+        yaw: _direct ? _yaw : null,
         thumbnail: bytes,
         thumbnailType: type,
         name: _name.text.trim(),
@@ -335,174 +373,237 @@ class _AddProductScreenState extends ConsumerState<AddProductScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final busy = _step != null;
+    final busy = _step != null || _picking;
+    final fileError =
+        _direct && _model == null && [l10n.modelTooLarge, l10n.modelInvalid, l10n.doorModelInvalid].contains(_error);
     return ListenableBuilder(
       listenable: Listenable.merge([_name, _price, _width, _height, _depth]),
       builder: (context, _) => UnsavedChangesGuard(
-        hasChanges: !_saved &&
-            (_doorFile != null || _width.text.isNotEmpty || _height.text.isNotEmpty || _depth.text.isNotEmpty ||
+        hasChanges:
+            !_saved &&
+            (_model != null ||
+                _width.text.isNotEmpty ||
+                _height.text.isNotEmpty ||
+                _depth.text.isNotEmpty ||
                 _photo != null ||
                 _extras.isNotEmpty ||
                 _name.text.trim().isNotEmpty ||
                 _price.text.trim().isNotEmpty),
         child: Scaffold(
-      backgroundColor: DesignTokens.backgroundLight,
-      appBar: AppBar(
-        backgroundColor: DesignTokens.backgroundLight,
-        elevation: 0,
-        title: Text(l10n.addProductTitle, style: DesignTokens.heading3),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
-        children: [
-          Text(l10n.addProductType, key: _typeKey, style: DesignTokens.heading3),
-          const SizedBox(height: DesignTokens.spacingSm),
-          FurnitureTypeGrid(
-            value: _category,
-            enabled: !busy,
-            onChanged: (v) => setState(() {
-              if (_door != (v == 'eshik')) {
-                _placementPicked = false;
-                _photo = null;
-                _extras.clear();
-                _error = null;
-              }
-              _category = v;
-              if (!_placementPicked) _placement = placementFor(v, _name.text);
-              if (_error == l10n.addProductNeedType) _error = null;
-            }),
+          backgroundColor: DesignTokens.backgroundLight,
+          appBar: AppBar(
+            backgroundColor: DesignTokens.backgroundLight,
+            elevation: 0,
+            title: Text(l10n.addProductTitle, style: DesignTokens.heading3),
           ),
-          const SizedBox(height: DesignTokens.spacingMd),
-          if (_door) ...[
-            Text(l10n.doorModelHint),
-            const SizedBox(height: DesignTokens.spacingSm),
-            OutlinedButton.icon(
-              onPressed: busy ? null : _pickDoor,
-              icon: const Icon(Icons.view_in_ar),
-              label: Text(_doorFile?.name ?? l10n.doorModelPick, overflow: TextOverflow.ellipsis),
-            ),
-            for (final field in [(_width, l10n.doorModelWidth), (_height, l10n.doorModelHeight), (_depth, l10n.doorModelDepth)]) ...[
+          body: ListView(
+            padding: const EdgeInsets.all(DesignTokens.screenPaddingHorizontal),
+            children: [
+              Text(l10n.addProductType, key: _typeKey, style: DesignTokens.heading3),
+              const SizedBox(height: DesignTokens.spacingSm),
+              FurnitureTypeGrid(
+                value: _category,
+                enabled: !busy,
+                onChanged: (v) => setState(() {
+                  if (_category != v) _error = null;
+                  if (_door != (v == 'eshik')) {
+                    _placementPicked = false;
+                    _photo = null;
+                    _model = null;
+                    _fileName = null;
+                    _width.clear();
+                    _depth.clear();
+                    _height.clear();
+                    _yaw = 0;
+                    _extras.clear();
+                    _error = null;
+                  }
+                  _category = v;
+                  if (!_placementPicked) _placement = placementFor(v, _name.text);
+                  if (_error == l10n.addProductNeedType) _error = null;
+                }),
+              ),
+              const SizedBox(height: DesignTokens.spacingMd),
+              if (!_door)
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final mode in [false, true])
+                      ChoiceChip(
+                        label: Text(mode ? l10n.modelFileMode : l10n.modelPhotoMode),
+                        selected: mode == _fromFile,
+                        onSelected: busy
+                            ? null
+                            : (_) => setState(() {
+                                _fromFile = mode;
+                                _error = null;
+                              }),
+                      ),
+                  ],
+                ),
+              if (_direct) ...[
+                if (_door) Text(l10n.doorModelHint),
+                Text(l10n.modelGlbHint),
+                if (fileError) Text(_error!, style: DesignTokens.body2.copyWith(color: DesignTokens.errorText)),
+                const SizedBox(height: DesignTokens.spacingSm),
+                OutlinedButton.icon(
+                  onPressed: busy ? null : _pickModel,
+                  icon: const Icon(Icons.view_in_ar),
+                  label: Text(_fileName ?? l10n.doorModelPick, overflow: TextOverflow.ellipsis),
+                ),
+              ],
+              if (_category != null) ...[
+                for (final field in [
+                  (_width, l10n.doorModelWidth),
+                  if (_door) (_height, l10n.doorModelHeight),
+                  (_depth, _door ? l10n.doorModelDepth : l10n.modelDepth),
+                  if (!_door) (_height, l10n.doorModelHeight),
+                ]) ...[
+                  const SizedBox(height: DesignTokens.spacingSm),
+                  TextField(
+                    controller: field.$1,
+                    onChanged: (_) {
+                      if ((_error == l10n.modelSizeError || _error == l10n.doorModelSizeError) && _size != null) {
+                        setState(() => _error = null);
+                      }
+                    },
+                    enabled: !busy,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    decoration: InputDecoration(labelText: field.$2),
+                  ),
+                ],
+                const SizedBox(height: DesignTokens.spacingSm),
+                if (_direct)
+                  DropdownButtonFormField<int>(
+                    key: ValueKey(_door),
+                    initialValue: _yaw,
+                    decoration: InputDecoration(labelText: l10n.doorModelYaw),
+                    items: [
+                      for (final angle in [0, 90, 180, 270]) DropdownMenuItem(value: angle, child: Text('$angle°')),
+                    ],
+                    onChanged: busy ? null : (v) => setState(() => _yaw = v ?? 0),
+                  ),
+                const SizedBox(height: DesignTokens.spacingMd),
+              ],
+              Text(
+                _direct ? l10n.doorModelPhoto : l10n.addProductPhotoHint,
+                style: DesignTokens.body2.copyWith(color: DesignTokens.textGray),
+              ),
+              const SizedBox(height: DesignTokens.spacingSm),
+              AspectRatio(
+                aspectRatio: 4 / 3,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
+                  child: ColoredBox(
+                    color: DesignTokens.white,
+                    child: _photo == null
+                        ? Icon(
+                            _door ? Icons.door_front_door_outlined : Icons.chair_alt_outlined,
+                            size: 56,
+                            color: DesignTokens.textMuted,
+                          )
+                        : PhotoWithRemove(
+                            onRemove: busy ? null : () => setState(() => _photo = null),
+                            child: Image.file(File(_photo!.path), fit: BoxFit.cover),
+                          ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: DesignTokens.spacingSm),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: busy ? null : () => _pick(ImageSource.camera),
+                      icon: const Icon(Icons.photo_camera_outlined),
+                      label: Text(l10n.addProductCamera),
+                    ),
+                  ),
+                  const SizedBox(width: DesignTokens.spacingSm),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: busy ? null : () => _pick(ImageSource.gallery),
+                      icon: const Icon(Icons.photo_library_outlined),
+                      label: Text(l10n.addProductGallery),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: DesignTokens.spacingMd),
+              if (!_direct) ...[
+                Text(l10n.addProductMoreAngles, style: DesignTokens.heading3),
+                const SizedBox(height: 2),
+                Text(l10n.addProductMoreAnglesHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+                const SizedBox(height: DesignTokens.spacingSm),
+                Row(
+                  children: [
+                    _angleTile(l10n, 'left', l10n.addProductAngleLeft, busy),
+                    const SizedBox(width: DesignTokens.spacingSm),
+                    _angleTile(l10n, 'back', l10n.addProductAngleBack, busy),
+                    const SizedBox(width: DesignTokens.spacingSm),
+                    _angleTile(l10n, 'right', l10n.addProductAngleRight, busy),
+                  ],
+                ),
+                const SizedBox(height: DesignTokens.spacingMd),
+              ],
+              TextField(
+                controller: _name,
+                enabled: !busy,
+                decoration: InputDecoration(labelText: l10n.shopProductName),
+              ),
               const SizedBox(height: DesignTokens.spacingSm),
               TextField(
-                controller: field.$1,
-                onChanged: (_) {
-                  if (_error == l10n.doorModelSizeError && _validDoorSize) {
-                    setState(() => _error = null);
-                  }
-                },
+                controller: _price,
                 enabled: !busy,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                decoration: InputDecoration(labelText: field.$2),
+                keyboardType: TextInputType.number,
+                inputFormatters: priceInputFormatters,
+                decoration: InputDecoration(labelText: l10n.shopProductPrice),
               ),
+              const SizedBox(height: DesignTokens.spacingSm),
+              if (!_door)
+                DropdownButtonFormField<String>(
+                  // Keyed on the value: initialValue is read once, and the type or the name can change it.
+                  key: ValueKey('placement_$_placement'),
+                  initialValue: _placement,
+                  decoration: InputDecoration(labelText: l10n.addProductPlacement),
+                  items: [
+                    for (final p in _placements) DropdownMenuItem(value: p, child: Text(_placementLabel(l10n, p))),
+                  ],
+                  onChanged: busy
+                      ? null
+                      : (v) => setState(() {
+                          _placement = v ?? _placement;
+                          _placementPicked = true;
+                        }),
+                ),
+              const SizedBox(height: DesignTokens.spacingMd),
+              StyleChips(value: _styles, enabled: !busy, onChanged: (v) => setState(() => _styles = v)),
+              const SizedBox(height: DesignTokens.spacingMd),
+              if (_error != null && !fileError)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: DesignTokens.spacingSm),
+                  child: Text(_error!, style: DesignTokens.body2.copyWith(color: DesignTokens.errorText)),
+                ),
+              if (busy) ...[
+                const LinearProgressIndicator(),
+                const SizedBox(height: DesignTokens.spacingSm),
+                Text(_step ?? l10n.modelFileMode, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
+              ] else
+                FilledButton(
+                  onPressed: _submit,
+                  style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+                  child: Text(
+                    _door
+                        ? l10n.doorModelSubmit
+                        : _direct
+                        ? l10n.modelSubmit
+                        : l10n.addProductSubmit,
+                  ),
+                ),
             ],
-            const SizedBox(height: DesignTokens.spacingSm),
-            DropdownButtonFormField<int>(
-              initialValue: _yaw,
-              decoration: InputDecoration(labelText: l10n.doorModelYaw),
-              items: [for (final angle in [0, 90, 180, 270]) DropdownMenuItem(value: angle, child: Text('$angle°'))],
-              onChanged: busy ? null : (v) => setState(() => _yaw = v ?? 0),
-            ),
-            const SizedBox(height: DesignTokens.spacingMd),
-          ],
-          Text(_door ? l10n.doorModelPhoto : l10n.addProductPhotoHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
-          const SizedBox(height: DesignTokens.spacingSm),
-          AspectRatio(
-            aspectRatio: 4 / 3,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(DesignTokens.radiusMd),
-              child: ColoredBox(
-                color: DesignTokens.white,
-                child: _photo == null
-                    ? Icon(_door ? Icons.door_front_door_outlined : Icons.chair_alt_outlined, size: 56, color: DesignTokens.textMuted)
-                    : PhotoWithRemove(
-                        onRemove: busy ? null : () => setState(() => _photo = null),
-                        child: Image.file(File(_photo!.path), fit: BoxFit.cover),
-                      ),
-              ),
-            ),
           ),
-          const SizedBox(height: DesignTokens.spacingSm),
-          Row(children: [
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: busy ? null : () => _pick(ImageSource.camera),
-                icon: const Icon(Icons.photo_camera_outlined),
-                label: Text(l10n.addProductCamera),
-              ),
-            ),
-            const SizedBox(width: DesignTokens.spacingSm),
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: busy ? null : () => _pick(ImageSource.gallery),
-                icon: const Icon(Icons.photo_library_outlined),
-                label: Text(l10n.addProductGallery),
-              ),
-            ),
-          ]),
-          const SizedBox(height: DesignTokens.spacingMd),
-          if (!_door) ...[
-            Text(l10n.addProductMoreAngles, style: DesignTokens.heading3),
-            const SizedBox(height: 2),
-            Text(l10n.addProductMoreAnglesHint, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
-            const SizedBox(height: DesignTokens.spacingSm),
-            Row(children: [
-              _angleTile(l10n, 'left', l10n.addProductAngleLeft, busy),
-              const SizedBox(width: DesignTokens.spacingSm),
-              _angleTile(l10n, 'back', l10n.addProductAngleBack, busy),
-              const SizedBox(width: DesignTokens.spacingSm),
-              _angleTile(l10n, 'right', l10n.addProductAngleRight, busy),
-            ]),
-            const SizedBox(height: DesignTokens.spacingMd),
-          ],
-          TextField(
-            controller: _name,
-            enabled: !busy,
-            decoration: InputDecoration(labelText: l10n.shopProductName),
-          ),
-          const SizedBox(height: DesignTokens.spacingSm),
-          TextField(
-            controller: _price,
-            enabled: !busy,
-            keyboardType: TextInputType.number,
-            inputFormatters: priceInputFormatters,
-            decoration: InputDecoration(labelText: l10n.shopProductPrice),
-          ),
-          const SizedBox(height: DesignTokens.spacingSm),
-          if (!_door) DropdownButtonFormField<String>(
-            // Keyed on the value: initialValue is read once, and the type or the name can change it.
-            key: ValueKey('placement_$_placement'),
-            initialValue: _placement,
-            decoration: InputDecoration(labelText: l10n.addProductPlacement),
-            items: [for (final p in _placements) DropdownMenuItem(value: p, child: Text(_placementLabel(l10n, p)))],
-            onChanged: busy ? null : (v) => setState(() {
-                      _placement = v ?? _placement;
-                      _placementPicked = true;
-                    }),
-          ),
-          const SizedBox(height: DesignTokens.spacingMd),
-          StyleChips(
-            value: _styles,
-            enabled: !busy,
-            onChanged: (v) => setState(() => _styles = v),
-          ),
-          const SizedBox(height: DesignTokens.spacingMd),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: DesignTokens.spacingSm),
-              child: Text(_error!, style: DesignTokens.body2.copyWith(color: DesignTokens.errorText)),
-            ),
-          if (busy) ...[
-            const LinearProgressIndicator(),
-            const SizedBox(height: DesignTokens.spacingSm),
-            Text(_step!, style: DesignTokens.body2.copyWith(color: DesignTokens.textGray)),
-          ] else
-            FilledButton(
-              onPressed: _submit,
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-              child: Text(_door ? l10n.doorModelSubmit : l10n.addProductSubmit),
-            ),
-        ],
+        ),
       ),
-    )));
+    );
   }
 }
